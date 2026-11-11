@@ -30,7 +30,7 @@ const path = require('path');
 const dsRoot = path.resolve(__dirname, '..');
 const repoRoot = path.resolve(dsRoot, '../..');
 // Layout since 2026-10-11: every PHP platform is its own repository under php/ (the CRM is php/crm, formerly "leads").
-const allPlatforms = ['php/crm', 'php/profit', 'php/fleet', 'php/domain-tools', 'php/pusculita', 'php/idp', 'php/bookings'];
+const allPlatforms = ['php/crm', 'php/profit', 'php/fleet', 'php/domain-tools', 'php/pusculita', 'php/idp', 'php/bookings', 'php/accounting'];
 const onlyArg = process.argv.find((a) => a.startsWith('--platform='));
 const platforms = onlyArg ? allPlatforms.filter((p) => p === onlyArg.split('=')[1]) : allPlatforms;
 if (!platforms.length) { console.error('Platformă necunoscută.'); process.exit(1); }

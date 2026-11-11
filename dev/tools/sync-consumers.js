@@ -12,7 +12,7 @@ const path = require('path');
 
 const dsRoot = path.resolve(__dirname, '..');
 const repoRoot = path.resolve(dsRoot, '../..');
-const platforms = ['php/crm', 'php/profit', 'php/fleet', 'php/domain-tools', 'php/pusculita', 'php/idp', 'php/bookings'];
+const platforms = ['php/crm', 'php/profit', 'php/fleet', 'php/domain-tools', 'php/pusculita', 'php/idp', 'php/bookings', 'php/accounting'];
 const skipped = new Set(['node_modules', '.git', 'vendor', 'tests', 'mockups', 'graphify-out', 'docs', 'imports', 'database']);
 const dry = process.argv.includes('--dry-run');
 const version = fs.readFileSync(path.join(dsRoot, 'VERSION'), 'utf8').trim();
