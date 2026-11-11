@@ -1645,9 +1645,9 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-file-viewer-backdrop { z-index: calc(var(--bp-z-overlay, 100) + 30); }
 /* The design system caps .bp-modal at 46rem on desktop (a later rule of equal weight), so this needs the backdrop in the selector. */
 .bp-file-viewer-backdrop .bp-file-viewer { display: flex; flex-direction: column; width: var(--bp-viewer-width, min(60rem, 100%)); height: min(90dvh, calc(100dvh - 3rem)); max-height: min(90dvh, calc(100dvh - 3rem)); }
-/* A vehicle make's logo as a one-colour mark (the SVG is the mask, the colour is the text colour): set --bp-brand-logo: url(...) on the element. */
-.bp-brand-logo { display: inline-block; flex: none; width: 1em; height: 1em; background-color: currentColor; -webkit-mask: var(--bp-brand-logo) center / contain no-repeat; mask: var(--bp-brand-logo) center / contain no-repeat; }
-.bp-list-card__icon .bp-brand-logo { width: 1.6rem; height: 1.6rem; }
+/* A vehicle make's logo as a one-colour mark (the SVG is the mask, the colour is the text colour): set --bp-make-logo: url(...) on the element. */
+.bp-make-logo { display: inline-block; flex: none; width: 1em; height: 1em; background-color: currentColor; -webkit-mask: var(--bp-make-logo) center / contain no-repeat; mask: var(--bp-make-logo) center / contain no-repeat; }
+.bp-list-card__icon .bp-make-logo { width: 1.6rem; height: 1.6rem; }
 /* Fitted to the document: the height follows the photo (and the data under it) instead of filling the screen. */
 .bp-file-viewer-backdrop .bp-file-viewer--fit { height: auto; }
 .bp-file-viewer--fit .bp-file-viewer__body { flex: 0 1 auto; }
