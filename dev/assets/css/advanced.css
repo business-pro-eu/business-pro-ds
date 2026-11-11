@@ -1645,6 +1645,10 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-file-viewer-backdrop { z-index: calc(var(--bp-z-overlay, 100) + 30); }
 /* The design system caps .bp-modal at 46rem on desktop (a later rule of equal weight), so this needs the backdrop in the selector. */
 .bp-file-viewer-backdrop .bp-file-viewer { display: flex; flex-direction: column; width: var(--bp-viewer-width, min(60rem, 100%)); height: min(90dvh, calc(100dvh - 3rem)); max-height: min(90dvh, calc(100dvh - 3rem)); }
+/* Fitted to the document: the height follows the photo (and the data under it) instead of filling the screen. */
+.bp-file-viewer-backdrop .bp-file-viewer--fit { height: auto; }
+.bp-file-viewer--fit .bp-file-viewer__body { flex: 0 1 auto; }
+.bp-file-viewer__fields { flex: none; padding: var(--bp-space-4) 0 0; }
 .bp-file-viewer > .bp-modal__header { flex: none; align-items: center; gap: var(--bp-space-3); }
 .bp-file-viewer > .bp-modal__header > div:first-child { min-width: 0; flex: 1; }
 .bp-file-viewer__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
