@@ -1648,7 +1648,7 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 /* Fitted to the document: the height follows the photo (and the data under it) instead of filling the screen. */
 .bp-file-viewer-backdrop .bp-file-viewer--fit { height: auto; }
 .bp-file-viewer--fit .bp-file-viewer__body { flex: 0 1 auto; }
-.bp-file-viewer__fields { flex: none; padding: var(--bp-space-4) 0 0; }
+.bp-file-viewer__fields { flex: none; padding: var(--bp-space-4) var(--bp-space-4) 0; }
 .bp-file-viewer > .bp-modal__header { flex: none; align-items: center; gap: var(--bp-space-3); }
 .bp-file-viewer > .bp-modal__header > div:first-child { min-width: 0; flex: 1; }
 .bp-file-viewer__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
