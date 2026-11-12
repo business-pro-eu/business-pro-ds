@@ -332,14 +332,19 @@
           menu.classList.toggle('bp-nav-grid--single', sections.length <= 1);
           if (viewportWidth >= 768) requestAnimationFrame(() => menu.querySelector('[data-bp-nav-search]')?.focus({ preventScroll: true }));
           if (viewportWidth >= 768) {
-            const perSection = sections.map((section) => Array.from(section.querySelectorAll('.bp-nav-grid__item')).filter((item) => !item.hidden).length);
-            const columns = Math.max(1, ...perSection);
-            const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-            const itemsEl = menu.querySelector('.bp-nav-grid__items');
-            const gap = parseFloat(itemsEl ? getComputedStyle(itemsEl).columnGap : '8') || 8;
-            const menuStyle = getComputedStyle(menu);
-            const chrome = parseFloat(menuStyle.paddingLeft) + parseFloat(menuStyle.paddingRight) + parseFloat(menuStyle.borderLeftWidth) + parseFloat(menuStyle.borderRightWidth);
-            panelWidth = Math.min(hostRect.width, Math.ceil(chrome + columns * 11 * rem + (columns - 1) * gap) + 1);
+            if (menu.matches('.bp-nav-grid--switcher, #companySwitcherMenu, #bpTenantMenu')) {
+              const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+              panelWidth = Math.min(hostRect.width, Math.max(340, Math.round(22 * rem)));
+            } else {
+              const perSection = sections.map((section) => Array.from(section.querySelectorAll('.bp-nav-grid__item')).filter((item) => !item.hidden).length);
+              const columns = Math.max(1, ...perSection);
+              const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+              const itemsEl = menu.querySelector('.bp-nav-grid__items');
+              const gap = parseFloat(itemsEl ? getComputedStyle(itemsEl).columnGap : '8') || 8;
+              const menuStyle = getComputedStyle(menu);
+              const chrome = parseFloat(menuStyle.paddingLeft) + parseFloat(menuStyle.paddingRight) + parseFloat(menuStyle.borderLeftWidth) + parseFloat(menuStyle.borderRightWidth);
+              panelWidth = Math.min(hostRect.width, Math.ceil(chrome + columns * 11 * rem + (columns - 1) * gap) + 1);
+            }
           }
         }
         if (menu.matches('.bp-filter-panel') && viewportWidth >= 768) {
