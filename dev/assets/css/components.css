@@ -2117,7 +2117,7 @@
   }
 
   .bp-select-control__menu--portal {
-    z-index: calc(var(--bp-z-overlay) + 15);
+    z-index: calc(var(--bp-z-overlay) + 40);   /* above the file viewer window (overlay + 30), where selects are also used */
   }
 
   .bp-select-control__option,
