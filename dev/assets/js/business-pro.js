@@ -305,7 +305,9 @@
     );
     const below = Math.max(0, viewportHeight - triggerRect.bottom - gap - gutter);
     const above = Math.max(0, triggerRect.top - gap - gutter);
-    const openUp = rect.height > below && above > below;
+    // Under a list (the bottom toolbar) a menu opens upward whenever there is room above; elsewhere only when it does not fit below.
+    const preferUp = !!trigger.closest?.('.bp-data-toolbar--bottom');
+    const openUp = preferUp ? above > 0 && (above >= rect.height || above > below) : rect.height > below && above > below;
     // The list itself shows at most ten rows (CSS: --bp-menu-visible-rows); the menu only has to fit the viewport.
     const maxHeight = Math.max(96, Math.min(openUp ? above : below, viewportHeight - gutter * 2));
 
@@ -357,15 +359,19 @@
           const chrome = parseFloat(menuStyle.paddingLeft) + parseFloat(menuStyle.paddingRight) + parseFloat(menuStyle.borderLeftWidth) + parseFloat(menuStyle.borderRightWidth);
           panelWidth = Math.min(hostRect.width, Math.ceil(chrome + columns * 12 * rem + (columns - 1) * gap) + 1);
         }
-        menu.classList.remove('is-opening-up');
+        // The filter panel under a list opens upward, 16px above its button.
+        const panelUp = preferUp && menu.matches('.bp-filter-panel');
+        menu.classList.toggle('is-opening-up', panelUp);
         Object.assign(menu.style, {
           left: `${Math.round(menu.matches('.bp-nav-grid') ? hostRect.right - panelWidth : hostRect.left)}px`,
           right: 'auto',
           width: `${Math.round(panelWidth)}px`,
           maxWidth: `${Math.round(panelWidth)}px`,
-          top: `${panelTop}px`,
-          bottom: 'auto',
-          maxHeight: `${Math.max(96, Math.round(viewportHeight - panelTop - gutter))}px`,
+          top: panelUp ? 'auto' : `${panelTop}px`,
+          bottom: panelUp ? `${Math.round(viewportHeight - triggerRect.top + 16)}px` : 'auto',
+          maxHeight: panelUp
+            ? `${Math.max(96, Math.round(triggerRect.top - 16 - gutter))}px`
+            : `${Math.max(96, Math.round(viewportHeight - panelTop - gutter))}px`,
         });
       }
     }
