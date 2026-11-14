@@ -289,6 +289,11 @@
     });
     menu.style.removeProperty('maxWidth');
 
+    // A menu marked data-bp-menu-match-trigger is exactly as wide as its trigger (the language selector).
+    if (menu.hasAttribute('data-bp-menu-match-trigger')) {
+      menu.style.width = `${Math.round(triggerRect.width)}px`;
+      menu.style.minWidth = '0';
+    }
     let rect = menu.getBoundingClientRect();
     const menuWidth = Math.min(rect.width || menu.offsetWidth || 260, maxMenuWidth);
     const alignStart = menu.dataset.bpMenuAlign === 'start'

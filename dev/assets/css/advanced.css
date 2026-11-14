@@ -1380,6 +1380,9 @@ select.bp-native-select[hidden],
 .bp-login-card .bp-form-grid { gap: calc(var(--bp-space-4) * 2); }
 .bp-login-card .bp-label,
 .bp-login-card .bp-input { text-align: center; }
+/* Meniul selectorului de limbă: aceeași rotunjire și aceeași lățime ca butonul (lățimea o pune JS-ul cu data-bp-menu-match-trigger). */
+.bp-filter-menu--match { min-width: 0; border-radius: var(--bp-radius-full); }
+.bp-filter-menu--match .bp-overflow__item { justify-content: center; gap: var(--bp-space-2); padding-inline: var(--bp-space-2); border-radius: var(--bp-radius-full); }
 /* Steagul unei limbi (imagine SVG din assets/flags): în butonul de limbă din antet și din pagina de autentificare. */
 .bp-flag { display: inline-block; width: 1.125rem; min-width: 1.125rem; height: 1.125rem; flex: 0 0 auto; border-radius: var(--bp-radius-full); object-fit: cover; vertical-align: middle; }
 /* Carduri de login cu acțiune în afara cardului (ex: „Autentificare cu Business PRO” sub formularul local): cardul și butonul formează o coloană de aceeași lățime. */
