@@ -28,7 +28,7 @@
       "reason": "Email HTML: clienții de mail cer CSS inline."
     },
     {
-      "pattern": "src/DiagReport\\.php$",
+      "pattern": "(^|/)(src|modules/diagnostics-report)/DiagReport\\.php$",
       "reason": "E-mailul raportului de diagnostic: clienții de mail cer CSS inline."
     },
     {
@@ -56,7 +56,7 @@
       "reason": "Corpuri de e-mail: CSS inline obligatoriu."
     },
     {
-      "pattern": "^php/(accounting|bookings|crm|fleet|pusculita)/src/EmailLayout\\.php$",
+      "pattern": "^php/(accounting|bookings|crm|fleet|pusculita)/(src|modules/email-layout)/EmailLayout\\.php$",
       "reason": "Corpuri de e-mail (modules/email-layout): CSS inline obligatoriu."
     },
     {
