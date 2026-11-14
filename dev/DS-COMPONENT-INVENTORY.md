@@ -120,6 +120,7 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-card--roomy`
 - `bp-card--flush`
 - `bp-card--glass`
+- `bp-root--inner-titles`
 - `bp-card--interactive`
 - `bp-card__body`
 - `bp-card__footer`

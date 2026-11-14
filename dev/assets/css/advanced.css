@@ -719,6 +719,11 @@ select.bp-native-select[hidden],
 .bp-choice-toggle__label { min-width: 0; overflow: hidden; font-size: var(--bp-font-size-sm); font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 .bp-choice-toggle__switch { min-height: auto; flex: 0 0 auto; }
 .bp-setting-row__label { display: inline-flex; align-items: center; gap: var(--bp-space-2); color: var(--bp-color-text-strong); font-size: var(--bp-font-size-sm); font-weight: 750; }
+/* Titles of the cards inside a page (record cards of the profile checklists, alert cards of the dashboard): the same size as the labels of the settings tiles.
+   Opt-in on the shell: <body class="bp-root bp-root--inner-titles">. The big figures of a card (bp-text-lg) keep their size. */
+.bp-root--inner-titles .bp-record-card strong:not(.bp-text-lg),
+.bp-root--inner-titles .bp-record-card .bp-table-cell__title,
+.bp-root--inner-titles .bp-list-card__title { color: var(--bp-color-text-strong); font-size: var(--bp-font-size-sm); font-weight: 750; line-height: 1.5; }
 .bp-input-unit { display: flex; height: 2.25rem; flex-shrink: 0; align-items: center; overflow: hidden; background: var(--bp-field-bg); border: 1px solid var(--bp-field-border); border-radius: var(--bp-input-radius, var(--bp-radius-lg)); }
 .bp-input-unit__input { width: 5.5rem !important; height: 100% !important; min-height: unset !important; padding: 0 var(--bp-space-2); color: var(--bp-color-text); background: transparent; border: 0 !important; border-radius: 0 !important; box-shadow: none; font-variant-numeric: tabular-nums; text-align: right; outline: 0; }
 .bp-input-unit__input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
