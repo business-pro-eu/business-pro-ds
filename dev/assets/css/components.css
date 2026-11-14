@@ -732,24 +732,7 @@
     min-height: 1.75rem;
   }
 
-  /* Telefon / ecran tactil: țintă de atingere de 36px, pictogramă de 18px (și în crom). */
-  @media (max-width: 760px), (pointer: coarse) {
-    .bp-icon-button,
-    .bp-icon-button--sm {
-      width: 2.25rem;
-      height: 2.25rem;
-      min-width: 2.25rem;
-      min-height: 2.25rem;
-    }
-
-    .bp-icon-button .bp-icon,
-    :where(.bp-modal__header, .bp-header-tools, .bp-pagination--inline, .bp-modal__footer--actions, .bp-pwa-install) .bp-icon-button .bp-icon {
-      width: 1.125rem;
-      min-width: 1.125rem;
-      height: 1.125rem;
-      font-size: 1.125rem;
-    }
-  }
+  /* Telefon / ecran tactil: butoanele rotunde păstrează dimensiunea de pe desktop (28px, pictogramă 12px); doar cromul (antet, modale) are 36px, prin regulile lui. */
 
   .bp-icon-button--danger { --bp-icon-button-color: var(--bp-color-danger-600); }
   .bp-icon-button--success { --bp-icon-button-color: var(--bp-color-success-600); }
