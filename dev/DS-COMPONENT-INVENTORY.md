@@ -108,6 +108,7 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-icon-button--danger`
 - `bp-icon-button--info`
 - `bp-icon-button--label`
+- `bp-flag`
 - `bp-icon-button--success`
 - `bp-icon-button--neutral`
 - `bp-icon-button--sm`

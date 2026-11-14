@@ -1374,6 +1374,14 @@ select.bp-native-select[hidden],
   }
 }
 .bp-login-card .bp-button--ghost { justify-self: center; }
+/* Cardul de autentificare: elementele au între ele dublul spațiului obișnuit; eticheta și textul din câmpuri sunt centrate. */
+.bp-login-card { display: grid; gap: calc(var(--bp-space-4) * 2); }
+.bp-login-card .bp-login-card__brand { margin-bottom: 0; }
+.bp-login-card .bp-form-grid { gap: calc(var(--bp-space-4) * 2); }
+.bp-login-card .bp-label,
+.bp-login-card .bp-input { text-align: center; }
+/* Steagul unei limbi (imagine SVG din assets/flags): în butonul de limbă din antet și din pagina de autentificare. */
+.bp-flag { display: inline-block; width: 1.125rem; min-width: 1.125rem; height: 1.125rem; flex: 0 0 auto; border-radius: var(--bp-radius-full); object-fit: cover; vertical-align: middle; }
 /* Carduri de login cu acțiune în afara cardului (ex: „Autentificare cu Business PRO” sub formularul local): cardul și butonul formează o coloană de aceeași lățime. */
 .bp-login-stack { display: grid; width: min(26rem, 100%); gap: var(--bp-space-3); }
 .bp-login-stack[hidden] { display: none; }
