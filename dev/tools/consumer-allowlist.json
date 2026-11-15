@@ -10,6 +10,10 @@
       "reason": "HTML pentru PDF (dompdf): nu poate încărca DS-ul."
     },
     {
+      "pattern": "^php/(accounting|crm|domain-tools|idp|profit|pusculita|fleet)/src/bootstrap\\.php$",
+      "reason": "TEMPORAR: un comentariu din bootstrap.php (bpX_brand_tag) conține textul literal al blocului de brand; se scoate odată cu branch-ul brand-uniform, apoi această excepție se șterge."
+    },
+    {
       "pattern": "^php/[a-z-]+/(src|modules/brand-palette)/BrandTheme\\.php$",
       "reason": "modules/brand-palette (BrandTheme): emite <style id=\"bp-brand-theme\"> doar cu token-uri --bp-* calculate la rulare din culoarea de brand a platformei (config brand.primary); fără culoare nu emite nimic."
     },
