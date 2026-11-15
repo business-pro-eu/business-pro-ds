@@ -2202,6 +2202,12 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-scan { display: grid; gap: var(--bp-space-3); padding: var(--bp-space-3); border: 1px solid var(--bp-color-border); border-radius: var(--bp-radius-md); background: var(--bp-color-surface-subtle); }
 .bp-scan[hidden] { display: none; }
 .bp-scan__toolbar { display: flex; flex-wrap: wrap; gap: var(--bp-space-2); align-items: center; }
+/* The format picker has a row of its own; the actions and the corrections of the picture (switches, brightness) share the next one, all of the same height. */
+.bp-scan__toolbar > .bp-select { flex: 1 0 100%; }
+.bp-scan__toolbar > .bp-button,
+.bp-scan__toolbar > .bp-choice-toggle { box-sizing: border-box; height: var(--bp-control-height-md); min-height: var(--bp-control-height-md); }
+.bp-scan__toolbar > .bp-choice-toggle { padding-block: 0; padding-inline: var(--bp-space-2); gap: var(--bp-space-2); }
+.bp-scan__toolbar > .bp-choice-toggle input[type="range"] { width: 4rem; }
 .bp-scan__panels { display: grid; gap: var(--bp-space-3); grid-template-columns: 1fr; }
 @media (min-width: 48rem) { .bp-scan__panels { grid-template-columns: 1fr 1fr; } }
 .bp-scan__stage { align-self: start; position: relative; touch-action: none; user-select: none; overflow: hidden; border-radius: var(--bp-radius-sm); background: var(--bp-color-bg); }
