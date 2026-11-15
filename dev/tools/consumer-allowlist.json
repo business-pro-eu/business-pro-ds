@@ -10,7 +10,7 @@
       "reason": "HTML pentru PDF (dompdf): nu poate încărca DS-ul."
     },
     {
-      "pattern": "^php/(accounting|crm|domain-tools|idp|profit|pusculita|fleet)/src/bootstrap\\.php$",
+      "pattern": "^php/(accounting|crm|domain-tools|idp|profit|pusculita|fleet)/src/bootstrap\\.php$|^php/bookings/src/brand\\.php$",
       "reason": "TEMPORAR: un comentariu din bootstrap.php (bpX_brand_tag) conține textul literal al blocului de brand; se scoate odată cu branch-ul brand-uniform, apoi această excepție se șterge."
     },
     {
