@@ -10,6 +10,10 @@
       "reason": "HTML pentru PDF (dompdf): nu poate încărca DS-ul."
     },
     {
+      "pattern": "^php/[a-z-]+/(src|modules/brand-palette)/BrandTheme\\.php$",
+      "reason": "modules/brand-palette (BrandTheme): emite <style id=\"bp-brand-theme\"> doar cu token-uri --bp-* calculate la rulare din culoarea de brand a platformei (config brand.primary); fără culoare nu emite nimic."
+    },
+    {
       "pattern": "^php/bookings/public/[a-z-]+\\.php$",
       "reason": "<style id=\"bp-brand-theme\">: doar token-uri --bp-* ale brandului EscapeIn (albastru, verde, bleumarin), calculate la rulare ca în Fleet."
     }
