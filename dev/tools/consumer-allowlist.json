@@ -60,7 +60,7 @@
       "reason": "Corpuri de e-mail: CSS inline obligatoriu."
     },
     {
-      "pattern": "^php/(accounting|bookings|crm|fleet|pusculita)/(src|modules/email-layout)/EmailLayout\\.php$",
+      "pattern": "^php/(accounting|bookings|crm|fleet|pusculita|store)/(src|modules/email-layout)/EmailLayout\\.php$",
       "reason": "Corpuri de e-mail (modules/email-layout): CSS inline obligatoriu."
     },
     {
