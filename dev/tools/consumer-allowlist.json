@@ -83,6 +83,10 @@
   "unknownClasses": [],
   "thirdParty": [
     {
+      "pattern": "^php/store/src/Shop/Storefront/",
+      "reason": "Șabloanele paginilor de magazin ale site-ului clientului: reproduc markup-ul și clasele CSS ale site-ului Astro (nu interfața platformei și nu DS). Paritatea se verifică pagină cu pagină cu scripts/compare-storefront.mjs din proiectul Astro."
+    },
+    {
       "pattern": "^php/profit/src/lib/dompdf/",
       "reason": "Dompdf (copiat din fleet): bibliotecă terță pentru PDF, nu este cod de aplicație."
     }
