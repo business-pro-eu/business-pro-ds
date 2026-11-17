@@ -2289,12 +2289,15 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   .bp-grid--editor .bp-editor-actions { grid-column: 1 / -1; grid-row: 3; }
 }
 
-/* Bara de acțiuni în masă: stă sub tabel (nu mută rândurile când apare), apare doar când sunt rânduri bifate (atributul hidden o ascunde) și rămâne vizibilă la derulare. */
-.bp-bulkbar { position: sticky; bottom: var(--bp-space-3); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: var(--bp-space-2); padding: var(--bp-space-2) var(--bp-space-3); border: 1px solid var(--bp-color-border); border-radius: var(--bp-radius-lg); background: var(--bp-color-surface, var(--bp-bg-secondary)); }
+/* Bara de acțiuni în masă: plutește jos, centrată, doar când sunt rânduri bifate (atributul hidden o ascunde); acțiunile sunt butoane directe, în formă de pastilă. */
+.bp-bulkbar { position: fixed; bottom: var(--bp-space-4); right: 0; left: 0; z-index: 30; display: flex; width: max-content; max-width: calc(100vw - var(--bp-space-4)); margin-inline: auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--bp-space-2); padding: var(--bp-space-2) var(--bp-space-3); border-radius: var(--bp-radius-xl, 1.25rem); background: var(--bp-color-tooltip-bg); color: var(--bp-color-tooltip-text); box-shadow: var(--bp-shadow-xl); }
 .bp-bulkbar[hidden] { display: none; }
-.bp-bulkbar__count { margin-right: var(--bp-space-2); font-size: var(--bp-font-size-sm); white-space: nowrap; }
-.bp-bulkbar > :is(.bp-select, .bp-select-control, .bp-input) { width: auto; min-width: 11rem; flex: 0 1 18rem; }
-.bp-bulkbar > [hidden] { display: none; }
+.bp-bulkbar__meta { display: grid; gap: 2px; font-size: var(--bp-font-size-sm); line-height: 1.3; }
+.bp-bulkbar__link { display: inline-flex; align-items: center; gap: var(--bp-space-1); padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--bp-font-size-xs); opacity: 0.8; cursor: pointer; text-align: left; }
+.bp-bulkbar__link:is(:hover, :focus-visible) { opacity: 1; text-decoration: underline; }
+.bp-bulkbar__divider { align-self: stretch; width: 1px; background: rgb(255 255 255 / 0.2); }
+.bp-bulkbar__button { display: inline-flex; align-items: center; gap: var(--bp-space-2); padding: var(--bp-space-2) var(--bp-space-3); border: 0; border-radius: 999px; background: rgb(255 255 255 / 0.12); color: inherit; font: inherit; font-size: var(--bp-font-size-sm); font-weight: 600; cursor: pointer; }
+.bp-bulkbar__button:is(:hover, :focus-visible) { background: rgb(255 255 255 / 0.22); }
 
 /* Alertă cu pictogramă, text și buton de acțiune pe același rând (pe ecrane înguste butonul trece sub text). */
 .bp-alert--action { grid-template-columns: auto 1fr auto; align-items: center; }
