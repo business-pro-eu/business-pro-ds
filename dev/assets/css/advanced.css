@@ -2278,3 +2278,7 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   .bp-alert--action { grid-template-columns: auto 1fr; }
   .bp-alert--action > .bp-button { grid-column: 1 / -1; justify-self: start; }
 }
+
+/* Fila/segmentul cu pictogramă și text (și ca <a>): pe aceeași linie, centrate vertical, cu spațiu egal; pictogramele au aceeași lățime ca textul să nu danseze. */
+.bp-segmented-control__item { display: inline-flex; align-items: center; justify-content: center; gap: var(--bp-space-2); text-decoration: none; white-space: nowrap; line-height: 1.2; }
+.bp-segmented-control__item > .bp-icon { flex: none; inline-size: 1.25em; text-align: center; line-height: 1; }
