@@ -2254,3 +2254,11 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-thumb--lg { inline-size: 7rem; block-size: 7rem; }
 .bp-media-cell { display: flex; align-items: center; gap: var(--bp-space-3); min-width: 0; }
 .bp-media-cell > :last-child { min-width: 0; }
+
+/* Tipărire: se păstrează doar conținutul paginii; fiecare .bp-print-sheet pornește pe o foaie nouă. */
+@media print {
+  .bp-app-header, .bp-app-footer, .bp-skip-link, .bp-page-header__actions, .bp-no-print { display: none !important; }
+  body.bp-root { background: #fff; }
+  .bp-print-sheet { break-inside: avoid; }
+  .bp-print-sheet + .bp-print-sheet { break-before: page; }
+}

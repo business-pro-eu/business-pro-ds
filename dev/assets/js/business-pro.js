@@ -1308,6 +1308,12 @@
       return;
     }
 
+    // data-bp-print: opens the browser print dialog (the print rules hide the app chrome).
+    if (event.target.closest('[data-bp-print]')) {
+      window.print();
+      return;
+    }
+
     const dialogClose = event.target.closest('[data-bp-dialog-close]');
     if (dialogClose) {
       closeDialog(dialogClose.closest('.bp-modal-backdrop'));
@@ -1677,3 +1683,10 @@
 
   window.dispatchEvent(new CustomEvent('bp:ready', { detail: { version: document.documentElement.dataset.bpVersion || '' } }));
 })();
+
+// data-bp-check-all="<selector>": a checkbox that ticks or clears every checkbox matching the selector.
+document.addEventListener('change', (event) => {
+  const all = event.target.closest('[data-bp-check-all]');
+  if (!all) return;
+  document.querySelectorAll(all.dataset.bpCheckAll).forEach((box) => { if (!box.disabled) box.checked = all.checked; });
+});
