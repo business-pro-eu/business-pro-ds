@@ -2247,3 +2247,10 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 /* ── Câmp completat dintr-un document (citire automată): accent până la prima modificare a persoanei ───── */
 .bp-field.is-from-document > :is(.bp-input, .bp-select, .bp-input-with-icon .bp-input, .bp-combobox .bp-input) { border-color: color-mix(in srgb, var(--bp-color-brand-500) 70%, var(--bp-color-border)); }
 .bp-field.is-from-document > .bp-label::after { content: " · " attr(data-extracted); margin-left: var(--bp-space-1); font-size: var(--bp-font-size-xs); font-weight: 600; color: var(--bp-color-brand-700); }
+
+/* A small picture beside the title of a list row (product, record): square, framed, picture contained; `--lg` for a detail header. `.bp-media-cell` lays the picture and the text side by side. */
+.bp-thumb { display: inline-grid; place-items: center; flex: none; inline-size: 3.5rem; block-size: 3.5rem; overflow: hidden; border: 1px solid var(--bp-color-border); border-radius: var(--bp-radius-sm); background: var(--bp-fill-tertiary); color: var(--bp-color-text-muted); }
+.bp-thumb > img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
+.bp-thumb--lg { inline-size: 7rem; block-size: 7rem; }
+.bp-media-cell { display: flex; align-items: center; gap: var(--bp-space-3); min-width: 0; }
+.bp-media-cell > :last-child { min-width: 0; }
