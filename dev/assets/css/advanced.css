@@ -316,6 +316,7 @@ select.bp-native-select[hidden],
 .bp-color-control__swatch { width: 1.25rem; height: 1.25rem; padding: 0; overflow: hidden; background: transparent; border: 0; border-radius: var(--bp-radius-sm); cursor: pointer; }
 .bp-color-control__value { width: 3.5rem; padding: 0; color: var(--bp-color-text); background: transparent; border: 0; outline: 0; font-family: var(--bp-font-mono); font-size: var(--bp-font-size-xs); }
 .bp-rich-editor__body { min-height: 12rem; padding: var(--bp-space-4); color: var(--bp-color-text); background: var(--bp-color-surface); outline: 0; }
+.bp-rich-editor--compact .ql-editor { min-height: 6rem; }   /* editor compact (descriere scurtă) */
 .bp-rich-editor__menu { position: absolute; z-index: var(--bp-z-overlay); top: calc(100% + var(--bp-space-1)); left: 0; display: none; min-width: 14rem; flex-direction: column; gap: var(--bp-space-1); }
 .bp-rich-editor__menu.is-open { display: flex; }
 .bp-rich-editor .ql-toolbar.ql-snow { border: 0; border-bottom: 1px solid var(--bp-color-border); background: var(--bp-color-surface-subtle); }

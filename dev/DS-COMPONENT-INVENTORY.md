@@ -505,6 +505,7 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-responsive-label__desktop`
 - `bp-responsive-label__mobile`
 - `bp-rich-editor`
+- `bp-rich-editor--compact`
 - `bp-rich-editor__body`
 - `bp-rich-editor__button`
 - `bp-rich-editor__menu`
