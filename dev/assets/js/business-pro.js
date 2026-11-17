@@ -1302,6 +1302,8 @@
 
     const dialogOpen = event.target.closest('[data-bp-dialog-open]');
     if (dialogOpen) {
+      // A dialog opened from a menu item (e.g. «Acțiuni») closes that menu, like any other menu item does.
+      if (dialogOpen.closest('[data-bp-floating-menu]')) closeFloatingMenus();
       openDialog(document.querySelector(dialogOpen.dataset.bpDialogOpen), dialogOpen);
       return;
     }
