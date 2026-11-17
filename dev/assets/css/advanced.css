@@ -2267,3 +2267,10 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 @media (min-width: 64rem) {
   .bp-grid--main-aside { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
 }
+
+/* Alertă cu pictogramă, text și buton de acțiune pe același rând (pe ecrane înguste butonul trece sub text). */
+.bp-alert--action { grid-template-columns: auto 1fr auto; align-items: center; }
+@media (max-width: 47.99rem) {
+  .bp-alert--action { grid-template-columns: auto 1fr; }
+  .bp-alert--action > .bp-button { grid-column: 1 / -1; justify-self: start; }
+}
