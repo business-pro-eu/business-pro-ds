@@ -2262,3 +2262,8 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   .bp-print-sheet { break-inside: avoid; }
   .bp-print-sheet + .bp-print-sheet { break-before: page; }
 }
+
+/* Pagină de detaliu: coloana principală și o coloană laterală (la 64rem și peste); pe ecrane înguste se așază una sub alta. */
+@media (min-width: 64rem) {
+  .bp-grid--main-aside { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+}
