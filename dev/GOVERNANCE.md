@@ -33,3 +33,8 @@ Excepțiile reale (email, PDF, pagini offline, tema de brand dinamică, bibliote
 - Local: `bash ds/dev/tools/install-hooks.sh` instalează `pre-commit` și `pre-push` în fiecare platformă și în repo-ul DS (repo-ul DS trebuie clonat la `../../ds` față de platformă).
 - CI: `.github/workflows/ds-governance.yml` în fiecare platformă (și în DS), pentru că hook-urile locale pot fi ocolite cu `--no-verify`.
 - Manual: `bash ds/dev/tools/ds-governance.sh [php/<platformă>]`.
+
+## În afara regulii (decizie documentată)
+
+- **Spartan** (`php/spartan`, vitrina Spartan Campervan): site public de brand al clientului, cu design propriu; nu e platformă Business PRO și nu intră în `audit-consumers`. Decizia (2026-11-17) e înregistrată în `tools/consumer-allowlist.json`, grupul `outOfScope`. Portalul și API-ul magazinului (`php/store`) rămân strict pe DS.
+- Foldere nescanate de audit, fiindcă nu sunt servite de platformă: `tests`, `mockups`, `graphify-out`, `docs`, `extension` (extensia de browser își livrează propriul CSS), `imports`, `database`.

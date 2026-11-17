@@ -90,5 +90,11 @@
       "pattern": "^php/profit/src/lib/dompdf/",
       "reason": "Dompdf (copiat din fleet): bibliotecă terță pentru PDF, nu este cod de aplicație."
     }
+  ],
+  "outOfScope": [
+    {
+      "pattern": "^php/spartan/",
+      "reason": "Vitrina publică Spartan Campervan (spartancampervan.ro): site de brand al clientului, cu design propriu (site.css, desktop.css, gallery.css, project.css, scrollbar.css, age-gate.css, consent.css), nu platformă Business PRO. Decizie 2026-11-17: rămâne separat de DS și nu intră în audit; portalul și API-ul magazinului (php/store) rămân strict pe DS."
+    }
   ]
 }
