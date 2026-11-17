@@ -38,3 +38,7 @@ Excepțiile reale (email, PDF, pagini offline, tema de brand dinamică, bibliote
 
 - **Spartan** (`php/spartan`, vitrina Spartan Campervan): site public de brand al clientului, cu design propriu; nu e platformă Business PRO și nu intră în `audit-consumers`. Decizia (2026-11-17) e înregistrată în `tools/consumer-allowlist.json`, grupul `outOfScope`. Portalul și API-ul magazinului (`php/store`) rămân strict pe DS.
 - Foldere nescanate de audit, fiindcă nu sunt servite de platformă: `tests`, `mockups`, `graphify-out`, `docs`, `extension` (extensia de browser își livrează propriul CSS), `imports`, `database`.
+
+## Paginare (regulă pentru toate platformele)
+
+Prima pagină nu are săgeată „înapoi”, ultima nu are săgeată „înainte”: butonul care nu poate fi folosit nu se desenează (nu rămâne dezactivat). DS ascunde în plus orice `bp-icon-button` dezactivat din `.bp-pagination`; platformele nu desenează butonul când nu există pagina.
