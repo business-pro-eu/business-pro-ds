@@ -2255,7 +2255,7 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-file-thumbs--square .bp-file-thumb__open { aspect-ratio: 1 / 1; }
 .bp-file-thumbs--square .bp-file-thumb__image { object-fit: contain; }
 /* Insignă pe miniatură (imaginea principală) și vizualizare mărită (lightbox) într-un dialog. */
-.bp-file-thumb__badge { position: absolute; top: var(--bp-space-1); left: var(--bp-space-1); z-index: 1; }
+.bp-file-thumb__badge, .bp-badge.bp-file-thumb__badge { position: absolute; top: var(--bp-space-1); left: var(--bp-space-1); z-index: 1; display: inline-grid; width: 1.75rem; height: 1.75rem; min-width: 1.75rem; padding: 0; place-items: center; color: var(--bp-icon-button-icon, #fff); background: var(--bp-color-brand-500); border: 1px solid var(--bp-color-brand-500); border-radius: var(--bp-radius-full); }   /* rotundă, cât butonul „…” de pe miniatură, în culoarea brandului */
 .bp-modal--lightbox { width: min(92vw, 64rem); max-width: none; }
 .bp-lightbox { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--bp-space-2); padding: var(--bp-space-3); }
 .bp-lightbox__image { display: block; max-width: 100%; max-height: 75vh; margin-inline: auto; object-fit: contain; background: #fff; border-radius: var(--bp-radius-md); }
