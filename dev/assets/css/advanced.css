@@ -2270,6 +2270,10 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 
 /* Alertă cu pictogramă, text și buton de acțiune pe același rând (pe ecrane înguste butonul trece sub text). */
 .bp-alert--action { grid-template-columns: auto 1fr auto; align-items: center; }
+/* `.bp-alert a { color: inherit }` colora textul butonului ca pe cel al alertei (închis pe fundal închis): butonul își păstrează culorile proprii. */
+.bp-alert--action > .bp-button { text-decoration: none; }
+.bp-alert--action > .bp-button--secondary { color: var(--bp-color-text-strong); }
+.bp-alert--action > .bp-button--secondary:hover { color: var(--bp-button-primary-text-hover, var(--bp-button-primary-text)); }
 @media (max-width: 47.99rem) {
   .bp-alert--action { grid-template-columns: auto 1fr; }
   .bp-alert--action > .bp-button { grid-column: 1 / -1; justify-self: start; }
