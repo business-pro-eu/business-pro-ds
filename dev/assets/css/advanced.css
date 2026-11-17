@@ -21,6 +21,9 @@
    space-6 on small screens, space-8 from 48rem), whether or not the page is a gap-based stack
    (which already adds its own gap). */
 .bp-page-header.bp-page-header--inline { margin-bottom: var(--bp-space-6); }
+/* Acțiunile din antet sunt butoane directe: dacă nu încap lângă titlu, trec pe rândul următor și se împachetează în loc să iasă din ecran. */
+.bp-page-header--inline { flex-wrap: wrap; }
+.bp-page-header--inline .bp-page-header__actions { flex: 0 1 auto; min-width: 0; max-width: 100%; }
 @media (min-width: 48rem) {
   .bp-page-header.bp-page-header--inline { margin-bottom: var(--bp-space-8); }
 }
