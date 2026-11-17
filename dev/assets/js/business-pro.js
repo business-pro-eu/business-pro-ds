@@ -1478,6 +1478,13 @@
   // API global simplu pentru aplicațiile care încarcă DS-ul ca script clasic.
   window.BPToast = showToast;
 
+  // data-bp-toast="success|danger|warning|info" on a server-rendered alert: shown as a toast instead (the alert stays visible without JavaScript).
+  document.querySelectorAll('[data-bp-toast]').forEach((el) => {
+    const type = el.dataset.bpToast || 'info';
+    showToast(el.textContent, type, type === 'success' || type === 'info' ? 4000 : 9000);
+    el.remove();
+  });
+
   window.BPDesignSystem = {
     openDialog,
     closeDialog,
