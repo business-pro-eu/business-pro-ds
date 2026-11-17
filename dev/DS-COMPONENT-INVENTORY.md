@@ -442,6 +442,11 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-key-value__key`
 - `bp-key-value__value`
 - `bp-link`
+- `bp-grid--editor`
+- `bp-editor-main`
+- `bp-editor-side-top`
+- `bp-editor-side`
+- `bp-editor-actions`
 - `bp-row-actions`
 - `bp-row-actions__item`
 - `bp-row-actions__item--danger`
