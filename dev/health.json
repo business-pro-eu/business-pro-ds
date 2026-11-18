@@ -2,13 +2,13 @@
   "ok": true,
   "name": "Business PRO Design System",
   "environment": "dev",
-  "version": "20261117-32",
-  "generatedAt": "2026-11-18T07:23:31.199Z",
+  "version": "20261117-33",
+  "generatedAt": "2026-11-18T07:33:49.589Z",
   "fileCount": 22,
   "entrypoints": {
-    "css": "assets/css/business-pro.bundle.css?v=20261117-32",
-    "cssModules": "assets/css/business-pro.css?v=20261117-32",
-    "js": "assets/js/business-pro.js?v=20261117-32",
-    "theme": "assets/js/theme.js?v=20261117-32"
+    "css": "assets/css/business-pro.bundle.css?v=20261117-33",
+    "cssModules": "assets/css/business-pro.css?v=20261117-33",
+    "js": "assets/js/business-pro.js?v=20261117-33",
+    "theme": "assets/js/theme.js?v=20261117-33"
   }
 }

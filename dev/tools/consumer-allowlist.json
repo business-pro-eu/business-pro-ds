@@ -89,6 +89,10 @@
     {
       "pattern": "^php/profit/src/lib/dompdf/",
       "reason": "Dompdf (copiat din fleet): bibliotecă terță pentru PDF, nu este cod de aplicație."
+    },
+    {
+      "pattern": "^php/store/public/assets/lib/quill\\.js$",
+      "reason": "Quill 2.0.3 (editor de text formatat), copiat din npm (aceeași versiune și sumă de control ca în CRM); bibliotecă terță, nu cod de aplicație. Stilul editorului vine din DS (vendor/quill/quill.snow.css)."
     }
   ],
   "outOfScope": [

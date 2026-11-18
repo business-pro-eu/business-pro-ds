@@ -2328,6 +2328,11 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 
 .bp-file-thumb__badge.bp-file-thumb__badge--flag { top: auto; bottom: var(--bp-space-1); color: var(--bp-status-warning-text); background: var(--bp-status-warning-bg, var(--bp-color-surface)); border-color: var(--bp-status-warning-text); }   /* semnal de calitate, jos-stânga pe miniatură */
 
+/* Câmp cu buton pe același rând (ex. permalink + „Generează din titlu”): câmpul ia tot spațiul rămas. */
+.bp-input-row { display: flex; align-items: center; gap: var(--bp-space-2); }
+.bp-input-row > .bp-input { flex: 1 1 auto; min-width: 0; }
+.bp-input-row > .bp-button { flex: none; }
+
 /* Listă derulantă cu căutare și bife: butonul arată ca un câmp, cu rezumatul alegerilor și săgeată; căutarea stă fixată în capul meniului. */
 .bp-multiselect__trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--bp-space-2); text-align: left; cursor: pointer; }
 .bp-multiselect__summary { overflow: hidden; color: var(--bp-color-text-muted); text-overflow: ellipsis; white-space: nowrap; }
