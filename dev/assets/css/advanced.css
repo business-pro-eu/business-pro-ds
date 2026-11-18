@@ -2400,3 +2400,5 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-search-box { padding-inline: var(--bp-space-4); }
 .bp-textarea { border-radius: var(--bp-textarea-radius, 1.25rem); }
 .bp-rich-editor { border-radius: var(--bp-textarea-radius, 1.25rem); }
+/* Câmp cu textul centrat: padding simetric, ca valoarea să stea chiar la mijloc. */
+:is(.bp-input, .bp-select, .bp-select-control__trigger).bp-text-center:not(textarea) { padding-inline: var(--bp-space-2); text-align: center; }
