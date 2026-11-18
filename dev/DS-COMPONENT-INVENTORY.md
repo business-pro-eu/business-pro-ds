@@ -459,6 +459,7 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-multiselect__trigger--filled`
 - `bp-multiselect__search`
 - `bp-file-thumb__badge`
+- `bp-file-thumb__badge--flag`
 - `bp-lightbox`
 - `bp-lightbox__image`
 - `bp-modal--lightbox`
