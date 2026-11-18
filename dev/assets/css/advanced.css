@@ -2333,6 +2333,11 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-input-row > .bp-input { flex: 1 1 auto; min-width: 0; }
 .bp-input-row > .bp-button { flex: none; }
 
+/* Carduri de alegere (radio) compacte: titlul și explicația pe rânduri separate, radio-ul aliniat la primul rând. */
+.bp-choice-card--compact { display: flex; align-items: flex-start; gap: var(--bp-space-3); }
+.bp-choice-card--compact > span { display: grid; gap: 2px; min-width: 0; }
+.bp-choice-card--compact > input { margin-top: 2px; flex: none; }
+
 /* Listă derulantă cu căutare și bife: butonul arată ca un câmp, cu rezumatul alegerilor și săgeată; căutarea stă fixată în capul meniului. */
 .bp-multiselect__trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--bp-space-2); text-align: left; cursor: pointer; }
 .bp-multiselect__summary { overflow: hidden; color: var(--bp-color-text-muted); text-overflow: ellipsis; white-space: nowrap; }
