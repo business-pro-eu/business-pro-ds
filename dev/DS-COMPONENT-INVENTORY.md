@@ -452,6 +452,7 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-thumb-grid`
 - `bp-thumb-grid--single`
 - `bp-order-lines`
+- `bp-order-lines__label`
 - `bp-order-line`
 - `bp-order-line__info`
 - `bp-order-line__total`
