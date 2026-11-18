@@ -449,6 +449,13 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-select--content`
 - `bp-disclosure__end`
 - `bp-chip-remove`
+- `bp-attr-list`
+- `bp-attr-head`
+- `bp-attr-row`
+- `bp-attr-row__grip`
+- `bp-attr-row__visible`
+- `bp-attr-row__values`
+- `bp-multiselect--inline`
 - `bp-timepicker`
 - `bp-timepicker__field`
 - `bp-timepicker__trigger`

@@ -2372,3 +2372,21 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 
 /* Paginare: prima pagină nu are săgeată înapoi, ultima nu are săgeată înainte; un buton de pagină dezactivat nu se afișează. */
 .bp-pagination .bp-icon-button:is(:disabled, [aria-disabled="true"]) { display: none; }
+
+/* Editor de caracteristici ale produsului: un rând compact (mâner, nume, valori, vizibil, șterge), cu antet de coloane pe desktop. */
+.bp-attr-list { display: flex; flex-direction: column; gap: var(--bp-space-2); }
+.bp-attr-head, .bp-attr-row { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) minmax(0, 2fr) 4.5rem 2.25rem; gap: var(--bp-space-3); align-items: start; }
+.bp-attr-head { padding: 0 var(--bp-space-3); color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 650; }
+.bp-attr-head > :nth-child(4) { text-align: center; }
+.bp-attr-row { padding: var(--bp-space-3); border: 1px solid var(--bp-color-border); border-radius: var(--bp-radius-md); background: var(--bp-color-surface); }
+.bp-attr-row__grip { display: inline-flex; min-height: var(--bp-control-height-md, 2.5rem); align-items: center; color: var(--bp-color-text-muted); cursor: grab; }
+.bp-attr-row__visible { display: flex; min-height: var(--bp-control-height-md, 2.5rem); justify-content: center; align-items: center; }
+.bp-attr-row.is-dragging { opacity: 0.45; }
+.bp-attr-row.is-drop-target { outline: 2px dashed var(--bp-color-brand-500); outline-offset: 2px; }
+.bp-attr-row .bp-cluster:empty { display: none; }
+.bp-multiselect--inline { min-width: 16rem; }
+@media (max-width: 47.99rem) {
+  .bp-attr-head { display: none; }
+  .bp-attr-row { grid-template-columns: 1.25rem minmax(0, 1fr) auto 2.25rem; }
+  .bp-attr-row__values { grid-column: 1 / -1; }
+}
