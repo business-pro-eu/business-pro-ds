@@ -2338,6 +2338,10 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   .bp-choice-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
+/* Carduri-comutator în grila pe trei coloane: textul la stânga, comutatorul în dreapta sus (nu sub text), pe toată înălțimea rândului. */
+.bp-choice-grid--3 > .bp-setting-tile { flex-wrap: nowrap; align-items: flex-start; }
+.bp-choice-grid--3 > .bp-setting-tile:not(.bp-setting-tile--vertical, .bp-setting-tile--editor) > .bp-setting-row__info { flex: 1 1 0; min-width: 0; }
+
 /* Carduri de alegere (radio) compacte: titlul și explicația pe rânduri separate, radio-ul aliniat la primul rând. */
 .bp-choice-card--compact { display: flex; align-items: flex-start; gap: var(--bp-space-3); }
 .bp-choice-card--compact > span { display: grid; gap: 2px; min-width: 0; }
