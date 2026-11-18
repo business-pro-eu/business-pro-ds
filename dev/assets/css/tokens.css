@@ -228,7 +228,7 @@
     --bp-mobile-nav-item-text-active: #ffffff;
     --bp-input-height: var(--bp-control-height-md);
     --bp-input-radius: var(--bp-radius-full);   /* câmpuri cu o singură linie: pastilă, ca butoanele */
-    --bp-textarea-radius: var(--bp-radius-xl);   /* câmpuri pe mai multe rânduri */
+    --bp-textarea-radius: 1.25rem;   /* câmpuri pe mai multe rânduri */
     --bp-field-bg: var(--bp-fill-quinary);
     --bp-field-bg-hover: var(--bp-fill-tertiary);
     --bp-field-bg-focus: var(--bp-color-surface);
@@ -266,7 +266,7 @@
     --bp-segment-text: var(--bp-color-text-muted);
     --bp-segment-text-selected: var(--bp-color-text-strong);
     --bp-card-padding: var(--bp-space-4);
-    --bp-card-radius: 1rem;
+    --bp-card-radius: 1.5rem;
     --bp-card-bg: var(--bp-color-surface);
     --bp-card-border: var(--bp-color-border);
     --bp-card-hover-border: var(--bp-color-border-strong);

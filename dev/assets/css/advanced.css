@@ -303,7 +303,7 @@ select.bp-native-select[hidden],
 
 .bp-rich-editor { overflow: hidden; background: var(--bp-color-surface); border: 1px solid var(--bp-color-border); border-radius: var(--bp-radius-lg); }
 .bp-rich-editor:has(.ql-picker.ql-expanded) { overflow: visible; }
-.bp-rich-editor__toolbar { position: relative; display: flex; padding: var(--bp-space-2); flex-wrap: wrap; align-items: center; gap: var(--bp-space-2); background: var(--bp-color-surface-subtle); border-bottom: 1px solid var(--bp-color-border); border-radius: var(--bp-radius-lg) var(--bp-radius-lg) 0 0; }
+.bp-rich-editor__toolbar { position: relative; display: flex; padding: var(--bp-space-2); flex-wrap: wrap; align-items: center; gap: var(--bp-space-2); background: var(--bp-color-surface-subtle); border-bottom: 1px solid var(--bp-color-border); border-radius: calc(var(--bp-textarea-radius, 1.25rem) - 1px) calc(var(--bp-textarea-radius, 1.25rem) - 1px) 0 0; }
 .bp-template-toolbar.bp-rich-editor__toolbar { padding: var(--bp-space-1); gap: var(--bp-space-1); background: var(--bp-color-surface-subtle); border: 1px solid var(--bp-field-border); border-radius: var(--bp-input-radius); }
 .bp-template-toolbar.bp-rich-editor__toolbar :where(.bp-button, [data-insert-token]) { min-height: 2rem; padding-inline: var(--bp-space-2); color: var(--bp-color-text); background: var(--bp-color-surface); border-color: var(--bp-color-border); border-radius: var(--bp-radius-full); font-family: var(--bp-font-mono); font-size: var(--bp-font-size-xs); font-weight: 750; }
 .bp-template-toolbar.bp-rich-editor__toolbar :where(.bp-button, [data-insert-token]):hover { color: var(--bp-color-brand-700); background: var(--bp-color-brand-50); border-color: color-mix(in srgb, var(--bp-color-brand-600) 32%, var(--bp-color-border)); }
@@ -2398,5 +2398,5 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 /* Câmpurile cu o singură linie sunt pastile (--bp-input-radius): textul are mai mult aer față de curbă; câmpurile pe mai multe rânduri păstrează colțurile rotunjite. */
 :is(.bp-input, .bp-select, .bp-select-control__trigger):not(textarea) { padding-inline-start: var(--bp-space-4); }
 .bp-search-box { padding-inline: var(--bp-space-4); }
-.bp-textarea { border-radius: var(--bp-textarea-radius, var(--bp-radius-xl)); }
-.bp-rich-editor { border-radius: var(--bp-textarea-radius, var(--bp-radius-xl)); }
+.bp-textarea { border-radius: var(--bp-textarea-radius, 1.25rem); }
+.bp-rich-editor { border-radius: var(--bp-textarea-radius, 1.25rem); }
