@@ -228,7 +228,7 @@
     --bp-mobile-nav-item-text-active: #ffffff;
     --bp-input-height: var(--bp-control-height-md);
     --bp-input-radius: var(--bp-radius-full);   /* câmpuri cu o singură linie: pastilă, ca butoanele */
-    --bp-textarea-radius: 1.25rem;   /* câmpuri pe mai multe rânduri */
+    --bp-textarea-radius: var(--bp-surface-radius);   /* câmpuri pe mai multe rânduri */
     --bp-field-bg: var(--bp-fill-quinary);
     --bp-field-bg-hover: var(--bp-fill-tertiary);
     --bp-field-bg-focus: var(--bp-color-surface);
@@ -267,7 +267,7 @@
     --bp-segment-text-selected: var(--bp-color-text-strong);
     --bp-card-padding: var(--bp-space-4);
     --bp-surface-radius: 1.5rem;   /* bare de instrumente, tabele, alerte: se taie conținut la colț, deci rază moderată */
-    --bp-card-radius: calc(var(--bp-input-height) / 2 + var(--bp-space-4) + 1px);   /* concentric cu câmpurile pastilă: rază pastilă + padding-ul cardului + bordura, ca marginea dintre card și câmp să fie uniformă și în colțuri */
+    --bp-card-radius: var(--bp-surface-radius);   /* test: aceeași rază (1,5rem) pe carduri, câmpuri și butoane; formula concentrică anterioară: calc(var(--bp-input-height) / 2 + var(--bp-space-4) + 1px) */
     --bp-card-bg: var(--bp-color-surface);
     --bp-card-border: var(--bp-color-border);
     --bp-card-hover-border: var(--bp-color-border-strong);
