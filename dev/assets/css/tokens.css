@@ -186,7 +186,7 @@
     /* Public component customization API */
     --bp-button-height: var(--bp-control-height-md);
     --bp-button-padding-inline: var(--bp-space-4);
-    --bp-button-radius: var(--bp-radius-full);
+    --bp-button-radius: var(--bp-surface-radius);
     --bp-button-bg: var(--bp-fill-tertiary);
     --bp-button-bg-hover: var(--bp-fill-secondary);
     --bp-button-border: var(--bp-separator);
@@ -227,7 +227,7 @@
     --bp-mobile-nav-item-bg-active: var(--bp-color-brand-500);
     --bp-mobile-nav-item-text-active: #ffffff;
     --bp-input-height: var(--bp-control-height-md);
-    --bp-input-radius: var(--bp-radius-full);   /* câmpuri cu o singură linie: pastilă, ca butoanele */
+    --bp-input-radius: var(--bp-surface-radius);   /* test: aceeași rază ca la carduri și butoane */
     --bp-textarea-radius: var(--bp-surface-radius);   /* câmpuri pe mai multe rânduri */
     --bp-field-bg: var(--bp-fill-quinary);
     --bp-field-bg-hover: var(--bp-fill-tertiary);
