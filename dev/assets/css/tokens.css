@@ -228,7 +228,7 @@
     --bp-mobile-nav-item-text-active: #ffffff;
     --bp-input-height: var(--bp-control-height-md);
     --bp-input-radius: var(--bp-radius-full);   /* câmpuri cu o singură linie: pastilă, ca butoanele */
-    --bp-textarea-radius: var(--bp-radius-lg);   /* câmpuri pe mai multe rânduri */
+    --bp-textarea-radius: var(--bp-radius-xl);   /* câmpuri pe mai multe rânduri */
     --bp-field-bg: var(--bp-fill-quinary);
     --bp-field-bg-hover: var(--bp-fill-tertiary);
     --bp-field-bg-focus: var(--bp-color-surface);

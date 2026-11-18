@@ -1,29 +1,29 @@
 {
   "name": "Business PRO Design System",
   "environment": "dev",
-  "version": "20261117-41",
-  "generatedAt": "2026-11-18T09:07:35.916Z",
+  "version": "20261117-42",
+  "generatedAt": "2026-11-18T09:12:15.435Z",
   "entrypoints": {
-    "css": "assets/css/business-pro.bundle.css?v=20261117-41",
-    "cssModules": "assets/css/business-pro.css?v=20261117-41",
-    "js": "assets/js/business-pro.js?v=20261117-41",
-    "theme": "assets/js/theme.js?v=20261117-41"
+    "css": "assets/css/business-pro.bundle.css?v=20261117-42",
+    "cssModules": "assets/css/business-pro.css?v=20261117-42",
+    "js": "assets/js/business-pro.js?v=20261117-42",
+    "theme": "assets/js/theme.js?v=20261117-42"
   },
   "files": [
     {
       "path": "index.html",
       "bytes": 41026,
-      "sha256": "47f38c10d7111dd05450704b876bd3fdb60f50d33063f02107f41aa8f7bc2e81"
+      "sha256": "a612a17dc263d2e092b539f2c911cdc906f62bd441ee9b748d74bd3f1904cce6"
     },
     {
       "path": "assets/css/business-pro.bundle.css",
-      "bytes": 374264,
-      "sha256": "f1860b559a19768a88712e21891165bf9389916ad119a239c7658faa2af04ef3"
+      "bytes": 374347,
+      "sha256": "f28a3c115ddaabefc4e365749eba160103b7f3cd8536fa680d3f26f09ed372dc"
     },
     {
       "path": "assets/css/business-pro.css",
       "bytes": 723,
-      "sha256": "a9edf54dbe4e8ca64528302573b89ae9e4fb4c86a0319a71820203c50534264d"
+      "sha256": "56f61050d6ba69873b9e4cb6c252d4501c0c8da8c7af5c22d3bc75e5939e962d"
     },
     {
       "path": "assets/css/business-pro-brands.css",
@@ -33,7 +33,7 @@
     {
       "path": "assets/css/tokens.css",
       "bytes": 27638,
-      "sha256": "427ed1b1e7731f51239d8b8c089893eef91f37e4b6d0a3c56730f1302ef71efb"
+      "sha256": "17bfe24c4e2f784b83293bd91cb7a960e928e4e3dff4a4fbc526503119ef1239"
     },
     {
       "path": "assets/css/foundation.css",
@@ -52,8 +52,8 @@
     },
     {
       "path": "assets/css/advanced.css",
-      "bytes": 212354,
-      "sha256": "83e884ce93260c95895e935bd4715bb59b6961631b5a42ed38f186b6131487a0"
+      "bytes": 212437,
+      "sha256": "480f61cd8f59dfb1454e774bd8895738e6d1d68b3661f87478691215a3477a3d"
     },
     {
       "path": "assets/css/gallery.css",
