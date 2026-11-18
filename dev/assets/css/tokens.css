@@ -243,7 +243,7 @@
     --bp-switch-knob-size: 1.6875rem;
     --bp-toolbar-bg: var(--bp-color-surface);
     --bp-toolbar-border: var(--bp-color-glass-border);
-    --bp-toolbar-radius: var(--bp-card-radius);
+    --bp-toolbar-radius: var(--bp-surface-radius);
     --bp-search-bg: var(--bp-field-bg);
     --bp-search-bg-focus: var(--bp-field-bg-focus);
     --bp-search-border: var(--bp-field-border);
@@ -266,7 +266,8 @@
     --bp-segment-text: var(--bp-color-text-muted);
     --bp-segment-text-selected: var(--bp-color-text-strong);
     --bp-card-padding: var(--bp-space-4);
-    --bp-card-radius: 1.5rem;
+    --bp-surface-radius: 1.5rem;   /* bare de instrumente, tabele, alerte: se taie conținut la colț, deci rază moderată */
+    --bp-card-radius: 3rem;   /* carduri cu padding și câmpuri pastilă: concentric cu pastila (rază câmp ~1,4rem + padding 2rem) */
     --bp-card-bg: var(--bp-color-surface);
     --bp-card-border: var(--bp-color-border);
     --bp-card-hover-border: var(--bp-color-border-strong);
@@ -283,7 +284,7 @@
     --bp-table-bg: var(--bp-color-surface);
     --bp-table-shell-bg: var(--bp-card-bg);
     --bp-table-shell-border: var(--bp-card-border);
-    --bp-table-shell-radius: var(--bp-card-radius);
+    --bp-table-shell-radius: var(--bp-surface-radius);
     --bp-table-header-bg: var(--bp-fill-quinary);
     --bp-table-header-text: var(--bp-color-text-muted);
     --bp-table-row-border: var(--bp-color-border);
@@ -306,7 +307,7 @@
     --bp-status-brand-text: var(--bp-color-brand-text);
     --bp-status-info-bg: var(--bp-color-info-100);
     --bp-status-info-text: var(--bp-color-info-700);
-    --bp-alert-radius: var(--bp-card-radius);
+    --bp-alert-radius: var(--bp-surface-radius);
     --bp-alert-bg: var(--bp-color-surface);
     --bp-alert-border: var(--bp-color-border);
     --bp-alert-text: var(--bp-color-text);
@@ -332,7 +333,7 @@
     --bp-spinner-active: var(--bp-color-brand-500);
     --bp-modal-width: 38rem;
     --bp-modal-wide-width: 68rem;
-    --bp-modal-radius: var(--bp-radius-xl);
+    --bp-modal-radius: var(--bp-card-radius);
     --bp-modal-bg: var(--bp-color-glass-surface);
     --bp-modal-border: var(--bp-color-glass-border-strong);
     --bp-modal-overlay: var(--bp-color-glass-overlay);
@@ -357,11 +358,11 @@
     --bp-chart-label-text: var(--bp-color-text-muted);
     --bp-summary-panel-bg: var(--bp-card-bg);
     --bp-summary-panel-border: var(--bp-card-border);
-    --bp-summary-panel-radius: var(--bp-card-radius);
+    --bp-summary-panel-radius: var(--bp-surface-radius);
     --bp-flow-page-bg: var(--bp-color-bg);
     --bp-flow-card-bg: var(--bp-card-bg);
     --bp-flow-card-border: var(--bp-card-border);
-    --bp-flow-card-radius: var(--bp-card-radius);
+    --bp-flow-card-radius: var(--bp-surface-radius);
     --bp-calendar-cell-bg: var(--bp-fill-quinary);
     --bp-calendar-cell-text: var(--bp-color-text);
     --bp-calendar-cell-radius: var(--bp-radius-md);
