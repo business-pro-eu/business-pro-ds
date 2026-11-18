@@ -444,6 +444,7 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-link`
 - `bp-file-thumbs--square`
 - `bp-bulkbar`
+- `bp-choice-grid--3`
 - `bp-input-row`
 - `bp-select--content`
 - `bp-disclosure__end`
