@@ -10,6 +10,7 @@ const version = fs.existsSync(versionFile) ? fs.readFileSync(versionFile, 'utf8'
 
 const publicFiles = [
   'index.html',
+  'assets/css/business-pro.bundle.min.css',
   'assets/css/business-pro.bundle.css',
   'assets/css/business-pro.css',
   'assets/css/business-pro-brands.css',
@@ -56,7 +57,8 @@ const manifest = {
   version,
   generatedAt,
   entrypoints: {
-    css: `assets/css/business-pro.bundle.css?v=${version}`,
+    css: `assets/css/business-pro.bundle.min.css?v=${version}`,
+    cssBundle: `assets/css/business-pro.bundle.css?v=${version}`,
     cssModules: `assets/css/business-pro.css?v=${version}`,
     js: `assets/js/business-pro.js?v=${version}`,
     theme: `assets/js/theme.js?v=${version}`,

@@ -1053,6 +1053,7 @@
           enhanceResponsiveTables(node);
           enhanceFilterDropdowns(node);
           enhanceFilterPanels(node);
+          enhanceInputActions(node);
           pruneEmptyRecordCardFields(node);
           syncThemeLogos();
         }
@@ -1255,8 +1256,6 @@
   }, true);
 
   document.addEventListener('click', (event) => {
-    document.querySelectorAll('select.bp-select').forEach(syncSelectControl);
-
     const tableCardTarget = event.target.closest('.bp-menu-portal') ? null : event.target.closest('[data-bp-cards-for] [data-bp-proxy-cell]');
     if (tableCardTarget) {
       const cards = tableCardTarget.closest('[data-bp-cards-for]');
@@ -1593,29 +1592,70 @@
   initOtpInputs();
 
   // Butoanele din câmp (arată parola, copiază) rămân dezactivate cât timp câmpul este gol. Cele care completează câmpul
-  // (ex: generare parolă) se marchează cu data-bp-keep-enabled. Valorile puse din JS nu emit evenimente, deci starea se
-  // reverifică și periodic (doar când pagina e vizibilă).
-  const syncInputActionButtons = () => {
-    document.querySelectorAll('.bp-input-action').forEach((wrap) => {
-      const input = wrap.querySelector('.bp-input');
-      if (!input) return;
-      const empty = input.value === '';
-      wrap.querySelectorAll('.bp-input-action__button:not([data-bp-keep-enabled])').forEach((button) => {
-        if (empty && !button.disabled) {
-          button.disabled = true;
-          button.dataset.bpEmptyDisabled = '1';
-        } else if (!empty && button.dataset.bpEmptyDisabled) {
-          button.disabled = false;
-          delete button.dataset.bpEmptyDisabled;
-        }
-      });
+  // (ex: generare parolă) se marchează cu data-bp-keep-enabled. Pentru valori setate din JS fără eveniment, interceptăm
+  // setter-ul nativ `value` pe fiecare câmp din `.bp-input-action` (reactiv, fără polling cu setInterval).
+  const nativeInputValueDesc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+
+  function syncInputActionWrap(wrap) {
+    if (!wrap) return;
+    const input = wrap.querySelector('.bp-input');
+    if (!input) return;
+    const empty = input.value === '';
+    wrap.querySelectorAll('.bp-input-action__button:not([data-bp-keep-enabled])').forEach((button) => {
+      if (empty && !button.disabled) {
+        button.disabled = true;
+        button.dataset.bpEmptyDisabled = '1';
+      } else if (!empty && button.dataset.bpEmptyDisabled) {
+        button.disabled = false;
+        delete button.dataset.bpEmptyDisabled;
+      }
     });
+  }
+
+  function enhanceInputActionWrap(wrap) {
+    if (!wrap?.classList?.contains('bp-input-action')) return;
+    const input = wrap.querySelector('.bp-input');
+    if (input instanceof HTMLInputElement && !input._bpValueHooked && nativeInputValueDesc?.set) {
+      input._bpValueHooked = true;
+      Object.defineProperty(input, 'value', {
+        configurable: true,
+        get() { return nativeInputValueDesc.get.call(this); },
+        set(next) {
+          nativeInputValueDesc.set.call(this, next);
+          syncInputActionWrap(wrap);
+        },
+      });
+    }
+    syncInputActionWrap(wrap);
+  }
+
+  function enhanceInputActions(root = document) {
+    if (root.matches?.('.bp-input-action')) enhanceInputActionWrap(root);
+    root.querySelectorAll?.('.bp-input-action').forEach(enhanceInputActionWrap);
+  }
+
+  const syncInputActionButtons = (root = document) => {
+    if (root.matches?.('.bp-input-action')) syncInputActionWrap(root);
+    root.querySelectorAll?.('.bp-input-action').forEach(syncInputActionWrap);
   };
-  document.addEventListener('input', syncInputActionButtons);
-  document.addEventListener('change', syncInputActionButtons);
-  new MutationObserver(() => window.requestAnimationFrame(syncInputActionButtons)).observe(document.body, { childList: true, subtree: true });
-  window.setInterval(() => { if (!document.hidden) syncInputActionButtons(); }, 800);
-  syncInputActionButtons();
+
+  document.addEventListener('input', (event) => {
+    const wrap = event.target instanceof Element ? event.target.closest('.bp-input-action') : null;
+    if (wrap) syncInputActionWrap(wrap);
+  });
+  document.addEventListener('change', (event) => {
+    const wrap = event.target instanceof Element ? event.target.closest('.bp-input-action') : null;
+    if (wrap) syncInputActionWrap(wrap);
+  });
+  document.addEventListener('reset', (event) => {
+    const form = event.target instanceof Element ? event.target : null;
+    if (!form) return;
+    window.requestAnimationFrame(() => {
+      form.querySelectorAll('select.bp-select').forEach(syncSelectControl);
+      syncInputActionButtons(form);
+    });
+  });
+  enhanceInputActions();
 
   // Telemetrie de diagnostic: erori JavaScript și încărcări lente, trimise către endpointul din <html data-bp-client-events="…">.
   // Fără atributul respectiv nu se face nimic. Max. 20 de evenimente pe încărcare de pagină; fără date personale (doar calea și mesajul).

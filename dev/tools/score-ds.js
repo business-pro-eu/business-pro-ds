@@ -173,11 +173,13 @@ if (!fs.existsSync(healthFile)) {
 }
 
 const bundle = path.join(dsRoot, 'assets/css/business-pro.bundle.css');
+const bundleMin = path.join(dsRoot, 'assets/css/business-pro.bundle.min.css');
 const appJs = path.join(dsRoot, 'assets/js/business-pro.js');
 const themeJs = path.join(dsRoot, 'assets/js/theme.js');
 const galleryJs = path.join(dsRoot, 'assets/js/gallery.js');
 const performanceBudgets = [
   [bundle, 80 * 1024, 'CSS bundle gzip'],
+  [bundleMin, 55 * 1024, 'CSS bundle min gzip'],
   [appJs, 25 * 1024, 'business-pro.js gzip'],
   [themeJs, 2 * 1024, 'theme.js gzip'],
   [galleryJs, 5 * 1024, 'gallery.js gzip'],

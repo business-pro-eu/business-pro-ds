@@ -5745,6 +5745,21 @@
   }
 }
 
+.bp-disclosure-menu > summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.bp-disclosure-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.bp-disclosure-menu > summary:focus-visible {
+  outline: 2px solid var(--bp-color-focus);
+  outline-offset: -2px;
+}
+
 
 /* ===== documents.css ===== */
 /* Business PRO reusable document and editorial layouts */

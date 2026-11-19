@@ -42,15 +42,49 @@ const bundle = [
 fs.writeFileSync(path.join(cssRoot, 'business-pro.bundle.css'), `${bundle.trim()}\n`);
 console.log(`Generated assets/css/business-pro.bundle.css for DS ${version}.`);
 
-// Minificare conservatoare (fără dependențe): scoate comentariile și spațiile
-// redundante, dar nu atinge string-uri/URL-uri (nu conțin ghilimele cu ;{}).
+// Minificare sigură fără dependențe: protejează string-urile și url(...),
+// elimină comentariile și spațiile redundante, dar păstrează intact combinatorul
+// descendent dinaintea pseudo-claselor/pseudo-elementelor (ex. `.bp-root :where(...)`).
 function minifyCss(source) {
-  return source
-    .replace(/\/\*[\s\S]*?\*\//g, '')
+  const placeholders = [];
+  const stash = (value) => {
+    const idx = placeholders.push(value) - 1;
+    return `\u0000${idx}\u0000`;
+  };
+
+  // 1. Elimină comentariile și protejează string-urile și url(...)
+  const protectedCss = source.replace(
+    /\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|url\(\s*(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^)]*)\s*\)/g,
+    (match) => {
+      if (match.startsWith('/*')) return '';
+      return stash(match);
+    }
+  );
+
+  // 2. Comprimă spațiile fără a șterge spațiul dinaintea lui `:` în selectori
+  const collapsed = protectedCss
     .replace(/\s+/g, ' ')
-    .replace(/\s*([{}:;,>])\s*/g, '$1')
+    .replace(/\s*([{}:;,])\s*/g, (match, punct, offset, str) => {
+      if (punct === ':') {
+        // Păstrează spațiul dinaintea lui `:` când este combinator descendent
+        // (ex. `.bp-root :where(...)`, `.a :is(...)`, `.a ::before`).
+        const hasLeadingSpace = /^\s/.test(match);
+        const prev = str[offset - 1] || '';
+        const isDescendantPseudo = hasLeadingSpace && /[a-zA-Z0-9_\-\]\)\*]/.test(prev);
+        return isDescendantPseudo ? ' :' : ':';
+      }
+      return punct;
+    })
+    .replace(/\s*>\s*/g, (match, offset, str) => {
+      // Păstrează lizibil `>=` în media queries (ex. `(width >= 48rem)`)
+      const next = str[offset + match.length] || '';
+      return next === '=' ? '>' : '>';
+    })
     .replace(/;}/g, '}')
     .trim();
+
+  // 3. Restaurează string-urile și url(...) protejate
+  return collapsed.replace(/\u0000(\d+)\u0000/g, (_, idx) => placeholders[Number(idx)]);
 }
 
 const minified = `/* Business PRO DS ${version} — generat de tools/generate-css-bundle.js */\n${minifyCss(bundle)}\n`;

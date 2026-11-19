@@ -157,18 +157,24 @@ if (fs.existsSync(entrypoint)) {
 const manifestFile = path.join(dsRoot, 'manifest.json');
 const healthFile = path.join(dsRoot, 'health.json');
 const bundleFile = path.join(dsRoot, 'assets/css/business-pro.bundle.css');
+const bundleMinFile = path.join(dsRoot, 'assets/css/business-pro.bundle.min.css');
 
-if (!fs.existsSync(bundleFile)) {
-  fail('assets/css/business-pro.bundle.css lipsește. Rulează node tools/generate-css-bundle.js.');
+if (!fs.existsSync(bundleFile) || !fs.existsSync(bundleMinFile)) {
+  fail('assets/css/business-pro.bundle(.min).css lipsește. Rulează node tools/generate-css-bundle.js.');
 } else {
   const before = read(bundleFile);
+  const beforeMin = read(bundleMinFile);
   const generator = spawnSync(process.execPath, [path.join(dsRoot, 'tools/generate-css-bundle.js')], { encoding: 'utf8' });
   if (generator.status !== 0) {
     fail(`Generatorul CSS bundle a eșuat:\n${generator.stderr.trim()}`);
   } else {
     const after = read(bundleFile);
-    if (after !== before) {
-      fail('business-pro.bundle.css era stale. A fost regenerat; rulează auditul din nou.');
+    const afterMin = read(bundleMinFile);
+    if (after !== before || afterMin !== beforeMin) {
+      fail('business-pro.bundle(.min).css era stale. A fost regenerat; rulează auditul din nou.');
+    }
+    if (afterMin.includes('.bp-root:where(') || !afterMin.includes('.bp-root :where(')) {
+      fail('business-pro.bundle.min.css a corupt combinatorul descendent pentru :where() (ex. `.bp-root :where(...)`).');
     }
   }
 }
