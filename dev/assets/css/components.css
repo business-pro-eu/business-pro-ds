@@ -739,7 +739,7 @@
   .bp-icon-button--info { --bp-icon-button-color: var(--bp-color-info-600); }
   /* Stări de semafor (Domain Tools: diagnosticul unui monitor): atenție și necunoscut/neaplicabil. */
   .bp-icon-button--warning { --bp-icon-button-color: var(--bp-color-warning-600); }
-  .bp-icon-button--neutral { --bp-icon-button-color: var(--bp-system-gray, #8e8e93); }
+  .bp-icon-button--neutral { --bp-icon-button-color: var(--bp-gray); }
 
   /* Cromul antetului, paginării și meniurilor rămâne neutru (gri) când butonul nu are culoare proprie. */
   :where(.bp-app-header, .bp-header-tools, .bp-pagination, .bp-pagination--inline, .bp-overflow, .bp-mobile-group-menu) .bp-icon-button:not(.bp-icon-button--danger, .bp-icon-button--success, .bp-icon-button--info, .bp-icon-button--warning, .bp-icon-button--neutral) {
@@ -4322,55 +4322,55 @@
 }
 .bp-dropzone:hover,
 .bp-dropzone:focus-visible {
-  border-color: var(--bp-color-primary, #6366f1);
-  background: var(--bp-color-surface-hover, rgba(99,102,241,.06));
+  border-color: var(--bp-color-brand-500);
+  background: var(--bp-fill-quinary);
 }
 .bp-dropzone--drag {
-  border-color: var(--bp-color-primary, #6366f1);
-  background: var(--bp-color-primary-bg, rgba(99,102,241,.1));
+  border-color: var(--bp-color-brand-500);
+  background: var(--bp-color-brand-50);
   border-style: solid;
 }
 .bp-dropzone__icon {
   font-size: 2.5rem;
-  color: var(--bp-color-text-muted, rgba(255,255,255,.4));
-  margin-bottom: var(--bp-space-2, .5rem);
+  color: var(--bp-color-text-muted);
+  margin-bottom: var(--bp-space-2);
   transition: color .2s;
 }
 .bp-dropzone:hover .bp-dropzone__icon,
 .bp-dropzone--drag .bp-dropzone__icon {
-  color: var(--bp-color-primary, #6366f1);
+  color: var(--bp-color-brand-500);
 }
 .bp-dropzone__title {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--bp-color-text, #fff);
-  margin-bottom: var(--bp-space-1, .25rem);
+  color: var(--bp-color-text);
+  margin-bottom: var(--bp-space-1);
 }
 .bp-dropzone__sub {
   font-size: .875rem;
-  color: var(--bp-color-text-muted, rgba(255,255,255,.5));
+  color: var(--bp-color-text-muted);
 }
 .bp-dropzone__link {
-  color: var(--bp-color-primary, #6366f1);
+  color: var(--bp-color-brand-text);
   text-decoration: underline;
   cursor: pointer;
 }
 .bp-dropzone__hint {
   font-size: .75rem;
-  color: var(--bp-color-text-muted, rgba(255,255,255,.35));
-  margin-top: var(--bp-space-2, .5rem);
+  color: var(--bp-color-text-muted);
+  margin-top: var(--bp-space-2);
 }
 .bp-dropzone__file {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--bp-space-2, .5rem);
+  gap: var(--bp-space-2);
   font-size: .9rem;
-  color: var(--bp-color-text, #fff);
+  color: var(--bp-color-text);
 }
 .bp-dropzone__file i {
   font-size: 1.25rem;
-  color: var(--bp-color-success, #22c55e);
+  color: var(--bp-color-success-600);
 }
 .bp-dropzone__filename {
   font-weight: 500;
@@ -4382,21 +4382,21 @@
 .bp-dropzone__remove {
   background: none;
   border: none;
-  color: var(--bp-color-text-muted, rgba(255,255,255,.4));
+  color: var(--bp-color-text-muted);
   cursor: pointer;
-  padding: var(--bp-space-1, .25rem);
-  border-radius: var(--bp-radius-sm, 4px);
+  padding: var(--bp-space-1);
+  border-radius: var(--bp-radius-sm);
   transition: color .15s, background .15s;
 }
 .bp-dropzone__remove:hover {
-  color: var(--bp-color-danger, #ef4444);
-  background: var(--bp-color-danger-bg, rgba(239,68,68,.1));
+  color: var(--bp-color-danger-600);
+  background: var(--bp-color-danger-50);
 }
 .bp-dropzone--has-file {
   border-style: solid;
-  border-color: var(--bp-color-success, #22c55e);
-  background: var(--bp-color-success-bg, rgba(34,197,94,.06));
-  padding: var(--bp-space-4, 1rem);
+  border-color: var(--bp-color-success-600);
+  background: var(--bp-color-success-50);
+  padding: var(--bp-space-4);
 }
 
 /* ═══════════════════════════════════════════
@@ -4466,7 +4466,7 @@
 }
 .bp-bar-chart__dot--success,
 .bp-bar-chart__bar--success {
-  background: var(--bp-color-success-500, #22c55e);
+  background: var(--bp-color-success-600);
 }
 @media (max-width: 760px) {
   .bp-bar-chart__plot {
@@ -4716,7 +4716,7 @@
 
 .bp-profile-back { margin-bottom: var(--bp-space-2); }
 .bp-profile-empty { min-height: 8rem; gap: var(--bp-space-3); }
-.bp-profile-section { scroll-margin-top: calc(var(--bp-app-header-height, 64px) + 5.5rem); }
+.bp-profile-section { scroll-margin-top: calc(var(--bp-header-height) + 5.5rem); }
 
 /* ═══════════════════════════════════════════
    Multi-select height

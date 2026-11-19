@@ -52,4 +52,4 @@ Aplicațiile aleg explicit versiunea folosită.
 
 ## Pictograme
 
-Pictogramele sunt măști CSS din `assets/css/icons.css` (forme Tabler Icons, MIT), incluse în bundle; nu există fonturi de pictograme. Detalii: `ICONS.md`.
+Pictogramele folosesc exclusiv **Font Awesome Free 7 — Solid** (`fa-solid`) și **Brands** (`fa-brands`) din `assets/vendor/fontawesome/`, al căror CSS este inclus direct în `business-pro.bundle(.min).css` (fără `@import`). Detalii: `ICONS.md`.

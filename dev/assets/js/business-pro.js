@@ -118,7 +118,7 @@
     const theme = resolvedTheme();
     syncThemeLogos();
     document.querySelectorAll('[data-bp-theme-toggle]').forEach((button) => {
-      const nextLabel = theme === 'dark' ? 'Activeaza tema luminoasa' : 'Activeaza tema intunecata';
+      const nextLabel = theme === 'dark' ? 'Activează tema luminoasă' : 'Activează tema întunecată';
       button.setAttribute('aria-label', nextLabel);
       button.setAttribute('title', nextLabel);
       button.setAttribute('aria-pressed', String(theme === 'dark'));
@@ -430,7 +430,7 @@
     searchInput.className = 'bp-input';
     searchInput.type = 'search';
     searchInput.dataset.bpFilterMenuSearch = '';
-    searchInput.placeholder = 'Search...';
+    searchInput.placeholder = 'Caută...';
     searchInput.autocomplete = 'off';
     searchWrap.appendChild(searchInput);
     menu.prepend(searchWrap);
@@ -529,7 +529,7 @@
       return option;
     });
     if (!nodes.length) {
-      nodes.push(textElement('span', 'bp-combobox__empty', 'Nu exista optiuni. Poti introduce o valoare noua.'));
+      nodes.push(textElement('span', 'bp-combobox__empty', 'Nu există opțiuni. Poți introduce o valoare nouă.'));
     }
     // data-bp-combobox-create="Text": optiune de adaugare; la click se emite `bp-combobox-create` pe camp, cu valoarea scrisa.
     const createLabel = input.dataset.bpComboboxCreate;
@@ -565,7 +565,7 @@
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'bp-icon-button bp-combobox__toggle';
-    toggle.setAttribute('aria-label', 'Afiseaza optiunile');
+    toggle.setAttribute('aria-label', 'Afișează opțiunile');
     toggle.setAttribute('aria-expanded', 'false');
     toggle.appendChild(bpIcon('fa-solid', 'fa-list'));
     wrapper.appendChild(toggle);
@@ -1351,8 +1351,8 @@
         const showPassword = input.type === 'password';
         input.type = showPassword ? 'text' : 'password';
         passwordToggle.setAttribute('aria-pressed', String(showPassword));
-        passwordToggle.setAttribute('aria-label', showPassword ? 'Ascunde parola' : 'Afiseaza parola');
-        passwordToggle.setAttribute('title', showPassword ? 'Ascunde parola' : 'Afiseaza parola');
+        passwordToggle.setAttribute('aria-label', showPassword ? 'Ascunde parola' : 'Afișează parola');
+        passwordToggle.setAttribute('title', showPassword ? 'Ascunde parola' : 'Afișează parola');
         const icon = passwordToggle.querySelector('.bp-icon');
         icon?.classList.toggle('fa-eye', !showPassword);
         icon?.classList.toggle('fa-eye-slash', showPassword);

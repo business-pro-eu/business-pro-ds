@@ -292,3 +292,14 @@
       transition-duration: 0.01ms !important;
     }
   }
+
+  /* Forced Colors Mode (Windows High Contrast): păstrează delimitări și focus vizibil cu culorile de sistem. */
+  @media (forced-colors: active) {
+    .bp-root :where(.bp-button, .bp-icon-button, .bp-input, .bp-select, .bp-textarea, .bp-card, .bp-modal, .bp-popover, .bp-badge) {
+      border: 1px solid CanvasText;
+    }
+    .bp-root :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+  }

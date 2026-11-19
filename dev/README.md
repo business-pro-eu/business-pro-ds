@@ -32,7 +32,7 @@ assets/css/business-pro.css Entrypoint modular pentru dezvoltare
 assets/css/gallery.css      Stiluri folosite doar de documentație
 assets/js/business-pro.js   Comportamente accesibile opționale și API-ul de notificări
 assets/js/gallery.js        Interacțiunile galeriei
-assets/css/icons.css       pictograme Tabler (măști CSS), generat din tools/icon-map.json
+assets/vendor/fontawesome/   Pictograme Font Awesome Free 7 (Solid + Brands), incluse în bundle
 tools/generate-css-bundle.js Generează CSS-ul concatenat pentru aplicații
 tools/audit-ds.js           Audit local pentru securitate/calitate DS
 tools/audit-consumers.js    Audit de governance pentru platformele consumatoare
@@ -51,7 +51,7 @@ index.html                  Galerie și pagină de documentație
 - Stilurile platform-specific nu intră în DS; componentele noi trebuie modelate ca tipare reutilizabile `bp-*`.
 - Stările nu sunt comunicate exclusiv prin culoare.
 - Ținta tactilă standard este de minimum 44 × 44 px.
-- Iconurile folosesc exclusiv `bp-outline-icon` (forme Tabler outline, măști CSS din `icons.css`); Font Awesome nu mai există.
+- Iconurile folosesc exclusiv Font Awesome Free 7 Solid (`fa-solid`) și Brands (`fa-brands`), incluse direct în bundle-ul CSS (detalii: `ICONS.md`).
 - `Brands` este încărcat pentru integrările care afișează mărci externe.
 
 ## Audit înainte de publicare

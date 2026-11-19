@@ -7,15 +7,15 @@
     --bp-color-brand-300: #ffc45c;
     --bp-color-brand-400: #ffac2b;
     --bp-color-brand-500: #FF9C00;
-    --bp-color-brand-600: #FF9C00;
-    --bp-color-brand-700: #FF9C00;
-    --bp-color-brand-800: #FF9C00;
-    --bp-color-brand-900: #FF9C00;
+    --bp-color-brand-600: #a85800;
+    --bp-color-brand-700: #9a4f00;
+    --bp-color-brand-800: #7c3f00;
+    --bp-color-brand-900: #5c2e00;
     --bp-color-brand-text: #ad5b00;
 
     /* Apple iOS/iPadOS 27 semantic palette extracted from the local UI Kit */
     --bp-label-primary: #000000;
-    --bp-label-secondary: rgb(60 60 67 / 0.60);
+    --bp-label-secondary: rgb(60 60 67 / 0.74);
     --bp-label-tertiary: rgb(60 60 67 / 0.30);
     --bp-label-quaternary: rgb(60 60 67 / 0.18);
     --bp-label-quinary: rgb(60 60 67 / 0.09);
@@ -71,7 +71,7 @@
     --bp-color-success-50: #f0fdf4;
     --bp-color-success-100: #dcfce7;
     --bp-color-success-600: var(--bp-system-green);
-    --bp-color-success-700: #248a3d;
+    --bp-color-success-700: #1b6e31;
     --bp-color-warning-50: #fffbeb;
     --bp-color-warning-100: #fef3c7;
     --bp-color-warning-600: var(--bp-system-orange);
@@ -79,7 +79,7 @@
     --bp-color-danger-50: #fef2f2;
     --bp-color-danger-100: #fee2e2;
     --bp-color-danger-600: var(--bp-system-red);
-    --bp-color-danger-700: #d70015;
+    --bp-color-danger-700: #b91c1c;
     --bp-color-info-50: #eff6ff;
     --bp-color-info-100: #dbeafe;
     --bp-color-info-600: var(--bp-system-blue);
@@ -98,7 +98,7 @@
     --bp-color-focus: var(--bp-color-brand-500);
     --bp-color-interactive-hover: var(--bp-color-brand-500);
     --bp-color-interactive-hover-contrast: #000000;
-    --bp-color-on-brand: #ffffff;
+    --bp-color-on-brand: #171717;
     --bp-color-on-danger: #ffffff;
     --bp-color-on-dark: #ffffff;
     --bp-color-selection-bg: var(--bp-color-brand-50);
@@ -225,7 +225,7 @@
     /* Spațiu optic sub bară; safe-area iOS se adaugă separat. */
     --bp-mobile-nav-bottom-offset: var(--bp-space-3);
     --bp-mobile-nav-item-bg-active: var(--bp-color-brand-500);
-    --bp-mobile-nav-item-text-active: #ffffff;
+    --bp-mobile-nav-item-text-active: var(--bp-color-on-brand);
     --bp-input-height: var(--bp-control-height-md);
     --bp-input-radius: var(--bp-surface-radius);   /* test: aceeași rază ca la carduri și butoane */
     --bp-textarea-radius: var(--bp-surface-radius);   /* câmpuri pe mai multe rânduri */
@@ -440,19 +440,19 @@
 
     --bp-color-success-50: #122019;
     --bp-color-success-100: #183326;
-    --bp-color-success-600: #22c55e;
+    --bp-color-success-600: var(--bp-system-green);
     --bp-color-success-700: #4ade80;
     --bp-color-warning-50: #261d0b;
     --bp-color-warning-100: #3a2b0e;
-    --bp-color-warning-600: #fbbf24;
+    --bp-color-warning-600: var(--bp-system-orange);
     --bp-color-warning-700: #fbbf24;
     --bp-color-danger-50: #291313;
     --bp-color-danger-100: #3d1919;
-    --bp-color-danger-600: #ef4444;
+    --bp-color-danger-600: var(--bp-system-red);
     --bp-color-danger-700: #f87171;
     --bp-color-info-50: #141c29;
     --bp-color-info-100: #1b2a40;
-    --bp-color-info-600: #3b82f6;
+    --bp-color-info-600: var(--bp-system-blue);
     --bp-color-info-700: #60a5fa;
     --bp-color-purple-50: #2b1738;
     --bp-color-purple-700: #d8b4fe;
@@ -499,7 +499,7 @@
     --bp-mobile-nav-border: var(--bp-color-glass-border);
     --bp-mobile-nav-shadow: none;
     --bp-mobile-nav-item-bg-active: var(--bp-color-brand-500);
-    --bp-mobile-nav-item-text-active: #ffffff;
+    --bp-mobile-nav-item-text-active: var(--bp-color-on-brand);
     --bp-shadow-xs: none;
     --bp-shadow-sm: none;
     --bp-shadow-md: none;
@@ -561,19 +561,19 @@
       --bp-color-brand-text: #FF9C00;
       --bp-color-success-50: #122019;
       --bp-color-success-100: #183326;
-      --bp-color-success-600: #22c55e;
+      --bp-color-success-600: var(--bp-system-green);
       --bp-color-success-700: #4ade80;
       --bp-color-warning-50: #261d0b;
       --bp-color-warning-100: #3a2b0e;
-      --bp-color-warning-600: #fbbf24;
+      --bp-color-warning-600: var(--bp-system-orange);
       --bp-color-warning-700: #fbbf24;
       --bp-color-danger-50: #291313;
       --bp-color-danger-100: #3d1919;
-      --bp-color-danger-600: #ef4444;
+      --bp-color-danger-600: var(--bp-system-red);
       --bp-color-danger-700: #f87171;
       --bp-color-info-50: #141c29;
       --bp-color-info-100: #1b2a40;
-      --bp-color-info-600: #3b82f6;
+      --bp-color-info-600: var(--bp-system-blue);
       --bp-color-info-700: #60a5fa;
       --bp-color-purple-50: #2b1738;
       --bp-color-purple-700: #d8b4fe;
@@ -619,7 +619,7 @@
       --bp-mobile-nav-border: var(--bp-color-glass-border);
       --bp-mobile-nav-shadow: none;
       --bp-mobile-nav-item-bg-active: var(--bp-color-brand-500);
-      --bp-mobile-nav-item-text-active: #ffffff;
+      --bp-mobile-nav-item-text-active: var(--bp-color-on-brand);
       --bp-shadow-xs: none;
       --bp-shadow-sm: none;
       --bp-shadow-md: none;
