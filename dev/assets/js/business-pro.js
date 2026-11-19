@@ -99,9 +99,14 @@
     return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
-  function syncThemeLogos() {
+  function syncThemeLogos(root = document) {
     const theme = resolvedTheme();
-    document.querySelectorAll('img[data-bp-logo-light][data-bp-logo-dark]').forEach((logo) => {
+    const logos = [];
+    if (root instanceof Element && root.matches('img[data-bp-logo-light][data-bp-logo-dark]')) {
+      logos.push(root);
+    }
+    root.querySelectorAll?.('img[data-bp-logo-light][data-bp-logo-dark]').forEach((logo) => logos.push(logo));
+    logos.forEach((logo) => {
       const nextSrc = theme === 'dark' ? logo.dataset.bpLogoDark : logo.dataset.bpLogoLight;
       if (nextSrc && logo.getAttribute('src') !== nextSrc) {
         logo.setAttribute('src', nextSrc);
@@ -274,10 +279,12 @@
     const viewportWidth = window.visualViewport?.width || window.innerWidth;
     const viewportHeight = window.visualViewport?.height || window.innerHeight;
     const rootStyles = getComputedStyle(document.documentElement);
+    const rootFontSize = parseFloat(rootStyles.fontSize) || 16;
     const cssGutter = Number.parseFloat(rootStyles.getPropertyValue('--bp-page-gutter'));
     const gutter = Number.isFinite(cssGutter) && cssGutter > 0 ? cssGutter : 8;
     const gap = 6;
-    const isFixed = menu.hasAttribute('data-bp-floating-menu') || getComputedStyle(menu).position === 'fixed';
+    const menuComputedStyle = getComputedStyle(menu);
+    const isFixed = menu.hasAttribute('data-bp-floating-menu') || menuComputedStyle.position === 'fixed';
     const offsetParent = isFixed ? null : (menu.offsetParent || menu.parentElement || document.body);
     const parentRect = isFixed ? { left: 0, top: 0, bottom: viewportHeight } : offsetParent.getBoundingClientRect();
     const triggerRect = trigger.getBoundingClientRect();
@@ -340,17 +347,14 @@
           if (viewportWidth >= 768) requestAnimationFrame(() => menu.querySelector('[data-bp-nav-search]')?.focus({ preventScroll: true }));
           if (viewportWidth >= 768) {
             if (menu.matches('.bp-nav-grid--switcher, #companySwitcherMenu, #bpTenantMenu')) {
-              const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-              panelWidth = Math.min(hostRect.width, Math.max(340, Math.round(22 * rem)));
+              panelWidth = Math.min(hostRect.width, Math.max(340, Math.round(22 * rootFontSize)));
             } else {
               const perSection = sections.map((section) => Array.from(section.querySelectorAll('.bp-nav-grid__item')).filter((item) => !item.hidden).length);
               const columns = Math.max(1, ...perSection);
-              const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
               const itemsEl = menu.querySelector('.bp-nav-grid__items');
               const gap = parseFloat(itemsEl ? getComputedStyle(itemsEl).columnGap : '8') || 8;
-              const menuStyle = getComputedStyle(menu);
-              const chrome = parseFloat(menuStyle.paddingLeft) + parseFloat(menuStyle.paddingRight) + parseFloat(menuStyle.borderLeftWidth) + parseFloat(menuStyle.borderRightWidth);
-              panelWidth = Math.min(hostRect.width, Math.ceil(chrome + columns * 11 * rem + (columns - 1) * gap) + 1);
+              const chrome = parseFloat(menuComputedStyle.paddingLeft) + parseFloat(menuComputedStyle.paddingRight) + parseFloat(menuComputedStyle.borderLeftWidth) + parseFloat(menuComputedStyle.borderRightWidth);
+              panelWidth = Math.min(hostRect.width, Math.ceil(chrome + columns * 11 * rootFontSize + (columns - 1) * gap) + 1);
             }
           }
         }
@@ -358,11 +362,9 @@
           // Only as wide as its filters need (never wider than the toolbar), against the left edge.
           const sources = Array.from(menu.querySelectorAll('[data-bp-mobile-filter-source]'));
           const columns = Math.max(1, ...sources.map((source) => Array.from(source.children).filter((child) => !child.hidden).length));
-          const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
           const gap = parseFloat(sources[0] ? getComputedStyle(sources[0]).columnGap : '8') || 8;
-          const menuStyle = getComputedStyle(menu);
-          const chrome = parseFloat(menuStyle.paddingLeft) + parseFloat(menuStyle.paddingRight) + parseFloat(menuStyle.borderLeftWidth) + parseFloat(menuStyle.borderRightWidth);
-          panelWidth = Math.min(hostRect.width, Math.ceil(chrome + columns * 12 * rem + (columns - 1) * gap) + 1);
+          const chrome = parseFloat(menuComputedStyle.paddingLeft) + parseFloat(menuComputedStyle.paddingRight) + parseFloat(menuComputedStyle.borderLeftWidth) + parseFloat(menuComputedStyle.borderRightWidth);
+          panelWidth = Math.min(hostRect.width, Math.ceil(chrome + columns * 12 * rootFontSize + (columns - 1) * gap) + 1);
         }
         // The filter panel under a list opens upward, 16px above its button.
         const panelUp = preferUp && menu.matches('.bp-filter-panel');
@@ -1005,6 +1007,33 @@
     }));
   }
 
+  const mobileCardsMedia = window.matchMedia?.('(max-width: 47.999rem)') || null;
+  const responsiveTableFrames = new WeakMap();
+
+  function scheduleResponsiveTableCards(table) {
+    if (!table?.isConnected) return;
+    if (mobileCardsMedia && !mobileCardsMedia.matches) {
+      table.dataset.bpCardsDirty = '1';
+      return;
+    }
+    if (responsiveTableFrames.has(table)) return;
+    const frameId = requestAnimationFrame(() => {
+      responsiveTableFrames.delete(table);
+      if (!table.isConnected) return;
+      delete table.dataset.bpCardsDirty;
+      renderResponsiveTableCards(table);
+    });
+    responsiveTableFrames.set(table, frameId);
+  }
+
+  mobileCardsMedia?.addEventListener?.('change', (event) => {
+    if (!event.matches) return;
+    document.querySelectorAll('table[data-bp-responsive-cards][data-bp-cards-dirty="1"]').forEach((table) => {
+      delete table.dataset.bpCardsDirty;
+      renderResponsiveTableCards(table);
+    });
+  });
+
   function enhanceResponsiveTable(table) {
     if (!table?.matches?.('table[data-bp-responsive-cards]')) return;
     let shell = table.closest('.bp-table-shell');
@@ -1016,9 +1045,14 @@
     if (!table.id) table.id = `bp-table-${Math.random().toString(36).slice(2)}`;
     table.dataset.bpCardsEnhanced = 'true';
     shell.classList.add('bp-table-shell--responsive');
-    renderResponsiveTableCards(table);
+    if (!mobileCardsMedia || mobileCardsMedia.matches) {
+      delete table.dataset.bpCardsDirty;
+      renderResponsiveTableCards(table);
+    } else {
+      table.dataset.bpCardsDirty = '1';
+    }
     if (!responsiveTableObservers.has(table)) {
-      const observer = new MutationObserver(() => renderResponsiveTableCards(table));
+      const observer = new MutationObserver(() => scheduleResponsiveTableCards(table));
       // Observe the table rather than its initial tbody. Applications may replace the
       // entire tbody while changing views, filters or pagination.
       observer.observe(table, { childList: true, subtree: true, characterData: true });
@@ -1038,28 +1072,55 @@
   enhanceFilterDropdowns();
   pruneEmptyRecordCardFields();
   syncThemeToggles();
+
+  // Procesare în batch (rAF) a mutațiilor DOM pentru a evita scanări repetate la inserări în buclă.
+  const pendingAddedNodes = new Set();
+  const pendingDetails = new Set();
+  let domMutationFrame = 0;
+
+  function flushDomMutations() {
+    domMutationFrame = 0;
+    pendingDetails.forEach((details) => {
+      if (details.isConnected) pruneEmptyRecordCardFields(details);
+    });
+    pendingDetails.clear();
+    pendingAddedNodes.forEach((node) => {
+      if (!node.isConnected) return;
+      enhanceSelects(node);
+      enhanceComboboxes(node);
+      enhanceMobileNavs(node);
+      enhanceResponsiveTables(node);
+      enhanceFilterDropdowns(node);
+      enhanceFilterPanels(node);
+      enhanceInputActions(node);
+      pruneEmptyRecordCardFields(node);
+      syncThemeLogos(node);
+    });
+    pendingAddedNodes.clear();
+  }
+
   new MutationObserver((mutations) => {
-    mutations.forEach((mutation) => {
+    let hasWork = false;
+    for (const mutation of mutations) {
       const mutationElement = mutation.target.nodeType === Node.ELEMENT_NODE
         ? mutation.target
         : mutation.target.parentElement;
       const changedDetails = mutationElement?.closest?.('.bp-record-card__details, .bp-data-card__meta');
-      if (changedDetails) pruneEmptyRecordCardFields(changedDetails);
-      mutation.addedNodes.forEach((node) => {
+      if (changedDetails) {
+        pendingDetails.add(changedDetails);
+        hasWork = true;
+      }
+      for (const node of mutation.addedNodes) {
         if (node.nodeType === Node.ELEMENT_NODE) {
-          enhanceSelects(node);
-          enhanceComboboxes(node);
-          enhanceMobileNavs(node);
-          enhanceResponsiveTables(node);
-          enhanceFilterDropdowns(node);
-          enhanceFilterPanels(node);
-          enhanceInputActions(node);
-          pruneEmptyRecordCardFields(node);
-          syncThemeLogos();
+          pendingAddedNodes.add(node);
+          hasWork = true;
         }
-      });
-    });
-  }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+      }
+    }
+    if (hasWork && !domMutationFrame) {
+      domMutationFrame = requestAnimationFrame(flushDomMutations);
+    }
+  }).observe(document.body || document.documentElement, { childList: true, subtree: true, characterData: true });
 
   let dropdownPositionFrame = 0;
   const scheduleOpenDropdownSync = (menu) => {
@@ -1333,22 +1394,30 @@
     if (!event.target.closest('.bp-filter-dropdown, .nav-dropdown, .bp-menu-portal')) closeLegacyDropdowns();
   });
 
+  let viewportSyncFrame = 0;
+  function hasOpenPortalSelect() {
+    return !!document.querySelector('.bp-select-control__menu--portal:not([hidden])');
+  }
+  function hasOpenFloatingDropdown() {
+    return !!document.querySelector('[data-bp-floating-menu]:not([hidden]), .bp-filter-dropdown__menu.is-open, .bp-menu-toggle-state.is-open, .bp-nav-dropdown.is-open > .bp-nav-dropdown__menu');
+  }
+  function scheduleViewportSync() {
+    if (!hasOpenPortalSelect() && !hasOpenFloatingDropdown()) return;
+    if (viewportSyncFrame) return;
+    viewportSyncFrame = requestAnimationFrame(() => {
+      viewportSyncFrame = 0;
+      if (hasOpenPortalSelect()) closeSelectControls();
+      if (hasOpenFloatingDropdown()) positionOpenDropdowns();
+    });
+  }
+
   document.addEventListener('scroll', (event) => {
     if (event.target instanceof Element && event.target.closest('.bp-select-control__menu--portal')) return;
-    closeSelectControls();
-    positionOpenDropdowns();
-  }, true);
+    scheduleViewportSync();
+  }, { capture: true, passive: true });
 
-  window.addEventListener('resize', () => {
-    closeSelectControls();
-    positionOpenDropdowns();
-  });
-  window.matchMedia?.('(min-width: 48rem)').addEventListener?.('change', event => {
-  });
-  window.visualViewport?.addEventListener('resize', () => {
-    closeSelectControls();
-    positionOpenDropdowns();
-  });
+  window.addEventListener('resize', scheduleViewportSync, { passive: true });
+  window.visualViewport?.addEventListener('resize', scheduleViewportSync, { passive: true });
 
   document.addEventListener('input', (event) => {
     const filterSearch = event.target.closest('[data-bp-filter-menu-search]');
@@ -1721,11 +1790,16 @@
       const tip = event.target instanceof Element ? event.target.closest('.bp-tooltip') : null;
       if (tip) { window.requestAnimationFrame(() => clamp(tip)); }
     };
+    let tooltipResizeFrame = 0;
     document.addEventListener('mouseover', open);
     document.addEventListener('focusin', open);
     window.addEventListener('resize', () => {
-      document.querySelectorAll('.bp-tooltip:hover, .bp-tooltip:focus-within').forEach(clamp);
-    });
+      if (tooltipResizeFrame) return;
+      tooltipResizeFrame = window.requestAnimationFrame(() => {
+        tooltipResizeFrame = 0;
+        document.querySelectorAll('.bp-tooltip:hover, .bp-tooltip:focus-within').forEach(clamp);
+      });
+    }, { passive: true });
   })();
 
   window.dispatchEvent(new CustomEvent('bp:ready', { detail: { version: document.documentElement.dataset.bpVersion || '' } }));

@@ -3,7 +3,7 @@
   "name": "Business PRO Design System",
   "environment": "dev",
   "version": "20261117-57",
-  "generatedAt": "2026-11-19T12:46:48.117Z",
+  "generatedAt": "2026-11-19T12:48:40.301Z",
   "fileCount": 23,
   "entrypoints": {
     "css": "assets/css/business-pro.bundle.min.css?v=20261117-57",

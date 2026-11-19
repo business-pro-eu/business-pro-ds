@@ -95,7 +95,8 @@ const APP_WORD = /(^|[^a-z])(lead|leads|crm|campaign|invoice|driver|vehicle|bene
 const BARE_STATE = /\.(open|active|done|current|visible|selected|dragging|drag-over)(?![a-zA-Z0-9_-])/;
 const VENDOR_SELECTOR = /flatpickr|\.ql-|tagify|maplibregl/;
 function checkNamingGovernance(file, source) {
-  const stripped = source.replace(/\/\*[\s\S]*?\*\//g, '');
+  const withoutVendor = source.replace(/\/\* ===== vendor:fontawesome start ===== \*\/[\s\S]*?\/\* ===== vendor:fontawesome end ===== \*\//g, '');
+  const stripped = withoutVendor.replace(/\/\*[\s\S]*?\*\//g, '');
   for (const match of stripped.matchAll(/([^{};]+)\{/g)) {
     const selector = match[1];
     if (VENDOR_SELECTOR.test(selector)) continue;
@@ -175,6 +176,9 @@ if (!fs.existsSync(bundleFile) || !fs.existsSync(bundleMinFile)) {
     }
     if (afterMin.includes('.bp-root:where(') || !afterMin.includes('.bp-root :where(')) {
       fail('business-pro.bundle.min.css a corupt combinatorul descendent pentru :where() (ex. `.bp-root :where(...)`).');
+    }
+    if (/@import\b/i.test(afterMin)) {
+      fail('business-pro.bundle.min.css conține @import (blochează randarea secvențial).');
     }
   }
 }
