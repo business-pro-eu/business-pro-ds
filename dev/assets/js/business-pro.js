@@ -25,7 +25,6 @@
     element.textContent = text;
     return element;
   }
-
   function selectMenuFor(control) {
     return control?._bpSelectMenu || control?.querySelector('.bp-select-control__menu') || null;
   }
@@ -167,7 +166,6 @@
   });
 
   window.addEventListener('bp:themechange', syncThemeToggles);
-
   function closeSelectControls(except = null) {
     document.querySelectorAll('.bp-select-control').forEach((control) => {
       if (control === except) return;
@@ -390,7 +388,6 @@
       positionDropdownInViewport(menu);
     });
   }
-
   function menuForFilterTrigger(trigger) {
     const selector = trigger?.dataset?.bpMenuToggle || '';
     if (selector) return document.querySelector(selector);
@@ -776,7 +773,6 @@
     }
     root.querySelectorAll?.('input.bp-input[list]').forEach(enhanceCombobox);
   }
-
   function enhanceMobileNav(nav) {
     if (!nav?.classList?.contains('bp-mobile-nav')) return;
     let track = nav.querySelector(':scope > .bp-mobile-nav__track');
@@ -1149,7 +1145,6 @@
       if (openedMenu) scheduleOpenDropdownSync(openedMenu);
     }
   }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
-
   function openDialog(dialog, trigger = document.activeElement) {
     if (!dialog) return;
     activeDialog = dialog;
@@ -1473,7 +1468,6 @@
       first.focus();
     }
   });
-
   /* ── Toast notifications ─────────────────────────────────────────── */
 
   let toastStack = null;
@@ -1813,10 +1807,3 @@
 
   window.dispatchEvent(new CustomEvent('bp:ready', { detail: { version: document.documentElement.dataset.bpVersion || '' } }));
 })();
-
-// data-bp-check-all="<selector>": a checkbox that ticks or clears every checkbox matching the selector.
-document.addEventListener('change', (event) => {
-  const all = event.target.closest('[data-bp-check-all]');
-  if (!all) return;
-  document.querySelectorAll(all.dataset.bpCheckAll).forEach((box) => { if (!box.disabled) box.checked = all.checked; });
-});

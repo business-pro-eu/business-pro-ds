@@ -1,0 +1,18 @@
+/* Business PRO reusable document and editorial layouts */
+
+:root {
+  --bp-doc-paper: #fff;
+  --bp-doc-text: #243143;
+  --bp-doc-ink: #0f172a;
+  --bp-doc-muted: #64748b;
+  --bp-doc-accent: #ff9c00;
+  --bp-doc-accent-strong: #c87500;
+  --bp-doc-accent-border: #ffd99a;
+  --bp-doc-border: #dce3eb;
+  --bp-doc-warm-soft: #fff4dd;
+  --bp-editor-marker-bg: var(--bp-status-info-bg);
+  --bp-editor-marker-text: var(--bp-status-info-text);
+  --bp-signature-pad-bg: var(--bp-doc-paper);
+  --bp-signature-pad-border: var(--bp-field-border);
+  --bp-signature-pad-radius: var(--bp-input-radius);
+}

@@ -441,7 +441,6 @@
   .bp-command-panel__help {
     margin: var(--bp-space-3) 0 0;
   }
-
   .bp-button {
     display: inline-flex;
     min-height: var(--bp-button-height);
@@ -1043,7 +1042,6 @@
     display: grid;
     padding: var(--bp-space-4);
   }
-
   .bp-card,
 .bp-dashboard-section,
 .bp-form-section,
@@ -1164,7 +1162,6 @@
     --bp-stack-gap: var(--bp-space-4);
     gap: var(--bp-space-4);
   }
-
   .bp-metric-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1796,7 +1793,6 @@
     top: calc(100% + var(--bp-tooltip-offset));
     bottom: auto;
   }
-
   /* Variantă în eticheta unui câmp de formular (canonic: .bp-tooltip--field; alias compatibil: .bp-info-tip). */
   .bp-field:has(> .bp-label :where(.bp-info-tip, .bp-tooltip--field)) {
     position: relative;
@@ -2462,7 +2458,6 @@
   .bp-switch input:focus-visible + .bp-switch__track {
     box-shadow: none;
   }
-
   .bp-badge {
     display: inline-flex;
     min-height: 1.7rem;
@@ -2736,7 +2731,6 @@
     background: var(--bp-filter-bg-selected-hover);
     border-color: var(--bp-filter-bg-selected-hover);
   }
-
   .bp-table-shell,
   .bp-disclosure,
   .bp-diagnostic-block,
@@ -3470,7 +3464,6 @@
     transform: translateX(-100%);
     animation: bp-shimmer 1.4s infinite;
   }
-
   .bp-modal-backdrop {
     position: fixed;
     z-index: var(--bp-z-overlay);
@@ -3891,7 +3884,6 @@
       transform: rotate(360deg);
     }
   }
-
   @media (min-width: 48rem) {
     .bp-command-panel--spaced {
       margin-bottom: var(--bp-space-5);
@@ -4606,7 +4598,6 @@
   border: 1px solid var(--bp-card-border);
   border-radius: var(--bp-card-radius);
 }
-
 /* Familia unificată „card” (decizie Grupa 2): dimensiuni și suprafață comune (1rem radius, 1rem padding, 1rem gap). */
 :where(.bp-record-card, .bp-list-card, .bp-report-card, .bp-extra-connection-card, .bp-balance-card, .bp-file-card, .bp-diagnostic-log-card) {
   border-radius: var(--bp-card-radius);

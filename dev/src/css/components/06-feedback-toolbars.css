@@ -1,0 +1,274 @@
+  .bp-badge {
+    display: inline-flex;
+    min-height: 1.7rem;
+    padding-inline: var(--bp-space-2);
+    align-items: center;
+    gap: var(--bp-space-1);
+    color: var(--bp-status-text);
+    background: var(--bp-status-bg);
+    border-radius: var(--bp-status-radius);
+    font-size: var(--bp-font-size-xs);
+    font-weight: 750;
+  }
+
+  .bp-badge[hidden] {
+    display: none;
+  }
+
+  .bp-badge::before {
+    display: none;
+    content: none;
+  }
+
+  .bp-badge--success,
+.bp-code-badge--success,
+.bp-status-icon--success,
+.bp-status-success {
+    color: var(--bp-status-success-text);
+  }
+
+  .bp-badge--warning,
+.bp-code-badge--warning,
+.bp-status-icon--warning,
+.bp-status-warning {
+    color: var(--bp-status-warning-text);
+  }
+
+  .bp-badge--danger,
+.bp-status-icon--danger,
+.bp-status-danger {
+    color: var(--bp-status-danger-text);
+  }
+
+  .bp-badge--info,
+  .bp-code-badge--info,
+  .bp-status-info {
+    color: var(--bp-status-info-text);
+  }
+
+  .bp-badge--success,
+.bp-code-badge--success {
+    background: var(--bp-status-success-bg);
+  }
+
+  .bp-badge--warning,
+.bp-code-badge--warning {
+    background: var(--bp-status-warning-bg);
+  }
+
+  .bp-badge--danger {
+    background: var(--bp-status-danger-bg);
+  }
+
+  .bp-badge--info,
+  .bp-code-badge--info {
+    background: var(--bp-status-info-bg);
+  }
+
+  /* Ton de brand (portocaliu) pentru stări care cer atenție înainte de „danger”, ca „în curând” față de „depășit”.
+     Construcție „soft” ca success/warning/danger: fundal crem de brand + text portocaliu închis, cu contrast ~4,4:1
+     (--bp-color-brand-text; pe tema întunecată rămâne portocaliul de brand). */
+  .bp-badge--brand {
+    color: var(--bp-status-brand-text);
+    background: var(--bp-status-brand-bg);
+  }
+
+  /* Insignă pentru valori numerice (procente, contoare): aceeași lățime indiferent de valoare, ca să stea aliniate pe coloană.
+     3.75rem acoperă cea mai lată valoare uzuală („99.9%”, ~57px la font-size xs) cu puțină rezervă pentru alte fonturi. */
+  .bp-badge--numeric {
+    min-width: 3.75rem;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bp-status-muted { color: var(--bp-color-text-muted); }
+
+  .bp-alert {
+    display: grid;
+    padding: var(--bp-space-3) var(--bp-space-4);
+    grid-template-columns: auto 1fr;
+    gap: var(--bp-space-3);
+    color: var(--bp-alert-solid-text);
+    background: var(--bp-alert-info-solid);
+    border: 0;
+    border-radius: var(--bp-alert-radius);
+    font-size: var(--bp-font-size-sm);
+  }
+
+  .bp-alert a { color: inherit; text-decoration: underline; }
+  .bp-alert .bp-text-muted { color: inherit; opacity: 0.85; }
+
+  .bp-alert--success { background: var(--bp-alert-success-solid); }
+
+  .bp-alert--warning {
+    color: var(--bp-alert-warning-solid-text);
+    background: var(--bp-alert-warning-solid);
+  }
+
+  .bp-alert--danger { background: var(--bp-alert-danger-solid); }
+
+  .bp-alert--info { background: var(--bp-alert-info-solid); }
+
+  .bp-alert:empty {
+    display: none;
+  }
+
+  .bp-toolbar {
+    display: flex;
+    padding: var(--bp-toolbar-padding);
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--bp-toolbar-gap);
+    background:
+      linear-gradient(135deg, var(--bp-color-glass-highlight), transparent 34%),
+      linear-gradient(135deg, var(--bp-color-glass-tint), transparent 68%),
+      var(--bp-toolbar-bg);
+    border: 1px solid var(--bp-color-border-strong);
+    border-radius: var(--bp-toolbar-radius);
+    box-shadow: none;
+  }
+
+  .bp-toolbar__actions,
+  .bp-filter-group {
+    display: flex;
+    min-width: 0;
+    overflow-x: auto;
+    gap: var(--bp-toolbar-gap);
+    scrollbar-width: none;
+  }
+
+  .bp-filter-group--centered {
+    width: 100%;
+    justify-content: center;
+    overflow: visible;
+  }
+
+  .bp-filter-group--prominent .bp-filter {
+    min-height: var(--bp-control-height-md);
+    padding-inline: var(--bp-space-4);
+    background: var(--bp-filter-bg);
+    box-shadow: none;
+  }
+
+  .bp-toolbar__actions::-webkit-scrollbar,
+  .bp-filter-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bp-data-toolbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    margin-bottom: var(--bp-space-3);
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bp-space-3);
+    overflow: visible;
+  }
+
+  .bp-data-toolbar:has(.bp-overflow__menu:not([hidden])),
+  .bp-data-toolbar:has(.bp-menu-toggle-state.is-open),
+  .bp-data-toolbar:has(.bp-filter-dropdown__menu.is-open) {
+    z-index: calc(var(--bp-z-header) - 1);
+  }
+
+  .bp-data-toolbar > .bp-cluster {
+    --bp-cluster-gap: var(--bp-space-2);
+  }
+
+  .bp-data-toolbar--glass {
+    padding: var(--bp-space-2);
+    background: var(--bp-toolbar-bg);
+    border: 1px solid var(--bp-toolbar-border);
+    border-radius: var(--bp-toolbar-radius);
+    box-shadow: none;
+  }
+
+  .bp-data-toolbar__pagination {
+    margin-left: auto;
+  }
+
+  .bp-data-toolbar--bottom {
+    margin-top: var(--bp-space-4);
+  }
+
+  .bp-pagination-controls {
+    margin-left: auto;
+    justify-content: flex-end;
+  }
+
+  /* Search and pager are one control group. Keep them on the same inline
+     axis at every viewport; the outer directory toolbar may still wrap its
+     filter group above this row. */
+  .bp-data-toolbar .bp-pagination-controls {
+    display: flex;
+    min-width: min(100%, 16rem); /* below this the search + pager wrap to their own row instead of squeezing the search */
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .bp-data-toolbar .bp-search-box--toolbar {
+    width: auto;
+    min-width: 12rem;
+    margin-left: auto; /* filters button stays left, search and pager go right */
+    flex: 1 1 auto;
+    order: 0;
+  }
+
+  .bp-data-toolbar .bp-data-toolbar__pagination {
+    margin-left: 0;
+    flex: 0 0 auto;
+    order: 1;
+  }
+
+  .bp-data-toolbar__search {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 18rem;
+  }
+
+  .bp-data-toolbar__control {
+    width: auto;
+    min-width: 11rem;
+    flex: 0 1 auto;
+  }
+
+  .bp-filter {
+    display: inline-flex;
+    min-height: var(--bp-control-height-sm);
+    padding-inline: var(--bp-space-3);
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--bp-space-2);
+    color: var(--bp-color-text);
+    background: var(--bp-filter-bg);
+    border: 1px solid var(--bp-button-border);
+    border-radius: var(--bp-radius-full);
+    font-size: var(--bp-font-size-xs);
+    font-weight: 650;
+    cursor: pointer;
+    transition: background var(--bp-transition-fast), border-color var(--bp-transition-fast), color var(--bp-transition-fast), transform var(--bp-transition-fast);
+  }
+
+  .bp-header-tools .bp-icon-button[aria-expanded="true"],
+  .bp-filter:is(.is-active, [aria-pressed="true"]) {
+    color: var(--bp-filter-text-selected);
+    background: var(--bp-filter-bg-selected);
+    border-color: var(--bp-filter-border-selected);
+  }
+
+  .bp-filter:not(:is(.is-active, [aria-pressed="true"])):hover {
+    color: var(--bp-color-text-strong);
+    background: var(--bp-filter-bg-hover);
+    border-color: color-mix(in srgb, var(--bp-button-border) 72%, var(--bp-color-text-strong));
+  }
+
+  .bp-filter:is(.is-active, [aria-pressed="true"]):hover {
+    color: var(--bp-filter-text-selected-hover);
+    background: var(--bp-filter-bg-selected-hover);
+    border-color: var(--bp-filter-bg-selected-hover);
+  }
+

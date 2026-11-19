@@ -1,0 +1,475 @@
+/* Attendance calendar (Prezență tab): the card, a Mon–Fri grid and per-day colours built from
+   the DS status tokens (hex fallbacks keep it readable if a stop is missing). */
+.bp-day-cal { margin-bottom: var(--bp-space-4); grid-template-columns: minmax(0, 1fr); }
+.bp-day-cal__toolbar { display: flex; align-items: center; gap: var(--bp-space-2) var(--bp-space-3); flex-wrap: wrap; margin-bottom: var(--bp-space-3); }
+.bp-day-cal__spacer { flex: 1 1 0; }
+/* DS governance exception: .bp-filter-dropdown__menu has no closed state of its own (same note
+   as the school-year filter), so it is hidden until .is-open; long lists scroll. */
+.bp-day-cal__drop .bp-filter-trigger { justify-content: center; text-align: center; }
+.bp-day-cal__drop .bp-filter-dropdown__menu { display: none; left: 0; right: auto; min-width: 14rem; max-height: 16rem; overflow-y: auto; }
+.bp-day-cal__drop .bp-filter-dropdown__menu.is-open { display: grid; }
+.bp-day-cal__drop:has(.is-open) { z-index: calc(var(--bp-z-overlay, 100) + 2); }
+.bp-day-cal__drop .bp-overflow__item.is-active { font-weight: 700; background: var(--bp-fill-tertiary); }
+.bp-day-cal__nav { margin-left: auto; }
+.bp-day-cal .bp-day-cal__nav .bp-pagination__label { min-width: 9rem; display: flex; align-items: center; gap: 0.3em; flex: none; white-space: nowrap; text-align: center; justify-content: center; }
+.bp-day-cal__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto; grid-auto-rows: 1fr; gap: var(--bp-space-1); } /* rândul cu zilele săptămânii e automat; toate rândurile de zile au înălțimea celui mai înalt */
+.bp-day-cal__head { text-align: center; font-size: var(--bp-font-size-sm); font-weight: 700; color: var(--bp-color-text-strong); padding: var(--bp-space-2) 0; border-bottom: 1px solid var(--bp-card-border); margin-bottom: var(--bp-space-1); }
+.bp-day-cal__cell { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: var(--bp-space-3); min-height: 4.75rem; font: inherit; text-align: left; min-width: 0; border-radius: var(--bp-calendar-cell-radius); }
+.bp-day-cal__count { position: absolute; right: var(--bp-space-3); bottom: var(--bp-space-3); display: inline-flex; align-items: center; gap: 0.3rem; font-size: 1rem; font-weight: 400; line-height: 1; }
+.bp-day-cal__count .bp-icon { font-size: 1rem; }
+.bp-day-cal__cell .bp-icon { font-size: 1rem; }
+/* present / absent mark: top-right corner */
+.bp-day-cal__cell--present > .bp-icon, .bp-day-cal__cell--absent > .bp-icon { position: absolute; top: var(--bp-space-3); right: var(--bp-space-3); }
+/* The day number is bold and sits on the same vertical axis as the icon below it: both get a
+   1rem-wide box with centred content (a two-digit day just spills a little to each side). */
+.bp-day-cal__num { font-size: 1rem; font-weight: 700; line-height: 1; width: 1rem; text-align: center; white-space: nowrap; overflow: visible; }
+.bp-day-cal__tag > .bp-icon { width: 1rem; text-align: center; flex: none; }
+.bp-day-cal__tag { display: inline-flex; align-items: center; gap: 0.25rem; padding-inline: 0; color: inherit; background: transparent; }
+button.bp-day-cal__cell { cursor: pointer; width: 100%; }
+button.bp-day-cal__cell:hover { border-color: var(--bp-color-text-muted); }
+/* Zi fără date (în afara perioadei sau în viitor): cardul și bordura rămân normale, se estompează doar numărul și contorul; activitățile programate își păstrează culorile. */
+.bp-day-cal__cell--off > :not(.bp-day-cal__acts) { opacity: 0.4; }
+.bp-day-cal__cell--today { outline: 2px solid var(--bp-calendar-today-border); outline-offset: -2px; }
+.bp-day-cal__cell--present, .bp-day-cal__swatch--present { background: var(--bp-color-success-100); border-color: var(--bp-color-success-600); color: var(--bp-color-success-700); }
+.bp-day-cal__cell--absent, .bp-day-cal__swatch--absent { background: var(--bp-color-danger-100); border-color: var(--bp-color-danger-600); color: var(--bp-color-danger-700); }
+.bp-day-cal__cell--free .bp-day-cal__num, .bp-day-cal__cell--present .bp-day-cal__num, .bp-day-cal__cell--absent .bp-day-cal__num { color: inherit; }
+.bp-day-cal__cell:not(.bp-day-cal__cell--free):not(.bp-day-cal__cell--present):not(.bp-day-cal__cell--absent) .bp-day-cal__num { color: var(--bp-color-text-muted); }
+.bp-day-cal__legend { display: flex; flex-wrap: wrap; gap: var(--bp-space-2) var(--bp-space-4); margin-top: var(--bp-space-3); font-size: var(--bp-font-size-sm); color: var(--bp-color-text-muted); }
+.bp-day-cal__swatch { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 3px; margin-right: var(--bp-space-1); vertical-align: -1px; border: 1px solid var(--bp-card-border); }
+.bp-day-cal__swatch--today { outline: 2px solid var(--bp-color-brand-500); outline-offset: -2px; background: transparent; border: 0; }
+/* Toggle on the left, child picker centred, month navigation on the right. */
+.bp-day-cal__toolbar > .bp-segmented-control { grid-column: 1; justify-self: start; }
+.bp-day-cal__toolbar > .bp-day-cal__drop { grid-column: 2; justify-self: center; }
+.bp-day-cal__toolbar > .bp-day-cal__nav { grid-column: 3; justify-self: end; margin-left: 0; }
+.bp-day-cal__spacer { display: none; }
+@media (min-width: 40.0625rem) {
+  .bp-day-cal__toolbar { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .bp-day-cal__initials { display: none; }
+}
+@media (max-width: 40rem) {
+  .bp-day-cal__cell { min-height: 4rem; padding: var(--bp-space-2); gap: var(--bp-space-2); }
+  .bp-day-cal__count { right: var(--bp-space-2); bottom: var(--bp-space-2); }
+  .bp-day-cal__cell--present > .bp-icon, .bp-day-cal__cell--absent > .bp-icon { top: var(--bp-space-2); right: var(--bp-space-2); }
+  /* icon + initials on phones: the full name stays in the tooltip / aria-label */
+  .bp-day-cal__drop #attChildLabel { display: none; }
+  .bp-day-cal__drop .bp-day-cal__drop-icon { margin-right: 0.15rem; }
+  .bp-day-cal__initials { font: inherit; letter-spacing: 0.02em; }
+  .bp-day-cal__drop .bp-filter-trigger { justify-content: center; }
+  .bp-day-cal__spacer { display: none; }
+  /* the toggle, the child picker and the month navigation share one row */
+  .bp-day-cal__toolbar { display: grid; grid-template-columns: auto 1fr auto; gap: 2px; }
+  .bp-day-cal__toolbar .bp-segmented-control__item { padding-left: 0.4rem; padding-right: 0.4rem; }
+  .bp-day-cal .bp-day-cal__nav .bp-pagination__label { min-width: 0; padding-left: 0.15rem; padding-right: 0.15rem; font-size: var(--bp-font-size-xs); }
+  /* DS pagination / segmented sizes win on specificity, so the phone sizes are forced here */
+  .bp-day-cal .bp-day-cal__nav .bp-icon-button { width: 1.75rem; min-width: 1.75rem; height: 1.75rem; }
+  .bp-day-cal .bp-day-cal__toolbar .bp-segmented-control__item { font-size: var(--bp-font-size-xs); padding-left: 0.35rem; padding-right: 0.35rem; }
+  .bp-day-cal__drop .bp-filter-trigger { min-width: 0; padding-left: 0.4rem; padding-right: 0.4rem; gap: 0.2rem; }
+  .bp-day-cal__cell--edge .bp-day-cal__count .bp-icon { display: none; }
+  .bp-day-cal__m-full { display: none; }
+  .bp-day-cal__d-full { display: none; }
+}
+@media (min-width: 40.0625rem) {
+  .bp-day-cal__m-short { display: none; }
+  .bp-day-cal__d-short { display: none; }
+}
+
+/* First / last school day: its own card colour (violet), see .bp-day-kind--edge. */
+.bp-day-cal__cell { position: relative; }
+.bp-day-cal__legend .bp-icon { color: var(--bp-color-text-strong); }
+
+/* Very narrow phones (< 360px) cannot fit toggle + picker + navigation: the picker gets its own centred row. */
+@media (max-width: 359px) {
+  .bp-day-cal__toolbar > .bp-day-cal__drop { grid-column: 1 / -1; grid-row: 2; justify-self: center; margin-top: var(--bp-space-2); }
+  .bp-day-cal__toolbar > .bp-day-cal__nav { grid-column: 2 / 4; }
+}
+
+/* Free-day kinds: a colour each (blue / amber / teal), reused by cells, legend swatches and cards. */
+.bp-day-kind--closed { background: var(--bp-day-closed-bg); border-color: var(--bp-day-closed-border); color: var(--bp-day-closed-text); }
+.bp-day-kind--holiday { background: var(--bp-day-holiday-bg); border-color: var(--bp-day-holiday-border); color: var(--bp-day-holiday-text); }
+.bp-day-kind--vacation { background: var(--bp-day-vacation-bg); border-color: var(--bp-day-vacation-border); color: var(--bp-day-vacation-text); }
+.bp-day-kind--edge { background: var(--bp-day-edge-bg); border-color: var(--bp-day-edge-border); color: var(--bp-day-edge-text); }
+.bp-day-cal__cell.bp-day-kind--closed .bp-day-cal__num, .bp-day-cal__cell.bp-day-kind--holiday .bp-day-cal__num, .bp-day-cal__cell.bp-day-kind--vacation .bp-day-cal__num, .bp-day-cal__cell.bp-day-kind--edge .bp-day-cal__num { color: inherit; }
+.bp-day-kind-icon { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 1px solid; margin-right: var(--bp-space-2); font-size: 0.75rem; flex: none; }
+@media (max-width: 40rem) {
+  .bp-day-cal__tag-text { display: none; }
+}
+
+/* Hover on a coloured day: the same colour, a shade darker. A button's default hover is grey,
+   so the base colour is restated here and only its brightness changes. */
+button.bp-day-cal__cell.bp-day-cal__cell--present:hover, button.bp-day-cal__cell.bp-day-cal__cell--present:focus-visible { background: var(--bp-color-success-100); filter: brightness(0.93); }
+button.bp-day-cal__cell.bp-day-cal__cell--absent:hover, button.bp-day-cal__cell.bp-day-cal__cell--absent:focus-visible { background: var(--bp-color-danger-100); filter: brightness(0.93); }
+button.bp-day-cal__cell.bp-day-kind--closed:hover, button.bp-day-cal__cell.bp-day-kind--closed:focus-visible { background: var(--bp-day-closed-bg); filter: brightness(0.93); }
+button.bp-day-cal__cell.bp-day-kind--holiday:hover, button.bp-day-cal__cell.bp-day-kind--holiday:focus-visible { background: var(--bp-day-holiday-bg); filter: brightness(0.93); }
+button.bp-day-cal__cell.bp-day-kind--vacation:hover, button.bp-day-cal__cell.bp-day-kind--vacation:focus-visible { background: var(--bp-day-vacation-bg); filter: brightness(0.93); }
+button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-kind--edge:focus-visible { background: var(--bp-day-edge-bg); filter: brightness(0.93); }
+
+/* Extracurricular activities: orange kind, weekly chips inside the calendar cells, weekday picker. */
+.bp-day-kind--activity { background: var(--bp-day-activity-bg); border-color: var(--bp-day-activity-border); color: var(--bp-day-activity-text); }
+.bp-day-cal__acts { display: flex; flex-direction: column; gap: 0.2rem; width: 100%; min-width: 0; }
+.bp-day-cal__act { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.1rem 0.35rem; border: 1px solid; border-radius: var(--bp-radius-sm, 6px); font-size: 0.7rem; line-height: 1.25; min-width: 0; max-width: 100%; }
+.bp-day-cal__act .bp-icon { font-size: 0.65rem; flex: none; }
+.bp-day-cal__act-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Butonul mic din chip: șterge activitatea din ziua aceea (pentru personal). */
+.bp-day-cal__act-toggle { display: inline-flex; align-items: center; margin-left: auto; padding-left: 0.25rem; color: inherit; cursor: pointer; line-height: 1; flex: none; }
+.bp-day-cal__act-toggle:hover, .bp-day-cal__act-toggle:focus-visible { opacity: 0.7; }
+.bp-day-weekdays { flex-wrap: wrap; }
+.bp-day-activities__actions { margin-left: var(--bp-space-3); display: inline-flex; vertical-align: middle; }
+@media (max-width: 40rem) {
+  .bp-day-cal__act { padding: 0.1rem 0.25rem; }
+  .bp-day-cal__act-text { display: none; }
+}
+.bp-day-cal__cell:has(.bp-day-cal__count) .bp-day-cal__acts { margin-bottom: 1.4rem; }
+/* One colour per kind of activity (background, border, text); "other" keeps the orange of .bp-day-kind--activity. */
+.bp-day-chip--other { background: var(--bp-day-activity-bg); border-color: var(--bp-day-activity-border); color: var(--bp-day-activity-text); }
+.bp-day-chip--english { background: var(--bp-chip-english-bg); border-color: var(--bp-chip-english-border); color: var(--bp-chip-english-text); }
+.bp-day-chip--dance { background: var(--bp-chip-dance-bg); border-color: var(--bp-chip-dance-border); color: var(--bp-chip-dance-text); }
+.bp-day-chip--theatre { background: var(--bp-chip-theatre-bg); border-color: var(--bp-chip-theatre-border); color: var(--bp-chip-theatre-text); }
+.bp-day-chip--art { background: var(--bp-chip-art-bg); border-color: var(--bp-chip-art-border); color: var(--bp-chip-art-text); }
+.bp-day-chip--music { background: var(--bp-chip-music-bg); border-color: var(--bp-chip-music-border); color: var(--bp-chip-music-text); }
+.bp-day-chip--sport { background: var(--bp-chip-sport-bg); border-color: var(--bp-chip-sport-border); color: var(--bp-chip-sport-text); }
+.bp-day-chip--religion { background: var(--bp-chip-religion-bg); border-color: var(--bp-chip-religion-border); color: var(--bp-chip-religion-text); }
+.bp-day-chip--secondary { background: var(--bp-color-neutral-100); color: var(--bp-color-neutral-800); border-color: color-mix(in srgb, var(--bp-color-neutral-800) 30%, var(--bp-color-neutral-100)); }
+.bp-day-chip--info { background: var(--bp-color-info-100); color: var(--bp-color-info-700); border-color: color-mix(in srgb, var(--bp-color-info-700) 30%, var(--bp-color-info-100)); }
+.bp-day-chip--primary { background: var(--bp-color-brand-50); color: var(--bp-color-brand-700); border-color: color-mix(in srgb, var(--bp-color-brand-700) 30%, var(--bp-color-brand-50)); }
+.bp-day-chip--warning { background: var(--bp-color-warning-100); color: var(--bp-color-warning-700); border-color: color-mix(in srgb, var(--bp-color-warning-700) 30%, var(--bp-color-warning-100)); }
+.bp-day-chip--success { background: var(--bp-color-success-100); color: var(--bp-color-success-700); border-color: color-mix(in srgb, var(--bp-color-success-700) 30%, var(--bp-color-success-100)); }
+.bp-day-chip--danger { background: var(--bp-color-danger-100); color: var(--bp-color-danger-700); border-color: color-mix(in srgb, var(--bp-color-danger-700) 30%, var(--bp-color-danger-100)); }
+.bp-day-activities__icon { background: none; border: 0; margin-right: 0.15rem; }
+
+/* ── Proof-of-payment files (edit payment modal): one card per file ── */
+.bp-file-card { display: flex; align-items: center; gap: var(--bp-space-3); }
+.bp-file-card__icon { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 1.1rem; background: var(--bp-status-danger-bg); color: var(--bp-status-danger-text); }
+.bp-file-card__icon--img { background: var(--bp-status-info-bg); color: var(--bp-status-info-text); }
+.bp-file-card__meta { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.bp-file-card__name { font-weight: 600; font-size: var(--bp-font-size-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bp-file-card__sub { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); }
+.bp-file-card__rename { display: none; align-items: center; gap: var(--bp-space-2); }
+.bp-file-card__rename input { flex: 1; min-width: 0; }
+.bp-file-card.is-editing .bp-file-card__name, .bp-file-card.is-editing .bp-file-card__sub, .bp-file-card.is-editing > .bp-action-group { display: none; }
+.bp-file-card.is-editing .bp-file-card__rename { display: flex; }
+.bp-file-card .bp-action-group { display: inline-flex; gap: 6px; flex: none; }
+.bp-file-card-list { display: grid; gap: var(--bp-space-2); }
+
+/* ── File viewer modal (assets/file-viewer.js): sits above the edit-payment modal ── */
+.bp-file-viewer-backdrop { z-index: calc(var(--bp-z-overlay, 100) + 30); }
+/* A confirmation (role=alertdialog) always sits above any other window, the file viewer included. */
+.bp-modal-backdrop:has(> [role="alertdialog"]) { z-index: calc(var(--bp-z-overlay, 100) + 50); }
+/* The design system caps .bp-modal at 46rem on desktop (a later rule of equal weight), so this needs the backdrop in the selector. */
+.bp-file-viewer-backdrop .bp-file-viewer { display: flex; flex-direction: column; width: var(--bp-viewer-width, min(60rem, 100%)); height: min(90dvh, calc(100dvh - 3rem)); max-height: min(90dvh, calc(100dvh - 3rem)); }
+/* A vehicle make's logo as a one-colour mark (the SVG is the mask, the colour is the text colour): set --bp-make-logo: url(...) on the element. */
+.bp-make-logo { display: inline-block; flex: none; width: 1em; height: 1em; background-color: currentColor; -webkit-mask: var(--bp-make-logo) center / contain no-repeat; mask: var(--bp-make-logo) center / contain no-repeat; }
+.bp-list-card__icon .bp-make-logo { width: 1.6rem; height: 1.6rem; }
+/* The tile at the size of a platform logo (3rem), for cards that sit next to platform cards. */
+.bp-list-card__icon--lg { width: 3rem; height: 3rem; }
+.bp-list-card__icon--lg .bp-make-logo { width: 2rem; height: 2rem; }
+/* Fitted to the document: the height follows the photo (and the data under it) instead of filling the screen. */
+.bp-file-viewer-backdrop .bp-file-viewer--fit { height: auto; }
+.bp-file-viewer--fit .bp-file-viewer__body { flex: 0 1 auto; }
+.bp-file-viewer__fields { flex: none; padding: var(--bp-space-4) var(--bp-space-4) 0; }
+.bp-file-viewer > .bp-modal__header { flex: none; align-items: center; gap: var(--bp-space-3); }
+.bp-file-viewer > .bp-modal__header > div:first-child { min-width: 0; flex: 1; }
+.bp-file-viewer__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.bp-file-viewer__tools { display: inline-flex; align-items: center; gap: var(--bp-space-2); flex: none; }
+.bp-file-viewer__tools .bp-icon-button:disabled { opacity: .4; cursor: default; }
+.bp-file-viewer .bp-file-viewer__body { flex: 1; min-height: 0; padding: 0; overflow: auto; background: var(--bp-fill-tertiary); border-radius: var(--bp-radius-md); -webkit-overflow-scrolling: touch; }
+.bp-file-viewer__image { display: block; margin: 0 auto; max-width: none; height: auto; width: var(--bp-viewer-w, auto); }
+.bp-file-viewer__pages { display: grid; gap: var(--bp-space-3); justify-content: center; padding: var(--bp-space-2); width: max-content; min-width: 100%; box-sizing: border-box; }
+.bp-file-viewer__page { display: block; background: var(--bp-color-paper); box-shadow: var(--bp-shadow-page-edge); width: var(--bp-viewer-w, auto); height: var(--bp-viewer-h, auto); }
+.bp-file-viewer__scrollprobe { position: absolute; visibility: hidden; width: 100px; height: 100px; overflow: scroll; }
+.bp-file-viewer__message { margin: 0; padding: var(--bp-space-6); text-align: center; color: var(--bp-color-text-muted); }
+
+/* Several documents in the viewer: one after the other, each under its own name bar. */
+.bp-file-viewer__docs { display: grid; }
+.bp-file-viewer__doclabel { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: var(--bp-space-3); height: 40px; padding: 0 var(--bp-space-3); background: var(--bp-color-surface); border-bottom: 1px solid var(--bp-card-border); font-size: var(--bp-font-size-sm); font-weight: 650; }
+.bp-file-viewer__doclabel span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bp-file-viewer__doclabel .bp-icon-button { flex: none; }
+.bp-file-viewer__doc + .bp-file-viewer__doc { margin-top: var(--bp-space-3); }
+
+.bp-file-viewer-backdrop.is-sizing .bp-file-viewer { visibility: hidden; }
+
+/* ── Selector de date: grilă pe 5 zile (luni–vineri), zile indisponibile estompate; popup plutitor poziționat prin proprietăți --bp-popup-* ── */
+.bp-calendar .bp-calendar__grid.bp-calendar__grid--weekdays { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.bp-calendar__cell--unavailable { opacity: 0.35; cursor: default; }
+/* Pozitionare ancorata la un camp: JS seteaza doar --bp-popup-top / --bp-popup-left (pozitia/z-index vin din clasa popup-ului). */
+.bp-popup--anchored { top: var(--bp-popup-top, auto); left: var(--bp-popup-left, auto); }
+.bp-autocomplete__list--portal { left: var(--bp-portal-left, auto); top: var(--bp-portal-top, auto); width: var(--bp-portal-width, auto); }
+.bp-cursor-pointer { cursor: pointer; }
+.bp-popup--floating { position: fixed; z-index: 10000; top: var(--bp-popup-top, 0); left: var(--bp-popup-left, 0); }
+
+/* Comutator pornit/oprit al unei conexiuni de email; o conexiune oprită se estompează. */
+.bp-extra-connection-card.is-connection-off .bp-extra-connection-body { opacity: .5; }
+
+/* Cod de verificare cu o casuta pe cifra (autentificare in doi pasi); fara JS ramane campul simplu. */
+.bp-otp { display: flex; justify-content: center; gap: var(--bp-space-2); }
+.bp-otp[hidden] { display: none; }
+.bp-otp__digit { width: 2.75rem; height: 3.25rem; padding: 0; text-align: center; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.bp-otp__switch { display: block; margin: var(--bp-space-2) auto 0; }
+@media (max-width: 380px) { .bp-otp__digit { width: 2.4rem; height: 3rem; } }
+
+/* ══ Unificare stiluri asemănătoare (generat din alegerile din demo; sursa aspectului e clasa-model citată în fiecare grup) ══ */
+/* Familia „meniuri”: aspect comun cu .bp-overflow__menu (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
+:where(.bp-floating-panel, .bp-select-control__menu, .bp-filter-menu, .bp-combobox__menu, .bp-mobile-group-menu, .bp-popover, .bp-nav-dropdown__menu, .bp-rich-editor__menu, .bp-icon-picker) {
+  padding: var(--bp-menu-padding);
+  color: var(--bp-color-text);
+  background: var(--bp-menu-bg);
+  border: 1px solid var(--bp-menu-border);
+  border-radius: var(--bp-menu-radius);
+  box-shadow: none;
+}
+
+/* Familia „optiuni”: aspect comun cu .bp-overflow__item (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
+:where(.bp-select-control__option, .bp-mobile-group-menu__item, .bp-combobox__option) {
+  padding-inline: var(--bp-menu-item-padding-inline);
+  color: var(--bp-color-text);
+  background: transparent;
+  border: 0;
+  border-radius: var(--bp-menu-item-radius);
+  font-size: var(--bp-font-size-sm);
+  line-height: 1.2;
+}
+
+/* Familia „carduri”: aspect comun cu .bp-dashboard-section (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
+:where(.bp-card, .bp-record-card, .bp-fieldset, .bp-form-section) {
+  padding: var(--bp-space-4);
+  border: 1px solid var(--bp-card-border);
+  border-radius: var(--bp-card-radius);
+  background: var(--bp-card-bg);
+  box-shadow: none;
+}
+
+.bp-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bp-space-4);
+}
+
+/* Familia „carduri-lista”: aspect comun cu .bp-list-card (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
+:where(.bp-item-list__item, .bp-balance-card, .bp-file-card, .bp-day-cal__cell) {
+  padding: var(--bp-space-4);
+  background: var(--bp-list-row-bg);
+  border: 1px solid var(--bp-list-row-border);
+  border-radius: var(--bp-card-radius);
+}
+
+/* Familia „etichete”: aspect comun cu .bp-compact-stat__label (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
+:where(.bp-kpi__label, .bp-form-section-label, .bp-calendar__cell--header, .bp-diagnostic-row__label, .bp-facet__title, .bp-document-section__title, .bp-eyebrow, .bp-city-card__subtitle, .bp-record-card__chips-title) {
+  color: var(--bp-color-text-muted);
+  font-size: var(--bp-font-size-xs);
+  font-weight: 750;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+/* Familia „titluri”: aspect comun cu .bp-card__title (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
+:where(.bp-record-card__title, .bp-section-title, .bp-diagnostic-block__title, .bp-list-card__title, .bp-item-list__name) {
+  color: var(--bp-color-text-strong);
+  font-size: var(--bp-font-size-md);
+  font-weight: 800;
+}
+
+/* Familia „goluri”: aspect comun cu .bp-autocomplete__empty (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
+:where(.bp-metric-panel__empty, .bp-metric-panel__loading, .bp-city-card__empty, .bp-combobox__empty) {
+  padding: var(--bp-space-3);
+  font-size: var(--bp-font-size-sm);
+  color: var(--bp-color-text-muted);
+}
+
+/* Familia „cod”: aspect comun cu .bp-code-display (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
+:where(.bp-code-block, .bp-diagnostic-row--surface) {
+  padding: var(--bp-space-3);
+  background: var(--bp-color-surface-subtle);
+  border: 1px solid var(--bp-color-border);
+  border-radius: var(--bp-radius-md);
+}
+
+/* Familia „rank”: aspect comun cu .bp-ranking__rank (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
+:where(.bp-rank-list__rank) {
+  color: var(--bp-color-text-muted);
+  background: var(--bp-fill-tertiary);
+  border-radius: var(--bp-radius-sm);
+  font-size: var(--bp-font-size-xs);
+  font-weight: 700;
+}
+
+/* Familia „badge”: aspect comun cu .bp-badge (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
+:where(.bp-link-chip, .bp-list-chip, .bp-day-cal__tag) {
+  padding-inline: var(--bp-space-2);
+  color: var(--bp-status-text);
+  background: var(--bp-status-bg);
+  border-radius: var(--bp-status-radius);
+  font-size: var(--bp-font-size-xs);
+  font-weight: 750;
+}
+
+:where(.bp-autocomplete__list) {
+  padding: var(--bp-space-2);
+  background: var(--bp-color-surface);
+  border: 1px solid var(--bp-color-border);
+  border-radius: var(--bp-radius-xl);
+  box-shadow: none;
+}
+
+/* Familia „toggle”: aspect comun cu .bp-choice-toggle (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
+:where(.bp-stepper__item) {
+  padding: var(--bp-space-2) var(--bp-space-3);
+  color: var(--bp-color-text);
+  background: var(--bp-color-surface);
+  border: 1px solid var(--bp-color-border);
+  border-radius: var(--bp-radius-lg);
+}
+
+/* Subsol de modal fara padding propriu cand sta in grila unui formular (care are deja padding de la .bp-modal__body); --flush il cere explicit. */
+.bp-form-grid > .bp-modal__footer,
+.bp-modal__footer.bp-modal__footer--flush { padding: 0; }
+
+/* Sagetile paginarii: la hover/focus/apasare se schimba doar culoarea sagetii (brand); fundalul si bordura raman cele de repaus (diferite la varianta inline). */
+.bp-pagination .bp-icon-button:not(:disabled):is(:hover, :focus-visible, :active) {
+  color: var(--bp-color-brand-600);
+  background: var(--bp-button-bg);
+  border-color: var(--bp-button-border);
+}
+.bp-pagination--inline .bp-icon-button:not(:disabled):is(:hover, :focus-visible, :active) {
+  background: var(--bp-color-bg);
+  border-color: transparent;
+}
+
+/* Câmpuri dată/oră native (iOS/Safari): lățime proprie și înălțime mică implicită; le aliniem la celelalte controale. */
+.bp-input[type="date"], .bp-input[type="time"], .bp-input[type="datetime-local"] { box-sizing: border-box; min-width: 0; max-width: 100%; min-height: var(--bp-control-height-md); appearance: none; -webkit-appearance: none; text-align: left; }
+.bp-input[type="date"]::-webkit-date-and-time-value, .bp-input[type="time"]::-webkit-date-and-time-value { min-height: 1.5em; text-align: left; }
+
+/* Semnare pe telefon: documentul și caseta de semnătură au aceeași suprafață. --bp-viewer-height (setat din JS după prima pagină) = înălțimea unei pagini întregi. */
+.bp-document-viewer { width: 100%; height: var(--bp-viewer-height, min(78dvh, 130vw)); overflow-y: auto; padding: var(--bp-space-2); background: var(--bp-color-surface-subtle); border: 1px solid var(--bp-color-border); border-radius: var(--bp-thumb-radius); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scroll-snap-type: y mandatory; scroll-padding: var(--bp-space-2); scrollbar-gutter: stable; }
+.bp-document-viewer canvas { scroll-snap-align: start; display: block; max-width: 100%; height: auto; margin: 0 auto var(--bp-space-4); background: var(--bp-color-paper); border-radius: var(--bp-thumb-radius); }
+.bp-document-viewer-wrap { position: relative; width: 100%; }
+.bp-document-viewer-wrap__toggle.bp-icon-button { position: absolute; right: var(--bp-space-4); bottom: var(--bp-space-4); width: 2.5rem; height: 2.5rem; font-size: var(--bp-font-size-md); box-shadow: none; }
+.bp-document-viewer-wrap__toggle.bp-icon-button:hover, .bp-document-viewer-wrap__toggle.bp-icon-button:focus-visible, .bp-document-viewer-wrap__toggle.bp-icon-button:active { background: var(--bp-icon-button-color); border-color: var(--bp-icon-button-color); }
+.bp-document-viewer-wrap.is-fullscreen { position: fixed; inset: 0; z-index: calc(var(--bp-z-overlay) + 10); background: var(--bp-color-surface-subtle); }
+.bp-document-viewer-wrap.is-fullscreen .bp-document-viewer { height: 100dvh; border: 0; border-radius: 0; scroll-snap-type: none; }
+.bp-document-viewer-wrap.is-fullscreen .bp-document-viewer-wrap__toggle.bp-icon-button { bottom: calc(var(--bp-space-4) + env(safe-area-inset-bottom, 0px)); }
+.bp-signature-pad { display: block; width: 100%; height: var(--bp-viewer-height, min(78dvh, 130vw)); background: var(--bp-color-paper); border: 1px dashed var(--bp-color-border-strong); border-radius: var(--bp-radius-md); cursor: crosshair; touch-action: none; }
+
+/* Empty state inside a chart or card grid fills the whole area instead of shrinking to its content. */
+.bp-bar-chart:has(> .bp-empty) { height: auto; padding-top: 0; }
+.bp-bar-chart > .bp-empty { flex: 1; }
+.bp-city-card-grid > .bp-empty { grid-column: 1 / -1; }
+.bp-list-stack.bp-directory-grid > :only-child { grid-column: 1 / -1; }
+/* Filter menus: the options list shrinks to the menu (which is capped to the viewport) and shows at most --bp-menu-visible-rows rows. */
+.bp-filter-menu { display: flex; flex-direction: column; }
+.bp-filter-menu > :is(.bp-dropdown-list, .bp-filter-dropdown__list) { min-height: 0; flex: 0 1 auto; }
+.bp-filter-menu > :is(.bp-dropdown-search, .bp-filter-dropdown__search) { flex: none; }
+.bp-filter-menu > :is(.bp-dropdown-list, .bp-filter-dropdown__list) { gap: var(--bp-menu-item-gap); }
+/* Header icon buttons and actions follow the profile / filter pill: same height, surface and border, in both themes. */
+:where(.bp-app-header, .bp-header-tools) .bp-icon-button:not(.bp-icon-button--danger, .bp-icon-button--success, .bp-icon-button--info, .bp-icon-button--warning, .bp-icon-button--neutral, [aria-expanded="true"]) {
+  width: var(--bp-control-height-sm);
+  height: var(--bp-control-height-sm);
+  min-width: var(--bp-control-height-sm);
+  min-height: var(--bp-control-height-sm);
+  color: var(--bp-color-text-strong);
+  background: var(--bp-color-bg);
+  border: 1px solid var(--bp-button-border);
+}
+:where(.bp-app-header, .bp-header-tools) .bp-icon-button:not(.bp-icon-button--danger, .bp-icon-button--success, .bp-icon-button--info, .bp-icon-button--warning, .bp-icon-button--neutral):is(:hover, :focus-visible) {
+  color: var(--bp-color-text-strong);
+  background: var(--bp-filter-bg-hover, var(--bp-button-bg-hover));
+  border-color: color-mix(in srgb, var(--bp-button-border) 72%, var(--bp-color-text-strong));
+}
+:where(.bp-app-header, .bp-header-tools) .bp-button--secondary {
+  color: var(--bp-color-text-strong);
+  background: var(--bp-color-bg);
+  border-color: var(--bp-button-border);
+}
+:where(.bp-app-header, .bp-header-tools) .bp-button--secondary:is(:hover, :focus-visible) {
+  color: var(--bp-color-text-strong);
+  background: var(--bp-filter-bg-hover, var(--bp-button-bg-hover));
+  border-color: color-mix(in srgb, var(--bp-button-border) 72%, var(--bp-color-text-strong));
+}
+/* An unread dot sits on the corner of the button instead of beside the icon. */
+.bp-icon-button:has(> .bp-status-dot) { position: relative; }
+.bp-icon-button > .bp-status-dot { position: absolute; top: 0.125rem; right: 0.125rem; outline: 2px solid var(--bp-color-bg); }
+/* Notification-style menu: roomy padding, and a card list that shows a fixed number of cards (height set by the page through --bp-list-visible-height) and scrolls beyond. */
+.bp-overflow__menu--roomy { padding: var(--bp-menu-padding-roomy); }
+.bp-list-stack--limited { gap: var(--bp-list-stack-gap-roomy); max-height: var(--bp-list-visible-height, 28rem); padding-inline-end: var(--bp-list-end-gap, 0); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--bp-color-text-muted) 36%, transparent) transparent; }
+.bp-list-stack--limited > * { flex: none; }
+/* The scrollbar thumb carries a 0.1875rem transparent inset (see ::-webkit-scrollbar-thumb above), so the padding is the wanted visible gap minus that inset. */
+.bp-filter-menu--scrollable > :is(.bp-dropdown-list, .bp-filter-dropdown__list) { padding-inline-end: calc(var(--bp-menu-item-gap) - 0.1875rem); }
+/* Library-style rows (directory cards): icon-only actions are soft filled circles (no outline), delete turns solid red on hover; titles may wrap to two lines on a phone instead of being cut after a few words. */
+.bp-list-card--directory .bp-list-card__actions .bp-icon-button { color: var(--bp-color-text-strong); background: var(--bp-fill-primary); border-color: transparent; }
+.bp-list-card--directory .bp-list-card__actions .bp-icon-button:is(:hover, :focus-visible) { background: var(--bp-fill-primary); border-color: transparent; filter: brightness(1.2); }
+.bp-list-card--directory .bp-list-card__actions .bp-icon-button--danger { color: var(--bp-color-danger-600); }
+.bp-list-card--directory .bp-list-card__actions .bp-icon-button--danger:is(:hover, :focus-visible) { color: var(--bp-icon-button-icon); background: var(--bp-color-danger-600); filter: none; }
+@media (max-width: 47.999rem) {
+  .bp-list-card--directory .bp-list-card__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; overflow-wrap: anywhere; }
+}
+/* KPI tile with an icon: it sits in the top-right corner, the label keeps clear of it. */
+.bp-card--glass.bp-kpi:has(> .bp-kpi__icon) { position: relative; overflow: hidden; }
+.bp-card--glass.bp-kpi > .bp-kpi__icon { position: absolute; top: var(--bp-space-4); right: var(--bp-space-4); font-size: 1.25rem; opacity: 0.9; pointer-events: none; }
+.bp-card--glass.bp-kpi:has(> .bp-kpi__icon) > .bp-kpi__label { padding-inline-end: 1.75rem; }
+/* Content that is not ready to be shown yet (the first paint of a page waits for all its data); the page removes the attribute, the value names the group. */
+[data-bp-pending] { display: none !important; }
+/* Diagnostic: cards in a two-column grid keep their own height, and long tables scroll inside their card instead of stretching the page. */
+.bp-dashboard__grid--start { align-items: start; }
+/* Profile checklists and stat cards: one column on a phone, two on a tablet, three or four on a desktop. */
+.bp-checklist-grid--3, .bp-checklist-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 40rem) { .bp-checklist-grid--3, .bp-checklist-grid--4 { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 64rem) {
+  .bp-checklist-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bp-checklist-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* Dashboard-style two-column grid whose cards keep their own height. */
+.bp-dashboard-grid--start { align-items: start; }
+/* Overview of a profile: three cards of equal height side by side on a desktop. */
+@media (min-width: 64rem) { .bp-dashboard-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Detail tiles in two columns: a last tile left alone on its row takes the whole row. */
+/* A lone last tile fills the row. Not in a grid that has double-width tiles: there "odd" no longer means "alone in its row" (the page marks the lone tile itself). */
+@media (min-width: 48rem) { .bp-setting-tile-grid--fill:not(:has(> .bp-setting-tile--span-2)) > .bp-setting-tile:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+/* The stamp of a company, shown on a white sheet so a transparent PNG reads on a dark theme too. */
+.bp-stamp-preview { display: block; max-width: 100%; max-height: 10rem; margin-inline: auto; padding: var(--bp-space-2); background: var(--bp-color-paper); border-radius: var(--bp-radius-md); object-fit: contain; }
+
+/* ── Search Dock & Quantity Stepper Popover ─────────────────────────── */
+.bp-search-dock { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; padding: 0.375rem; background: var(--bp-card-bg, var(--bp-color-surface)); border: 1px solid var(--bp-dashboard-section-border, var(--bp-color-border)); border-radius: var(--bp-card-radius); box-shadow: var(--bp-shadow-md); }
+@media (min-width: 56rem) {
+  .bp-search-dock { grid-template-columns: 1.35fr 0.9fr 0.9fr 1.35fr; }
+  .bp-search-dock--property { grid-template-columns: 1fr 1fr 1.25fr 1.15fr; }
+}
+.bp-search-dock__segment { position: relative; display: flex; min-width: 0; padding: 0.5rem 1.125rem; flex-direction: column; justify-content: center; gap: 0.125rem; border-radius: calc(var(--bp-card-radius) - 0.375rem); transition: background-color 140ms ease; cursor: pointer; }
+@media (min-width: 56rem) {
+  .bp-search-dock__segment + .bp-search-dock__segment::before { position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px; background: var(--bp-color-border); content: ""; pointer-events: none; transition: opacity 140ms ease; }
+  .bp-search-dock__segment:hover::before, .bp-search-dock__segment:hover + .bp-search-dock__segment::before, .bp-search-dock__segment:focus-within::before, .bp-search-dock__segment:focus-within + .bp-search-dock__segment::before { opacity: 0; }
+}
+.bp-search-dock__segment:hover, .bp-search-dock__segment:focus-within, .bp-search-dock__segment.is-active { background: var(--bp-fill-quaternary, var(--bp-color-surface-subtle)); }
+.bp-search-dock__segment--action { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--bp-space-3); padding-inline-end: 0.5rem; }
+.bp-search-dock__copy { display: flex; min-width: 0; flex: 1; flex-direction: column; justify-content: center; gap: 0.125rem; text-align: left; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+.bp-search-dock__label { display: block; color: var(--bp-color-text-strong); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.01em; line-height: 1.25; }
+.bp-search-dock__value { display: block; min-width: 0; width: 100%; padding: 0; color: var(--bp-color-text); background: transparent; border: 0; font-size: 0.9375rem; font-weight: 500; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; outline: none; cursor: pointer; }
+.bp-search-dock__value::placeholder { color: var(--bp-color-text-muted); font-weight: 400; }
+.bp-search-dock__value--muted { color: var(--bp-color-text-muted); font-weight: 400; }
+.bp-search-dock__submit { flex: none; min-height: 3rem; padding-inline: 1.25rem; border-radius: calc(var(--bp-card-radius) - 0.375rem); font-weight: 700; }
+.bp-search-dock__popover { position: absolute; top: calc(100% + 0.625rem); z-index: calc(var(--bp-z-overlay, 60) + 5); width: min(25rem, calc(100vw - 2rem)); padding: var(--bp-space-4); background: var(--bp-card-bg, var(--bp-color-surface)); border: 1px solid var(--bp-dashboard-section-border, var(--bp-color-border)); border-radius: var(--bp-card-radius); box-shadow: var(--bp-shadow-md); cursor: default; }
+.bp-search-dock__popover--start { left: 0; }
+.bp-search-dock__popover--end { right: 0; }
+.bp-quantity-stepper { display: flex; flex-direction: column; }
+.bp-quantity-stepper__row { display: flex; padding-block: 0.875rem; align-items: center; justify-content: space-between; gap: var(--bp-space-4); border-bottom: 1px solid var(--bp-color-border); }
+.bp-quantity-stepper__row:first-child { padding-top: 0; }
+.bp-quantity-stepper__row:last-child { padding-bottom: 0; border-bottom: 0; }
+.bp-quantity-stepper__info { display: flex; min-width: 0; flex-direction: column; gap: 0.125rem; }
+.bp-quantity-stepper__title { color: var(--bp-color-text-strong); font-size: 0.9375rem; font-weight: 700; }
+.bp-quantity-stepper__sub { color: var(--bp-color-text-muted); font-size: 0.8125rem; }
+.bp-quantity-stepper__controls { display: inline-flex; align-items: center; gap: 0.75rem; }
+.bp-quantity-stepper__btn { display: inline-flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; color: var(--bp-color-text-strong); background: var(--bp-color-bg); border: 1px solid var(--bp-color-border); border-radius: 999px; font-size: 0.875rem; font-weight: 700; cursor: pointer; transition: border-color 120ms ease, background-color 120ms ease; }
+.bp-quantity-stepper__btn:hover:not(:disabled) { border-color: var(--bp-color-text-strong); background: var(--bp-fill-quaternary, var(--bp-color-surface-subtle)); }
+.bp-quantity-stepper__btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.bp-quantity-stepper__count { min-width: 1.5rem; color: var(--bp-color-text-strong); font-size: 0.9375rem; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.bp-record-card > img,
+.bp-record-card > a > img,
+.bp-card > img,
+.bp-card > a > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--bp-card-radius);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Room gallery, rating symbol, map, instant tooltip, date picker, contained modals
+   (moved from the Bookings platform stylesheet)

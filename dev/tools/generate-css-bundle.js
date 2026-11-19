@@ -5,7 +5,33 @@ const path = require('path');
 
 const dsRoot = path.resolve(__dirname, '..');
 const cssRoot = path.join(dsRoot, 'assets/css');
+const srcCssRoot = path.join(dsRoot, 'src/css');
 const version = fs.readFileSync(path.join(dsRoot, 'VERSION'), 'utf8').trim();
+
+// Asamblează fișierele assets/css/*.css din sursele modulare src/css/
+function assembleFromDir(dir) {
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.css')).sort();
+  return files
+    .map((f) => fs.readFileSync(path.join(dir, f), 'utf8').replace(/\r\n/g, '\n').replace(/\n+$/, ''))
+    .join('\n') + '\n';
+}
+
+if (fs.existsSync(srcCssRoot)) {
+  for (const coreFile of ['tokens.css', 'foundation.css', 'documents.css']) {
+    const srcPath = path.join(srcCssRoot, 'core', coreFile);
+    if (fs.existsSync(srcPath)) {
+      fs.copyFileSync(srcPath, path.join(cssRoot, coreFile));
+    }
+  }
+  const compDir = path.join(srcCssRoot, 'components');
+  if (fs.existsSync(compDir)) {
+    fs.writeFileSync(path.join(cssRoot, 'components.css'), assembleFromDir(compDir));
+  }
+  const advDir = path.join(srcCssRoot, 'advanced');
+  if (fs.existsSync(advDir)) {
+    fs.writeFileSync(path.join(cssRoot, 'advanced.css'), assembleFromDir(advDir));
+  }
+}
 
 const vendorFiles = [
   '../vendor/fontawesome/css/fontawesome.subset.min.css',

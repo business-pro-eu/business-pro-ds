@@ -292,7 +292,6 @@ select.bp-native-select[hidden],
 .bp-root select.bp-native-select[hidden] {
   display: none !important;
 }
-
 .bp-rich-editor { overflow: hidden; background: var(--bp-color-surface); border: 1px solid var(--bp-color-border); border-radius: var(--bp-radius-lg); }
 .bp-rich-editor:has(.ql-picker.ql-expanded) { overflow: visible; }
 .bp-rich-editor__toolbar { position: relative; display: flex; padding: var(--bp-space-2); flex-wrap: wrap; align-items: center; gap: var(--bp-space-2); background: var(--bp-color-surface-subtle); border-bottom: 1px solid var(--bp-color-border); border-radius: calc(var(--bp-textarea-radius, 1.25rem) - 1px) calc(var(--bp-textarea-radius, 1.25rem) - 1px) 0 0; }
@@ -873,7 +872,6 @@ select.bp-native-select[hidden],
 /* Buton secundar: umplut neutru, între primary și ghost. */
 .bp-button--secondary { color: var(--bp-color-text-strong); background: var(--bp-color-surface); border: 1px solid var(--bp-color-border-strong); }
 .bp-button--secondary:hover { color: var(--bp-button-primary-text-hover, var(--bp-button-primary-text)); background: var(--bp-button-primary-bg-hover); border-color: var(--bp-button-primary-bg-hover); }
-
 /* Buton doar cu pictogramă bazat pe bp-button (păstrează tematica și stilul butonului părinte). */
 .bp-button--icon-only {
   width: var(--bp-control-height-md);
@@ -1489,7 +1487,6 @@ main[tabindex="-1"]:is(:focus, :focus-visible) { outline: 0; }
 
 /* ══ Calendar de zile cu stări (prezență), carduri de fișiere, vizualizator de fișiere, tooltip, selector de date ══════
    Migrate din fișierele CSS ale platformei Pușculița în modele reutilizabile bp-*. */
-
 /* Attendance calendar (Prezență tab): the card, a Mon–Fri grid and per-day colours built from
    the DS status tokens (hex fallbacks keep it readable if a stop is missing). */
 .bp-day-cal { margin-bottom: var(--bp-space-4); grid-template-columns: minmax(0, 1fr); }
@@ -2095,7 +2092,6 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-record-card:has(> .bp-record-card__parents) > .bp-record-card__details { grid-template-columns: minmax(0, 1fr) auto; } /* values take what they need, the labels the rest */
 /* Icon buttons next to the page-header buttons (e.g. the danger-zone menu beside "Acțiuni") match their 36px height. */
 .bp-page-header__actions .bp-icon-button { width: var(--bp-control-height-sm); min-width: var(--bp-control-height-sm); height: var(--bp-control-height-sm); min-height: var(--bp-control-height-sm); }
-
 /* Floating notification centre: a round button fixed at the bottom-right of the screen; with unread items it is brand-coloured, rings its bell now and then and sends out a halo. The panel opens upwards from it. */
 .bp-floating-notify { position: fixed; right: max(var(--bp-space-4), env(safe-area-inset-right)); bottom: max(var(--bp-space-4), env(safe-area-inset-bottom)); z-index: var(--bp-z-header); }
 .bp-floating-notify .bp-overflow__trigger { position: relative; width: 3rem; min-width: 3rem; height: 3rem; min-height: 3rem; border-radius: 50%; color: var(--bp-color-text-strong); background: var(--bp-color-surface); border: 1px solid var(--bp-color-border); }

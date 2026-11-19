@@ -13,8 +13,25 @@ const { spawnSync } = require('child_process');
 
 const dsRoot = path.resolve(__dirname, '..');
 const jsRoot = path.join(dsRoot, 'assets/js');
+const srcJsRoot = path.join(dsRoot, 'src/js');
 const version = fs.readFileSync(path.join(dsRoot, 'VERSION'), 'utf8').trim();
 const env = { ...process.env, PATH: `/opt/homebrew/bin:/usr/local/bin:${process.env.PATH || ''}` };
+
+// Asamblează assets/js/business-pro.js și assets/js/theme.js din sursele modulare src/js/
+if (fs.existsSync(srcJsRoot)) {
+  const bpDir = path.join(srcJsRoot, 'business-pro');
+  if (fs.existsSync(bpDir)) {
+    const parts = fs.readdirSync(bpDir).filter((f) => f.endsWith('.js')).sort();
+    const body = parts
+      .map((f) => fs.readFileSync(path.join(bpDir, f), 'utf8').replace(/\r\n/g, '\n').replace(/\n+$/, ''))
+      .join('\n');
+    fs.writeFileSync(path.join(jsRoot, 'business-pro.js'), `(() => {\n${body}\n})();\n`);
+  }
+  const themeSrc = path.join(srcJsRoot, 'theme.js');
+  if (fs.existsSync(themeSrc)) {
+    fs.copyFileSync(themeSrc, path.join(jsRoot, 'theme.js'));
+  }
+}
 
 const targets = [
   ['business-pro.js', 'business-pro.min.js'],

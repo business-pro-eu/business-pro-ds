@@ -1,0 +1,200 @@
+/* Buton doar cu pictogramă bazat pe bp-button (păstrează tematica și stilul butonului părinte). */
+.bp-button--icon-only {
+  width: var(--bp-control-height-md);
+  min-width: var(--bp-control-height-md);
+  height: var(--bp-control-height-md);
+  min-height: var(--bp-control-height-md);
+  padding: 0;
+  justify-content: center;
+  border-radius: var(--bp-radius-full);
+}
+.bp-button--icon-only.bp-button--sm,
+.bp-button--sm.bp-button--icon-only {
+  width: var(--bp-control-height-sm);
+  min-width: var(--bp-control-height-sm);
+  height: var(--bp-control-height-sm);
+  min-height: var(--bp-control-height-sm);
+}
+
+/* Butoane responsive: pe mobil (<48rem) devin doar cu pictogramă și rotunde (ascund etichetele text). */
+@media (max-width: 47.999rem) {
+  .bp-button--icon-only-mobile {
+    width: var(--bp-control-height-sm);
+    min-width: var(--bp-control-height-sm);
+    height: var(--bp-control-height-sm);
+    min-height: var(--bp-control-height-sm);
+    padding: 0;
+    justify-content: center;
+    border-radius: var(--bp-radius-full);
+  }
+  .bp-button--icon-only-mobile > :not(.bp-icon) {
+    display: none;
+  }
+}
+.bp-field > .bp-button,
+.bp-setting-tile__control > .bp-button:not(.bp-icon-button),
+.bp-setting-tile__control :where(.bp-button:not(.bp-icon-button)),
+.bp-email-test-controls > .bp-button {
+  height: var(--bp-input-height);
+  min-height: var(--bp-input-height);
+  border-radius: var(--bp-input-radius);
+}
+
+/* Listă reutilizabilă pentru carduri de conexiuni secundare. */
+.bp-extra-connections-list { display: grid; gap: var(--bp-space-4); }.bp-badge--plain { color: var(--bp-color-text-muted); background: var(--bp-color-surface-subtle); }
+
+/* Sub-elemente pentru starea goală. */
+.bp-empty__title { margin: 0; color: var(--bp-color-text-strong); font-size: var(--bp-font-size-md); font-weight: 700; }
+.bp-empty__text { margin: 0; color: var(--bp-color-text-muted); font-size: var(--bp-font-size-sm); }
+
+/* Container de încărcare inline (text + eventual spinner). */
+.bp-loading { display: flex; padding: var(--bp-space-6); align-items: center; justify-content: center; gap: var(--bp-space-2); color: var(--bp-color-text-muted); font-size: var(--bp-font-size-sm); }
+
+/* Grup simplu etichetă + control. */
+.bp-form-group { display: grid; gap: var(--bp-space-1); }
+
+/* Iconiță de status de sine stătătoare (modificatorii --success/--warning/--danger există). */
+.bp-status-icon { display: inline-flex; align-items: center; justify-content: center; }
+
+/* Element de legendă pentru grafice. */
+.bp-chart-legend__item { display: inline-flex; align-items: center; gap: var(--bp-space-1); color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); }
+
+/* Choice grid compact. */
+.bp-choice-grid--compact { gap: var(--bp-space-2); }
+
+/* Statistici compacte: variantă inline și grilă cu 4 coloane. */
+.bp-compact-stat--inline { display: inline-grid; }
+@media (min-width: 48rem) { .bp-compact-stat-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Conținutul unui dropzone (icon + titlu + hint). */
+.bp-dropzone__content { display: flex; flex-direction: column; align-items: center; gap: var(--bp-space-1); }
+
+/* Compact icon buttons (2.25rem/36px): modal close, the preview modal's download button next
+   to it, and the row-level move/remove + rich-text formatting buttons inside the document
+   template section editor. */
+[data-fleet-modal-close].bp-icon-button,
+#documentTemplatePreviewDownloadButton { width: var(--bp-control-height-sm); height: var(--bp-control-height-sm); }
+
+/* Rendered PDF pages (one <canvas> per page, drawn by PDF.js) shown inline in a modal body —
+   no iframe/browser chrome, just the page images, stacked and centered. */
+.bp-document-preview-pages { display: flex; flex-direction: column; align-items: center; gap: var(--bp-space-4); }
+.bp-document-preview-pages canvas { max-width: 100%; height: auto; box-shadow: var(--bp-shadow-page-edge); }
+
+/* Document template section editor: one card per section (title + rich-text toolbar + editable
+   content), used in the contract-template builder instead of a raw HTML textarea. */
+.bp-document-template-section-row { border: 1px solid var(--bp-color-border); border-radius: var(--bp-thumb-radius); padding: var(--bp-space-3); display: flex; flex-direction: column; gap: var(--bp-space-2); }
+
+/* Signature-block variant of the section-row card: a subtler fill marks it as a distinct
+   document element (not a text section) at a glance in the template editor. */
+.bp-document-template-section-row--signature { background: var(--bp-color-surface-subtle); }
+
+/* The preview modal's header sits on the modal's own (glass, semi-transparent) background,
+   but its body (.bp-modal__body--canvas) is opaque and noticeably lighter — deliberately, to
+   frame the rendered PDF's white pages — which reads as a visible seam between header and body.
+   Matching the header to the body's background for this modal only removes that seam without
+   touching .bp-modal__header globally (other modals keep the transparent glass header).
+   .bp-modal itself has no overflow:hidden, so an opaque child's flat corners poke past the
+   modal's own rounded corners — clip it here, and also narrow the modal: at scale 1.5 a
+   rendered A4 page is ~893px wide, well under the base 64rem (~1024px) width, which was
+   leaving a wide empty margin on both sides of the page. */
+.bp-modal--preview { --bp-modal-width: 56rem; width: min(56rem, 94vw); overflow: hidden; }
+.bp-modal--preview > .bp-modal__header { background: var(--bp-color-surface-subtle); }
+
+/* Badge that opens something (e.g. the full list behind a top-5 card). */
+.bp-badge--action { border: 0; font-family: inherit; cursor: pointer; transition: filter var(--bp-transition-fast, 120ms) ease; }
+.bp-badge--action:hover { filter: brightness(0.95); }
+.bp-badge--action:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Two columns at every width (phones included) for short stat tiles. */
+.bp-setting-tile-grid--2up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Installations table: the same table as Companies; on small screens each row becomes a block with labelled values. */
+.bp-ops-row__identity { display: flex; min-width: 0; align-items: center; gap: var(--bp-space-3); }
+.bp-ops-row__icon { width: 1.25rem; flex: none; color: var(--bp-color-text-muted); text-align: center; }
+.bp-ops-row__identity--success :is(.bp-ops-row__icon, .bp-ops-row__title) { color: var(--bp-status-success-text); }
+.bp-ops-row__identity--warning :is(.bp-ops-row__icon, .bp-ops-row__title) { color: var(--bp-status-warning-text); }
+.bp-ops-row__identity--danger :is(.bp-ops-row__icon, .bp-ops-row__title) { color: var(--bp-status-danger-text); }
+.bp-ops-row__text { min-width: 0; }
+.bp-ops-row__title { overflow: hidden; font: inherit; text-overflow: ellipsis; white-space: nowrap; }
+.bp-ops-row__meta { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 400; }
+.bp-ops-row__version--success { color: var(--bp-status-success-text); }
+.bp-ops-row__version--info { color: var(--bp-status-info-text); }
+.bp-ops-row__version--danger { color: var(--bp-status-danger-text); }
+.bp-ops-row__value { display: block; overflow: hidden; font: inherit; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+.bp-ops-row__sub { display: block; overflow: hidden; color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); text-overflow: ellipsis; white-space: nowrap; }
+.bp-ops-row__actions { display: flex; align-items: center; justify-content: center; gap: var(--bp-space-2); }
+.bp-ops-row__actions > .bp-overflow { display: flex; align-items: center; }
+.bp-ops-row__actions .bp-icon-button { flex: none; margin: 0; }
+.bp-ops-td--actions { width: 1%; white-space: nowrap; }
+.bp-ops-td--identity { min-width: 12rem; }
+/* No double border at the bottom: the last row has no divider of its own (the shell already has the border). */
+.bp-ops-table tbody > tr.bp-ops-tr:last-child > td { border-bottom: 0; }
+@media (min-width: 64rem) {
+  .bp-ops-row__meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+/* Long grouped menus (e.g. fleet Actions): denser rows so the whole menu fits on screen. */
+.bp-overflow__menu--compact { --bp-menu-item-height: 2rem; overscroll-behavior: contain; }
+.bp-overflow__menu--compact .bp-menu-section-title { min-height: 1.5rem; padding-top: var(--bp-space-1); }
+.bp-overflow__menu--compact .bp-menu-separator { margin-block: var(--bp-space-1); }
+
+/* Two columns on phones for short stat tiles inside a wider grid (--3, --4, ...). */
+@media (max-width: 47.999rem) {
+  .bp-setting-tile-grid--2up-mobile { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Wizard: a guided multi-step form. A vertical step list sits beside the active panel; on phones the steps become a scrolling row. */
+.bp-wizard { display: grid; min-width: 0; grid-template-columns: minmax(9rem, 11rem) minmax(0, 1fr); gap: var(--bp-space-6); }
+.bp-wizard__steps { align-self: start; }
+.bp-wizard__panel { min-width: 0; }
+.bp-wizard__panel > [hidden] { display: none; }
+.bp-wizard__panel .bp-help { margin-bottom: var(--bp-space-4); }
+.bp-stepper__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bp-stepper--vertical { grid-template-columns: 1fr; margin-bottom: 0; gap: var(--bp-space-1); }
+.bp-stepper--vertical .bp-stepper__item { min-height: var(--bp-control-height-sm); padding: var(--bp-space-1) var(--bp-space-2); justify-content: flex-start; background: transparent; border-color: transparent; border-radius: var(--bp-radius-md); font-size: var(--bp-font-size-sm); font-weight: 650; text-align: left; }
+.bp-stepper--vertical .bp-stepper__item:is(.is-active, [aria-current="step"]) { color: var(--bp-color-selection-text); background: var(--bp-color-selection-bg); border-color: var(--bp-color-selection-border); }
+@media (max-width: 47.999rem) {
+  .bp-wizard { grid-template-columns: 1fr; gap: var(--bp-space-3); }
+  .bp-stepper--vertical { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .bp-stepper--vertical .bp-stepper__item { flex: 0 0 auto; }
+  .bp-stepper--vertical .bp-stepper__item:not(:is(.is-active, [aria-current="step"])) .bp-stepper__label { display: none; }
+}
+
+/* Tile choice: an icon, a title and a short note, selected as a whole (page pickers, type pickers). */
+.bp-choice-grid--tiles { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+.bp-choice-card--tile { display: flex; flex-direction: column; align-items: flex-start; gap: var(--bp-space-1); padding: var(--bp-space-3); color: var(--bp-color-text); font: inherit; text-align: left; cursor: pointer; }
+.bp-choice-card--tile > .bp-icon { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-lg); }
+.bp-choice-card--tile.is-selected > .bp-icon { color: var(--bp-color-brand-600); }
+.bp-choice-card--tile.is-selected { background: var(--bp-color-selection-bg); border-color: var(--bp-color-brand-500); }
+.bp-choice-card--tile[aria-disabled="true"] { cursor: default; opacity: 0.6; }
+.bp-choice-card__meta { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 500; }
+
+/* Toggle list: switch rows laid out in a responsive grid, optionally scrolling when the list is long. */
+.bp-toggle-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: var(--bp-space-2); }
+.bp-toggle-list--compact { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
+.bp-toggle-list--single { grid-template-columns: 1fr; }
+.bp-toggle-list--scroll { max-height: 16rem; padding: var(--bp-space-1); overflow-y: auto; overscroll-behavior: contain; }
+.bp-choice-toggle__label .bp-status-dot { margin-left: var(--bp-space-2); }
+.bp-choice-toggle__label .bp-help { display: inline; margin: 0; }
+
+/* Header metric: a compact pill with an icon, a value and a unit; warning/danger states flag a low allowance. */
+.bp-header-metric { display: inline-flex; min-width: 0; height: var(--bp-control-height-sm); padding-inline: var(--bp-space-3); align-items: center; gap: var(--bp-space-2); color: var(--bp-color-text-strong); font-size: var(--bp-font-size-sm); font-weight: 650; background: var(--bp-color-bg); border: 1px solid var(--bp-button-border); border-radius: var(--bp-radius-full); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: default; }
+.bp-header-metric:focus-visible { outline: 2px solid var(--bp-color-focus); outline-offset: 2px; }
+.bp-header-metric__icon { color: var(--bp-color-brand-500); }
+.bp-header-metric--icon { width: var(--bp-control-height-sm); padding-inline: 0; justify-content: center; } /* icon only (e.g. unlimited allowance); keep an aria-label on it */
+.bp-header-metric--icon > :is(.bp-header-metric__value, .bp-header-metric__unit) { display: none; }
+.bp-header-metric__value { font-size: var(--bp-font-size-sm); font-weight: 650; }
+.bp-header-metric__unit { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 650; }
+.bp-header-metric.is-warning { border-color: var(--bp-color-warning-600); }
+.bp-header-metric.is-warning .bp-header-metric__icon { color: var(--bp-color-warning-600); }
+.bp-header-metric.is-danger { border-color: var(--bp-color-danger-600); }
+.bp-header-metric.is-danger .bp-header-metric__icon { color: var(--bp-color-danger-600); }
+@media (max-width: 47.999rem) { .bp-header-metric__unit { display: none; } }
+
+/* Hover popover: opens with the pointer or keyboard focus on its anchor, no script needed. */
+.bp-popover--hover { display: none; font-size: var(--bp-font-size-sm); }
+.bp-header-popover-anchor:is(:hover, :focus-within) > .bp-popover--hover { display: block; }
+/* Rows use the same height, padding and gap as menu items, so this card lines up with the account menu. */
+.bp-popover--hover .bp-popover__body { padding: 0; }
+.bp-popover--hover .bp-summary-panel__row { min-height: var(--bp-menu-item-height); padding: 0 var(--bp-menu-item-padding-inline); align-items: center; gap: var(--bp-space-6); border-bottom: 0; }
+.bp-popover--hover .bp-summary-panel__row strong { font-size: inherit; font-weight: 650; white-space: nowrap; }

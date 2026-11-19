@@ -217,6 +217,16 @@ if (!fs.existsSync(bundleFile) || !fs.existsSync(bundleMinFile)) {
   }
 }
 
+const srcJsDir = path.join(dsRoot, 'src/js/business-pro');
+if (fs.existsSync(srcJsDir)) {
+  const parts = fs.readdirSync(srcJsDir).filter((f) => f.endsWith('.js')).sort();
+  const expectedJs = `(() => {\n${parts.map((f) => read(path.join(srcJsDir, f)).replace(/\r\n/g, '\n').replace(/\n+$/, '')).join('\n')}\n})();\n`;
+  const actualJs = read(path.join(dsRoot, 'assets/js/business-pro.js')).replace(/\r\n/g, '\n');
+  if (actualJs !== expectedJs) {
+    fail('assets/js/business-pro.js nu corespunde surselor din src/js/business-pro/. Rulează node tools/generate-js-bundle.js.');
+  }
+}
+
 if (!fs.existsSync(manifestFile)) {
   fail('manifest.json lipsește. Rulează node tools/generate-manifest.js.');
 } else {

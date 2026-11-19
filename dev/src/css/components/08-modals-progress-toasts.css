@@ -1,0 +1,421 @@
+  .bp-modal-backdrop {
+    position: fixed;
+    z-index: var(--bp-z-overlay);
+    inset: 0;
+    display: flex;
+    padding-top: max(var(--bp-space-6), env(safe-area-inset-top));
+    align-items: flex-end;
+    justify-content: center;
+    background: var(--bp-modal-overlay);
+  }
+
+  .bp-modal-backdrop[hidden] {
+    display: none;
+  }
+
+  .bp-modal {
+    display: flex;
+    width: 100%;
+    max-height: calc(100dvh - max(var(--bp-space-6), env(safe-area-inset-top)));
+    flex-direction: column;
+    background:
+      linear-gradient(135deg, var(--bp-color-glass-highlight), transparent 28%),
+      linear-gradient(135deg, var(--bp-color-glass-tint), transparent 72%),
+      var(--bp-modal-bg);
+    border: 1px solid var(--bp-modal-border);
+    border-radius: var(--bp-modal-radius) var(--bp-modal-radius) 0 0;
+    box-shadow: none;
+  }
+
+  .bp-modal--wide {
+    width: 100%;
+  }
+  .bp-modal--sm { --bp-modal-width: 30rem; }
+  .bp-modal--lg { --bp-modal-width: 48rem; }
+  .bp-modal--tall { max-height: min(52rem, calc(100dvh - var(--bp-space-12))); }
+
+  /* Modal de previzualizare document (aproape tot ecranul). */
+  .bp-modal--preview { max-height: 92vh; }
+
+  /* Doubled class: must beat .bp-modal__body (overflow auto), which is declared later. Lets dropdown menus extend past the body. */
+  .bp-modal__body.bp-modal__body--visible { overflow: visible; }
+  .bp-modal__body--scroll { max-height: 65vh; padding-inline-end: var(--bp-space-6); overflow-y: auto; scrollbar-gutter: stable; }
+  .bp-modal__body--canvas { padding: var(--bp-space-4); overflow: auto; background: var(--bp-color-surface-subtle); }
+
+  .bp-modal--fullscreen-mobile {
+    height: calc(100dvh - max(var(--bp-space-6), env(safe-area-inset-top)));
+    max-height: none;
+  }
+
+  .bp-modal__header,
+  .bp-modal__footer {
+    display: flex;
+    padding: var(--bp-space-4);
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bp-space-3);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .bp-modal__header {
+    /* The modal is the only enclosing surface. Header and footer are layout
+       rails, not secondary cards or separated panels. */
+    border: 0;
+    border-radius: 0;
+  }
+
+  .bp-modal__title {
+    margin: 0;
+    color: var(--bp-color-text-strong);
+    font-size: var(--bp-font-size-md);
+  }
+
+  .bp-modal__body {
+    padding: var(--bp-space-4);
+    overflow-y: auto;
+  }
+
+  .bp-modal__footer {
+    padding: 0 var(--bp-space-4) var(--bp-space-4);
+    justify-content: flex-end;
+    border: 0;
+  }
+
+  .bp-modal__footer--actions {
+    flex-wrap: wrap;
+  }
+
+  .bp-modal__footer--actions :is(.bp-button, .bp-icon-button) {
+    min-height: var(--bp-control-height-sm);
+    padding-inline: var(--bp-space-3);
+    font-size: var(--bp-font-size-xs);
+  }
+
+  .bp-modal__footer-alert {
+    min-width: min(100%, 18rem);
+    margin: 0 auto 0 0;
+    flex: 1 1 auto;
+  }
+
+  /* Support-card modals use a dashboard-section hierarchy for backwards
+     compatibility. The modal itself remains the sole surface: its body and
+     content tile must not introduce a second card, border or padding layer. */
+  .bp-modal--support-card > .bp-modal__header.bp-dashboard-section__header,
+  .bp-modal--support-card > .bp-modal__support-footer.bp-dashboard-section__header {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .bp-modal--support-card > .bp-modal__support-footer.bp-dashboard-section__header {
+    justify-content: flex-end;
+  }
+
+  .bp-modal--support-card > .bp-modal__support-body,
+  .bp-modal--support-card .bp-modal__content-tile {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .bp-modal__section {
+    padding: var(--bp-space-4);
+    border-top: 1px solid var(--bp-modal-section-border);
+  }
+
+  .bp-modal__section-title {
+    margin: 0 0 var(--bp-space-3);
+  }
+
+  .bp-modal__body > .bp-segmented-control + * {
+    margin-top: var(--bp-space-4);
+  }
+
+  .bp-toast {
+    position: fixed;
+    z-index: var(--bp-z-toast);
+    right: var(--bp-space-4);
+    bottom: calc(var(--bp-bottom-nav-height) + var(--bp-space-4) + env(safe-area-inset-bottom));
+    left: var(--bp-space-4);
+    display: flex;
+    padding: var(--bp-space-3) var(--bp-space-4);
+    align-items: center;
+    gap: var(--bp-space-3);
+    color: var(--bp-toast-text);
+    background: var(--bp-toast-bg);
+    border-radius: var(--bp-radius-lg);
+    box-shadow: none;
+    font-size: var(--bp-font-size-sm);
+  }
+
+  .bp-toast--success {
+    background: var(--bp-color-success-700);
+  }
+
+  .bp-toast--danger {
+    background: var(--bp-color-danger-700);
+  }
+
+  .bp-toast--warning {
+    background: var(--bp-color-warning-600);
+  }
+
+  .bp-toast[hidden] {
+    display: none;
+  }
+
+  .bp-item-list__list {
+    max-height: 19rem;
+    overflow-y: auto;
+  }
+
+  .bp-item-list__item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bp-item-list__name {
+    min-width: 0;
+  }
+
+  .bp-item-list__name small {
+    display: block;
+    margin-top: var(--bp-space-1);
+    color: var(--bp-color-text-muted);
+    font-weight: 500;
+  }
+
+  .bp-overflow {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .bp-overflow:has(> .bp-overflow__trigger[hidden]),
+  .bp-filter-dropdown:has(> .bp-filter-trigger[hidden]) {
+    display: none !important;
+  }
+
+  .bp-overflow__menu {
+    top: calc(100% + var(--bp-space-2));
+    width: max-content;
+    min-width: 12rem;
+  }
+
+  /* Fixed menus: JS sets left/top directly in viewport coords. */
+  [data-bp-floating-menu] {
+    top: auto;
+    right: auto;
+  }
+
+  .bp-overflow__menu--actions {
+    width: max-content;
+    min-width: 0;
+    max-width: calc(100vw - (2 * var(--bp-page-gutter)));
+  }
+
+  /* Navigation menus share the compact, pill-shaped geometry of the anchored
+     mobile navigation menu while retaining their desktop/floating placement. */
+  .bp-overflow__menu--navigation {
+    width: max-content;
+    min-width: 0;
+    padding: var(--bp-space-1);
+    gap: var(--bp-space-1);
+    border-radius: calc(2.75rem / 2);
+    box-shadow: var(--bp-shadow-glass-subtle);
+  }
+
+  .bp-overflow__menu--navigation .bp-overflow__item {
+    min-height: var(--bp-control-height-sm);
+    padding: 0 var(--bp-space-3);
+    border-radius: calc(var(--bp-control-height-sm) / 2);
+    white-space: nowrap;
+  }
+
+  .bp-overflow__menu--navigation .bp-overflow__item--danger:is(:hover, :focus-visible) {
+    color: var(--bp-color-on-danger);
+    background: var(--bp-color-danger-600);
+  }
+
+  .bp-overflow__menu--navigation > form {
+    display: flex;
+    min-width: 0;
+  }
+
+  .bp-overflow__menu--navigation > form > .bp-overflow__item {
+    width: 100%;
+  }
+
+  .bp-overflow__menu--lookup {
+    width: min(24rem, calc(100vw - (2 * var(--bp-page-gutter))));
+    min-width: min(18rem, calc(100vw - (2 * var(--bp-page-gutter))));
+    max-height: min(24rem, calc(100dvh - (2 * var(--bp-page-gutter))));
+    overflow: hidden;
+  }
+
+  .bp-overflow__menu--lookup .bp-overflow__item {
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .bp-overflow__menu--start {
+    right: auto;
+    left: 0;
+  }
+
+  .bp-overflow__trigger {
+    white-space: nowrap;
+  }
+
+  /* Account trigger used by application headers. This belongs to the DS so
+     shell consumers keep the same compact profile control after local CSS is
+     removed. */
+  .bp-header-profile {
+    display: inline-flex;
+    width: auto;
+    min-width: 0;
+    height: var(--bp-control-height-sm);
+    min-height: var(--bp-control-height-sm);
+    padding: var(--bp-space-1) var(--bp-space-1) var(--bp-space-1) var(--bp-space-3);
+    gap: var(--bp-space-2);
+    color: var(--bp-color-text);
+    background: var(--bp-color-bg);
+    border: 1px solid var(--bp-button-border);
+    border-radius: var(--bp-radius-full);
+  }
+
+  .bp-header-profile:hover,
+  .bp-header-profile:focus-visible {
+    color: var(--bp-color-text-strong);
+    background: var(--bp-filter-bg-hover);
+  }
+
+  .bp-header-profile__name {
+    display: grid;
+    min-width: 0;
+    text-align: right;
+  }
+
+  .bp-header-profile__first-name,
+  .bp-header-profile__last-name {
+    max-width: 9rem;
+    overflow: hidden;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bp-header-profile__last-name {
+    color: var(--bp-color-text-muted);
+    font-weight: 650;
+  }
+
+  .bp-header-profile__avatar {
+    display: grid;
+    width: calc(var(--bp-control-height-sm) - (2 * var(--bp-space-1)));
+    height: calc(var(--bp-control-height-sm) - (2 * var(--bp-space-1)));
+    flex: 0 0 auto;
+    place-items: center;
+    color: var(--bp-color-on-brand);
+    background: var(--bp-color-brand-500);
+    border: 1px solid var(--bp-color-brand-500);
+    border-radius: var(--bp-radius-full);
+  }
+
+  .bp-header-profile__avatar .bp-icon {
+    width: 0.875rem;
+    min-width: 0.875rem;
+    height: 0.875rem;
+    font-size: 0.875rem;
+  }
+
+  .bp-overflow__item {
+    gap: var(--bp-space-2);
+    font-size: var(--bp-font-size-sm);
+  }
+
+  .bp-overflow__item--danger {
+    color: var(--bp-color-danger-700);
+  }
+
+  .bp-menu-section-title {
+    min-height: 1.75rem;
+    padding-inline: var(--bp-menu-item-padding-inline);
+    display: flex;
+    align-items: center;
+    color: var(--bp-color-text-muted);
+    font-size: var(--bp-font-size-xs);
+    font-weight: 750;
+    letter-spacing: 0.02em;
+  }
+
+  .bp-menu-separator {
+    height: 1px;
+    margin: var(--bp-space-1) var(--bp-space-2);
+    background: var(--bp-color-border);
+  }
+
+  .bp-login-page {
+    display: grid;
+    min-height: 100dvh;
+    padding: var(--bp-space-4);
+    place-items: center;
+    background: var(--bp-color-bg);
+  }
+
+  .bp-login-card {
+    position: relative;
+    width: min(26rem, 100%);
+    padding: var(--bp-card-padding);
+    background: var(--bp-card-bg);
+    border: 1px solid var(--bp-card-border);
+    border-radius: var(--bp-card-radius);
+    box-shadow: none;
+  }
+
+  .bp-login-card--md {
+    width: min(36rem, 100%);
+  }
+
+  .bp-login-card--lg {
+    width: min(44rem, 100%);
+  }
+
+  .bp-login-card--glass {
+    background:
+      linear-gradient(135deg, var(--bp-color-glass-highlight), transparent 34%),
+      var(--bp-color-glass-surface);
+    border: 1px solid var(--bp-color-glass-border);
+    box-shadow: none;
+  }
+
+  .bp-login-card__brand {
+    display: flex;
+    margin-bottom: var(--bp-space-6);
+    justify-content: center;
+  }
+
+  .bp-login-card__brand img {
+    width: auto;
+    height: 1.75rem;
+  }
+
+  @keyframes bp-shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes bp-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+

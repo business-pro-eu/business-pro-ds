@@ -1,0 +1,386 @@
+/* Familia unificată „card” (decizie Grupa 2): dimensiuni și suprafață comune (1rem radius, 1rem padding, 1rem gap). */
+:where(.bp-record-card, .bp-list-card, .bp-report-card, .bp-extra-connection-card, .bp-balance-card, .bp-file-card, .bp-diagnostic-log-card) {
+  border-radius: var(--bp-card-radius);
+}
+
+:where(.bp-record-card, .bp-list-card, .bp-balance-card, .bp-file-card) {
+  padding: var(--bp-card-padding);
+  gap: var(--bp-card-gap);
+}
+.bp-city-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--bp-space-3);
+  min-width: 0;
+}
+.bp-city-card__icon {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: var(--bp-color-brand-600);
+  background: var(--bp-color-brand-50);
+  border-radius: var(--bp-radius-lg);
+}
+.bp-city-card__title {
+  margin: 0;
+  color: var(--bp-color-text-strong);
+  font-size: var(--bp-font-size-md);
+  font-weight: 900;
+}
+.bp-city-card__subtitle {
+  margin: 0.1rem 0 0;
+}
+.bp-city-card__list {
+  display: grid;
+  gap: var(--bp-space-2);
+}
+.bp-city-card__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--bp-space-3);
+  min-width: 0;
+  padding: var(--bp-space-3);
+  color: inherit;
+  text-decoration: none;
+  background: var(--bp-color-surface);
+  border: 1px solid var(--bp-color-border);
+  border-radius: var(--bp-radius-lg);
+}
+.bp-city-card__row:hover {
+  color: inherit;
+  text-decoration: none;
+  border-color: var(--bp-color-brand-500);
+}
+.bp-city-card__rank {
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--bp-color-brand-700);
+  font-size: var(--bp-font-size-xs);
+  font-weight: 900;
+  background: var(--bp-color-brand-50);
+  border-radius: 999px;
+}
+.bp-city-card__name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--bp-color-text-strong);
+  font-weight: 850;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bp-city-card__metric {
+  display: grid;
+  justify-items: end;
+  gap: 0.1rem;
+  color: var(--bp-color-text-muted);
+  font-size: var(--bp-font-size-xs);
+  white-space: nowrap;
+}
+.bp-city-card__metric strong {
+  color: var(--bp-color-text-strong);
+  font-size: var(--bp-font-size-sm);
+  font-weight: 900;
+}
+.bp-city-card__metric small {
+  color: var(--bp-color-text-muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+.bp-city-card__empty {
+  text-align: center;
+}
+.bp-city-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--bp-space-4);
+}
+@media (max-width: 47.999rem) {
+  .bp-city-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bp-filter {
+  position: relative;
+}
+
+/* ═══════════════════════════════════════════
+   Actions menu
+   ═══════════════════════════════════════════ */
+
+.bp-actions-menu {
+  position: relative;
+}
+.bp-actions-menu__menu {
+  top: calc(100% + var(--bp-space-2));
+  min-width: 13rem;
+}
+
+/* ═══════════════════════════════════════════
+   Tab panel
+   ═══════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════
+   Utility: page/hero/section spacing
+   ═══════════════════════════════════════════ */
+
+.bp-page-bottom { padding-bottom: 32px; }
+
+@media (max-width: 47.999rem) {
+  .bp-page-bottom {
+    padding-bottom: calc(var(--bp-bottom-nav-height) + var(--bp-space-6) + env(safe-area-inset-bottom));
+  }
+}
+
+/* ═══════════════════════════════════════════
+   Utility: view/modal state
+   ═══════════════════════════════════════════ */
+
+.bp-view[hidden] { display: none !important; }
+.bp-modal-open { overflow: hidden; }
+.bp-mobile-group-menu[hidden] { display: none !important; }
+
+/* ═══════════════════════════════════════════
+   Upload strip (document/import actions)
+   ═══════════════════════════════════════════ */
+
+.bp-upload-strip { margin-bottom: 16px; }
+.bp-upload-strip__body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bp-space-4);
+}
+
+/* ═══════════════════════════════════════════
+   Import layout helpers
+   ═══════════════════════════════════════════ */
+
+.bp-import-preview { grid-column: 1 / -1; }
+.bp-import-preview .bp-card__body { padding: var(--bp-space-3); }
+
+/* ═══════════════════════════════════════════
+   Brand logo sizing
+   ═══════════════════════════════════════════ */
+
+.bp-brand-logo .bp-theme-logo__image {
+  width: auto;
+  max-width: 164px;
+  max-height: 42px;
+  object-fit: contain;
+}
+.bp-login-card .bp-brand-logo .bp-theme-logo__image {
+  max-width: 190px;
+  max-height: 56px;
+}
+
+/* ═══════════════════════════════════════════
+   Document section headings
+   ═══════════════════════════════════════════ */
+
+.bp-document-summary { margin-bottom: var(--bp-space-3); }
+.bp-documents-list { padding: 0; }
+.bp-document-drop { width: 100%; }
+.bp-document-section + .bp-document-section { margin-top: var(--bp-space-4); }
+.bp-document-section__title {
+  margin-bottom: var(--bp-space-2);
+}
+
+/* ═══════════════════════════════════════════
+   Profile utilities
+   ═══════════════════════════════════════════ */
+
+.bp-profile-empty { min-height: 8rem; gap: var(--bp-space-3); }
+.bp-profile-section { scroll-margin-top: calc(var(--bp-header-height) + 5.5rem); }
+
+/* ═══════════════════════════════════════════
+   Multi-select height
+   ═══════════════════════════════════════════ */
+
+.bp-multi-select { min-height: 8.5rem; }
+
+/* ═══════════════════════════════════════════
+   Modal overflow (for combobox dropdowns)
+   ═══════════════════════════════════════════ */
+
+.bp-modal--overflow,
+.bp-modal--overflow .bp-modal__body,
+.bp-modal--overflow .bp-field { overflow: visible; }
+
+/* ═══════════════════════════════════════════
+   Segmented control spacing
+   ═══════════════════════════════════════════ */
+
+/* ~ (general sibling), not + (adjacent sibling): a segmented control is often followed by
+   several sibling .bp-tab-panel elements (one per tab, toggled via .is-active) — only the first
+   is adjacent, so + only spaced that one, leaving every other tab's panel flush against the
+   control. */
+.bp-segmented-control ~ .bp-tab-panel,
+.bp-segmented-control ~ .bp-stack { margin-top: var(--bp-space-8, 2rem); }
+
+/* Inside a stack the gap already spaces the tabs from their panels; the offset above would double it. */
+.bp-stack--no-tab-offset > .bp-segmented-control ~ :is(.bp-tab-panel, .bp-stack) { margin-top: 0; }
+
+/* ═══════════════════════════════════════════
+   Diagnostic hero border-radius alignment
+   ═══════════════════════════════════════════ */
+
+.bp-diagnostic-hero.bp-card--flush { overflow: visible; }
+
+/* ═══════════════════════════════════════════
+   Mobile responsive: modal fullscreen
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 40rem) {
+  /* Phones: modals are bottom sheets sized to their content (never stretched to the full height);
+     long content scrolls inside the body. */
+  .bp-modal-backdrop {
+    align-items: flex-end;
+    padding: max(var(--bp-space-6), env(safe-area-inset-top)) 0 0;
+  }
+  .bp-modal {
+    max-height: calc(100dvh - max(var(--bp-space-6), env(safe-area-inset-top)));
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bp-modal--fullscreen-mobile {
+    width: 100%;
+  }
+  .bp-modal__header,
+  .bp-modal__footer {
+    flex: 0 0 auto;
+  }
+  .bp-modal__body {
+    min-height: 0;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .bp-modal__footer--actions {
+    align-items: center;
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+  .bp-modal__footer-alert {
+    width: 100%;
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .bp-upload-strip__body {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .bp-upload-strip .bp-button {
+    width: 100%;
+  }
+}
+
+/* Familia unificată „meniu” (decizie Grupa 3): toate suprafețele de meniu/dropdown/popover folosesc --bp-menu-*
+   (radius 1rem, padding 0.5rem, item-height 2.5rem, item-radius 0.5rem, item-gap 0.5rem). */
+:where(.bp-overflow__menu, .bp-filter-dropdown__menu, .bp-filter-menu, .bp-select-control__menu, .bp-combobox__menu, .bp-popover, .bp-autocomplete__list, .bp-actions-menu__menu, .bp-mobile-group-menu, .bp-nav-dropdown__menu) {
+  background: var(--bp-menu-bg);
+  border: 1px solid var(--bp-menu-border);
+  border-radius: var(--bp-menu-radius);
+  padding: var(--bp-menu-padding);
+  gap: var(--bp-menu-item-gap);
+}
+
+/* Familia unificată „controale & upload” (decizie Grupa 4): control-height 2.25rem, control-radius 1.5rem, upload-padding 1rem. */
+:where(.bp-dropzone, .bp-upload-strip) {
+  padding: var(--bp-upload-padding);
+  border-radius: var(--bp-surface-radius);
+}
+
+:where(.bp-stepper__item, .bp-quantity-stepper, .bp-timepicker) {
+  min-height: var(--bp-control-height-md);
+  border-radius: var(--bp-surface-radius);
+}
+
+/* Familia unificată „alerte, bannere & badge-uri” (decizie Grupa 5): alert-radius 1rem, alert-padding 0.75rem 1rem, badge-height 1.5rem, badge-radius 999px. */
+:where(.bp-alert, .bp-banner, .bp-preview-banner) {
+  border-radius: var(--bp-alert-radius);
+  padding: var(--bp-alert-padding);
+}
+
+:where(.bp-toast) {
+  border-radius: var(--bp-alert-radius);
+}
+
+:where(.bp-badge, .bp-code-badge, .bp-list-chip, .bp-link-chip, .bp-day-cal__tag) {
+  min-height: var(--bp-status-height);
+  border-radius: var(--bp-status-radius);
+}
+
+/* Familia unificată „butoane & acțiuni” (decizie Grupa 6): button-height 2.25rem, padding-inline 1rem, button-radius 1rem, icon-button-size 2.25rem, action-group-gap 0.5rem. */
+:where(.bp-note-button) {
+  border-radius: var(--bp-button-radius);
+}
+
+:where(.bp-input-action__button) {
+  width: var(--bp-icon-button-size);
+  min-width: var(--bp-icon-button-size);
+  height: var(--bp-icon-button-size);
+  min-height: var(--bp-icon-button-size);
+}
+
+:where(.bp-action-group, .bp-form-actions, .bp-row-actions, .bp-editor-actions, .bp-action-footer, .bp-action-grid-mobile) {
+  gap: var(--bp-action-group-gap);
+}
+
+/* Familia unificată „KPI, metrici & grafice” (decizie Grupa 7): kpi-padding 1rem, kpi-value-size 1.5rem, metric-grid-gap 1rem, chart-height 10rem. */
+:where(.bp-kpi, .bp-compact-stat, .bp-header-metric) {
+  padding: var(--bp-kpi-padding);
+  border-radius: var(--bp-card-radius);
+}
+
+:where(.bp-kpi__value, .bp-compact-stat__value, .bp-header-metric__value) {
+  font-size: var(--bp-kpi-value-size);
+}
+
+:where(.bp-metric-grid, .bp-compact-stat-grid, .bp-stat-grid) {
+  gap: var(--bp-metric-grid-gap);
+}
+
+:where(.bp-chart, .bp-bar-chart, .bp-chart-panel) {
+  border-radius: var(--bp-card-radius);
+}
+
+/* Familia unificată „tabele, paginare & tab-uri” (decizie Grupa 8): table-shell-radius 1rem, cell-padding 1rem × 1rem, segmented-radius 999px. */
+:where(.bp-ops-table) :where(th, td) {
+  padding: var(--bp-table-cell-padding-y) var(--bp-table-cell-padding-x);
+}
+
+:where(.bp-pagination, .bp-pagination-controls) {
+  gap: var(--bp-action-group-gap);
+}
+
+:where(.bp-tab-panel, .bp-diagnostic-tab-panel) {
+  border-radius: var(--bp-card-radius);
+}
+
+/* Familia unificată „modale & lightbox” (decizie Grupa 9): modal-radius 1rem, modal-padding 1rem, modal-width 38rem, modal-wide-width 68rem. */
+:where(.bp-modal, .bp-lightbox) {
+  border-radius: var(--bp-modal-radius);
+}
+
+:where(.bp-modal__header, .bp-modal__body, .bp-modal__footer) {
+  padding: var(--bp-modal-padding);
+}
+
+/* Izolare de randare pentru containere flotante și liste lungi de carduri mobile. */
+.bp-modal,
+.bp-toast-stack {
+  contain: layout style;
+}
+
+.bp-data-cards > .bp-record-card {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 10rem;
+}

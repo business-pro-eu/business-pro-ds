@@ -1,0 +1,416 @@
+/* Only one header popup at a time: an open menu in the header hides hover popovers. */
+.bp-app-header:has(.bp-overflow__menu:not([hidden])) .bp-header-popover-anchor > .bp-popover--hover { display: none; }
+/* Anchored to its trigger on desktop; on phones pinned under the header at the screen's right edge so it never runs off-screen. */
+.bp-header-popover-anchor > .bp-popover--hover { right: 0; left: auto; width: max-content; min-width: 13rem; max-width: calc(100vw - (2 * var(--bp-page-gutter))); }
+@media (max-width: 47.999rem) {
+  .bp-header-popover-anchor > .bp-popover--hover { position: fixed; top: calc(var(--bp-header-height) + var(--bp-space-2)); right: var(--bp-page-gutter); }
+}
+
+/* Header profile that shows a single line (first name only); same type as .bp-nav-link and .bp-header-metric. */
+.bp-header-profile--single-line { color: var(--bp-color-text-strong); }
+.bp-header-profile--single-line .bp-header-profile__first-name { font-size: var(--bp-font-size-sm); font-weight: 650; }
+
+/* Tables: fixed layout with named column widths, and a stronger rule where a new group of rows begins. */
+.bp-table--fixed { width: 100%; }
+.bp-table--fixed th { overflow: hidden; overflow-wrap: normal; text-overflow: ellipsis; white-space: normal; } /* header labels wrap only between words, never inside one (FOUN-DED); size the column with bp-col--* instead */
+@media (min-width: 48rem) {
+  .bp-table tbody > tr.is-group-start > td { border-top: 2px solid var(--bp-color-border-strong); }
+}
+
+/* Forms and menus. */
+.bp-form-grid--start { align-items: start; }
+.bp-filter-dropdown__menu--scroll { max-height: 20rem; overflow-y: auto; }
+.bp-dashboard-section__header--steady { min-height: 1.75rem; }
+@media (max-width: 47.999rem) { .bp-dashboard-section__header--steady { min-height: 3rem; } }
+
+/* A control that is disabled still lets its tooltip open (the wrapper receives the pointer). */
+
+/* Standalone pages (recovery, status): a brand line above the card and a footer line below it. */
+.bp-page-brand { display: flex; align-items: center; gap: var(--bp-space-3); margin-bottom: var(--bp-space-6); color: var(--bp-color-text-muted); font-size: var(--bp-font-size-sm); }
+.bp-page-brand img { width: 10.5rem; height: 2rem; object-fit: contain; }
+.bp-page-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--bp-space-4); margin-top: var(--bp-space-5); color: var(--bp-color-text-muted); font-size: var(--bp-font-size-sm); }
+@media (max-width: 47.999rem) { .bp-page-brand { margin-bottom: var(--bp-space-5); } }
+
+/* Disclosure: a native <details> set off by a rule, for history lists and technical details. */
+.bp-disclosure { margin-top: var(--bp-space-5); padding-top: var(--bp-space-4); border-top: 1px solid var(--bp-color-border); }
+.bp-disclosure > summary { cursor: pointer; font-size: var(--bp-font-size-sm); font-weight: 650; }
+.bp-disclosure > summary:focus-visible { outline: 2px solid var(--bp-color-focus); outline-offset: 2px; }
+.bp-disclosure > :not(summary) { margin-top: var(--bp-space-3); }
+.bp-disclosure code { white-space: normal; overflow-wrap: anywhere; }
+
+/* Plain list and text helpers. */
+.bp-plain-list { margin: var(--bp-space-2) 0 0; padding: 0; list-style: none; }
+.bp-plain-list > li { padding-block: var(--bp-space-1); font-size: var(--bp-font-size-sm); overflow-wrap: anywhere; }
+.bp-text-wrap { white-space: normal; overflow-wrap: anywhere; }
+.is-dimmed { opacity: 0.5; }
+.bp-alert__body > * { margin: 0; }
+.bp-alert__body > * + * { margin-top: var(--bp-space-1); }
+.bp-alert__body > strong { display: block; }
+
+/* Select control extras: full-width trigger, and a searchable menu (sticky search field above a scrolling list). */
+.bp-select-control--block, .bp-table--fixed .bp-select-control { width: 100%; min-width: 0; }
+.bp-select-control__search { position: sticky; top: 0; z-index: 1; padding: var(--bp-space-2); background: var(--bp-menu-bg); }
+.bp-select-control__search .bp-input { width: 100%; min-width: 0; }
+.bp-select-control__options { max-height: 16rem; overflow-y: auto; }
+.bp-select-control__menu--searchable > .bp-help { padding: var(--bp-space-3); }
+.bp-select-control__option[hidden] { display: none !important; }
+
+/* Fixed tables: wrap long text instead of widening the column. */
+.bp-col--xxl { width: 36%; }
+.bp-table--fixed td { overflow-wrap: anywhere; }
+.bp-table--fixed .bp-help { display: block; white-space: normal; }
+
+/* Sortable choice card: drag to reorder, with a rank badge and up/down buttons. */
+.bp-choice-card--sortable { cursor: grab; }
+.bp-choice-card--sortable.is-dragging { opacity: 0.45; }
+.bp-choice-card--sortable.is-drop-target { outline: 2px dashed var(--bp-color-brand-500); outline-offset: 2px; }
+.bp-choice-card__order { display: none; min-width: 1.6rem; height: 1.6rem; flex: none; align-items: center; justify-content: center; color: var(--bp-color-on-brand); background: var(--bp-color-brand-500); border-radius: var(--bp-radius-full); font-size: var(--bp-font-size-xs); font-weight: 700; }
+.bp-choice-card--sortable.is-multi.is-selected .bp-choice-card__order { display: inline-flex; }
+.bp-choice-card__move { display: inline-flex; flex: none; gap: var(--bp-space-1); }
+
+/* A modal that never outgrows the viewport: header and footer stay, the body scrolls. */
+.bp-modal-backdrop--raised { z-index: calc(var(--bp-z-overlay) + 1900); padding: var(--bp-space-4); }
+.bp-modal--contained { min-height: 0; max-height: calc(100dvh - (2 * var(--bp-space-4))); }
+.bp-modal--contained > .bp-modal__body { min-width: 0; min-height: 0; max-width: 100%; overflow-y: auto; }
+.bp-modal--contained > :is(.bp-modal__header, .bp-modal__footer) { flex-shrink: 0; }
+
+/* iOS Safari zooms the page when a focused field is under 16px: keep fields at 16px on touch screens (pinch zoom stays available). */
+@media (hover: none) and (pointer: coarse) {
+  .bp-root :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea, [contenteditable="true"], .ql-editor, .tagify__input) { font-size: 16px !important; }
+}
+
+/* Header pills on phones: smaller type, but the same height as on desktop so the pills and the menu button line up. */
+@media (max-width: 47.999rem) {
+  .bp-header-metric, .bp-header-profile--single-line { font-size: var(--bp-font-size-xs); }
+  .bp-header-metric { padding-inline: var(--bp-space-2); gap: var(--bp-space-1); }
+  .bp-header-metric__value, .bp-header-profile--single-line .bp-header-profile__first-name { font-size: var(--bp-font-size-xs); }
+  .bp-header-profile--single-line { padding-left: var(--bp-space-2); }
+}
+/* Profilul din antet pe telefon: numele dispare, rămâne pastila cu butonul de ieșire (padding egal pe toate laturile). */
+@media (max-width: 47.999rem) {
+  .bp-header-profile .bp-header-profile__name { display: none; }
+  .bp-header-profile, .bp-header-profile.bp-header-profile--single-line { width: var(--bp-control-height-sm); padding: 0; justify-content: center; } /* avatar only: a perfect circle like the menu button */
+  .bp-header-profile { gap: 0; background: transparent; border-color: transparent; } /* no ring around the avatar */
+  .bp-header-profile .bp-header-profile__avatar { width: var(--bp-control-height-sm); height: var(--bp-control-height-sm); } /* the avatar itself is the 36px circle */
+}
+
+.bp-record-card__chips-section { display: grid; min-width: 0; gap: var(--bp-space-2); padding-top: var(--bp-space-3); border-top: 1px solid var(--bp-color-border); }
+.bp-record-card__chips-title { margin: 0; }
+.bp-record-card__chips { display: grid; min-width: 0; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--bp-space-2); }
+.bp-record-card__chip { display: grid; min-width: 0; justify-items: center; gap: var(--bp-space-1); }
+.bp-record-card__chip-value { display: flex; min-width: 0; min-height: 1.75rem; align-items: center; justify-content: center; }
+.bp-record-card__chip-label { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); }
+.bp-record-card__chip.is-empty .bp-record-card__chip-value { color: var(--bp-color-text-muted); }
+
+.bp-table--fixed { min-width: 0; table-layout: fixed; }
+.bp-col--xs { width: 5.5rem; }
+.bp-col--sm { width: 7rem; }
+.bp-col--md { width: 9rem; }
+.bp-col--lg { width: 16rem; }
+.bp-col--xl { width: 28rem; }
+/* The app header is aligned with the page content: inset by the page gutter, rounded at the bottom corners. */
+.bp-app-header { width: 100%; max-width: var(--bp-content-outer, none); margin-inline: auto; padding-inline: var(--bp-page-gutter); }
+.bp-app-header > .bp-app-header__inner { padding-inline: var(--bp-space-4); border: 1px solid var(--bp-color-brand-500); border-top: 0; border-radius: 0 0 var(--bp-header-radius) var(--bp-header-radius); }
+/* A field stretched by its grid row keeps its label, control and help text together at the top instead of spreading them. */
+.bp-field { align-content: start; }
+/* Read-only display of a picker (date, calendar): it is a value the user chose, so it reads like a normal input, not a disabled one. */
+.bp-input--picker[readonly] { color: var(--bp-color-text); background: var(--bp-field-bg, var(--bp-color-surface)); cursor: pointer; }
+
+/* ── Mărci externe (platformele site-urilor) ──────────────────────────────────────────────────────────
+   Buton icon-only plin în culoarea mărcii + sigla Astro (Font Awesome nu o are) ca mască CSS, ca să nu depindă de imagini. */
+.bp-icon-button.bp-icon-button--brand-astro     { --bp-icon-button-color: var(--bp-brand-astro); }
+.bp-icon-button.bp-icon-button--brand-wordpress { --bp-icon-button-color: var(--bp-brand-wordpress); }
+.bp-icon-button.bp-icon-button--brand-shopify   { --bp-icon-button-color: var(--bp-brand-shopify); }
+.bp-brand-icon {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 1.125em;
+    height: 1.125em;
+    background-color: currentColor;
+    -webkit-mask: var(--bp-brand-icon-mask) center / contain no-repeat;
+    mask: var(--bp-brand-icon-mask) center / contain no-repeat;
+}
+.bp-brand-icon--astro {
+    --bp-brand-icon-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.358 20.162c-1.186-1.07-1.532-3.316-1.038-4.944.856 1.026 2.043 1.352 3.272 1.535 1.897.283 3.76.177 5.522-.678.202-.098.388-.229.608-.36.166.473.209.95.151 1.437-.14 1.185-.738 2.1-1.688 2.794-.38.277-.782.525-1.175.787-1.205.804-1.531 1.747-1.078 3.119l.044.148a3.158 3.158 0 0 1-1.407-1.188 3.31 3.31 0 0 1-.544-1.815c-.004-.32-.004-.642-.048-.958-.106-.769-.472-1.113-1.161-1.133-.707-.02-1.267.411-1.415 1.09-.012.053-.028.104-.045.165h.002zm-5.961-4.445s3.24-1.575 6.49-1.575l2.451-7.565c.092-.366.36-.614.662-.614.302 0 .57.248.662.614l2.45 7.565c3.85 0 6.491 1.575 6.491 1.575L16.088.727C15.93.285 15.663 0 15.303 0H8.697c-.36 0-.615.285-.784.727l-5.516 14.99z'/%3E%3C/svg%3E");
+}
+
+/* ── Utilitare de pagină reutilizabile ───────────────────────────────────────────────────────────────── */
+.bp-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+.bp-skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 1000;
+    padding: var(--bp-space-2, .5rem) var(--bp-space-4, 1rem);
+    color: var(--bp-color-text);
+    background: var(--bp-color-surface);
+    border: 2px solid var(--bp-color-brand-500);
+    border-radius: var(--bp-radius-md, .5rem);
+}
+.bp-skip-link:focus { left: var(--bp-space-3, .75rem); top: var(--bp-space-3, .75rem); }
+/* Ținta „Sari la conținut” primește focus doar programatic: fără contur în jurul întregii pagini (controalele din ea își păstrează conturul). */
+main[tabindex="-1"]:is(:focus, :focus-visible) { outline: 0; }
+/* Acțiuni pe rând, ca în listele WordPress: linkuri mici sub titlu, separate prin bară (<a> sau <button> cu data-bp-dialog-open). */
+.bp-row-actions { display: flex; margin-top: var(--bp-space-1); flex-wrap: wrap; align-items: center; gap: 0 var(--bp-space-2); font-size: var(--bp-font-size-xs); line-height: 1.4; }
+.bp-row-actions > * + *::before { content: "|"; margin-right: var(--bp-space-2); color: var(--bp-color-text-muted); }
+.bp-row-actions__item { display: inline; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--bp-color-brand-600); text-decoration: none; cursor: pointer; }
+.bp-row-actions__item:is(:hover, :focus-visible) { text-decoration: underline; }
+.bp-row-actions__item--danger { color: var(--bp-color-danger-700); }
+.bp-auto-grid { display: grid; gap: var(--bp-grid-gap); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.bp-definition-grid { display: grid; grid-template-columns: minmax(9rem, max-content) 1fr; gap: var(--bp-space-2, .5rem) var(--bp-space-4, 1rem); margin: 0; }
+.bp-definition-grid > dt { font-weight: 600; }
+.bp-definition-grid > dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 30rem) {
+    .bp-definition-grid { grid-template-columns: 1fr; }
+    .bp-definition-grid > dt { margin-top: var(--bp-space-2, .5rem); }
+}
+.bp-danger-zone { padding: var(--bp-space-4, 1rem); border: 1px solid var(--bp-color-danger-600); border-radius: var(--bp-radius-lg, .75rem); }
+
+/* Link-chip: link de navigare sau extern ca pastila discretă (alternativă la linkul subliniat). */
+.bp-link-chip { display: inline-flex; align-items: center; gap: var(--bp-space-2); min-height: 2rem; text-decoration: none; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+.bp-link-chip:hover { border-color: var(--bp-color-brand-700); background: var(--bp-color-brand-50); color: var(--bp-color-brand-700); text-decoration: none; }
+.bp-link-chip:focus-visible { outline: 2px solid var(--bp-color-brand-700); outline-offset: 2px; }
+.bp-link-chip > i { color: var(--bp-color-text-muted); font-size: .85em; transition: color .15s ease, transform .15s ease; }
+.bp-link-chip:hover > i { color: inherit; }
+.bp-link-chip--external:hover > i:last-child { transform: translate(1px, -1px); }
+.bp-link-chip--inline { min-height: 0; padding: .15rem var(--bp-space-2); font-size: inherit; }
+
+/* Profil de entitate (ca profilul companiei din CRM): coloană principală + coloană laterală. */
+.bp-entity-grid { display: grid; gap: var(--bp-space-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 64rem) { .bp-entity-grid { grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr); } }
+.bp-entity-grid__main, .bp-entity-grid__side { min-width: 0; }
+
+/* Faceta unei verificări: titlu + stare, detaliu și sursa/data; banda de sus arată starea. */
+.bp-facet { display: grid; align-content: start; gap: var(--bp-space-2); padding: var(--bp-space-4); border: 1px solid var(--bp-color-border); border-top: 3px solid var(--bp-facet-tone, var(--bp-color-border-strong)); border-radius: var(--bp-radius-xl); background: var(--bp-color-surface); }
+.bp-facet--ok { --bp-facet-tone: var(--bp-color-success-600); }
+.bp-facet--warn, .bp-facet--stale { --bp-facet-tone: var(--bp-color-warning-600); }
+.bp-facet--bad { --bp-facet-tone: var(--bp-color-danger-600); }
+.bp-facet__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--bp-space-2); }
+.bp-facet__title { margin: 0; }
+.bp-facet__detail { margin: 0; }
+.bp-facet__foot { margin: 0; padding-top: var(--bp-space-2); border-top: 1px solid var(--bp-color-border); color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); }
+
+/* Rând de abonament: pictogramă, furnizor/plan și data reînnoirii. */
+.bp-sub-row { display: flex; align-items: center; gap: var(--bp-space-3); padding: var(--bp-space-3) 0; border-top: 1px solid var(--bp-color-border); }
+.bp-sub-row:first-child { padding-top: 0; border-top: 0; }
+.bp-sub-row:last-child { padding-bottom: 0; }
+.bp-sub-row__icon { display: grid; flex: none; width: 2.25rem; height: 2.25rem; place-items: center; border-radius: var(--bp-radius-full); background: var(--bp-color-brand-50); color: var(--bp-color-brand-700); }
+.bp-sub-row__main { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.bp-sub-row__title { font-weight: 650; }
+.bp-sub-row__meta { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-sm); }
+.bp-sub-row__date { flex: none; text-align: right; font-size: var(--bp-font-size-sm); }
+.bp-form-actions--wrap { display: flex; flex-wrap: wrap; gap: var(--bp-space-2, .5rem); margin-top: var(--bp-space-4, 1rem); }
+
+/* ══ Modele pentru aplicații cu liste, carduri și formulare (migrate din stilurile locale ale platformelor) ══════════
+   Tot ce a fost înainte în blocuri <style> sau fișiere CSS ale unei platforme este aici, ca modele reutilizabile bp-*. */
+
+/* ── Subsol de pagină și pagină pe toată înălțimea ─────────────────────────────────────────────────────── */
+.bp-root--sticky-footer { display: flex; flex-direction: column; min-height: 100vh; }
+.bp-root--sticky-footer > main { flex: 1 0 auto; }
+.bp-app-footer--credit { flex-shrink: 0; padding: var(--bp-space-3) var(--bp-page-gutter) var(--bp-space-6); text-align: center; color: var(--bp-color-text-muted); font-size: var(--bp-font-size-sm); }
+.bp-app-footer--credit .bp-app-footer__line { margin: 0 0 var(--bp-space-1); }
+.bp-app-footer--credit a { color: inherit; text-decoration: none; }
+.bp-app-footer--credit .bp-icon { color: var(--bp-color-danger-600); }
+.bp-app-footer--credit a .bp-icon { color: var(--bp-color-brand-500); }
+.bp-root.bp-login-page--footer:has(> .bp-app-footer) { display: grid; grid-template-rows: 1fr auto 1fr; justify-items: center; }
+.bp-login-page--footer > .bp-login-card { grid-row: 2; }
+.bp-login-page--footer .bp-app-footer--credit { grid-row: 3; align-self: end; padding: var(--bp-space-6) var(--bp-page-gutter); }
+.bp-login-card--lg-logo .bp-theme-logo__image { height: 40px; }
+
+/* ── Antet de aplicație ───────────────────────────────────────────────────────────────────────────────── */
+.bp-app-header .bp-brand--image-lg .bp-theme-logo__image { height: 40px; }
+.bp-app-header .bp-app-header__actions { margin-left: auto; display: flex; align-items: center; gap: var(--bp-space-2); }
+.bp-app-header .bp-action-group { gap: var(--bp-space-2); }
+/* Uniformizare comenzi și pictograme în acțiunile antetului: aceeași înălțime (36px), pictograme calibrate la 13px */
+:where(.bp-app-header, .bp-action-group) :is(.bp-button, .bp-icon-button) .bp-icon {
+  width: 0.8125rem;
+  min-width: 0.8125rem;
+  height: 0.8125rem;
+  font-size: 0.8125rem;
+  line-height: 1;
+}
+@media (max-width: 47.999rem), (pointer: coarse) {
+  :where(.bp-app-header, .bp-action-group) :is(.bp-button, .bp-icon-button) .bp-icon {
+    width: 0.8125rem;
+    min-width: 0.8125rem;
+    height: 0.8125rem;
+    font-size: 0.8125rem;
+  }
+}
+/* Round icon button carrying a short text (e.g. the language code EN / RO) instead of an icon. */
+.bp-icon-button--label { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.02em; line-height: 1; text-transform: uppercase; }
+:where(.bp-app-header, .bp-action-group) .bp-icon-button {
+  width: var(--bp-control-height-sm);
+  min-width: var(--bp-control-height-sm);
+  height: var(--bp-control-height-sm);
+  min-height: var(--bp-control-height-sm);
+}
+/* Small icon buttons keep their size inside action groups on desktop with a mouse (touch keeps the 36px target). */
+@media (min-width: 48rem) and (pointer: fine) {
+  :where(.bp-app-header, .bp-action-group) .bp-icon-button--sm { width: 1.75rem; min-width: 1.75rem; height: 1.75rem; min-height: 1.75rem; }
+}
+/* Pe ecrane mobile (< 48rem), acțiunile din antet devin compacte rotunde (icon-only) */
+@media (max-width: 47.999rem) {
+  .bp-app-header .bp-action-group > :is(.bp-button, .bp-filter-dropdown > .bp-button) {
+    width: var(--bp-control-height-sm);
+    min-width: var(--bp-control-height-sm);
+    height: var(--bp-control-height-sm);
+    min-height: var(--bp-control-height-sm);
+    padding: 0;
+    justify-content: center;
+    border-radius: var(--bp-radius-full);
+  }
+  .bp-app-header .bp-action-group > :is(.bp-button, .bp-filter-dropdown > .bp-button) > :not(.bp-icon) {
+    display: none;
+  }
+}
+.bp-login-card .bp-button--ghost { justify-self: center; }
+/* Cardul de autentificare: elementele au între ele dublul spațiului obișnuit; eticheta și textul din câmpuri sunt centrate. */
+.bp-login-card { display: grid; gap: calc(var(--bp-space-4) * 2); }
+.bp-login-card .bp-login-card__brand { margin-bottom: 0; }
+.bp-login-card .bp-form-grid { gap: calc(var(--bp-space-4) * 2); }
+.bp-login-card .bp-label,
+.bp-login-card .bp-input { text-align: center; }
+/* Meniul selectorului de limbă: aceeași rotunjire și aceeași lățime ca butonul (lățimea o pune JS-ul cu data-bp-menu-match-trigger). */
+.bp-filter-menu--match { min-width: 0; border-radius: var(--bp-radius-full); }
+.bp-filter-menu--match .bp-overflow__item { justify-content: center; gap: var(--bp-space-2); padding-inline: var(--bp-space-2); border-radius: var(--bp-radius-full); }
+/* Steagul unei limbi (imagine SVG din assets/flags): în butonul de limbă din antet și din pagina de autentificare. */
+.bp-flag { display: inline-block; width: 1.125rem; min-width: 1.125rem; height: 1.125rem; flex: 0 0 auto; border-radius: var(--bp-radius-full); object-fit: cover; vertical-align: middle; }
+/* Carduri de login cu acțiune în afara cardului (ex: „Autentificare cu Business PRO” sub formularul local): cardul și butonul formează o coloană de aceeași lățime. */
+.bp-login-stack { display: grid; width: min(26rem, 100%); gap: var(--bp-space-3); }
+.bp-login-stack[hidden] { display: none; }
+.bp-login-stack > .bp-login-card { width: 100%; }
+/* Notificările de sub cardul de login (cod trimis, eroare): text centrat, ca tot cardul. */
+.bp-login-stack > .bp-alert { text-align: center; }
+.bp-login-page--footer .bp-login-stack { grid-row: 2; }
+.bp-modal__header .bp-icon-button { width: 2.25rem; height: 2.25rem; }
+.bp-header-profile { align-items: center; padding-top: 2px; padding-bottom: 2px; }
+.bp-header-profile__name { gap: 0; line-height: 1.3; }
+.bp-header-profile__first-name, .bp-header-profile__last-name { font-size: 0.6875rem; line-height: 1.3; }
+.bp-header-profile__logout { display: inline-flex; align-items: center; justify-content: center; align-self: center; line-height: 1; margin: 0; vertical-align: middle; background: var(--bp-color-danger-600); border-color: var(--bp-color-danger-600); color: var(--bp-icon-button-icon); text-decoration: none; cursor: pointer; }
+.bp-header-profile__logout .bp-icon { display: block; line-height: 1; }
+.bp-header-profile--link { cursor: pointer; } /* the whole account control opens the profile; the logout button keeps its own action */
+.bp-header-profile .bp-header-profile__logout { border: 0; box-shadow: none; outline: 0; background-image: none; transition: background-color .15s ease, border-color .15s ease; }
+.bp-header-profile .bp-header-profile__logout:focus-visible { outline: 2px solid var(--bp-color-danger-600); outline-offset: 2px; }
+.bp-header-profile .bp-header-profile__logout:hover { background: var(--bp-icon-button-icon-contrast); border-color: var(--bp-icon-button-icon-contrast); color: var(--bp-icon-button-icon); }
+.bp-preview-toggle {width: 36px; height: 36px; min-width: 36px; padding: 0; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; margin-right: var(--bp-space-2); background: var(--bp-card-bg); border: 1px solid var(--bp-card-border); color: var(--bp-color-text-muted); transition: background-color .15s ease, color .15s ease; }
+.bp-preview-toggle:hover, .bp-preview-toggle:focus-visible { background: var(--bp-fill-tertiary); color: var(--bp-color-text-strong); }
+.bp-preview-toggle.is-active { background: var(--bp-color-brand-500); border-color: var(--bp-color-brand-500); color: var(--bp-icon-button-icon); }
+.bp-preview-banner { background: color-mix(in srgb, var(--bp-color-brand-500) 14%, var(--bp-card-bg)); border-bottom: 1px solid color-mix(in srgb, var(--bp-color-brand-500) 35%, transparent); font-size: var(--bp-font-size-sm); }
+.bp-preview-banner__inner { display: flex; align-items: center; justify-content: center; text-align: center; gap: var(--bp-space-2); padding-top: var(--bp-space-2); padding-bottom: var(--bp-space-2); }
+
+/* ── Carduri de înregistrări în grilă, indicatori cu suprafață, carduri imbricate ───────────────────────── */
+@media (min-width: 48rem) {
+    .bp-data-cards.bp-data-cards--always { display: grid; }
+    .bp-data-cards--always.bp-data-cards--grid { grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr)); }
+}
+.bp-metric-grid--cards .bp-kpi { position: relative; overflow: hidden; padding: var(--bp-space-4); background: var(--bp-card-bg); border: 1px solid var(--bp-card-border); border-radius: var(--bp-card-radius); }
+.bp-metric-grid--cards .bp-kpi__icon { position: absolute; top: 50%; right: var(--bp-space-3); transform: translateY(-50%); font-size: 2.5rem; pointer-events: none; }
+.bp-kpi__icon--brand { color: var(--bp-color-brand-500); }
+.bp-kpi__icon--danger { color: var(--bp-color-danger-600); }
+.bp-kpi__icon--info { color: var(--bp-color-info-600); }
+.bp-kpi__icon--success { color: var(--bp-color-success-600); }
+.bp-metric-grid--cards .bp-kpi__label { text-transform: uppercase; letter-spacing: 0.02em; font-size: var(--bp-font-size-xs); }
+.bp-metric-grid--cards .bp-kpi__value { font-size: var(--bp-font-size-xl); font-weight: 700; }
+@media (max-width: 40rem) {
+    .bp-metric-grid--cards .bp-kpi { padding: var(--bp-space-3) var(--bp-space-4); }
+    .bp-metric-grid--cards .bp-kpi__value { font-size: var(--bp-font-size-lg); }
+}
+.bp-list-chip { display: flex; align-items: center; gap: var(--bp-space-2); }
+.bp-list-chip .bp-icon { color: var(--bp-color-text-muted); }
+.bp-balance-card { display: flex; align-items: center; justify-content: space-between; margin-top: var(--bp-space-3); }
+.bp-balance-card--positive { background: var(--bp-color-success-50); }
+.bp-balance-card--negative { background: var(--bp-color-danger-50); }
+.bp-balance-card--zero { background: var(--bp-fill-tertiary); }
+.bp-balance-card__label { color: var(--bp-color-text-muted); font-weight: 600; }
+.bp-balance-card__value { font-size: var(--bp-font-size-lg); font-weight: 700; }
+.bp-data-cards--dense .bp-record-card__details { align-items: start; align-content: start; }
+/* Cardurile dintr-un rând au aceeași înălțime: spațiul în plus rămâne la capăt, nu se împarte între titlu și detalii (rândurile se aliniază între carduri). */
+.bp-record-card { align-content: start; }
+.bp-record-card:has(> .bp-balance-card) { grid-template-rows: auto auto 1fr; align-content: start; }
+.bp-record-card > .bp-balance-card { align-self: end; }
+.bp-record-card--flush-help > .bp-help, .bp-data-cards--dense .bp-record-card > .bp-help { margin: 0; }
+.bp-record-card__subtitle--muted { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-sm); }
+.bp-title-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.bp-status-dot--on { background: var(--bp-system-green); }
+.bp-status-dot--off { background: var(--bp-gray-3); }
+.bp-parent-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; min-height: 21px; padding: 0; }
+.bp-parent-row + .bp-parent-row { margin-top: 4px; }
+.bp-parent-row__avatar { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; font-size: 0.625rem; font-weight: 600; background: color-mix(in srgb, var(--bp-system-blue) 16%, transparent); color: color-mix(in srgb, var(--bp-system-blue) 70%, var(--bp-color-text-strong)); }
+.bp-parent-row__avatar--pending { background: color-mix(in srgb, var(--bp-system-orange) 22%, transparent); color: color-mix(in srgb, var(--bp-system-orange) 60%, var(--bp-color-text-strong)); }
+.bp-parent-row__avatar .bp-icon { width: 0.8125rem; min-width: 0.8125rem; height: 0.8125rem; font-size: 0.8125rem; }
+.bp-parent-row__email { min-width: 0; overflow-wrap: anywhere; text-align: right; } /* an e-mail address wraps instead of being cut */
+.bp-copy-value { display: inline-flex; align-items: flex-start; justify-content: flex-end; gap: var(--bp-space-2); color: var(--bp-color-brand-500); font-weight: 600; cursor: pointer; }
+.bp-copy-value > span { min-width: 0; overflow-wrap: anywhere; }
+.bp-copy-value .bp-icon { flex: none; margin-top: 0.2em; }
+.bp-copy-value:hover, .bp-copy-value:focus-visible { color: var(--bp-color-text-strong); }
+.bp-list-stack--rows > li { display: flex; align-items: center; justify-content: space-between; gap: var(--bp-space-3); }
+
+/* ── Filtre, meniuri, paginare ───────────────────────────────────────────────────────────────────────── */
+/* Starea închisă trebuie să câștige peste .bp-filter-menu { display: flex } (aceeași specificitate, definit mai jos). */
+.bp-filter-dropdown__menu--collapsible:not(.is-open) { display: none; }
+.bp-filter-dropdown__menu--collapsible.is-open:not(.bp-filter-menu) { display: grid; }
+.bp-filter-dropdown__menu--end { right: 0; left: auto; }
+.bp-filter-dropdown:has(> .bp-filter-dropdown__menu.is-open) { z-index: calc(var(--bp-z-overlay) + 2); }
+.bp-data-toolbar:has(.bp-filter-dropdown__menu.is-open) { z-index: calc(var(--bp-z-header) - 1); }
+.bp-pagination--inline { border-radius: var(--bp-radius-full); }
+.bp-pagination--inline > :first-child { border-top-left-radius: var(--bp-radius-full); border-bottom-left-radius: var(--bp-radius-full); }
+.bp-pagination--inline > :last-child { border-top-right-radius: var(--bp-radius-full); border-bottom-right-radius: var(--bp-radius-full); }
+.bp-overflow__group-label { padding: var(--bp-space-2) var(--bp-space-3) var(--bp-space-1); font-size: var(--bp-font-size-sm); color: var(--bp-color-text-muted); font-weight: 600; }
+.bp-overflow__item-separator { margin: var(--bp-space-1) 0; border: 0; border-top: 1px solid var(--bp-menu-border); }
+.bp-overflow__item--danger-soft { color: var(--bp-color-danger-600); }
+.bp-overflow__item--danger-soft:hover { background: var(--bp-color-danger-50); }
+.bp-overflow__menu--scroll { max-height: calc(100dvh - 1rem); overflow-y: auto; }
+.bp-multiselect { position: relative; display: block; width: 100%; }
+.bp-multiselect__menu { left: 0; right: 0; width: auto; display: flex; flex-direction: column; gap: var(--bp-space-1); overflow: hidden; }
+.bp-multiselect__menu > * { flex: none; }
+.bp-multiselect__checklist { gap: 0; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.bp-multiselect__menu .bp-select-control__option { justify-content: flex-start; align-items: center; gap: var(--bp-space-3); min-height: var(--bp-menu-item-height); cursor: pointer; }
+.bp-multiselect__menu .bp-select-control__option input { flex: none; margin: 0; }
+.bp-multiselect__menu .bp-list-stack { gap: 0; }
+.bp-multiselect__select-all { font-weight: 600; }
+.bp-multiselect__search { min-height: var(--bp-menu-item-height); font-size: var(--bp-font-size-sm); }
+
+/* ── Modale tip sheet pe telefon, formulare, câmpuri ──────────────────────────────────────────────────── */
+@media (max-width: 40rem) {
+    .bp-modal-backdrop--sheet { align-items: flex-end; padding: 0; padding-top: max(var(--bp-space-6), env(safe-area-inset-top)); }
+    .bp-modal-backdrop--sheet .bp-modal { width: 100%; max-height: 100%; }
+    .bp-modal-backdrop--sheet .bp-modal__body { padding-bottom: calc(var(--bp-space-6) + env(safe-area-inset-bottom)); }
+}
+.bp-segmented-control--tabs { display: inline-flex; align-self: flex-start; background: var(--bp-card-bg); border-color: var(--bp-card-border); border-radius: var(--bp-card-radius); box-shadow: none; }
+.bp-segmented-control--fit { width: fit-content; }
+.bp-segmented-control--center { display: flex; width: fit-content; max-width: 100%; margin-inline: auto; align-self: center; }
+.bp-segmented-control--tabs .bp-segmented-control__item { min-height: 2rem; padding: var(--bp-space-1) var(--bp-space-2); font-size: 0.75rem; border-radius: calc(var(--bp-card-radius) - var(--bp-segmented-padding)); }
+.bp-segmented-control--tabs .bp-segmented-control__item:hover { background: var(--bp-segment-bg-hover); }
+.bp-segmented-control--tabs .bp-segmented-control__item:is([aria-selected="true"], [aria-pressed="true"], .is-active),
+.bp-segmented-control--tabs .bp-segmented-control__item:is([aria-selected="true"], [aria-pressed="true"], .is-active):hover { color: var(--bp-button-primary-text); background: var(--bp-button-primary-bg); border-color: var(--bp-button-primary-bg); }
+.bp-segmented-control--tabs .bp-segmented-control__item:is([aria-selected="true"], [aria-pressed="true"], .is-active):hover { background: var(--bp-button-primary-bg-hover); border-color: var(--bp-button-primary-bg-hover); color: var(--bp-button-primary-text-hover); }
+.bp-form-grid--collapse-hidden:has(> [hidden]) { grid-template-columns: 1fr; }
+.bp-file-drop--single-border { overflow: hidden; }
+.bp-file-drop--single-border .bp-file-drop__target { border: 0; border-radius: 0; }
+.bp-file-drop--single-border.is-dragover { border-color: var(--bp-color-brand-500); }
+.bp-form--rhythm > .bp-form-grid:not(:has(> :not([hidden]))) { display: none; }
+.bp-form--rhythm > .bp-help { margin-top: calc(-1 * var(--bp-space-2)); }
+.bp-field--spaced-top { margin-top: var(--bp-space-4); }
+.bp-hide-empty:empty { display: none; }
+.bp-tab-panel--rhythm { --bp-heading-gap: 2rem; }
+.bp-tab-panel--rhythm .bp-heading-2 { margin: 0 0 var(--bp-heading-gap); }
+.bp-tab-panel--rhythm > .bp-heading-2:not(:first-child) { margin-top: var(--bp-heading-gap); }
+.bp-tab-panel--rhythm .bp-stack > .bp-heading-2, .bp-tab-panel--rhythm .bp-stack > .bp-help { margin: 0; }
+.bp-tab-panel--rhythm .bp-stack > .bp-heading-2 { margin-bottom: calc(var(--bp-heading-gap) - var(--bp-space-4)); }
+.bp-tab-panel--rhythm .bp-stack > .bp-heading-2:not(:first-child) { margin-top: calc(var(--bp-heading-gap) - var(--bp-space-4)); }
+.bp-tab-panel--rhythm > .bp-stack:not(:first-child), .bp-tab-panel--rhythm .bp-tab-panel__section { margin-top: var(--bp-heading-gap); }
+
+/* ══ Calendar de zile cu stări (prezență), carduri de fișiere, vizualizator de fișiere, tooltip, selector de date ══════
+   Migrate din fișierele CSS ale platformei Pușculița în modele reutilizabile bp-*. */
+

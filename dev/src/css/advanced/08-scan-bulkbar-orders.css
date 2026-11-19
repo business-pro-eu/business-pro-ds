@@ -1,0 +1,223 @@
+/* Floating notification centre: a round button fixed at the bottom-right of the screen; with unread items it is brand-coloured, rings its bell now and then and sends out a halo. The panel opens upwards from it. */
+.bp-floating-notify { position: fixed; right: max(var(--bp-space-4), env(safe-area-inset-right)); bottom: max(var(--bp-space-4), env(safe-area-inset-bottom)); z-index: var(--bp-z-header); }
+.bp-floating-notify .bp-overflow__trigger { position: relative; width: 3rem; min-width: 3rem; height: 3rem; min-height: 3rem; border-radius: 50%; color: var(--bp-color-text-strong); background: var(--bp-color-surface); border: 1px solid var(--bp-color-border); }
+.bp-floating-notify .bp-overflow__trigger .bp-icon { width: 1.125rem; min-width: 1.125rem; height: 1.125rem; font-size: 1.125rem; transform-origin: 50% 12%; }
+.bp-floating-notify .bp-overflow__trigger.is-active { color: var(--bp-color-on-brand); background: var(--bp-color-brand-500); border-color: var(--bp-color-brand-500); }
+.bp-floating-notify .bp-overflow__trigger.is-active::after { content: ""; position: absolute; inset: -1px; border: 2px solid var(--bp-color-brand-500); border-radius: 50%; pointer-events: none; animation: bp-notify-halo 2.6s ease-out infinite; }
+.bp-floating-notify .bp-overflow__trigger.is-active .bp-icon { animation: bp-notify-ring 5s ease-in-out infinite; }
+.bp-floating-notify__count { position: absolute; top: -0.25rem; right: -0.25rem; min-width: 1.25rem; height: 1.25rem; padding: 0 0.3rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font-size: 0.6875rem; font-weight: 700; line-height: 1; color: var(--bp-color-on-danger); background: var(--bp-color-danger-600); border: 2px solid var(--bp-color-surface); }
+@keyframes bp-notify-halo { 0% { transform: scale(1); opacity: 0.7; } 80%, 100% { transform: scale(1.55); opacity: 0; } }
+@keyframes bp-notify-ring { 0%, 56%, 100% { transform: rotate(0); } 6% { transform: rotate(16deg); } 12% { transform: rotate(-14deg); } 18% { transform: rotate(11deg); } 24% { transform: rotate(-8deg); } 30% { transform: rotate(4deg); } 36% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .bp-floating-notify .bp-overflow__trigger.is-active::after, .bp-floating-notify .bp-overflow__trigger.is-active .bp-icon { animation: none; } }
+
+/* Search field at the top of a navigation panel (filters the items, see [data-bp-nav-search]). */
+.bp-nav-grid__search { margin: 0; }
+
+/* An inline pagination without its back (or forward) arrow, e.g. on the first or last page: the label gets the room the arrow would have left, so it does not sit against the rounded end. */
+.bp-pagination--inline > .bp-pagination__label:first-child { padding-left: var(--bp-space-4); }
+.bp-pagination--inline > .bp-pagination__label:last-child { padding-right: var(--bp-space-4); }
+
+/* ── Scanare document: decupare + îndreptarea perspectivei la încărcare ─────────────────────────────
+   Poza se afișează pe un canvas, cu 4 mânere pentru colțuri (poziția în procente prin --bp-x / --bp-y) și poligonul documentului în SVG. */
+.bp-scan { display: grid; gap: var(--bp-space-3); padding: var(--bp-space-3); border: 1px solid var(--bp-color-border); border-radius: var(--bp-radius-md); background: var(--bp-color-surface-subtle); }
+.bp-scan[hidden] { display: none; }
+.bp-scan__toolbar { display: flex; flex-wrap: wrap; gap: var(--bp-space-2); align-items: center; }
+/* The format picker has a row of its own; the actions and the corrections of the picture (switches, brightness) share the next one, all of the same height. */
+.bp-scan__toolbar > .bp-select { flex: 1 0 100%; }
+.bp-scan__toolbar > .bp-button,
+.bp-scan__toolbar > .bp-choice-toggle { box-sizing: border-box; height: var(--bp-control-height-md); min-height: var(--bp-control-height-md); }
+.bp-scan__toolbar > .bp-choice-toggle { padding-block: 0; padding-inline: var(--bp-space-2); gap: var(--bp-space-2); }
+.bp-scan__toolbar > .bp-choice-toggle input[type="range"] { width: 4rem; }
+.bp-scan__panels { display: grid; gap: var(--bp-space-3); grid-template-columns: 1fr; }
+@media (min-width: 48rem) { .bp-scan__panels { grid-template-columns: 1fr 1fr; } }
+.bp-scan__stage { align-self: start; position: relative; touch-action: none; user-select: none; overflow: hidden; border-radius: var(--bp-radius-sm); background: var(--bp-color-bg); }
+.bp-scan__canvas, .bp-scan__result { display: block; width: 100%; height: auto; border-radius: var(--bp-radius-sm); }
+.bp-scan__result { border: 1px solid var(--bp-color-border); background: var(--bp-color-surface); }
+.bp-scan__svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.bp-scan__shape { fill: color-mix(in srgb, var(--bp-color-brand-500) 14%, transparent); stroke: var(--bp-color-brand-500); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.bp-scan__handle { position: absolute; left: calc(var(--bp-x, 0) * 1%); top: calc(var(--bp-y, 0) * 1%); width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; border: 3px solid var(--bp-color-brand-500); border-radius: var(--bp-radius-full); background: color-mix(in srgb, var(--bp-color-brand-500) 22%, transparent); cursor: grab; touch-action: none; }
+/* The points on the sides (to bend an edge) are smaller than the corners. */
+.bp-scan__handle--edge { width: 1.75rem; height: 1.75rem; margin: -0.875rem 0 0 -0.875rem; border-width: 2px; }
+.bp-scan__handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 0.375rem; height: 0.375rem; margin: -0.1875rem 0 0 -0.1875rem; border-radius: var(--bp-radius-full); background: var(--bp-color-brand-500); }
+.bp-scan__handle:active { cursor: grabbing; }
+/* The magnifier sits on the outer side of the handle (away from the middle of the document), at --bp-lx / --bp-ly percent of the stage. */
+.bp-scan__loupe { position: absolute; z-index: 3; left: calc(var(--bp-lx, 0) * 1%); top: calc(var(--bp-ly, 0) * 1%); width: 7rem; height: 7rem; margin: -3.5rem 0 0 -3.5rem; overflow: hidden; border: 2px solid var(--bp-color-brand-500); border-radius: var(--bp-radius-full); background: var(--bp-color-surface); pointer-events: none; }
+.bp-scan__loupe--below { top: calc(var(--bp-y, 0) * 1% + 5.5rem); }
+.bp-scan__loupe canvas { display: block; width: 100%; height: 100%; }
+.bp-scan__loupe::before, .bp-scan__loupe::after { content: ""; position: absolute; background: var(--bp-color-brand-500); }
+.bp-scan__loupe::before { top: 0; bottom: 0; left: 50%; width: 1px; }
+.bp-scan__loupe::after { left: 0; right: 0; top: 50%; height: 1px; }
+
+/* The photos of a document (front, back) stand in two columns: the front on the left, the back on the right. */
+.bp-file-thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bp-space-3); }
+.bp-file-thumb { position: relative; display: grid; min-width: 0; gap: var(--bp-space-1); }
+.bp-file-thumb__open { display: block; width: 100%; aspect-ratio: 3 / 2; padding: 0; overflow: hidden; border: 1px solid var(--bp-color-border); border-radius: var(--bp-thumb-radius); background: var(--bp-color-surface); color: var(--bp-color-text-muted); cursor: pointer; text-decoration: none; transition: border-color var(--bp-transition-fast); }
+.bp-file-thumb__open:hover, .bp-file-thumb__open:focus-visible { border-color: var(--bp-color-brand-500); }
+.bp-file-thumb__image { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bp-file-thumb__placeholder { display: grid; width: 100%; height: 100%; place-items: center; gap: var(--bp-space-1); align-content: center; font-size: var(--bp-font-size-xs); }
+.bp-file-thumb__label { overflow: hidden; color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); text-overflow: ellipsis; white-space: nowrap; }
+/* Galerie pătrată 1:1, trei coloane; imaginea se vede întreagă (fără tăiere). */
+.bp-file-thumbs--square { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bp-file-thumbs--square .bp-file-thumb__open { aspect-ratio: 1 / 1; }
+.bp-file-thumbs--square .bp-file-thumb__image { object-fit: contain; }
+/* Insignă pe miniatură (imaginea principală) și vizualizare mărită (lightbox) într-un dialog. */
+.bp-file-thumb__badge, .bp-badge.bp-file-thumb__badge { position: absolute; top: var(--bp-space-1); left: var(--bp-space-1); z-index: 1; display: inline-grid; width: 1.75rem; height: 1.75rem; min-width: 1.75rem; padding: 0; place-items: center; color: var(--bp-icon-button-icon); background: var(--bp-color-brand-500); border: 1px solid var(--bp-color-brand-500); border-radius: var(--bp-radius-full); }   /* rotundă, cât butonul „…” de pe miniatură, în culoarea brandului */
+.bp-modal--lightbox { width: min(92vw, 64rem); max-width: none; }
+.bp-lightbox { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--bp-space-2); padding: var(--bp-space-3); }
+.bp-lightbox__image { display: block; max-width: 100%; max-height: 75vh; margin-inline: auto; object-fit: contain; background: var(--bp-color-paper); border-radius: var(--bp-radius-md); }
+.bp-file-thumb__menu { position: absolute; top: var(--bp-space-1); right: var(--bp-space-1); }
+.bp-file-thumb--add .bp-file-thumb__open { display: grid; place-items: center; border-style: dashed; background: transparent; }
+.bp-scan__status { margin: 0; font-size: var(--bp-font-size-sm); color: var(--bp-color-text-muted); }
+.bp-scan__status.is-warning { color: var(--bp-status-warning-text); }
+.bp-scan__meta { margin: 0; font-size: var(--bp-font-size-xs); color: var(--bp-color-text-muted); }
+
+/* ── Câmp completat dintr-un document (citire automată): accent până la prima modificare a persoanei ───── */
+.bp-field.is-from-document > :is(.bp-input, .bp-select, .bp-input-with-icon .bp-input, .bp-combobox .bp-input) { border-color: color-mix(in srgb, var(--bp-color-brand-500) 70%, var(--bp-color-border)); }
+.bp-field.is-from-document > .bp-label::after { content: " · " attr(data-extracted); margin-left: var(--bp-space-1); font-size: var(--bp-font-size-xs); font-weight: 600; color: var(--bp-color-brand-700); }
+
+/* A small picture beside the title of a list row (product, record): square, framed, picture contained; `--lg` for a detail header. `.bp-media-cell` lays the picture and the text side by side. */
+.bp-thumb { display: inline-grid; place-items: center; flex: none; inline-size: 3.5rem; block-size: 3.5rem; overflow: hidden; border: 1px solid var(--bp-color-border); border-radius: var(--bp-thumb-radius); background: var(--bp-fill-tertiary); color: var(--bp-color-text-muted); }
+.bp-thumb > img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
+.bp-thumb--lg { inline-size: 7rem; block-size: 7rem; }
+.bp-media-cell { display: flex; align-items: center; gap: var(--bp-space-3); min-width: 0; }
+.bp-media-cell > :last-child { min-width: 0; }
+
+/* Tipărire: se păstrează doar conținutul paginii; fiecare .bp-print-sheet pornește pe o foaie nouă. */
+@media print {
+  .bp-app-header, .bp-app-footer, .bp-skip-link, .bp-page-header__actions, .bp-no-print { display: none !important; }
+  body.bp-root { background: var(--bp-color-paper); }
+  .bp-print-sheet { break-inside: avoid; }
+  .bp-print-sheet + .bp-print-sheet { break-before: page; }
+}
+
+/* Pagină de detaliu: coloana principală și o coloană laterală (la 64rem și peste); pe ecrane înguste se așază una sub alta. */
+@media (min-width: 64rem) {
+  .bp-grid--main-aside { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+  /* Editor cu bloc lateral de sus (galeria): coloana principală acoperă două rânduri, blocul de sus și restul laterale se suprapun pe coloana a doua, bara de acțiuni ocupă tot rândul. */
+  .bp-grid--editor { grid-template-rows: auto 1fr auto; }   /* rândul 1 = înălțimea blocului de sus; restul spațiului rămâne rândului 2, ca blocurile laterale să nu se îndepărteze */
+  .bp-grid--editor .bp-editor-main { grid-column: 1; grid-row: 1 / span 2; }
+  .bp-grid--editor .bp-editor-side-top { grid-column: 2; grid-row: 1; }
+  .bp-grid--editor .bp-editor-side { grid-column: 2; grid-row: 2; }
+  .bp-grid--editor .bp-editor-actions { grid-column: 1 / -1; grid-row: 3; }
+}
+
+/* Bara de acțiuni în masă: plutește jos, centrată, doar când sunt rânduri bifate (atributul hidden o ascunde); acțiunile sunt butoane directe, în formă de pastilă. */
+.bp-bulkbar { position: fixed; bottom: var(--bp-space-4); right: 0; left: 0; z-index: 30; display: flex; width: max-content; max-width: calc(100vw - var(--bp-space-4)); margin-inline: auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--bp-toolbar-gap); padding: var(--bp-toolbar-padding); border-radius: var(--bp-toolbar-radius); background: var(--bp-color-tooltip-bg); color: var(--bp-color-tooltip-text); box-shadow: var(--bp-shadow-md); }
+.bp-bulkbar[hidden] { display: none; }
+.bp-bulkbar__meta { display: grid; gap: 2px; font-size: var(--bp-font-size-sm); line-height: 1.3; }
+.bp-bulkbar__link { display: inline-flex; align-items: center; gap: var(--bp-space-1); padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--bp-font-size-xs); opacity: 0.8; cursor: pointer; text-align: left; }
+.bp-bulkbar__link:is(:hover, :focus-visible) { opacity: 1; text-decoration: underline; }
+.bp-bulkbar__divider { align-self: stretch; width: 1px; background: rgb(255 255 255 / 0.2); }
+.bp-bulkbar__button { display: inline-flex; align-items: center; gap: var(--bp-space-2); padding: var(--bp-space-2) var(--bp-space-3); border: 0; border-radius: 999px; background: rgb(255 255 255 / 0.12); color: inherit; font: inherit; font-size: var(--bp-font-size-sm); font-weight: 600; cursor: pointer; }
+.bp-bulkbar__button:is(:hover, :focus-visible) { background: rgb(255 255 255 / 0.22); }
+
+/* Alegerea orei (24 de ore) în calendarul cu oră: două câmpuri (ora, minutul) cu listă derulantă proprie; lista se deschide în jos sau, dacă nu încape, în sus. */
+.bp-timepicker { display: flex; align-items: center; justify-content: center; gap: var(--bp-space-2); margin-top: var(--bp-space-2); padding-top: var(--bp-space-3); border-top: 1px solid var(--bp-color-border); }
+.bp-timepicker__sep { font-weight: 600; }
+.bp-timepicker__field { position: relative; width: 4.75rem; }
+.bp-timepicker__trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--bp-space-1); text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; }
+.bp-timepicker__menu { position: absolute; z-index: 3; top: calc(100% + var(--bp-space-1)); right: 0; left: 0; display: grid; max-height: 9.5rem; overflow-y: auto; gap: 2px; padding: var(--bp-space-1); color: var(--bp-color-text); background: var(--bp-menu-bg); border: 1px solid var(--bp-menu-border); border-radius: var(--bp-radius-md); scrollbar-width: thin; }
+.bp-timepicker__menu[hidden] { display: none; }
+.bp-timepicker__menu--up { top: auto; bottom: calc(100% + var(--bp-space-1)); }
+.bp-timepicker__option { padding: var(--bp-space-1) var(--bp-space-2); border: 0; border-radius: var(--bp-radius-sm); background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; text-align: center; cursor: pointer; }
+.bp-timepicker__option:is(:hover, :focus-visible) { background: var(--bp-fill-tertiary); }
+.bp-timepicker__option.is-selected { color: var(--bp-icon-button-icon); background: var(--bp-color-brand-500); }
+
+/* Select care se potrivește conținutului (JS-ul DS îi pune învelișul .bp-select-control--content, cu lățime după text). */
+.bp-select--content { width: auto; }
+
+/* Rând pliabil (disclosure) cu acțiune la capătul din dreapta și etichete (chip-uri) cu buton de ștergere discret. */
+.bp-disclosure > summary > .bp-disclosure__end { margin-left: auto; }
+.bp-chip-remove { display: inline-flex; padding: 0 var(--bp-space-1); border: 0; background: none; color: inherit; font: inherit; line-height: 1; opacity: 0.65; cursor: pointer; }
+.bp-chip-remove:is(:hover, :focus-visible) { opacity: 1; }
+
+.bp-file-thumb__badge.bp-file-thumb__badge--flag { top: auto; bottom: var(--bp-space-1); color: var(--bp-status-warning-text); background: var(--bp-status-warning-bg, var(--bp-color-surface)); border-color: var(--bp-status-warning-text); }   /* semnal de calitate, jos-stânga pe miniatură */
+
+/* Câmp cu buton pe același rând (ex. permalink + „Generează din titlu”): câmpul ia tot spațiul rămas. */
+.bp-input-row { display: flex; align-items: center; gap: var(--bp-space-2); }
+.bp-input-row > .bp-input { flex: 1 1 auto; min-width: 0; }
+.bp-input-row > .bp-button { flex: none; }
+
+/* Grilă de carduri de alegere pe trei coloane (la desktop); pe ecrane înguste rămân una sub alta. */
+@media (min-width: 64rem) {
+  .bp-choice-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Carduri-comutator în grila pe trei coloane: textul la stânga, comutatorul în dreapta sus (nu sub text), pe toată înălțimea rândului. */
+.bp-choice-grid--3 > .bp-setting-tile { flex-wrap: nowrap; align-items: flex-start; }
+.bp-choice-grid--3 > .bp-setting-tile:not(.bp-setting-tile--vertical, .bp-setting-tile--editor) > .bp-setting-row__info { flex: 1 1 0; min-width: 0; }
+
+/* Carduri de alegere (radio) compacte: titlul și explicația pe rânduri separate, radio-ul aliniat la primul rând. */
+.bp-choice-card--compact { display: flex; align-items: flex-start; gap: var(--bp-space-3); }
+.bp-choice-card--compact > span { display: grid; gap: 2px; min-width: 0; }
+.bp-choice-card--compact > input { margin-top: 2px; flex: none; }
+
+/* Listă derulantă cu căutare și bife: butonul arată ca un câmp, cu rezumatul alegerilor și săgeată; căutarea stă fixată în capul meniului. */
+.bp-multiselect__trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--bp-space-2); text-align: left; cursor: pointer; }
+.bp-multiselect__summary { overflow: hidden; color: var(--bp-color-text-muted); text-overflow: ellipsis; white-space: nowrap; }
+.bp-multiselect__trigger--filled .bp-multiselect__summary { color: inherit; }
+.bp-multiselect__search { position: sticky; top: calc(-1 * var(--bp-menu-padding, 0.5rem)); z-index: 1; margin: calc(-1 * var(--bp-menu-padding, 0.5rem)) calc(-1 * var(--bp-menu-padding, 0.5rem)) 0; padding: var(--bp-menu-padding, 0.5rem); background: var(--bp-menu-bg); }   /* acoperă și marginea meniului, ca opțiunile derulate să nu se vadă în spatele căsuței */
+.bp-combobox__menu .bp-checkbox.bp-combobox__option { display: flex; align-items: center; gap: var(--bp-space-2); }
+.bp-combobox__menu .bp-checkbox.bp-combobox__option[hidden] { display: none; }
+
+/* Alertă cu pictogramă, text și buton de acțiune pe același rând (pe ecrane înguste butonul trece sub text). */
+.bp-alert--action { grid-template-columns: auto 1fr auto; align-items: center; }
+/* `.bp-alert a { color: inherit }` colora textul butonului ca pe cel al alertei (închis pe fundal închis): butonul își păstrează culorile proprii. */
+.bp-alert--action > .bp-button { text-decoration: none; }
+.bp-alert--action > .bp-button--secondary { color: var(--bp-color-text-strong); }
+.bp-alert--action > .bp-button--secondary:hover { color: var(--bp-button-primary-text-hover, var(--bp-button-primary-text)); }
+@media (max-width: 47.999rem) {
+  .bp-alert--action { grid-template-columns: auto 1fr; }
+  .bp-alert--action > .bp-button { grid-column: 1 / -1; justify-self: start; }
+}
+
+/* Fila/segmentul cu pictogramă și text (și ca <a>): pe aceeași linie, centrate vertical, cu spațiu egal; pictogramele au aceeași lățime ca textul să nu danseze. */
+.bp-segmented-control__item { display: inline-flex; align-items: center; justify-content: center; gap: var(--bp-space-2); text-decoration: none; white-space: nowrap; line-height: 1.2; }
+.bp-segmented-control__item > .bp-icon { flex: none; inline-size: 1.25em; text-align: center; line-height: 1; }
+
+/* Paginare: prima pagină nu are săgeată înapoi, ultima nu are săgeată înainte; un buton de pagină dezactivat nu se afișează. */
+.bp-pagination .bp-icon-button:is(:disabled, [aria-disabled="true"]) { display: none; }
+
+/* Editor de caracteristici ale produsului: un rând compact (mâner, nume, valori, vizibil, șterge), cu antet de coloane pe desktop. */
+.bp-attr-list { display: flex; flex-direction: column; gap: var(--bp-space-2); }
+.bp-attr-head, .bp-attr-row { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) minmax(0, 2fr) 4.5rem 2.25rem; gap: var(--bp-space-3); align-items: start; }
+.bp-attr-head { padding: 0 var(--bp-space-3); color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 650; }
+.bp-attr-head > :nth-child(4) { text-align: center; }
+.bp-attr-row { padding: var(--bp-space-3); border: 1px solid var(--bp-color-border); border-radius: var(--bp-radius-md); background: var(--bp-color-surface); }
+.bp-attr-row__grip { display: inline-flex; min-height: var(--bp-control-height-md, 2.5rem); align-items: center; color: var(--bp-color-text-muted); cursor: grab; }
+.bp-attr-row__visible, .bp-attr-row__remove { display: flex; min-height: var(--bp-control-height-md, 2.5rem); justify-content: center; align-items: center; }
+.bp-attr-row.is-dragging { opacity: 0.45; }
+.bp-attr-row.is-drop-target { outline: 2px dashed var(--bp-color-brand-500); outline-offset: 2px; }
+.bp-attr-row .bp-cluster:empty { display: none; }
+.bp-multiselect--inline { min-width: 16rem; }
+@media (max-width: 47.999rem) {
+  .bp-attr-head { display: none; }
+  .bp-attr-row { grid-template-columns: 1.25rem minmax(0, 1fr) auto 2.25rem; }
+  .bp-attr-row__values { grid-column: 1 / -1; }
+}
+
+/* Același rând = aceeași înălțime: câmpurile din rândurile cu butoane mici (antet de card, rând câmp + buton) au înălțimea --sm, ca butoanele; forma (pastilă) vine din --bp-input-radius. */
+:is(.bp-action-group, .bp-input-row):has(.bp-button--sm) *:is(input.bp-input, select.bp-select, .bp-select-control__trigger, .bp-multiselect__trigger),
+.bp-dashboard-section__header .bp-action-group *:is(input.bp-input, select.bp-select, .bp-select-control__trigger, .bp-multiselect__trigger) { height: var(--bp-control-height-sm); min-height: var(--bp-control-height-sm); padding-block: 0; font-size: var(--bp-font-size-sm); }
+
+/* Câmpurile cu o singură linie sunt pastile (--bp-input-radius): textul are mai mult aer față de curbă; câmpurile pe mai multe rânduri păstrează colțurile rotunjite. */
+:is(.bp-input, .bp-select, .bp-select-control__trigger):not(textarea) { padding-inline-start: var(--bp-space-4); }
+.bp-search-box { padding-inline: var(--bp-space-4); }
+.bp-textarea { border-radius: var(--bp-textarea-radius); }
+.bp-rich-editor { border-radius: var(--bp-textarea-radius); }
+/* Câmp cu textul centrat: padding simetric, ca valoarea să stea chiar la mijloc. */
+:is(.bp-input, .bp-select, .bp-select-control__trigger).bp-text-center:not(textarea) { padding-inline: var(--bp-space-2); text-align: center; }
+
+/* Imaginile unei comenzi în listă: o poză mare pentru un singur produs, altfel grilă 2 × 2 (până la 4); sub ea, numărul de produse cu listă derulantă. */
+.bp-thumb-grid { display: inline-grid; inline-size: 5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bp-space-1); }   /* 80 px lățime; imaginile pătrate: 2 → un rând de 38 px, 3–4 → 80 × 80, una singură → 80 × 80 */
+.bp-thumb-grid > .bp-thumb { inline-size: 100%; block-size: auto; aspect-ratio: 1; }
+.bp-thumb-grid--single { grid-template-columns: minmax(0, 1fr); }
+.bp-order-lines { display: inline-flex; box-sizing: border-box; min-block-size: 0; block-size: 1.25rem; inline-size: 5rem; align-items: center; gap: var(--bp-space-1); margin-top: var(--bp-space-2); padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none; color: var(--bp-color-text-strong); font: inherit; font-size: 0.75rem; font-weight: 650; line-height: 1; white-space: nowrap; cursor: pointer; }   /* exact 80 × 20 px */
+.bp-order-lines > .bp-badge { display: inline-flex; flex: none; box-sizing: border-box; min-inline-size: 1.25rem; min-block-size: 0; block-size: 1.25rem; max-block-size: 1.25rem; padding: 0; align-items: center; justify-content: center; border-radius: var(--bp-radius-full); font-size: 0.6875rem; line-height: 1; }   /* rotund (1–2 cifre) */
+.bp-order-lines__label { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Linia unei comenzi în dialog: poză, nume cu detalii, cantitate și total. */
+.bp-order-line { display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto; gap: var(--bp-space-4); align-items: center; padding-block: var(--bp-space-4); }
+.bp-order-line + .bp-order-line { border-top: 1px solid var(--bp-color-border); }
+.bp-order-line > .bp-thumb { inline-size: 5rem; block-size: 5rem; }
+.bp-order-line__info { display: flex; min-width: 0; flex-direction: column; gap: var(--bp-space-1); }
+.bp-order-line__total { display: flex; flex-direction: column; align-items: flex-end; gap: var(--bp-space-1); text-align: end; }
