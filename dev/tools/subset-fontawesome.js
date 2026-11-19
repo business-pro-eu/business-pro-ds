@@ -127,8 +127,14 @@ const brandsDst = path.join(faFontsDir, 'fa-brands-400.subset.woff2');
 runSubset(solidSrc, solidDst, solid.unicodes);
 runSubset(brandsSrc, brandsDst, brands.unicodes);
 
-const solidFaceCss = faSolidCss.replace(/fa-solid-900\.woff2/g, 'fa-solid-900.subset.woff2');
-const brandsFaceCss = brands.prefix.replace(/fa-brands-400\.woff2/g, 'fa-brands-400.subset.woff2');
+const solidFaceCss = faSolidCss.replace(
+  /url\(\.\.\/webfonts\/fa-solid-900\.woff2\)/g,
+  'url(../webfonts/fa-solid-900.subset.woff2) format("woff2"),url(../webfonts/fa-solid-900.woff2) format("woff2")'
+);
+const brandsFaceCss = brands.prefix.replace(
+  /url\(\.\.\/webfonts\/fa-brands-400\.woff2\)/g,
+  'url(../webfonts/fa-brands-400.subset.woff2) format("woff2"),url(../webfonts/fa-brands-400.woff2) format("woff2")'
+);
 
 const subsetCss = [
   `/* Font Awesome Free 7.2.0 subset (${solid.unicodes.size} solid, ${brands.unicodes.size} brands) — generat de tools/subset-fontawesome.js */`,
