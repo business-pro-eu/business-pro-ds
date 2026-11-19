@@ -157,7 +157,7 @@ if (fs.existsSync(tokensCssFile)) {
     ['assets/css/components.css', 'culori hex hardcodate', /#[0-9a-fA-F]{3,8}\b/g, 0],
     ['assets/css/advanced.css', 'culori hex hardcodate', /#[0-9a-fA-F]{3,8}\b/g, 72],
     ['assets/css/components.css', 'declarații !important', /!important\b/g, 10],
-    ['assets/css/advanced.css', 'declarații !important', /!important\b/g, 141],
+    ['assets/css/advanced.css', 'declarații !important', /!important\b/g, 139],
   ];
   for (const [relPath, label, pattern, maxAllowed] of debtBudgets) {
     const filePath = path.join(dsRoot, relPath);

@@ -1277,14 +1277,6 @@
     color: var(--bp-color-text-muted);
   }
 
-  .bp-list-card--glass {
-    background:
-      linear-gradient(135deg, color-mix(in srgb, var(--bp-color-glass-highlight) 58%, transparent), transparent 38%),
-      var(--bp-color-glass-surface-subtle);
-    border-color: var(--bp-color-glass-border);
-    box-shadow: none;
-  }
-
   .bp-list-card--flat {
     background: transparent;
     border-color: color-mix(in srgb, var(--bp-color-border) 72%, transparent);
@@ -4288,8 +4280,6 @@
   .bp-diagnostic-log-card__actions { display: flex; margin-left: auto; flex: 0 0 auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--bp-space-2); }
   .bp-diagnostic-log-card[open] > .bp-diagnostic-log-card__header { border-bottom: 0; }
   .bp-diagnostic-log-card__body { padding: 0; }
-  .bp-diagnostic-table-shell { border-right: 0; border-left: 0; border-radius: 0; }
-  .bp-diagnostic-table tbody tr:hover { background: var(--bp-color-surface-subtle); }
 
   @media (min-width: 40rem) {
     .bp-diagnostic-hero { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -4708,7 +4698,6 @@
    Profile utilities
    ═══════════════════════════════════════════ */
 
-.bp-profile-back { margin-bottom: var(--bp-space-2); }
 .bp-profile-empty { min-height: 8rem; gap: var(--bp-space-3); }
 .bp-profile-section { scroll-margin-top: calc(var(--bp-header-height) + 5.5rem); }
 
