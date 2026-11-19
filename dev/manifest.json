@@ -2,7 +2,7 @@
   "name": "Business PRO Design System",
   "environment": "dev",
   "version": "20261119-1",
-  "generatedAt": "2026-11-19T13:08:13.201Z",
+  "generatedAt": "2026-11-19T13:09:31.362Z",
   "entrypoints": {
     "css": "assets/css/business-pro.bundle.min.css?v=20261119-1",
     "cssBundle": "assets/css/business-pro.bundle.css?v=20261119-1",
@@ -15,8 +15,8 @@
   "files": [
     {
       "path": "index.html",
-      "bytes": 41021,
-      "sha256": "3074d3ce76ed4085284dd63b699ba16896bdf08e51a6b675e561ca9cef80ddef"
+      "bytes": 41024,
+      "sha256": "f8e3fbb5a2cd2b9d6f0e17e21d37016ab001f8204c8169a3c3bfeaa0178f3f27"
     },
     {
       "path": "assets/css/business-pro.bundle.min.css",
@@ -120,18 +120,18 @@
     },
     {
       "path": "assets/js/business-pro.js",
-      "bytes": 84113,
-      "sha256": "ab264ca7d1668836160829107a97c6606ede0570cdd444223e905d38e08e6673"
+      "bytes": 84419,
+      "sha256": "27ff12ebc0201a5add018cb10dda7544d9dbfb683d2e5506a4bda1787f3b7544"
     },
     {
       "path": "assets/js/business-pro.min.js",
-      "bytes": 45291,
-      "sha256": "f62379bb7a757a5189f594e77d5209e1005ba72ad466b1e354f44f0ab7a7cdad"
+      "bytes": 45498,
+      "sha256": "1f8236ef52a7a029a86f7cfd265ac37f6daaff99894c94b2078011da677dc633"
     },
     {
       "path": "assets/js/gallery.js",
-      "bytes": 6386,
-      "sha256": "97708d277755bbe275f6c5dccaa53a3405ccb3c632827eeb5a495b5e4b062729"
+      "bytes": 5469,
+      "sha256": "84135e930271da74570f8e51fa3b151a0644737f3c995d95918b6bc83751e229"
     },
     {
       "path": "assets/brand/logo-lightmode.svg",

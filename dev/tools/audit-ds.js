@@ -151,6 +151,23 @@ if (fs.existsSync(tokensCssFile)) {
   if (undefinedSemantic.length) {
     fail(`Token-uri semantice CSS nedeclarate: ${undefinedSemantic.join(', ')}`);
   }
+
+  // Praguri anti-datorie (ratcheting): valorile pot doar să scadă.
+  const debtBudgets = [
+    ['assets/css/components.css', 'culori hex hardcodate', /#[0-9a-fA-F]{3,8}\b/g, 0],
+    ['assets/css/advanced.css', 'culori hex hardcodate', /#[0-9a-fA-F]{3,8}\b/g, 72],
+    ['assets/css/components.css', 'declarații !important', /!important\b/g, 10],
+    ['assets/css/advanced.css', 'declarații !important', /!important\b/g, 141],
+  ];
+  for (const [relPath, label, pattern, maxAllowed] of debtBudgets) {
+    const filePath = path.join(dsRoot, relPath);
+    if (!fs.existsSync(filePath)) continue;
+    const stripped = read(filePath).replace(/\/\*[\s\S]*?\*\//g, '');
+    const count = (stripped.match(pattern) || []).length;
+    if (count > maxAllowed) {
+      fail(`Datorie CSS crescută în ${relPath}: ${count} ${label} (maxim permis: ${maxAllowed}).`);
+    }
+  }
 }
 
 const entrypoint = path.join(dsRoot, 'assets/css/business-pro.css');

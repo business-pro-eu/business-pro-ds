@@ -1,6 +1,4 @@
 (() => {
-  const root = document.documentElement;
-  const themeButton = document.querySelector('[data-theme-toggle]');
   const modal = document.querySelector('[data-demo-modal]');
   const confirmModal = document.querySelector('[data-confirm-modal]');
   const profitModal = document.querySelector('[data-profit-modal]');
@@ -35,29 +33,6 @@
     dialogTrigger?.focus?.();
     dialogTrigger = null;
   }
-
-  function setTheme(theme) {
-    if (window.BPTheme?.set) window.BPTheme.set(theme);
-    else root.dataset.bpTheme = theme;
-    syncGalleryTheme();
-  }
-
-  function syncGalleryTheme() {
-    const theme = root.dataset.bpTheme === 'dark' ? 'dark' : 'light';
-    const icon = themeButton?.querySelector('.bp-icon');
-    if (icon) {
-      icon.classList.toggle('fa-solid fa-sun', theme === 'dark');
-      icon.classList.toggle('fa-solid fa-moon', theme !== 'dark');
-    }
-    themeButton?.setAttribute('aria-label', theme === 'dark' ? 'Activează tema luminoasă' : 'Activează tema întunecată');
-  }
-
-  syncGalleryTheme();
-  window.addEventListener('bp:themechange', syncGalleryTheme);
-
-  themeButton?.addEventListener('click', () => {
-    setTheme(root.dataset.bpTheme === 'dark' ? 'light' : 'dark');
-  });
 
   document.querySelectorAll('[data-open-modal]').forEach((button) => {
     button.addEventListener('click', () => openDialog(modal, button));

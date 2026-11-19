@@ -94,6 +94,7 @@
   }
 
   function resolvedTheme() {
+    if (window.BPTheme?.resolved) return window.BPTheme.resolved;
     if (document.documentElement.dataset.bpTheme === 'dark') return 'dark';
     if (document.documentElement.dataset.bpTheme === 'light') return 'light';
     return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -346,7 +347,7 @@
           menu.classList.toggle('bp-nav-grid--single', sections.length <= 1);
           if (viewportWidth >= 768) requestAnimationFrame(() => menu.querySelector('[data-bp-nav-search]')?.focus({ preventScroll: true }));
           if (viewportWidth >= 768) {
-            if (menu.matches('.bp-nav-grid--switcher, #companySwitcherMenu, #bpTenantMenu')) {
+            if (menu.matches('.bp-nav-grid--switcher')) {
               panelWidth = Math.min(hostRect.width, Math.max(340, Math.round(22 * rootFontSize)));
             } else {
               const perSection = sections.map((section) => Array.from(section.querySelectorAll('.bp-nav-grid__item')).filter((item) => !item.hidden).length);
@@ -1093,6 +1094,7 @@
       enhanceFilterDropdowns(node);
       enhanceFilterPanels(node);
       enhanceInputActions(node);
+      initOtpInputs(node);
       pruneEmptyRecordCardFields(node);
       syncThemeLogos(node);
     });
@@ -1569,14 +1571,21 @@
     enhanceMobileNavs,
     enhanceFilterDropdowns,
     enhanceFilterPanels,
+    enhanceInputActions,
+    initOtpInputs,
     pruneEmptyRecordCardFields,
     toast: showToast
   };
   // Cod de 6 cifre în 6 casete: input[data-bp-otp="plain"] (doar cod) sau "recovery" (cod sau cod de recuperare, cu comutator).
   // Fără JS rămâne câmpul simplu. Etichete (opțional): data-bp-otp-label, data-bp-otp-recovery-label, data-bp-otp-code-label.
-  const initOtpInputs = () => {
+  function initOtpInputs(root = document) {
     const LEN = 6;
-    document.querySelectorAll('input[data-bp-otp]:not([data-bp-otp-ready])').forEach((plain) => {
+    const inputs = [];
+    if (root instanceof Element && root.matches('input[data-bp-otp]:not([data-bp-otp-ready])')) {
+      inputs.push(root);
+    }
+    root.querySelectorAll?.('input[data-bp-otp]:not([data-bp-otp-ready])').forEach((el) => inputs.push(el));
+    inputs.forEach((plain) => {
       const form = plain.form;
       const field = plain.closest('.bp-field');
       if (!form || !field) return;
@@ -1657,7 +1666,7 @@
       }
       boxes[0].focus();
     });
-  };
+  }
   initOtpInputs();
 
   // Butoanele din câmp (arată parola, copiază) rămân dezactivate cât timp câmpul este gol. Cele care completează câmpul
