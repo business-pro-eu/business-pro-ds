@@ -5009,6 +5009,28 @@
   border-radius: var(--bp-card-radius);
 }
 
+/* Familia unificată „tabele, paginare & tab-uri” (decizie Grupa 8): table-shell-radius 1rem, cell-padding 1rem × 1rem, segmented-radius 999px. */
+:where(.bp-ops-table) :where(th, td) {
+  padding: var(--bp-table-cell-padding-y) var(--bp-table-cell-padding-x);
+}
+
+:where(.bp-pagination, .bp-pagination-controls) {
+  gap: var(--bp-action-group-gap);
+}
+
+:where(.bp-tab-panel, .bp-diagnostic-tab-panel) {
+  border-radius: var(--bp-card-radius);
+}
+
+/* Familia unificată „modale & lightbox” (decizie Grupa 9): modal-radius 1rem, modal-padding 1rem, modal-width 38rem, modal-wide-width 68rem. */
+:where(.bp-modal, .bp-lightbox) {
+  border-radius: var(--bp-modal-radius);
+}
+
+:where(.bp-modal__header, .bp-modal__body, .bp-modal__footer) {
+  padding: var(--bp-modal-padding);
+}
+
 /* Izolare de randare pentru containere flotante și liste lungi de carduri mobile. */
 .bp-modal,
 .bp-toast-stack {

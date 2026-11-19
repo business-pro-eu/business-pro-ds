@@ -268,7 +268,7 @@
     --bp-filter-text-selected-hover: var(--bp-button-primary-text-hover);
     --bp-segmented-bg: var(--bp-fill-tertiary);
     --bp-segmented-border: var(--bp-separator);
-    --bp-segmented-radius: var(--bp-radius-xl);
+    --bp-segmented-radius: var(--bp-radius-full);
     --bp-segmented-padding: 0.1875rem;
     --bp-segment-bg: transparent;
     --bp-segment-bg-hover: var(--bp-fill-secondary);
@@ -292,11 +292,11 @@
     --bp-empty-bg: var(--bp-color-surface);
     --bp-empty-border: var(--bp-color-border);
     --bp-table-cell-padding-y: var(--bp-space-4);
-    --bp-table-cell-padding-x: var(--bp-space-2);
+    --bp-table-cell-padding-x: var(--bp-space-4);
     --bp-table-bg: var(--bp-color-surface);
     --bp-table-shell-bg: var(--bp-card-bg);
     --bp-table-shell-border: var(--bp-card-border);
-    --bp-table-shell-radius: var(--bp-surface-radius);
+    --bp-table-shell-radius: var(--bp-card-radius);
     --bp-table-header-bg: var(--bp-fill-quinary);
     --bp-table-header-text: var(--bp-color-text-muted);
     --bp-table-row-border: var(--bp-color-border);
@@ -348,6 +348,7 @@
     --bp-modal-width: 38rem;
     --bp-modal-wide-width: 68rem;
     --bp-modal-radius: var(--bp-card-radius);
+    --bp-modal-padding: var(--bp-space-4);
     --bp-modal-bg: var(--bp-color-glass-surface);
     --bp-modal-border: var(--bp-color-glass-border-strong);
     --bp-modal-overlay: var(--bp-color-glass-overlay);
