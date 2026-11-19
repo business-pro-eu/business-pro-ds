@@ -11,3 +11,10 @@ Regulă pentru orice asistent AI (Claude, ChatGPT/Codex, Gemini) care lucrează 
 - Nu comite secrete sau date de rulare: `config.php`, `.env*`, `secrets/`, `data/`, `logs/`, `uploads/`, cache-uri, arhive (`.zip`), dump-uri. Dacă apare un fișier nou de acest fel, adaugă-l în `.gitignore` sau întreabă.
 - Nu folosi `--no-verify`. Dacă hook-ul `pre-commit` (verificarea DS) blochează, raportează încălcarea. Ocolirea e permisă doar la cererea explicită a utilizatorului, iar motivul se scrie în mesajul commit-ului.
 - Înainte să închei sarcina verifică: `git status` fără modificări necomise (în afara fișierelor excluse intenționat) și `git log -1` arată commit-ul tău.
+
+## Publicare versiune DS și sincronizare consumatori (obligatoriu la fiecare modificare DS)
+După orice modificare în `ds/dev` (CSS, JS, fonturi, token-uri):
+1. Crește versiunea în `ds/dev/VERSION` (și referințele `?v=` din `ds/dev/assets/css/business-pro.css` și `ds/dev/index.html`).
+2. Regenerează artefactele: `node tools/subset-fontawesome.js` (dacă s-au schimbat iconițe), `node tools/generate-css-bundle.js`, `node tools/generate-js-bundle.js`, `node tools/generate-manifest.js`.
+3. Rulează `node tools/sync-consumers.js` (aliniază versiunea și `business-pro.min.js` / `theme.min.js` în toate platformele PHP).
+4. Comite local în `ds` și separat în fiecare repo consumator modificat (fără `git push`).

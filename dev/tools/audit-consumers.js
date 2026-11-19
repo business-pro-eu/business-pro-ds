@@ -167,7 +167,7 @@ for (const [f, s] of corpus) {
 // 7. Versiunea DS din link-urile literale.
 const dsVersion = read(path.join(dsRoot, 'VERSION')).trim();
 for (const [f, s] of corpus) {
-  for (const m of s.matchAll(/business-pro(?:\.bundle)?(?:\.min)?\.(?:css|js)\?v=(\d{8}-\d+)/g)) {
+  for (const m of s.matchAll(/(?:business-pro(?:\.bundle)?(?:\.min)?\.(?:css|js)|theme(?:\.min)?\.js)\?v=(\d{8}-\d+)/g)) {
     if (m[1] !== dsVersion) fail(`Versiune DS ${m[1]} în ${rel(f)}; versiunea curentă este ${dsVersion}`, `version|${rel(f)}`);
   }
   for (const m of s.matchAll(/\$dsVersion\s*=[^;\n]*?'(\d{8}-\d+)'/g)) {
