@@ -4814,3 +4814,14 @@
   outline: 2px solid var(--bp-color-focus);
   outline-offset: -2px;
 }
+
+/* Izolare de randare pentru containere flotante și liste lungi de carduri mobile. */
+.bp-modal,
+.bp-toast-stack {
+  contain: layout style;
+}
+
+.bp-data-cards > .bp-record-card {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 10rem;
+}

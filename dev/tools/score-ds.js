@@ -196,6 +196,9 @@ if (fs.existsSync(bundle) && (/legacy-platform|glass-chrome|menu-material/.test(
 const audit = spawnSync(process.execPath, [path.join(dsRoot, 'tools/audit-ds.js')], { encoding: 'utf8' });
 if (audit.status !== 0) add('codeQuality', `audit-ds.js eșuează: ${(audit.stderr || audit.stdout).trim()}`);
 
+const contrast = spawnSync(process.execPath, [path.join(dsRoot, 'tools/check-contrast.js'), '--strict'], { encoding: 'utf8' });
+if (contrast.status !== 0) add('codeQuality', `check-contrast.js raportează perechi sub pragul WCAG AA (4.5:1).`);
+
 const labels = {
   security: 'Securitate',
   codeQuality: 'Code Quality',

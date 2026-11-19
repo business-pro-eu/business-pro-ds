@@ -136,6 +136,23 @@ if (fs.existsSync(advancedCss)) {
   }
 }
 
+// Verifică să nu existe referințe var(--bp-*) către token-uri semantice nedeclarate în DS.
+const tokensCssFile = path.join(dsRoot, 'assets/css/tokens.css');
+if (fs.existsSync(tokensCssFile)) {
+  const dsCssModules = ['tokens.css', 'foundation.css', 'components.css', 'documents.css', 'advanced.css']
+    .map((name) => path.join(dsRoot, 'assets/css', name))
+    .filter((file) => fs.existsSync(file));
+  const combinedSource = dsCssModules.map(read).join('\n');
+  const definedTokens = new Set([...combinedSource.matchAll(/(--bp-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+  const semanticPrefix = /^--bp-(?:color-|shadow-|system-|control-height$|app-header-height$)/;
+  const undefinedSemantic = [...new Set([...combinedSource.matchAll(/var\(\s*(--bp-[a-z0-9-]+)/g)].map((m) => m[1]))]
+    .filter((token) => semanticPrefix.test(token) && !definedTokens.has(token))
+    .sort();
+  if (undefinedSemantic.length) {
+    fail(`Token-uri semantice CSS nedeclarate: ${undefinedSemantic.join(', ')}`);
+  }
+}
+
 const entrypoint = path.join(dsRoot, 'assets/css/business-pro.css');
 const versionFile = path.join(dsRoot, 'VERSION');
 const version = fs.existsSync(versionFile) ? read(versionFile).trim() : '';

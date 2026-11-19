@@ -114,3 +114,6 @@ for (const [themeName, vars] of [['light', light], ['dark', dark]]) {
   }
 }
 console.log(`\n${issues} perechi sub pragul AA (4.5:1).`);
+if (process.argv.includes('--strict') && issues > 0) {
+  process.exit(1);
+}
