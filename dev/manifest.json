@@ -2,13 +2,15 @@
   "name": "Business PRO Design System",
   "environment": "dev",
   "version": "20261119-1",
-  "generatedAt": "2026-11-19T12:58:34.819Z",
+  "generatedAt": "2026-11-19T13:06:50.001Z",
   "entrypoints": {
     "css": "assets/css/business-pro.bundle.min.css?v=20261119-1",
     "cssBundle": "assets/css/business-pro.bundle.css?v=20261119-1",
     "cssModules": "assets/css/business-pro.css?v=20261119-1",
     "js": "assets/js/business-pro.js?v=20261119-1",
-    "theme": "assets/js/theme.js?v=20261119-1"
+    "jsMin": "assets/js/business-pro.min.js?v=20261119-1",
+    "theme": "assets/js/theme.js?v=20261119-1",
+    "themeMin": "assets/js/theme.min.js?v=20261119-1"
   },
   "files": [
     {
@@ -18,13 +20,13 @@
     },
     {
       "path": "assets/css/business-pro.bundle.min.css",
-      "bytes": 361038,
-      "sha256": "57e2b54a548daa8a4cf5ab19b57a2e5c345c830044176a0789fba22dddda32a7"
+      "bytes": 305927,
+      "sha256": "48cb442072dc2e706cefb95e7328ac9cc3718f9b29d6926d8c7a5ad120c9148f"
     },
     {
       "path": "assets/css/business-pro.bundle.css",
-      "bytes": 452308,
-      "sha256": "4248835c603d341584433cc65441c7a9b4c3d19e6f708151570fc66ca803c744"
+      "bytes": 397587,
+      "sha256": "0e164fddfad7adf34a196d8a5042997ec99d329dd60e2abbb6fe958146bfc8c6"
     },
     {
       "path": "assets/css/business-pro.css",
@@ -67,6 +69,11 @@
       "sha256": "4c04ad641e6bed47ac7a5df62bd51b5cba461dc9a8ba237619181c1541808cd7"
     },
     {
+      "path": "assets/vendor/fontawesome/css/fontawesome.subset.min.css",
+      "bytes": 19644,
+      "sha256": "6c4249dd4e882d146d11bd158afa32995168863453a34cd1542b5eca5809f7c4"
+    },
+    {
       "path": "assets/vendor/fontawesome/css/fontawesome.min.css",
       "bytes": 57644,
       "sha256": "b164a2d2905748e1d48512f1e985606b4282c9438bbc0ee2958e56f658695d2b"
@@ -80,6 +87,16 @@
       "path": "assets/vendor/fontawesome/css/brands.min.css",
       "bytes": 16024,
       "sha256": "9e2091a3026c87116c2ee1948fbad3bffbf1b1f733c2f89d351d3dc7aab082f9"
+    },
+    {
+      "path": "assets/vendor/fontawesome/webfonts/fa-solid-900.subset.woff2",
+      "bytes": 30284,
+      "sha256": "478b8103a5df043bb5a996fd576a944197577956fcc4ecd49ff41c9a8149ce91"
+    },
+    {
+      "path": "assets/vendor/fontawesome/webfonts/fa-brands-400.subset.woff2",
+      "bytes": 1688,
+      "sha256": "2de9a12b1aa9d9d41cfb2d61c6831f3c0d218d9862db8705eaffdcb48cb1c84f"
     },
     {
       "path": "assets/vendor/fontawesome/webfonts/fa-solid-900.woff2",
@@ -97,9 +114,19 @@
       "sha256": "e97e61dc0e7194c56acbfcc50acfb3acfaaaa79ce2ee684d8538dbd3243f4797"
     },
     {
+      "path": "assets/js/theme.min.js",
+      "bytes": 2008,
+      "sha256": "2f58fc3b0be2b79b9ef961c30f537abd99b24311262ba1efa5bb4eb6119763b5"
+    },
+    {
       "path": "assets/js/business-pro.js",
       "bytes": 84113,
       "sha256": "ab264ca7d1668836160829107a97c6606ede0570cdd444223e905d38e08e6673"
+    },
+    {
+      "path": "assets/js/business-pro.min.js",
+      "bytes": 45291,
+      "sha256": "f62379bb7a757a5189f594e77d5209e1005ba72ad466b1e354f44f0ab7a7cdad"
     },
     {
       "path": "assets/js/gallery.js",

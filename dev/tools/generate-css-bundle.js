@@ -8,9 +8,7 @@ const cssRoot = path.join(dsRoot, 'assets/css');
 const version = fs.readFileSync(path.join(dsRoot, 'VERSION'), 'utf8').trim();
 
 const vendorFiles = [
-  '../vendor/fontawesome/css/fontawesome.min.css',
-  '../vendor/fontawesome/css/solid.min.css',
-  '../vendor/fontawesome/css/brands.min.css',
+  '../vendor/fontawesome/css/fontawesome.subset.min.css',
 ];
 
 const modules = [
