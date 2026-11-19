@@ -355,13 +355,15 @@
     --bp-sheet-radius: var(--bp-radius-xl);
     --bp-dashboard-gap: var(--bp-space-6);
     --bp-dashboard-section-border: var(--bp-card-border);
+    --bp-kpi-padding: var(--bp-card-padding);
+    --bp-kpi-value-size: 1.5rem;
     --bp-kpi-label-text: var(--bp-color-text-muted);
     --bp-kpi-value-text: var(--bp-color-text-strong);
     --bp-kpi-trend-text: var(--bp-status-success-text);
-    --bp-metric-grid-gap: var(--bp-space-3);
+    --bp-metric-grid-gap: var(--bp-space-4);
     --bp-metric-row-meter-bg: var(--bp-progress-bg);
     --bp-metric-row-meter-fill: var(--bp-progress-bar-bg);
-    --bp-chart-height: 15rem;
+    --bp-chart-height: 10rem;
     --bp-chart-group-height: 13rem;
     --bp-chart-bars-height: 10rem;
     --bp-chart-gap: var(--bp-space-3);
