@@ -155,7 +155,7 @@ if (fs.existsSync(tokensCssFile)) {
   // Praguri anti-datorie (ratcheting): valorile pot doar să scadă.
   const debtBudgets = [
     ['assets/css/components.css', 'culori hex hardcodate', /#[0-9a-fA-F]{3,8}\b/g, 0],
-    ['assets/css/advanced.css', 'culori hex hardcodate', /#[0-9a-fA-F]{3,8}\b/g, 72],
+    ['assets/css/advanced.css', 'culori hex hardcodate', /#[0-9a-fA-F]{3,8}\b/g, 68],
     ['assets/css/components.css', 'declarații !important', /!important\b/g, 10],
     ['assets/css/advanced.css', 'declarații !important', /!important\b/g, 139],
   ];

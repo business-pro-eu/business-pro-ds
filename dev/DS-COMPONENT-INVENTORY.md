@@ -550,6 +550,10 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-toolbar__actions`
 - `bp-tooltip`
 - `bp-tooltip--aside`
+- `bp-tooltip--bottom` (variantă unificată, alias compatibil: `bp-smart-tip--bottom`)
+- `bp-tooltip--end` (variantă unificată, alias compatibil: `bp-smart-tip--end`)
+- `bp-tooltip--field` (variantă unificată pentru label de formular, alias compatibil: `bp-info-tip`)
+- `bp-tooltip--floating` (variantă unificată `position: fixed`, aliasuri compatibile: `bp-tip`, `bp-custom-tooltip`)
 - `bp-tooltip-anchor`
 - `bp-tooltip__bubble`
 - `bp-tooltip__line`

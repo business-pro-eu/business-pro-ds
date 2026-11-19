@@ -1743,11 +1743,31 @@
     color: var(--bp-color-success-600);
   }
 
+  /* ── Familia unificată „tooltip” (bp-tooltip + variante și aliasuri compatibile) ── */
   .bp-tooltip {
     position: relative;
     display: inline-flex;
     align-items: center;
     cursor: default;
+  }
+
+  .bp-tooltip > :disabled {
+    pointer-events: none;
+  }
+
+  /* Suprafață unificată de bulă: un singur stil vizual pentru toate variantele de tooltip. */
+  :where(.bp-tooltip__bubble, .bp-tooltip[data-tooltip]::after, .bp-smart-tip::after, .bp-info-tip::after, .bp-tooltip--field::after, .bp-tooltip--floating, .bp-tip, .bp-custom-tooltip) {
+    padding: var(--bp-space-2) var(--bp-space-3);
+    color: var(--bp-color-tooltip-text);
+    background: var(--bp-color-tooltip-bg);
+    border: 0;
+    border-radius: var(--bp-radius-md);
+    box-shadow: none;
+    font-size: var(--bp-font-size-xs);
+    font-weight: 500;
+    line-height: 1.45;
+    pointer-events: none;
+    white-space: normal;
   }
 
   .bp-tooltip__bubble {
@@ -1758,7 +1778,6 @@
     display: none;
     width: max-content;
     max-width: min(22rem, calc(100vw - 2rem));
-    white-space: normal;
     /* --bp-tooltip-shift: deplasare (px) calculată din JS la deschidere, ca bula să rămână în ecran (business-pro.js). */
     transform: translateX(calc(-50% + var(--bp-tooltip-shift, 0px)));
   }
@@ -1777,6 +1796,133 @@
   .bp-tooltip:focus-visible .bp-tooltip__bubble,
   .bp-tooltip:focus-within .bp-tooltip__bubble {
     display: block;
+  }
+
+  /* Variantă inline pur CSS via data-tooltip (canonic: .bp-tooltip[data-tooltip]; alias compatibil: .bp-smart-tip). */
+  .bp-smart-tip {
+    position: relative;
+    outline: 0;
+  }
+
+  .bp-tooltip[data-tooltip]::after,
+  .bp-smart-tip::after {
+    position: absolute;
+    z-index: calc(var(--bp-z-overlay) + 1);
+    bottom: calc(100% + var(--bp-space-2));
+    left: 0;
+    display: none;
+    width: max-content;
+    max-width: min(35rem, 75vw);
+    content: attr(data-tooltip);
+  }
+
+  .bp-tooltip[data-tooltip]:is(:hover, :focus-visible)::after,
+  .bp-smart-tip:is(:hover, :focus-visible)::after {
+    display: block;
+  }
+
+  .bp-tooltip--end[data-tooltip]::after,
+  .bp-smart-tip--end::after {
+    right: 0;
+    left: auto;
+  }
+
+  .bp-tooltip--bottom[data-tooltip]::after,
+  .bp-smart-tip--bottom::after {
+    top: calc(100% + var(--bp-space-2));
+    bottom: auto;
+  }
+
+  /* Variantă în eticheta unui câmp de formular (canonic: .bp-tooltip--field; alias compatibil: .bp-info-tip). */
+  .bp-field:has(> .bp-label :where(.bp-info-tip, .bp-tooltip--field)) {
+    position: relative;
+  }
+
+  .bp-info-tip,
+  .bp-tooltip--field {
+    display: inline-flex;
+    margin-left: var(--bp-space-1);
+    color: var(--bp-color-text-muted);
+    font-size: var(--bp-font-size-xs);
+    cursor: help;
+    outline: 0;
+    vertical-align: middle;
+  }
+
+  .bp-info-tip:is(:hover, :focus-visible),
+  .bp-tooltip--field:is(:hover, :focus-visible) {
+    color: var(--bp-color-brand-600);
+  }
+
+  .bp-info-tip::after,
+  .bp-tooltip--field::after {
+    position: absolute;
+    z-index: calc(var(--bp-z-overlay) + 1);
+    top: calc(var(--bp-control-height-sm) - var(--bp-space-2));
+    right: 0;
+    left: 0;
+    display: none;
+    content: attr(data-tooltip);
+    text-align: left;
+  }
+
+  .bp-info-tip:is(:hover, :focus-visible)::after,
+  .bp-tooltip--field:is(:hover, :focus-visible)::after {
+    display: block;
+  }
+
+  /* Variantă agățată lângă text fără a-i schimba centrarea (.bp-tooltip-anchor > .bp-tooltip--aside). */
+  .bp-tooltip-anchor {
+    position: relative;
+    display: inline-block;
+  }
+
+  .bp-tooltip-anchor > .bp-tooltip--aside {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    margin-left: var(--bp-space-1);
+    color: var(--bp-color-text-muted);
+    font-size: var(--bp-font-size-xs);
+    transform: translateY(-50%);
+  }
+
+  .bp-tooltip-anchor > .bp-tooltip--aside:is(:hover, :focus-visible) {
+    color: var(--bp-color-brand-600);
+  }
+
+  /* Variantă flotantă (position: fixed) măsurată în JS prin --bp-tip-left / --bp-tip-top
+     (canonic: .bp-tooltip--floating; aliasuri compatibile: .bp-tip, .bp-custom-tooltip). */
+  .bp-tooltip--floating,
+  .bp-tip,
+  .bp-custom-tooltip {
+    position: fixed;
+    z-index: calc(var(--bp-z-overlay) + 20);
+    top: var(--bp-tip-top, 0);
+    left: var(--bp-tip-left, 0);
+    width: max-content;
+    max-width: min(22rem, calc(100vw - 1rem));
+  }
+
+  .bp-tooltip--floating[hidden],
+  .bp-tip[hidden] {
+    display: none;
+  }
+
+  .bp-custom-tooltip {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 0);
+    transition: opacity 0.08s ease-out;
+  }
+
+  .bp-custom-tooltip.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .bp-custom-tooltip--bottom {
+    transform: translate(-50%, 0);
   }
 
   .bp-label {
