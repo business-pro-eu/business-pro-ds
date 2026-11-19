@@ -198,6 +198,8 @@
     --bp-button-destructive-bg: var(--bp-color-danger-600);
     --bp-button-destructive-bg-hover: var(--bp-color-danger-700);
     --bp-button-destructive-text: var(--bp-color-on-danger);
+    --bp-icon-button-icon: #ffffff;
+    --bp-icon-button-icon-contrast: #000000;
     --bp-menu-bg: var(--bp-color-glass-surface);
     --bp-menu-border: var(--bp-color-glass-border);
     --bp-menu-radius: var(--bp-radius-xl);
@@ -468,6 +470,8 @@
     --bp-color-on-brand: #171717;
     --bp-color-interactive-hover-contrast: #ffffff;
     --bp-button-primary-text-hover: #171717;
+    --bp-icon-button-icon: #000000;
+    --bp-icon-button-icon-contrast: #ffffff;
     --bp-color-on-danger: #ffffff;
     --bp-color-selection-bg: #34250d;
     --bp-color-selection-text: #ffc766;
@@ -588,6 +592,8 @@
       --bp-color-on-brand: #171717;
       --bp-color-interactive-hover-contrast: #ffffff;
       --bp-button-primary-text-hover: #171717;
+      --bp-icon-button-icon: #000000;
+      --bp-icon-button-icon-contrast: #ffffff;
       --bp-color-on-danger: #ffffff;
       --bp-color-selection-bg: #34250d;
       --bp-color-selection-text: #ffc766;

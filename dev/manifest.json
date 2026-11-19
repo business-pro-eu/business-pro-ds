@@ -2,7 +2,7 @@
   "name": "Business PRO Design System",
   "environment": "dev",
   "version": "20261119-1",
-  "generatedAt": "2026-11-19T13:06:50.001Z",
+  "generatedAt": "2026-11-19T13:08:13.201Z",
   "entrypoints": {
     "css": "assets/css/business-pro.bundle.min.css?v=20261119-1",
     "cssBundle": "assets/css/business-pro.bundle.css?v=20261119-1",
@@ -20,13 +20,13 @@
     },
     {
       "path": "assets/css/business-pro.bundle.min.css",
-      "bytes": 305927,
-      "sha256": "48cb442072dc2e706cefb95e7328ac9cc3718f9b29d6926d8c7a5ad120c9148f"
+      "bytes": 305833,
+      "sha256": "7ac801fd4c5f20c3b439465e275d56a032b15da424fbd515955829644b2f1ce5"
     },
     {
       "path": "assets/css/business-pro.bundle.css",
-      "bytes": 397587,
-      "sha256": "0e164fddfad7adf34a196d8a5042997ec99d329dd60e2abbb6fe958146bfc8c6"
+      "bytes": 397373,
+      "sha256": "0c2e5c82870b196108a3831eb21bfbfadf76487eab3d2c99fd6c0011db51bd2a"
     },
     {
       "path": "assets/css/business-pro.css",
@@ -40,8 +40,8 @@
     },
     {
       "path": "assets/css/tokens.css",
-      "bytes": 28139,
-      "sha256": "0b65a97cd26ac5845ac3264810b9c2f1f08eed64ea1a53a0119015a22620985a"
+      "bytes": 28386,
+      "sha256": "0d8bb8724673959574331cf0d029a259ee1226c40bb018ce90095745f6c44836"
     },
     {
       "path": "assets/css/foundation.css",
@@ -50,8 +50,8 @@
     },
     {
       "path": "assets/css/components.css",
-      "bytes": 126951,
-      "sha256": "f4a21bd48ca0edc9df92c14dd9a05d9b58036a1a30b54211698f00ea6bfaf012"
+      "bytes": 126745,
+      "sha256": "441801d01a526c361d3c66cb6faf77e6bd8109f4b3d60f5a7be450dd1810a446"
     },
     {
       "path": "assets/css/documents.css",
@@ -60,8 +60,8 @@
     },
     {
       "path": "assets/css/advanced.css",
-      "bytes": 214650,
-      "sha256": "04ab34385e1b2cc6e29416f7f8bc2917b6f715b73b32de88d193b2cf73032e29"
+      "bytes": 214395,
+      "sha256": "3e96bda9bd38a7581abc5afeef08796ebfa3d95b9e00f1b0dc626a364c45193a"
     },
     {
       "path": "assets/css/gallery.css",

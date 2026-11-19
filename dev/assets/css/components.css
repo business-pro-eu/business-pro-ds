@@ -187,8 +187,8 @@
   }
 
   .bp-nav-link:hover {
-    color: #ffffff;
-    background: #000000;
+    color: var(--bp-button-primary-text-hover);
+    background: var(--bp-color-interactive-hover-contrast);
   }
 
   .bp-nav-link[aria-current="page"],
@@ -344,8 +344,8 @@
   }
 
   .bp-mobile-nav__item:hover {
-    color: #ffffff;
-    background: #000000;
+    color: var(--bp-button-primary-text-hover);
+    background: var(--bp-color-interactive-hover-contrast);
   }
 
   .bp-mobile-nav__item:active {
@@ -656,7 +656,7 @@
   }
 
   .bp-icon-button:disabled:hover {
-    color: var(--bp-icon-button-icon, #fff);
+    color: var(--bp-icon-button-icon);
     background: var(--bp-icon-button-color);
     border-color: var(--bp-icon-button-color);
   }
@@ -686,7 +686,7 @@
     min-height: 1.75rem;
     padding: 0;
     place-items: center;
-    color: var(--bp-icon-button-icon, #fff);
+    color: var(--bp-icon-button-icon);
     background: var(--bp-icon-button-color);
     border: 1px solid var(--bp-icon-button-color);
     border-radius: var(--bp-radius-full);
@@ -698,15 +698,9 @@
 
   .bp-icon-button:hover,
   .bp-icon-button:focus-visible {
-    color: var(--bp-icon-button-icon, #fff);
+    color: var(--bp-icon-button-icon);
     background: var(--bp-button-primary-bg-hover);
     border-color: var(--bp-button-primary-bg-hover);
-  }
-
-  /* Pictograma butonului plin: albă în tema deschisă, neagră în cea întunecată. */
-  [data-bp-theme="dark"] { --bp-icon-button-icon: #000; --bp-icon-button-icon-contrast: #fff; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-bp-theme]) { --bp-icon-button-icon: #000; --bp-icon-button-icon-contrast: #fff; }
   }
 
   /* Butonul de 28px poartă o pictogramă de 12px; cromul de 36px (antet, modale, paginare) păstrează 16px. */
@@ -1600,7 +1594,7 @@
     margin-top: var(--bp-space-1);
   }
 
-  @media (max-width: 47.5rem) {
+  @media (max-width: 47.999rem) {
     .bp-profile-grid,
     .bp-checklist-grid {
       grid-template-columns: 1fr;
@@ -4468,7 +4462,7 @@
 .bp-bar-chart__bar--success {
   background: var(--bp-color-success-600);
 }
-@media (max-width: 760px) {
+@media (max-width: 47.999rem) {
   .bp-bar-chart__plot {
     grid-template-columns: repeat(10, minmax(4rem, 4rem));
   }
@@ -4488,7 +4482,7 @@
 
 .bp-chart-panel--trend { height: 15.25rem; }
 
-@media (max-width: 47.99rem) {
+@media (max-width: 47.999rem) {
   .bp-ranking__metric { min-width: 3.9rem; }
   .bp-chart-panel--trend { height: 13.5rem; }
 }
@@ -4505,7 +4499,7 @@
 .bp-dashboard-grid--charts {
   margin-top: var(--bp-space-4);
 }
-@media (max-width: 760px) {
+@media (max-width: 47.999rem) {
   .bp-dashboard-grid {
     grid-template-columns: 1fr;
   }
@@ -4618,7 +4612,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--bp-space-4);
 }
-@media (max-width: 760px) {
+@media (max-width: 47.999rem) {
   .bp-city-card-grid {
     grid-template-columns: 1fr;
   }
@@ -4650,7 +4644,7 @@
 
 .bp-page-bottom { padding-bottom: 32px; }
 
-@media (max-width: 47.99rem) {
+@media (max-width: 47.999rem) {
   .bp-page-bottom {
     padding-bottom: calc(var(--bp-bottom-nav-height) + var(--bp-space-6) + env(safe-area-inset-bottom));
   }
@@ -4756,7 +4750,7 @@
    Mobile responsive: modal fullscreen
    ═══════════════════════════════════════════ */
 
-@media (max-width: 640px) {
+@media (max-width: 40rem) {
   /* Phones: modals are bottom sheets sized to their content (never stretched to the full height);
      long content scrolls inside the body. */
   .bp-modal-backdrop {
@@ -4790,7 +4784,7 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 47.999rem) {
   .bp-upload-strip__body {
     align-items: stretch;
     flex-direction: column;
