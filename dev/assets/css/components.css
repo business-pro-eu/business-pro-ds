@@ -4940,7 +4940,7 @@
 }
 
 /* Familia unificată „meniu” (decizie Grupa 3): toate suprafețele de meniu/dropdown/popover folosesc --bp-menu-*
-   (radius 1rem, padding 0.5rem, item-height 2.5rem, item-radius 0.75rem, item-gap 0.25rem). */
+   (radius 1rem, padding 0.5rem, item-height 2.5rem, item-radius 0.5rem, item-gap 0.5rem). */
 :where(.bp-overflow__menu, .bp-filter-dropdown__menu, .bp-filter-menu, .bp-select-control__menu, .bp-combobox__menu, .bp-popover, .bp-autocomplete__list, .bp-actions-menu__menu, .bp-mobile-group-menu, .bp-nav-dropdown__menu) {
   background: var(--bp-menu-bg);
   border: 1px solid var(--bp-menu-border);

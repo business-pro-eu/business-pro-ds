@@ -212,13 +212,13 @@
     --bp-menu-padding: var(--bp-space-2);
     --bp-menu-item-height: 2.5rem;
     --bp-menu-visible-rows: 10;
-    --bp-menu-item-gap: var(--bp-space-1);
+    --bp-menu-item-gap: var(--bp-space-2);
     --bp-diagnostic-table-max-height: 32rem;
     --bp-menu-padding-roomy: 10px;
     --bp-list-stack-gap-roomy: 10px;
     --bp-menu-visible-height: calc(var(--bp-menu-visible-rows) * var(--bp-menu-item-height) + (var(--bp-menu-visible-rows) - 1) * var(--bp-menu-item-gap));
     --bp-menu-item-padding-inline: var(--bp-space-3);
-    --bp-menu-item-radius: var(--bp-radius-lg);
+    --bp-menu-item-radius: var(--bp-radius-md);
     --bp-menu-item-bg-hover: var(--bp-fill-tertiary);
     --bp-menu-item-bg-selected: var(--bp-color-selection-bg);
     --bp-menu-item-text-selected: var(--bp-color-selection-text);
