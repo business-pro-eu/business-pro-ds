@@ -180,6 +180,7 @@
     --bp-content-max: 80rem; /* 1280px: aplicatiile raman fluide sub aceasta latime, peste ea continutul se opreste si ramane centrat */
     --bp-reading-max: 46rem;
     --bp-header-height: 3.5rem;
+    --bp-header-radius: var(--bp-radius-xl);
     --bp-bottom-nav-height: 4.25rem;
     --bp-page-gutter: clamp(1rem, 4vw, 2rem);
     --bp-content-outer: calc(var(--bp-content-max) + 2 * var(--bp-page-gutter)); /* container width incl. gutters, so the content area is exactly --bp-content-max */
@@ -228,9 +229,9 @@
     --bp-mobile-nav-bg: var(--bp-color-glass-surface);
     --bp-mobile-nav-border: var(--bp-color-glass-border);
     --bp-mobile-nav-shadow: none;
-    /* Forma capsulei urmărește muchiile rotunjite ale ecranului iPhone. */
-    --bp-mobile-nav-radius: var(--bp-radius-full);
-    --bp-mobile-nav-item-radius: var(--bp-radius-full);
+    /* Forma barei mobile (unificată pe 1rem; decizie Grupa 10). */
+    --bp-mobile-nav-radius: var(--bp-radius-xl);
+    --bp-mobile-nav-item-radius: var(--bp-radius-lg);
     --bp-mobile-nav-padding: 0.25rem;
     --bp-mobile-nav-gap: 0.125rem;
     /* Spațiu optic sub bară; safe-area iOS se adaugă separat. */
@@ -238,8 +239,9 @@
     --bp-mobile-nav-item-bg-active: var(--bp-color-brand-500);
     --bp-mobile-nav-item-text-active: var(--bp-color-on-brand);
     --bp-input-height: var(--bp-control-height-md);
-    --bp-input-radius: var(--bp-surface-radius);   /* test: aceeași rază ca la carduri și butoane */
-    --bp-textarea-radius: var(--bp-surface-radius);   /* câmpuri pe mai multe rânduri */
+    --bp-input-radius: var(--bp-radius-xl);   /* 1rem (16px) — decizie Grupa 11 */
+    --bp-textarea-radius: var(--bp-radius-xl);   /* 1rem (16px) — decizie Grupa 11 */
+    --bp-form-grid-gap: var(--bp-space-4);   /* 1rem (16px) — decizie Grupa 11 */
     --bp-field-bg: var(--bp-fill-quinary);
     --bp-field-bg-hover: var(--bp-fill-tertiary);
     --bp-field-bg-focus: var(--bp-color-surface);
@@ -254,7 +256,9 @@
     --bp-switch-knob-size: 1.6875rem;
     --bp-toolbar-bg: var(--bp-color-surface);
     --bp-toolbar-border: var(--bp-color-glass-border);
-    --bp-toolbar-radius: var(--bp-surface-radius);
+    --bp-toolbar-radius: var(--bp-radius-xl);   /* 1rem (16px) — decizie Grupa 12 */
+    --bp-toolbar-padding: var(--bp-space-3);   /* 0.75rem (12px) — decizie Grupa 12 */
+    --bp-toolbar-gap: var(--bp-space-2);   /* 0.5rem (8px) — decizie Grupa 12 */
     --bp-search-bg: var(--bp-field-bg);
     --bp-search-bg-focus: var(--bp-field-bg-focus);
     --bp-search-border: var(--bp-field-border);
@@ -398,7 +402,6 @@
     --bp-rating-muted: var(--bp-color-border-strong);
     --bp-rating-active: var(--bp-color-warning-600);
     --bp-slider-fill-bg: var(--bp-color-brand-500);
-    --bp-toolbar-padding: var(--bp-space-3);
     --bp-focus-ring: var(--bp-shadow-focus);
     --bp-glass-blur: 0px;
     --bp-glass-saturation: 1;

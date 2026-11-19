@@ -432,7 +432,7 @@ select.bp-native-select[hidden],
 .bp-cell-empty { padding: var(--bp-space-6); color: var(--bp-color-text-muted); text-align: center; }
 .bp-table-card-value { min-width: 0; overflow-wrap: anywhere; }
 
-.bp-bulk-bar { display: none; margin-left: auto; align-items: center; flex-wrap: wrap; gap: var(--bp-space-2); color: var(--bp-color-brand-700); }
+.bp-bulk-bar { display: none; margin-left: auto; align-items: center; flex-wrap: wrap; gap: var(--bp-toolbar-gap); color: var(--bp-color-brand-700); }
 .bp-bulk-bar.is-visible { display: flex; }
 .bp-toolbar-separator { display: none; width: 1px; height: 1.375rem; background: var(--bp-color-border); }
 .bp-toolbar-separator.is-visible { display: block; }
@@ -852,7 +852,7 @@ select.bp-native-select[hidden],
 .bp-mobile-nav--gutter { left: max(var(--bp-page-gutter), env(safe-area-inset-left)); right: max(var(--bp-page-gutter), env(safe-area-inset-right)); }
 
 /* Rând de filtre în toolbar (crește, nu se împachetează). */
-.bp-toolbar-row { display: flex; min-width: 0; flex: 1; align-items: center; gap: var(--bp-space-2); }
+.bp-toolbar-row { display: flex; min-width: 0; flex: 1; align-items: center; gap: var(--bp-toolbar-gap); }
 
 /* Tabel cu coloanele secundare centrate (acțiuni incluse). */
 .bp-table--center-secondary th:nth-child(n+2), .bp-table--center-secondary td:nth-child(n+2) { text-align: center; }
@@ -1194,7 +1194,7 @@ select.bp-native-select[hidden],
 .bp-col--xl { width: 28rem; }
 /* The app header is aligned with the page content: inset by the page gutter, rounded at the bottom corners. */
 .bp-app-header { width: 100%; max-width: var(--bp-content-outer, none); margin-inline: auto; padding-inline: var(--bp-page-gutter); }
-.bp-app-header > .bp-app-header__inner { padding-inline: var(--bp-space-4); border: 1px solid var(--bp-color-brand-500); border-top: 0; border-radius: 0 0 var(--bp-toolbar-radius) var(--bp-toolbar-radius); }
+.bp-app-header > .bp-app-header__inner { padding-inline: var(--bp-space-4); border: 1px solid var(--bp-color-brand-500); border-top: 0; border-radius: 0 0 var(--bp-header-radius) var(--bp-header-radius); }
 /* A field stretched by its grid row keeps its label, control and help text together at the top instead of spreading them. */
 .bp-field { align-content: start; }
 /* Read-only display of a picker (date, calendar): it is a value the user chose, so it reads like a normal input, not a disabled one. */
@@ -2208,7 +2208,7 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 }
 
 /* Bara de acțiuni în masă: plutește jos, centrată, doar când sunt rânduri bifate (atributul hidden o ascunde); acțiunile sunt butoane directe, în formă de pastilă. */
-.bp-bulkbar { position: fixed; bottom: var(--bp-space-4); right: 0; left: 0; z-index: 30; display: flex; width: max-content; max-width: calc(100vw - var(--bp-space-4)); margin-inline: auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--bp-space-2); padding: var(--bp-space-2) var(--bp-space-3); border-radius: var(--bp-radius-xl, 1.25rem); background: var(--bp-color-tooltip-bg); color: var(--bp-color-tooltip-text); box-shadow: var(--bp-shadow-md); }
+.bp-bulkbar { position: fixed; bottom: var(--bp-space-4); right: 0; left: 0; z-index: 30; display: flex; width: max-content; max-width: calc(100vw - var(--bp-space-4)); margin-inline: auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--bp-toolbar-gap); padding: var(--bp-toolbar-padding); border-radius: var(--bp-toolbar-radius); background: var(--bp-color-tooltip-bg); color: var(--bp-color-tooltip-text); box-shadow: var(--bp-shadow-md); }
 .bp-bulkbar[hidden] { display: none; }
 .bp-bulkbar__meta { display: grid; gap: 2px; font-size: var(--bp-font-size-sm); line-height: 1.3; }
 .bp-bulkbar__link { display: inline-flex; align-items: center; gap: var(--bp-space-1); padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--bp-font-size-xs); opacity: 0.8; cursor: pointer; text-align: left; }
@@ -2309,8 +2309,8 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 /* Câmpurile cu o singură linie sunt pastile (--bp-input-radius): textul are mai mult aer față de curbă; câmpurile pe mai multe rânduri păstrează colțurile rotunjite. */
 :is(.bp-input, .bp-select, .bp-select-control__trigger):not(textarea) { padding-inline-start: var(--bp-space-4); }
 .bp-search-box { padding-inline: var(--bp-space-4); }
-.bp-textarea { border-radius: var(--bp-textarea-radius, 1.25rem); }
-.bp-rich-editor { border-radius: var(--bp-textarea-radius, 1.25rem); }
+.bp-textarea { border-radius: var(--bp-textarea-radius); }
+.bp-rich-editor { border-radius: var(--bp-textarea-radius); }
 /* Câmp cu textul centrat: padding simetric, ca valoarea să stea chiar la mijloc. */
 :is(.bp-input, .bp-select, .bp-select-control__trigger).bp-text-center:not(textarea) { padding-inline: var(--bp-space-2); text-align: center; }
 

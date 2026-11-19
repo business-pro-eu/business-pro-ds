@@ -453,7 +453,7 @@
   .bp-command-panel__grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--bp-space-3);
+    gap: var(--bp-toolbar-gap);
   }
 
   .bp-command-panel__options {
@@ -2413,7 +2413,7 @@
   .bp-form-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--bp-space-4);
+    gap: var(--bp-form-grid-gap);
   }
 
   .bp-grid-span-2,
@@ -2423,7 +2423,7 @@
 
   .bp-form-section {
     grid-template-columns: 1fr;
-    gap: var(--bp-space-4);
+    gap: var(--bp-form-grid-gap);
   }
 
   .bp-form-section[hidden] {
@@ -2619,7 +2619,7 @@
     padding: var(--bp-toolbar-padding);
     flex-direction: column;
     align-items: stretch;
-    gap: var(--bp-space-3);
+    gap: var(--bp-toolbar-gap);
     background:
       linear-gradient(135deg, var(--bp-color-glass-highlight), transparent 34%),
       linear-gradient(135deg, var(--bp-color-glass-tint), transparent 68%),
@@ -2634,7 +2634,7 @@
     display: flex;
     min-width: 0;
     overflow-x: auto;
-    gap: var(--bp-space-2);
+    gap: var(--bp-toolbar-gap);
     scrollbar-width: none;
   }
 
@@ -3929,10 +3929,6 @@
   }
 
   @media (min-width: 48rem) {
-    .bp-command-panel {
-      padding: var(--bp-space-4);
-    }
-
     .bp-command-panel--spaced {
       margin-bottom: var(--bp-space-5);
     }
