@@ -3882,10 +3882,10 @@
   .bp-login-card {
     position: relative;
     width: min(26rem, 100%);
-    padding: var(--bp-space-6);
-    background: var(--bp-color-surface);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-xl);
+    padding: var(--bp-card-padding);
+    background: var(--bp-card-bg);
+    border: 1px solid var(--bp-card-border);
+    border-radius: var(--bp-card-radius);
     box-shadow: none;
   }
 
@@ -4263,10 +4263,10 @@
   }
 
   .bp-choice-card {
-    padding: var(--bp-space-4);
-    background: var(--bp-color-surface);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-lg);
+    padding: var(--bp-card-padding);
+    background: var(--bp-card-bg);
+    border: 1px solid var(--bp-card-border);
+    border-radius: var(--bp-card-radius);
     transition: border-color var(--bp-transition-fast);
   }
 
@@ -4647,12 +4647,22 @@
 
 .bp-city-card {
   display: grid;
-  gap: var(--bp-space-3);
+  gap: var(--bp-card-gap);
   min-width: 0;
-  padding: var(--bp-space-4);
-  background: var(--bp-color-surface-subtle);
-  border: 1px solid var(--bp-color-border);
-  border-radius: var(--bp-radius-xl);
+  padding: var(--bp-card-padding);
+  background: var(--bp-card-bg);
+  border: 1px solid var(--bp-card-border);
+  border-radius: var(--bp-card-radius);
+}
+
+/* Familia unificată „card” (decizie Grupa 2): dimensiuni și suprafață comune (1rem radius, 1rem padding, 1rem gap). */
+:where(.bp-record-card, .bp-list-card, .bp-report-card, .bp-extra-connection-card, .bp-balance-card, .bp-file-card, .bp-diagnostic-log-card) {
+  border-radius: var(--bp-card-radius);
+}
+
+:where(.bp-record-card, .bp-list-card, .bp-balance-card, .bp-file-card) {
+  padding: var(--bp-card-padding);
+  gap: var(--bp-card-gap);
 }
 .bp-city-card__header {
   display: flex;

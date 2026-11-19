@@ -268,15 +268,16 @@
     --bp-segment-text: var(--bp-color-text-muted);
     --bp-segment-text-selected: var(--bp-color-text-strong);
     --bp-card-padding: var(--bp-space-4);
+    --bp-card-gap: var(--bp-space-4);
     --bp-surface-radius: 1.5rem;   /* bare de instrumente, tabele, alerte: se taie conținut la colț, deci rază moderată */
-    --bp-card-radius: var(--bp-surface-radius);   /* test: aceeași rază (1,5rem) pe carduri, câmpuri și butoane; formula concentrică anterioară: calc(var(--bp-input-height) / 2 + var(--bp-space-4) + 1px) */
+    --bp-card-radius: var(--bp-radius-xl);   /* 1rem (16px) — rază standard unificată pe toate cardurile (decizie Grupa 2) */
     --bp-card-bg: var(--bp-color-surface);
     --bp-card-border: var(--bp-color-border);
     --bp-card-hover-border: var(--bp-color-border-strong);
     --bp-list-row-bg: var(--bp-color-surface);
     --bp-list-row-bg-hover: var(--bp-fill-quinary);
     --bp-list-row-border: var(--bp-color-border);
-    --bp-list-row-radius: 1rem;
+    --bp-list-row-radius: var(--bp-card-radius);
     --bp-list-icon-bg: var(--bp-fill-tertiary);
     --bp-list-icon-color: var(--bp-color-brand-700);
     --bp-empty-bg: var(--bp-color-surface);
