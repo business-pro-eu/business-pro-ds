@@ -4949,6 +4949,32 @@
   gap: var(--bp-menu-item-gap);
 }
 
+/* Familia unificată „controale & upload” (decizie Grupa 4): control-height 2.25rem, control-radius 1.5rem, upload-padding 1rem. */
+:where(.bp-dropzone, .bp-upload-strip) {
+  padding: var(--bp-upload-padding);
+  border-radius: var(--bp-surface-radius);
+}
+
+:where(.bp-stepper__item, .bp-quantity-stepper, .bp-timepicker) {
+  min-height: var(--bp-control-height-md);
+  border-radius: var(--bp-surface-radius);
+}
+
+/* Familia unificată „alerte, bannere & badge-uri” (decizie Grupa 5): alert-radius 1rem, alert-padding 0.75rem 1rem, badge-height 1.5rem, badge-radius 999px. */
+:where(.bp-alert, .bp-banner, .bp-preview-banner) {
+  border-radius: var(--bp-alert-radius);
+  padding: var(--bp-alert-padding);
+}
+
+:where(.bp-toast) {
+  border-radius: var(--bp-alert-radius);
+}
+
+:where(.bp-badge, .bp-code-badge, .bp-list-chip, .bp-link-chip, .bp-day-cal__tag) {
+  min-height: var(--bp-status-height);
+  border-radius: var(--bp-status-radius);
+}
+
 /* Izolare de randare pentru containere flotante și liste lungi de carduri mobile. */
 .bp-modal,
 .bp-toast-stack {

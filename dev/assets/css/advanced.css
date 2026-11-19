@@ -2013,15 +2013,14 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-interactive-map .maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show { padding: 4px 28px 4px 10px; font-size: 11px; line-height: 18px; }
 .bp-interactive-map .maplibregl-ctrl-group { overflow: hidden; background: #ffffff; border: 1px solid var(--bp-color-neutral-300); border-radius: 8px; box-shadow: var(--bp-shadow-sm); }
 
-/* Date picker popup (DD.MM.YYYY): a floating panel holding a .bp-calendar. */
-.bp-datepicker-popup { width: 288px !important; max-width: calc(100vw - 1rem) !important; padding: 0.75rem !important; color: var(--bp-color-text) !important; background: var(--bp-color-surface) !important; border: 1px solid var(--bp-color-border, rgba(0, 0, 0, 0.12)) !important; border-radius: var(--bp-radius-lg, 0.75rem) !important; box-shadow: var(--bp-shadow-md) !important; z-index: 999999 !important; }
-[data-bp-theme="dark"] .bp-datepicker-popup { color: var(--bp-color-text) !important; background: var(--bp-color-surface) !important; border-color: var(--bp-color-border, rgba(255, 255, 255, 0.12)) !important; box-shadow: var(--bp-shadow-md) !important; }
-.bp-datepicker-popup .bp-calendar__grid { display: grid !important; grid-template-columns: repeat(7, 1fr) !important; gap: 2px !important; }
-.bp-datepicker-popup .bp-calendar__cell { display: flex !important; width: 36px !important; height: 36px !important; align-items: center; justify-content: center; border-radius: 6px !important; font-size: 0.8125rem !important; cursor: pointer; }
-.bp-datepicker-popup .bp-calendar__cell--header { color: var(--bp-color-text-muted) !important; font-size: 0.75rem !important; font-weight: 600 !important; cursor: default !important; }
-.bp-datepicker-popup .bp-calendar__cell--interactive:hover { background-color: var(--bp-fill-secondary, rgba(0, 0, 0, 0.06)) !important; }
-.bp-datepicker-popup .bp-calendar__cell--selected { color: #ffffff !important; background-color: var(--bp-color-brand-500) !important; font-weight: 700 !important; }
-.bp-datepicker-popup .bp-calendar__cell--today { border: 1px solid var(--bp-color-brand-500) !important; }
+/* Date picker popup (DD.MM.YYYY): unificat pe suprafața standard DS (--bp-menu-*). */
+.bp-datepicker-popup { width: 18rem; max-width: calc(100vw - 1rem); padding: var(--bp-space-3); color: var(--bp-color-text); background: var(--bp-menu-bg); border: 1px solid var(--bp-menu-border); border-radius: var(--bp-menu-radius); box-shadow: var(--bp-shadow-md); z-index: calc(var(--bp-z-overlay) + 20); }
+.bp-datepicker-popup .bp-calendar__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.bp-datepicker-popup .bp-calendar__cell { display: flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; border-radius: var(--bp-radius-sm); font-size: var(--bp-font-size-xs); cursor: pointer; }
+.bp-datepicker-popup .bp-calendar__cell--header { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 600; cursor: default; }
+.bp-datepicker-popup .bp-calendar__cell--interactive:hover { background-color: var(--bp-fill-secondary); }
+.bp-datepicker-popup .bp-calendar__cell--selected { color: var(--bp-color-on-brand); background-color: var(--bp-color-brand-500); font-weight: 700; }
+.bp-datepicker-popup .bp-calendar__cell--today { border: 1px solid var(--bp-color-brand-500); }
 
 /* A form that is itself the body of a modal: header and footer stay put, only the fields scroll. */
 .bp-modal__form { display: flex; min-height: 0; flex: 1 1 auto; flex-direction: column; overflow: hidden; }

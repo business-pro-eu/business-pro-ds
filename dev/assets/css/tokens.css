@@ -174,8 +174,9 @@
     --bp-ring-info: 0 0 0 3px var(--bp-status-info-bg);
 
     --bp-control-height-sm: 2.25rem;
-    --bp-control-height-md: 2.75rem;
+    --bp-control-height-md: 2.25rem;
     --bp-control-height-lg: 3.25rem;
+    --bp-upload-padding: var(--bp-space-4);
     --bp-content-max: 80rem; /* 1280px: aplicatiile raman fluide sub aceasta latime, peste ea continutul se opreste si ramane centrat */
     --bp-reading-max: 46rem;
     --bp-header-height: 3.5rem;
@@ -303,6 +304,7 @@
     --bp-table-row-brand-bg: var(--bp-color-brand-50);
     --bp-table-card-label: var(--bp-color-text-muted);
     --bp-table-card-value: var(--bp-color-text);
+    --bp-status-height: 1.5rem;
     --bp-status-radius: var(--bp-radius-full);
     --bp-status-bg: var(--bp-fill-tertiary);
     --bp-status-text: var(--bp-color-text-muted);
@@ -316,7 +318,8 @@
     --bp-status-brand-text: var(--bp-color-brand-text);
     --bp-status-info-bg: var(--bp-color-info-100);
     --bp-status-info-text: var(--bp-color-info-700);
-    --bp-alert-radius: var(--bp-surface-radius);
+    --bp-alert-radius: var(--bp-radius-xl);
+    --bp-alert-padding: var(--bp-space-3) var(--bp-space-4);
     --bp-alert-bg: var(--bp-color-surface);
     --bp-alert-border: var(--bp-color-border);
     --bp-alert-text: var(--bp-color-text);
