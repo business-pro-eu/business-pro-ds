@@ -50,7 +50,6 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-brand`
 - `bp-brand--image`
 - `bp-brand-group`
-- `bp-desktop-nav`
 - `bp-header-popover-anchor`
 - `bp-header-tools`
 - `bp-mobile-group-menu`
@@ -66,7 +65,6 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-mobile-nav__item`
 - `bp-mobile-nav__label`
 - `bp-mobile-nav__track`
-- `bp-nav-link`
 - `bp-product-badge`
 - `bp-theme-logo`
 - `bp-theme-logo__image`
@@ -331,7 +329,6 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-app-footer__link`
 - `bp-overflow__menu--note`
 - `bp-wordmark`
-- `bp-desktop-nav--adaptive`
 - `bp-rank-list`
 - `bp-rank-list__row`
 - `bp-rank-list__row--placeholder`

@@ -384,11 +384,11 @@
     --bp-chart-label-text: var(--bp-color-text-muted);
     --bp-summary-panel-bg: var(--bp-card-bg);
     --bp-summary-panel-border: var(--bp-card-border);
-    --bp-summary-panel-radius: var(--bp-surface-radius);
+    --bp-summary-panel-radius: var(--bp-card-radius);
     --bp-flow-page-bg: var(--bp-color-bg);
     --bp-flow-card-bg: var(--bp-card-bg);
     --bp-flow-card-border: var(--bp-card-border);
-    --bp-flow-card-radius: var(--bp-surface-radius);
+    --bp-flow-card-radius: var(--bp-card-radius);
     --bp-calendar-cell-bg: var(--bp-fill-quinary);
     --bp-calendar-cell-text: var(--bp-color-text);
     --bp-calendar-cell-radius: var(--bp-radius-md);
@@ -412,6 +412,46 @@
     --bp-focus-ring: var(--bp-shadow-focus);
     --bp-glass-blur: 0px;
     --bp-glass-saturation: 1;
+    --bp-color-paper: #ffffff;
+    --bp-map-popup-title: #111111;
+    --bp-map-popup-address: #666666;
+    /* Calendar day kinds & activity chips */
+    --bp-day-closed-bg: #d3e3f8;
+    --bp-day-closed-border: #93b8e8;
+    --bp-day-closed-text: #1b4f8a;
+    --bp-day-holiday-bg: #fbe6c2;
+    --bp-day-holiday-border: #e6b45a;
+    --bp-day-holiday-text: #7a4b05;
+    --bp-day-vacation-bg: #cdeee9;
+    --bp-day-vacation-border: #6fc4b8;
+    --bp-day-vacation-text: #0f5f55;
+    --bp-day-edge-bg: #e4dcf8;
+    --bp-day-edge-border: #b3a2e6;
+    --bp-day-edge-text: #4a2f9c;
+    --bp-day-activity-bg: #fde6cc;
+    --bp-day-activity-border: #f0b878;
+    --bp-day-activity-text: #8a4b0b;
+    --bp-chip-english-bg: #dfe3ff;
+    --bp-chip-english-border: #a3acf0;
+    --bp-chip-english-text: #34409c;
+    --bp-chip-dance-bg: #d3f0ee;
+    --bp-chip-dance-border: #88cdc6;
+    --bp-chip-dance-text: #14675e;
+    --bp-chip-theatre-bg: #ecd9fb;
+    --bp-chip-theatre-border: #c394ea;
+    --bp-chip-theatre-text: #6a1fa3;
+    --bp-chip-art-bg: #fdf0c2;
+    --bp-chip-art-border: #e8cd66;
+    --bp-chip-art-text: #7a5d06;
+    --bp-chip-music-bg: #fcdcd5;
+    --bp-chip-music-border: #eea494;
+    --bp-chip-music-text: #a03a26;
+    --bp-chip-sport-bg: #d6efd0;
+    --bp-chip-sport-border: #92cc88;
+    --bp-chip-sport-text: #2e6b25;
+    --bp-chip-religion-bg: #e9e4dc;
+    --bp-chip-religion-border: #c4b9a6;
+    --bp-chip-religion-text: #5e5240;
   }
 
   [data-bp-theme="dark"] {
@@ -535,6 +575,42 @@
     --bp-shadow-glass: none;
     --bp-shadow-glass-subtle: none;
     --bp-shadow-control-knob: none;
+    --bp-day-closed-bg: #1b2c44;
+    --bp-day-closed-border: #3b699e;
+    --bp-day-closed-text: #b8d5f8;
+    --bp-day-holiday-bg: #3b2c12;
+    --bp-day-holiday-border: #a67a2c;
+    --bp-day-holiday-text: #f9d99a;
+    --bp-day-vacation-bg: #12332e;
+    --bp-day-vacation-border: #358a7e;
+    --bp-day-vacation-text: #a7e6dc;
+    --bp-day-edge-bg: #2a2042;
+    --bp-day-edge-border: #765fc0;
+    --bp-day-edge-text: #d7cbf9;
+    --bp-day-activity-bg: #3e2812;
+    --bp-day-activity-border: #b37738;
+    --bp-day-activity-text: #fbd6ab;
+    --bp-chip-english-bg: #20254a;
+    --bp-chip-english-border: #5c68bd;
+    --bp-chip-english-text: #cbd2ff;
+    --bp-chip-dance-bg: #153533;
+    --bp-chip-dance-border: #42948c;
+    --bp-chip-dance-text: #ade9e3;
+    --bp-chip-theatre-bg: #321c44;
+    --bp-chip-theatre-border: #8c52ba;
+    --bp-chip-theatre-text: #e4c1fc;
+    --bp-chip-art-bg: #3b3214;
+    --bp-chip-art-border: #a89032;
+    --bp-chip-art-text: #fae8a5;
+    --bp-chip-music-bg: #3e201a;
+    --bp-chip-music-border: #b35a47;
+    --bp-chip-music-text: #fcc5b9;
+    --bp-chip-sport-bg: #1a3316;
+    --bp-chip-sport-border: #4c8c42;
+    --bp-chip-sport-text: #bfe7b6;
+    --bp-chip-religion-bg: #2f2b25;
+    --bp-chip-religion-border: #7d7362;
+    --bp-chip-religion-text: #ddd5c7;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -657,6 +733,42 @@
       --bp-shadow-glass: none;
       --bp-shadow-glass-subtle: none;
       --bp-shadow-control-knob: none;
+      --bp-day-closed-bg: #1b2c44;
+      --bp-day-closed-border: #3b699e;
+      --bp-day-closed-text: #b8d5f8;
+      --bp-day-holiday-bg: #3b2c12;
+      --bp-day-holiday-border: #a67a2c;
+      --bp-day-holiday-text: #f9d99a;
+      --bp-day-vacation-bg: #12332e;
+      --bp-day-vacation-border: #358a7e;
+      --bp-day-vacation-text: #a7e6dc;
+      --bp-day-edge-bg: #2a2042;
+      --bp-day-edge-border: #765fc0;
+      --bp-day-edge-text: #d7cbf9;
+      --bp-day-activity-bg: #3e2812;
+      --bp-day-activity-border: #b37738;
+      --bp-day-activity-text: #fbd6ab;
+      --bp-chip-english-bg: #20254a;
+      --bp-chip-english-border: #5c68bd;
+      --bp-chip-english-text: #cbd2ff;
+      --bp-chip-dance-bg: #153533;
+      --bp-chip-dance-border: #42948c;
+      --bp-chip-dance-text: #ade9e3;
+      --bp-chip-theatre-bg: #321c44;
+      --bp-chip-theatre-border: #8c52ba;
+      --bp-chip-theatre-text: #e4c1fc;
+      --bp-chip-art-bg: #3b3214;
+      --bp-chip-art-border: #a89032;
+      --bp-chip-art-text: #fae8a5;
+      --bp-chip-music-bg: #3e201a;
+      --bp-chip-music-border: #b35a47;
+      --bp-chip-music-text: #fcc5b9;
+      --bp-chip-sport-bg: #1a3316;
+      --bp-chip-sport-border: #4c8c42;
+      --bp-chip-sport-text: #bfe7b6;
+      --bp-chip-religion-bg: #2f2b25;
+      --bp-chip-religion-border: #7d7362;
+      --bp-chip-religion-text: #ddd5c7;
     }
   }
 

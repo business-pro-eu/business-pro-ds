@@ -155,9 +155,9 @@ if (fs.existsSync(tokensCssFile)) {
   // Praguri anti-datorie (ratcheting): valorile pot doar să scadă.
   const debtBudgets = [
     ['assets/css/components.css', 'culori hex hardcodate', /#[0-9a-fA-F]{3,8}\b/g, 0],
-    ['assets/css/advanced.css', 'culori hex hardcodate', /#[0-9a-fA-F]{3,8}\b/g, 62],
-    ['assets/css/components.css', 'declarații !important', /!important\b/g, 10],
-    ['assets/css/advanced.css', 'declarații !important', /!important\b/g, 50],
+    ['assets/css/advanced.css', 'culori hex hardcodate', /#[0-9a-fA-F]{3,8}\b/g, 0],
+    ['assets/css/components.css', 'declarații !important', /!important\b/g, 6],
+    ['assets/css/advanced.css', 'declarații !important', /!important\b/g, 15],
   ];
   for (const [relPath, label, pattern, maxAllowed] of debtBudgets) {
     const filePath = path.join(dsRoot, relPath);

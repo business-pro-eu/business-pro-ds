@@ -149,50 +149,16 @@
 
   .bp-app-header,
   .bp-app-header__inner,
-  .bp-desktop-nav,
   .bp-header-tools {
     scrollbar-width: none;
   }
 
   .bp-app-header::-webkit-scrollbar,
   .bp-app-header__inner::-webkit-scrollbar,
-  .bp-desktop-nav::-webkit-scrollbar,
   .bp-header-tools::-webkit-scrollbar {
     display: none;
   }
 
-  .bp-desktop-nav {
-    display: none;
-    align-items: center;
-    gap: var(--bp-space-1);
-  }
-
-  .bp-nav-link {
-    display: inline-flex;
-    min-height: 2.25rem;
-    padding-inline: var(--bp-space-3);
-    align-items: center;
-    gap: var(--bp-space-2);
-    color: var(--bp-color-text-strong);
-    border-radius: var(--bp-radius-full);
-    font-size: var(--bp-font-size-sm);
-    font-weight: 650;
-    white-space: nowrap;
-    text-decoration: none !important;
-    transition: color var(--bp-transition-fast), background var(--bp-transition-fast);
-  }
-
-  .bp-nav-link:is(:link, :visited, :hover, :active, :focus) {
-    text-decoration: none !important;
-  }
-
-  .bp-nav-link:hover {
-    color: var(--bp-button-primary-text-hover);
-    background: var(--bp-color-interactive-hover-contrast);
-  }
-
-  .bp-nav-link[aria-current="page"],
-  .bp-nav-link[aria-expanded="true"],
   .bp-mobile-nav__item[aria-current="page"],
   .bp-mobile-group-menu__item[aria-current="page"] {
     color: var(--bp-color-navigation-active-text);
@@ -340,7 +306,7 @@
 
   .bp-mobile-nav__item:is(:link, :visited, :hover, :active, :focus),
   .bp-mobile-group-menu__item:is(:link, :visited, :hover, :active, :focus) {
-    text-decoration: none !important;
+    text-decoration: none;
   }
 
   .bp-mobile-nav__item:hover {
@@ -511,7 +477,6 @@
   .bp-input:focus-visible,
   .bp-select:focus-visible,
   .bp-textarea:focus-visible,
-  .bp-nav-link:focus-visible,
   .bp-mobile-nav__item:focus-visible {
     outline: 0;
     box-shadow: none;
@@ -1011,7 +976,6 @@
   }
 
   /* Linkurile de navigație pot fi și butoane (dropdown-uri, acțiuni JS). */
-  button.bp-nav-link,
   button.bp-mobile-nav__item {
     background: none;
     border: none;
@@ -2290,7 +2254,7 @@
   }
 
   .bp-overflow__item:is(:link, :visited, :hover, :active, :focus) {
-    text-decoration: none !important;
+    text-decoration: none;
   }
 
   .bp-select-control__option:hover,
@@ -3945,14 +3909,6 @@
     .bp-command-panel__actions,
     .bp-command-panel__actions .bp-button {
       width: auto;
-    }
-
-    .bp-desktop-nav {
-      display: flex;
-      position: absolute;
-      left: 50%;
-      margin-left: 0;
-      transform: translateX(-50%);
     }
 
     .bp-header-tools {
