@@ -115,6 +115,12 @@
     --bp-color-tooltip-bg: rgb(28 28 30 / 0.92);
     --bp-color-tooltip-text: var(--bp-color-on-dark);
     --bp-color-tooltip-divider: rgb(255 255 255 / 0.35);
+    --bp-tooltip-padding: var(--bp-space-2);
+    --bp-tooltip-radius: var(--bp-radius-md);
+    --bp-tooltip-font-size: var(--bp-font-size-xs);
+    --bp-tooltip-line-height: var(--bp-line-height-normal);
+    --bp-tooltip-max-width: 18rem;
+    --bp-tooltip-offset: var(--bp-space-2);
     --bp-color-overlay: rgb(15 23 42 / 0.58);
     --bp-color-skeleton: var(--bp-fill-secondary);
     --bp-color-shimmer: rgb(255 255 255 / 0.65);
@@ -203,10 +209,10 @@
     --bp-menu-bg: var(--bp-color-glass-surface);
     --bp-menu-border: var(--bp-color-glass-border);
     --bp-menu-radius: var(--bp-radius-xl);
-    --bp-menu-padding: var(--bp-space-1);
+    --bp-menu-padding: var(--bp-space-2);
     --bp-menu-item-height: 2.5rem;
     --bp-menu-visible-rows: 10;
-    --bp-menu-item-gap: 5px;
+    --bp-menu-item-gap: var(--bp-space-1);
     --bp-diagnostic-table-max-height: 32rem;
     --bp-menu-padding-roomy: 10px;
     --bp-list-stack-gap-roomy: 10px;
