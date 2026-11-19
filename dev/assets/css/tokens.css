@@ -193,7 +193,9 @@
     /* Public component customization API */
     --bp-button-height: var(--bp-control-height-md);
     --bp-button-padding-inline: var(--bp-space-4);
-    --bp-button-radius: var(--bp-surface-radius);
+    --bp-button-radius: var(--bp-radius-xl);
+    --bp-icon-button-size: var(--bp-control-height-md);
+    --bp-action-group-gap: var(--bp-space-2);
     --bp-button-bg: var(--bp-fill-tertiary);
     --bp-button-bg-hover: var(--bp-fill-secondary);
     --bp-button-border: var(--bp-separator);

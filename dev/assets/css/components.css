@@ -680,10 +680,10 @@
   .bp-icon-button {
     --bp-icon-button-color: var(--bp-button-primary-bg);
     display: inline-grid;
-    width: 1.75rem;
-    height: 1.75rem;
-    min-width: 1.75rem;
-    min-height: 1.75rem;
+    width: var(--bp-icon-button-size);
+    height: var(--bp-icon-button-size);
+    min-width: var(--bp-icon-button-size);
+    min-height: var(--bp-icon-button-size);
     padding: 0;
     place-items: center;
     color: var(--bp-icon-button-icon);
@@ -4973,6 +4973,22 @@
 :where(.bp-badge, .bp-code-badge, .bp-list-chip, .bp-link-chip, .bp-day-cal__tag) {
   min-height: var(--bp-status-height);
   border-radius: var(--bp-status-radius);
+}
+
+/* Familia unificată „butoane & acțiuni” (decizie Grupa 6): button-height 2.25rem, padding-inline 1rem, button-radius 1rem, icon-button-size 2.25rem, action-group-gap 0.5rem. */
+:where(.bp-note-button) {
+  border-radius: var(--bp-button-radius);
+}
+
+:where(.bp-input-action__button) {
+  width: var(--bp-icon-button-size);
+  min-width: var(--bp-icon-button-size);
+  height: var(--bp-icon-button-size);
+  min-height: var(--bp-icon-button-size);
+}
+
+:where(.bp-action-group, .bp-form-actions, .bp-row-actions, .bp-editor-actions, .bp-action-footer, .bp-action-grid-mobile) {
+  gap: var(--bp-action-group-gap);
 }
 
 /* Izolare de randare pentru containere flotante și liste lungi de carduri mobile. */
