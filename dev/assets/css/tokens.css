@@ -178,6 +178,11 @@
     --bp-control-height-lg: 3.25rem;
     --bp-upload-padding: var(--bp-space-4);
     --bp-content-max: 80rem; /* 1280px: aplicatiile raman fluide sub aceasta latime, peste ea continutul se opreste si ramane centrat */
+    --bp-page-narrow-max: 44rem;
+    --bp-page-wide-max: var(--bp-content-max);
+    --bp-stack-gap: var(--bp-space-4);
+    --bp-cluster-gap: var(--bp-space-2);
+    --bp-grid-gap: var(--bp-space-4);
     --bp-reading-max: 46rem;
     --bp-header-height: 3.5rem;
     --bp-header-radius: var(--bp-radius-xl);
@@ -395,7 +400,9 @@
     --bp-counter-button-text: var(--bp-button-primary-text);
     --bp-gallery-bg: var(--bp-color-surface-subtle);
     --bp-gallery-border: var(--bp-color-border);
-    --bp-gallery-radius: var(--bp-radius-lg);
+    --bp-gallery-radius: var(--bp-radius-xl);
+    --bp-thumb-radius: var(--bp-radius-lg);
+    --bp-map-radius: var(--bp-radius-xl);
     --bp-slideshow-control-bg: rgb(28 28 30 / 0.62);
     --bp-slideshow-control-bg-hover: rgb(28 28 30 / 0.82);
     --bp-slideshow-control-text: var(--bp-color-on-dark);

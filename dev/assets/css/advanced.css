@@ -556,8 +556,8 @@ select.bp-native-select[hidden],
 .bp-summary-panel { display: grid; padding: var(--bp-space-4); margin-bottom: var(--bp-space-6); gap: var(--bp-space-2); background: var(--bp-summary-panel-bg); border: 1px solid var(--bp-summary-panel-border); border-radius: var(--bp-summary-panel-radius); }
 .bp-summary-panel--flush { padding: 0; margin-bottom: 0; gap: 0; background: transparent; border: 0; border-radius: 0; }
 .bp-stack > .bp-summary-panel { margin-bottom: 0; }
-.bp-feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--bp-space-2) var(--bp-space-4); align-items: start; }
-.bp-feature-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.bp-feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--bp-space-2) var(--bp-grid-gap); align-items: start; }
+.bp-feature-grid.bp-feature-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 64rem) { .bp-feature-grid:not(.bp-feature-grid--2) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 36rem) { .bp-feature-grid:not(.bp-feature-grid--2) { grid-template-columns: minmax(0, 1fr); } }
 .bp-feature-grid > span, .bp-feature-grid > div { display: inline-flex; align-items: flex-start; gap: var(--bp-space-2); min-width: 0; line-height: 1.35; }
@@ -966,7 +966,7 @@ select.bp-native-select[hidden],
 
 /* Document template section editor: one card per section (title + rich-text toolbar + editable
    content), used in the contract-template builder instead of a raw HTML textarea. */
-.bp-document-template-section-row { border: 1px solid var(--bp-color-border); border-radius: var(--bp-radius-md); padding: var(--bp-space-3); display: flex; flex-direction: column; gap: var(--bp-space-2); }
+.bp-document-template-section-row { border: 1px solid var(--bp-color-border); border-radius: var(--bp-thumb-radius); padding: var(--bp-space-3); display: flex; flex-direction: column; gap: var(--bp-space-2); }
 
 /* Signature-block variant of the section-row card: a subtler fill marks it as a distinct
    document element (not a text section) at a glance in the template editor. */
@@ -1250,7 +1250,7 @@ main[tabindex="-1"]:is(:focus, :focus-visible) { outline: 0; }
 .bp-row-actions__item { display: inline; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--bp-color-brand-600); text-decoration: none; cursor: pointer; }
 .bp-row-actions__item:is(:hover, :focus-visible) { text-decoration: underline; }
 .bp-row-actions__item--danger { color: var(--bp-color-danger-700); }
-.bp-auto-grid { display: grid; gap: var(--bp-space-4, 1rem); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.bp-auto-grid { display: grid; gap: var(--bp-grid-gap); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
 .bp-definition-grid { display: grid; grid-template-columns: minmax(9rem, max-content) 1fr; gap: var(--bp-space-2, .5rem) var(--bp-space-4, 1rem); margin: 0; }
 .bp-definition-grid > dt { font-weight: 600; }
 .bp-definition-grid > dd { margin: 0; overflow-wrap: anywhere; }
@@ -1514,7 +1514,7 @@ main[tabindex="-1"]:is(:focus, :focus-visible) { outline: 0; }
 .bp-day-cal .bp-day-cal__nav .bp-pagination__label { min-width: 9rem; display: flex; align-items: center; gap: 0.3em; flex: none; white-space: nowrap; text-align: center; justify-content: center; }
 .bp-day-cal__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto; grid-auto-rows: 1fr; gap: var(--bp-space-1); } /* rândul cu zilele săptămânii e automat; toate rândurile de zile au înălțimea celui mai înalt */
 .bp-day-cal__head { text-align: center; font-size: var(--bp-font-size-sm); font-weight: 700; color: var(--bp-color-text-strong); padding: var(--bp-space-2) 0; border-bottom: 1px solid var(--bp-card-border); margin-bottom: var(--bp-space-1); }
-.bp-day-cal__cell { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: var(--bp-space-3); min-height: 4.75rem; font: inherit; text-align: left; min-width: 0; }
+.bp-day-cal__cell { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: var(--bp-space-3); min-height: 4.75rem; font: inherit; text-align: left; min-width: 0; border-radius: var(--bp-calendar-cell-radius); }
 .bp-day-cal__count { position: absolute; right: var(--bp-space-3); bottom: var(--bp-space-3); display: inline-flex; align-items: center; gap: 0.3rem; font-size: 1rem; font-weight: 400; line-height: 1; }
 .bp-day-cal__count .bp-icon { font-size: 1rem; }
 .bp-day-cal__cell .bp-icon { font-size: 1rem; }
@@ -1529,7 +1529,7 @@ button.bp-day-cal__cell { cursor: pointer; width: 100%; }
 button.bp-day-cal__cell:hover { border-color: var(--bp-color-text-muted); }
 /* Zi fără date (în afara perioadei sau în viitor): cardul și bordura rămân normale, se estompează doar numărul și contorul; activitățile programate își păstrează culorile. */
 .bp-day-cal__cell--off > :not(.bp-day-cal__acts) { opacity: 0.4; }
-.bp-day-cal__cell--today { outline: 2px solid var(--bp-color-brand-500); outline-offset: -2px; }
+.bp-day-cal__cell--today { outline: 2px solid var(--bp-calendar-today-border); outline-offset: -2px; }
 .bp-day-cal__cell--present, .bp-day-cal__swatch--present { background: var(--bp-color-success-100); border-color: var(--bp-color-success-600); color: var(--bp-color-success-700); }
 .bp-day-cal__cell--absent, .bp-day-cal__swatch--absent { background: var(--bp-color-danger-100); border-color: var(--bp-color-danger-600); color: var(--bp-color-danger-700); }
 .bp-day-cal__cell--free .bp-day-cal__num, .bp-day-cal__cell--present .bp-day-cal__num, .bp-day-cal__cell--absent .bp-day-cal__num { color: inherit; }
@@ -1838,8 +1838,8 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-input[type="date"]::-webkit-date-and-time-value, .bp-input[type="time"]::-webkit-date-and-time-value { min-height: 1.5em; text-align: left; }
 
 /* Semnare pe telefon: documentul și caseta de semnătură au aceeași suprafață. --bp-viewer-height (setat din JS după prima pagină) = înălțimea unei pagini întregi. */
-.bp-document-viewer { width: 100%; height: var(--bp-viewer-height, min(78dvh, 130vw)); overflow-y: auto; padding: var(--bp-space-2); background: var(--bp-color-surface-subtle); border: 1px solid var(--bp-color-border); border-radius: var(--bp-radius-md); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scroll-snap-type: y mandatory; scroll-padding: var(--bp-space-2); scrollbar-gutter: stable; }
-.bp-document-viewer canvas { scroll-snap-align: start; display: block; max-width: 100%; height: auto; margin: 0 auto var(--bp-space-4); background: #fff; border-radius: var(--bp-radius-md); }
+.bp-document-viewer { width: 100%; height: var(--bp-viewer-height, min(78dvh, 130vw)); overflow-y: auto; padding: var(--bp-space-2); background: var(--bp-color-surface-subtle); border: 1px solid var(--bp-color-border); border-radius: var(--bp-thumb-radius); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scroll-snap-type: y mandatory; scroll-padding: var(--bp-space-2); scrollbar-gutter: stable; }
+.bp-document-viewer canvas { scroll-snap-align: start; display: block; max-width: 100%; height: auto; margin: 0 auto var(--bp-space-4); background: #fff; border-radius: var(--bp-thumb-radius); }
 .bp-document-viewer-wrap { position: relative; width: 100%; }
 .bp-document-viewer-wrap__toggle.bp-icon-button { position: absolute; right: var(--bp-space-4); bottom: var(--bp-space-4); width: 2.5rem; height: 2.5rem; font-size: var(--bp-font-size-md); box-shadow: none; }
 .bp-document-viewer-wrap__toggle.bp-icon-button:hover, .bp-document-viewer-wrap__toggle.bp-icon-button:focus-visible, .bp-document-viewer-wrap__toggle.bp-icon-button:active { background: var(--bp-icon-button-color); border-color: var(--bp-icon-button-color); }
@@ -1974,7 +1974,7 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
    Room gallery, rating symbol, map, instant tooltip, date picker, contained modals
    (moved from the Bookings platform stylesheet)
    ═══════════════════════════════════════════════════════════════════════ */
-.bp-room-gallery { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--bp-card-radius, 1rem); background-color: var(--bp-color-surface-subtle); user-select: none; }
+.bp-room-gallery { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--bp-gallery-radius); background-color: var(--bp-color-surface-subtle); user-select: none; }
 .bp-room-gallery__image { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity 180ms ease; }
 .bp-room-gallery__image.is-loading { opacity: 0.35; }
 .bp-room-gallery__counter { position: absolute; right: 0.75rem; bottom: 0.75rem; z-index: 3; display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.5rem; color: #ffffff; background: rgba(18, 18, 22, 0.78); border-radius: 999px; box-shadow: var(--bp-shadow-sm); font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; pointer-events: auto; }
@@ -1999,7 +1999,7 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-row-divided { padding-block: var(--bp-space-2); border-bottom: 1px solid var(--bp-color-border); }
 
 /* Interactive map (MapLibre): frame, popup content and the library's controls in the DS look. */
-.bp-interactive-map { width: 100%; height: var(--bp-map-height, 23.75rem); overflow: hidden; border: 1px solid var(--bp-color-neutral-300); border-radius: var(--bp-radius-md, 0.5rem); }
+.bp-interactive-map { width: 100%; height: var(--bp-map-height, 23.75rem); overflow: hidden; border: 1px solid var(--bp-color-neutral-300); border-radius: var(--bp-map-radius); }
 .bp-map-popup { min-width: 140px; padding: 4px 6px; font-family: inherit; }
 .bp-map-popup__title { display: block; color: #111111; font-size: 13px; }
 .bp-map-popup__address { margin-top: 2px; color: #666666; font-size: 11px; }
@@ -2157,7 +2157,7 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 /* The photos of a document (front, back) stand in two columns: the front on the left, the back on the right. */
 .bp-file-thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bp-space-3); }
 .bp-file-thumb { position: relative; display: grid; min-width: 0; gap: var(--bp-space-1); }
-.bp-file-thumb__open { display: block; width: 100%; aspect-ratio: 3 / 2; padding: 0; overflow: hidden; border: 1px solid var(--bp-color-border); border-radius: var(--bp-radius-sm); background: var(--bp-color-surface); color: var(--bp-color-text-muted); cursor: pointer; text-decoration: none; transition: border-color var(--bp-transition-fast); }
+.bp-file-thumb__open { display: block; width: 100%; aspect-ratio: 3 / 2; padding: 0; overflow: hidden; border: 1px solid var(--bp-color-border); border-radius: var(--bp-thumb-radius); background: var(--bp-color-surface); color: var(--bp-color-text-muted); cursor: pointer; text-decoration: none; transition: border-color var(--bp-transition-fast); }
 .bp-file-thumb__open:hover, .bp-file-thumb__open:focus-visible { border-color: var(--bp-color-brand-500); }
 .bp-file-thumb__image { display: block; width: 100%; height: 100%; object-fit: cover; }
 .bp-file-thumb__placeholder { display: grid; width: 100%; height: 100%; place-items: center; gap: var(--bp-space-1); align-content: center; font-size: var(--bp-font-size-xs); }
@@ -2182,7 +2182,7 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-field.is-from-document > .bp-label::after { content: " · " attr(data-extracted); margin-left: var(--bp-space-1); font-size: var(--bp-font-size-xs); font-weight: 600; color: var(--bp-color-brand-700); }
 
 /* A small picture beside the title of a list row (product, record): square, framed, picture contained; `--lg` for a detail header. `.bp-media-cell` lays the picture and the text side by side. */
-.bp-thumb { display: inline-grid; place-items: center; flex: none; inline-size: 3.5rem; block-size: 3.5rem; overflow: hidden; border: 1px solid var(--bp-color-border); border-radius: var(--bp-radius-sm); background: var(--bp-fill-tertiary); color: var(--bp-color-text-muted); }
+.bp-thumb { display: inline-grid; place-items: center; flex: none; inline-size: 3.5rem; block-size: 3.5rem; overflow: hidden; border: 1px solid var(--bp-color-border); border-radius: var(--bp-thumb-radius); background: var(--bp-fill-tertiary); color: var(--bp-color-text-muted); }
 .bp-thumb > img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
 .bp-thumb--lg { inline-size: 7rem; block-size: 7rem; }
 .bp-media-cell { display: flex; align-items: center; gap: var(--bp-space-3); min-width: 0; }
