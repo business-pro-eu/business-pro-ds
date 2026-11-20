@@ -374,8 +374,7 @@
   padding: var(--bp-modal-padding);
 }
 
-/* Izolare de randare pentru containere flotante și liste lungi de carduri mobile. */
-.bp-modal,
+/* Izolare de randare pentru toast-uri și liste lungi de carduri mobile (NU contain:layout pe .bp-modal, care ar captura descendantii position:fixed precum datepicker-ul). */
 .bp-toast-stack {
   contain: layout style;
 }

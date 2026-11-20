@@ -379,7 +379,7 @@ main[tabindex="-1"]:is(:focus, :focus-visible) { outline: 0; }
 .bp-multiselect__menu .bp-select-control__option input { flex: none; margin: 0; }
 .bp-multiselect__menu .bp-list-stack { gap: 0; }
 .bp-multiselect__select-all { font-weight: 600; }
-.bp-multiselect__search { min-height: var(--bp-menu-item-height); font-size: var(--bp-font-size-sm); }
+input.bp-multiselect__search { width: 100%; min-height: var(--bp-menu-item-height); border-radius: var(--bp-menu-item-radius); font-size: var(--bp-font-size-sm); }
 
 /* ── Modale tip sheet pe telefon, formulare, câmpuri ──────────────────────────────────────────────────── */
 @media (max-width: 40rem) {

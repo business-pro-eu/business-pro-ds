@@ -156,7 +156,7 @@
 .bp-multiselect__trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--bp-space-2); text-align: left; cursor: pointer; }
 .bp-multiselect__summary { overflow: hidden; color: var(--bp-color-text-muted); text-overflow: ellipsis; white-space: nowrap; }
 .bp-multiselect__trigger--filled .bp-multiselect__summary { color: inherit; }
-.bp-multiselect__search { position: sticky; top: calc(-1 * var(--bp-menu-padding, 0.5rem)); z-index: 1; margin: calc(-1 * var(--bp-menu-padding, 0.5rem)) calc(-1 * var(--bp-menu-padding, 0.5rem)) 0; padding: var(--bp-menu-padding, 0.5rem); background: var(--bp-menu-bg); }   /* acoperă și marginea meniului, ca opțiunile derulate să nu se vadă în spatele căsuței */
+.bp-multiselect__search:not(input) { position: sticky; top: calc(-1 * var(--bp-menu-padding, 0.5rem)); z-index: 1; margin: calc(-1 * var(--bp-menu-padding, 0.5rem)) calc(-1 * var(--bp-menu-padding, 0.5rem)) 0; padding: var(--bp-menu-padding, 0.5rem); background: var(--bp-menu-bg); }   /* acoperă și marginea meniului când e wrapper div, fără să afecteze input.bp-multiselect__search */
 .bp-combobox__menu .bp-checkbox.bp-combobox__option { display: flex; align-items: center; gap: var(--bp-space-2); }
 .bp-combobox__menu .bp-checkbox.bp-combobox__option[hidden] { display: none; }
 
