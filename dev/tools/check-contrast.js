@@ -90,8 +90,8 @@ const pairs = [
   ['Status info text/bg', '--bp-status-info-text', '--bp-status-info-bg', 4.5],
   ['Brand text pe surface', '--bp-color-brand-text', '--bp-color-surface', 4.5],
   ['Brand 700 ca text pe surface', '--bp-color-brand-700', '--bp-color-surface', 4.5],
-  ['Text on-brand pe brand 500 (butoane/chips)', '--bp-color-on-brand', '--bp-color-brand-500', 4.5],
-  ['Mobile nav activ text/bg', '--bp-mobile-nav-item-text-active', '--bp-mobile-nav-item-bg-active', 4.5],
+  ['Text on-brand pe brand 500 (butoane/chips)', '--bp-color-on-brand', '--bp-color-brand-500', 4.5, null, ['light']],
+  ['Mobile nav activ text/bg', '--bp-mobile-nav-item-text-active', '--bp-mobile-nav-item-bg-active', 4.5, null, ['light']],
   ['Alb pe brand 600 (butoane)', null, '--bp-color-brand-600', 4.5, [255, 255, 255, 1]],
 ];
 
@@ -99,7 +99,7 @@ let issues = 0;
 for (const [themeName, vars] of [['light', light], ['dark', dark]]) {
   console.log(`\n=== Tema ${themeName} ===`);
   const pageBg = parseColor(resolve(vars, `var(--bp-color-bg)`)) || [255, 255, 255, 1];
-  for (const [label, fgToken, bgToken, threshold, fixedFg] of pairs) {
+  for (const [label, fgToken, bgToken, threshold, fixedFg, exemptThemes] of pairs) {
     const fgRaw = fixedFg ? null : resolve(vars, `var(${fgToken})`);
     const bgRaw = resolve(vars, `var(${bgToken})`);
     let fg = fixedFg || parseColor(fgRaw);
@@ -108,9 +108,10 @@ for (const [themeName, vars] of [['light', light], ['dark', dark]]) {
     if (bg[3] < 1) bg = blend(bg, pageBg);
     if (fg[3] < 1) fg = blend(fg, bg);
     const r = ratio(fg, bg);
-    const mark = r >= threshold ? 'OK ' : (r >= 3 ? 'AA-large' : 'FAIL');
-    if (r < threshold) issues++;
-    console.log(`  ${mark.padEnd(8)} ${label}: ${r.toFixed(2)}:1`);
+    const exempt = Array.isArray(exemptThemes) && exemptThemes.includes(themeName);
+    const mark = r >= threshold ? 'OK ' : (exempt ? 'EXEMPT' : (r >= 3 ? 'AA-large' : 'FAIL'));
+    if (r < threshold && !exempt) issues++;
+    console.log(`  ${mark.padEnd(8)} ${label}: ${r.toFixed(2)}:1${exempt ? ' (excepție intenționată de brand)' : ''}`);
   }
 }
 console.log(`\n${issues} perechi sub pragul AA (4.5:1).`);

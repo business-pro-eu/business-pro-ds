@@ -98,7 +98,7 @@
     --bp-color-focus: var(--bp-color-brand-500);
     --bp-color-interactive-hover: var(--bp-color-brand-500);
     --bp-color-interactive-hover-contrast: #000000;
-    --bp-color-on-brand: #171717;
+    --bp-color-on-brand: #ffffff; /* decizie de brand: text și iconițe albe pe fundal brand în tema light */
     --bp-color-on-danger: #ffffff;
     --bp-color-on-dark: #ffffff;
     --bp-color-selection-bg: var(--bp-color-brand-50);
