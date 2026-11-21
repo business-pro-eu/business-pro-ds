@@ -100,7 +100,8 @@
     pruneEmptyRecordCardFields,
     toast: showToast
   };
-  // Cod de 6 cifre în 6 casete: input[data-bp-otp="plain"] (doar cod) sau "recovery" (cod sau cod de recuperare, cu comutator).
+  // Cod de 6 cifre în 6 celule vizuale peste un singur <input> real: input[data-bp-otp="plain"] (doar cod) sau "recovery" (cod sau cod de recuperare, cu comutator).
+  // Un singur <input autocomplete="one-time-code"> permite completarea automată atomică (Safari Mail/SMS, manageri de parole) fără sărituri de focus.
   // Fără JS rămâne câmpul simplu. Etichete (opțional): data-bp-otp-label, data-bp-otp-recovery-label, data-bp-otp-code-label.
   function initOtpInputs(root = document) {
     const LEN = 6;
@@ -115,58 +116,126 @@
       if (!form || !field) return;
       plain.dataset.bpOtpReady = '1';
       const allowRecovery = plain.dataset.bpOtp === 'recovery';
+      const label = field.querySelector('label');
+      const otpLabel = plain.dataset.bpOtpLabel || label?.textContent?.trim() || ('Cod de ' + LEN + ' cifre');
+      const origAttrs = {
+        maxlength: plain.getAttribute('maxlength'),
+        inputmode: plain.getAttribute('inputmode'),
+        autocomplete: plain.getAttribute('autocomplete'),
+        pattern: plain.getAttribute('pattern'),
+        ariaLabel: plain.getAttribute('aria-label')
+      };
+
       const wrap = document.createElement('div');
       wrap.className = 'bp-otp';
-      wrap.setAttribute('role', 'group');
-      wrap.setAttribute('aria-label', plain.dataset.bpOtpLabel || 'Cod de ' + LEN + ' cifre');
-      const boxes = [];
+      const slots = [];
       for (let i = 0; i < LEN; i += 1) {
-        const box = document.createElement('input');
-        box.className = 'bp-input bp-otp__digit';
-        box.type = 'text';
-        box.inputMode = 'numeric';
-        box.maxLength = LEN; // nu 1: completarea automată (SMS, manager de parole) pune tot codul în prima casetă
-        box.autocomplete = i === 0 ? 'one-time-code' : 'off';
-        box.setAttribute('aria-label', 'Cifra ' + (i + 1));
-        wrap.appendChild(box);
-        boxes.push(box);
+        const slot = document.createElement('span');
+        slot.className = 'bp-otp__digit';
+        slot.setAttribute('aria-hidden', 'true');
+        wrap.appendChild(slot);
+        slots.push(slot);
       }
-      const label = field.querySelector('label');
-      if (label) label.hidden = true; // grupul de casete are propria etichetă (aria-label)
-      plain.hidden = true;
-      plain.required = false;
-      field.appendChild(wrap);
 
-      const sync = () => { plain.value = boxes.map((box) => box.value).join(''); };
-      const fill = (digits, from) => {
-        digits.split('').slice(0, LEN - from).forEach((digit, k) => { boxes[from + k].value = digit; });
-        sync();
-        boxes[Math.min(from + digits.length, LEN - 1)].focus();
-        if (plain.value.length === LEN) form.requestSubmit();
+      const restoreAttr = (name, val) => {
+        if (val === null) plain.removeAttribute(name);
+        else plain.setAttribute(name, val);
       };
-      boxes.forEach((box, i) => {
-        box.addEventListener('input', () => {
-          const digits = box.value.replace(/\D/g, '');
-          box.value = '';
-          if (digits) fill(digits, i); else sync();
+
+      const renderSlots = () => {
+        if (wrap.hidden) return;
+        const val = plain.value;
+        const focused = document.activeElement === plain;
+        let selStart = typeof plain.selectionStart === 'number' ? plain.selectionStart : val.length;
+        let selEnd = typeof plain.selectionEnd === 'number' ? plain.selectionEnd : selStart;
+        if (selStart > LEN - 1) selStart = LEN - 1;
+        slots.forEach((slot, i) => {
+          slot.textContent = val[i] || '';
+          const active = focused && (selEnd > selStart ? (i >= selStart && i < selEnd) : i === selStart);
+          slot.classList.toggle('is-active', active);
         });
-        box.addEventListener('keydown', (event) => {
-          if (event.key === 'Backspace' && !box.value && i > 0) { boxes[i - 1].value = ''; boxes[i - 1].focus(); sync(); event.preventDefault(); }
-          if (event.key === 'ArrowLeft' && i > 0) boxes[i - 1].focus();
-          if (event.key === 'ArrowRight' && i < LEN - 1) boxes[i + 1].focus();
-        });
-        box.addEventListener('paste', (event) => {
-          const digits = (event.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
-          if (digits) { event.preventDefault(); fill(digits, 0); }
-        });
-        box.addEventListener('focus', () => box.select());
-      });
+      };
+
+      const setOtpMode = (enabled) => {
+        if (enabled) {
+          wrap.hidden = false;
+          wrap.prepend(plain);
+          if (label) label.hidden = true;
+          plain.type = 'text';
+          plain.inputMode = 'numeric';
+          plain.autocomplete = 'one-time-code';
+          plain.removeAttribute('maxlength');
+          plain.setAttribute('pattern', '\\d{' + LEN + '}');
+          plain.setAttribute('autocorrect', 'off');
+          plain.setAttribute('autocapitalize', 'none');
+          plain.setAttribute('spellcheck', 'false');
+          plain.setAttribute('enterkeyhint', 'done');
+          plain.setAttribute('aria-label', otpLabel);
+          plain.required = true;
+        } else {
+          wrap.hidden = true;
+          wrap.after(plain);
+          if (label) label.hidden = false;
+          restoreAttr('maxlength', origAttrs.maxlength);
+          restoreAttr('inputmode', origAttrs.inputmode);
+          restoreAttr('autocomplete', origAttrs.autocomplete);
+          restoreAttr('pattern', origAttrs.pattern);
+          restoreAttr('aria-label', origAttrs.ariaLabel);
+          plain.required = true;
+        }
+        renderSlots();
+      };
+
+      plain.parentNode.insertBefore(wrap, plain);
+      setOtpMode(true);
+
       // Un cod se trimite o singură dată: auto-trimiterea la a 6-a cifră + Enter/autofill ar produce a doua cerere, fără sesiune.
       let sent = false;
       window.addEventListener('pageshow', () => { sent = false; });
+
+      const applyDigits = (raw) => {
+        const digits = String(raw || '').replace(/\D/g, '').slice(0, LEN);
+        if (plain.value !== digits) {
+          plain.value = digits;
+          try { plain.setSelectionRange(digits.length, digits.length); } catch (_) { /* ignore */ }
+        }
+        renderSlots();
+        if (digits.length === LEN && !sent) form.requestSubmit();
+      };
+
+      plain.addEventListener('input', () => {
+        if (!wrap.hidden) applyDigits(plain.value);
+      });
+      plain.addEventListener('paste', (event) => {
+        if (wrap.hidden) return;
+        const text = (event.clipboardData || window.clipboardData)?.getData('text') || '';
+        const digits = text.replace(/\D/g, '').slice(0, LEN);
+        if (!digits) return;
+        event.preventDefault();
+        plain.value = digits;
+        try { plain.setSelectionRange(digits.length, digits.length); } catch (_) { /* ignore */ }
+        renderSlots();
+        if (digits.length === LEN && !sent) form.requestSubmit();
+      });
+      plain.addEventListener('focus', () => {
+        if (!wrap.hidden && plain.selectionStart === plain.selectionEnd) {
+          const end = plain.value.length;
+          try { plain.setSelectionRange(end, end); } catch (_) { /* ignore */ }
+        }
+        renderSlots();
+      });
+      ['blur', 'keyup', 'click', 'select'].forEach((evt) => {
+        plain.addEventListener(evt, renderSlots);
+      });
+
       form.addEventListener('submit', (event) => {
         if (sent) { event.preventDefault(); return; }
-        if (!wrap.hidden && plain.value.length !== LEN) { event.preventDefault(); (boxes.find((box) => !box.value) || boxes[0]).focus(); return; }
+        if (!wrap.hidden) {
+          const digits = plain.value.replace(/\D/g, '').slice(0, LEN);
+          if (plain.value !== digits) plain.value = digits;
+          renderSlots();
+          if (digits.length !== LEN) { event.preventDefault(); plain.focus(); return; }
+        }
         sent = true;
       });
 
@@ -177,18 +246,17 @@
         const labels = [plain.dataset.bpOtpRecoveryLabel || 'Folosește un cod de recuperare', plain.dataset.bpOtpCodeLabel || 'Folosește codul din aplicație'];
         toggle.textContent = labels[0];
         toggle.addEventListener('click', () => {
-          const recovery = wrap.hidden;
-          wrap.hidden = !recovery;
-          plain.hidden = recovery;
-          plain.required = !recovery;
+          const toOtp = wrap.hidden;
           plain.value = '';
-          boxes.forEach((box) => { box.value = ''; });
-          toggle.textContent = labels[recovery ? 0 : 1];
-          (recovery ? boxes[0] : plain).focus();
+          setOtpMode(toOtp);
+          toggle.textContent = labels[toOtp ? 0 : 1];
+          plain.focus();
         });
         field.appendChild(toggle);
       }
-      boxes[0].focus();
+
+      plain.focus();
+      renderSlots();
     });
   }
   initOtpInputs();
