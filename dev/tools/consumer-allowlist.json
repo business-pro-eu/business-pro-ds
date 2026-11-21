@@ -40,7 +40,7 @@
       "reason": "Email HTML."
     },
     {
-      "pattern": "^php/crm/src/(EmailTemplate|EmailHtml|Unsubscribe)\\.php$",
+      "pattern": "^php/crm/(src/(EmailTemplate|EmailHtml|Unsubscribe)|modules/opt-out/OptOut)\\.php$",
       "reason": "Corpuri de e-mail: CSS inline obligatoriu."
     },
     {
