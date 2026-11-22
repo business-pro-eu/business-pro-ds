@@ -1,3 +1,4 @@
+@import url("../vendor/fontawesome/css/fontawesome.subset.min.css");
 @import url("./tokens.css");
 @import url("./foundation.css");
 @import url("./components.css");
