@@ -48,6 +48,10 @@
       "reason": "Corpuri de e-mail: CSS inline obligatoriu."
     },
     {
+      "pattern": "^php/family-hub/src/Auth\\.php$",
+      "reason": "Antetul e-mailului cu codul de autentificare: CSS inline obligatoriu."
+    },
+    {
       "pattern": "^php/bookings/src/EmailTemplate\\.php$",
       "reason": "Corpuri de e-mail: CSS inline obligatoriu."
     },
@@ -60,7 +64,7 @@
       "reason": "Corpuri de e-mail: CSS inline obligatoriu."
     },
     {
-      "pattern": "^php/(accounting|bookings|crm|fleet|pusculita|store)/(src|modules/email-layout)/EmailLayout\\.php$",
+      "pattern": "^php/(accounting|bookings|crm|family-hub|fleet|pusculita|store)/(src|modules/email-layout)/EmailLayout\\.php$",
       "reason": "Corpuri de e-mail (modules/email-layout): CSS inline obligatoriu."
     },
     {

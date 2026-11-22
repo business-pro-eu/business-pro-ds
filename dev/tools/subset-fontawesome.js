@@ -23,6 +23,7 @@ const scanRoots = [
   'php/profit',
   'php/fleet',
   'php/domain-tools',
+  'php/family-hub',
   'php/pusculita',
   'php/idp',
   'php/bookings',
