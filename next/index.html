@@ -191,18 +191,18 @@
           <div class="ds-two-col" style="gap: 0.75rem">
             <label class="bp-field">
               <span class="bp-field__label">Regim TVA</span>
-              <select class="bp-select">
-                <option>Plătitor TVA lunar</option>
-                <option>Plătitor TVA trimestrial</option>
-                <option>Neplătitor TVA</option>
+              <select class="bp-select" name="vat_regime">
+                <option value="monthly" selected>Plătitor TVA lunar</option>
+                <option value="quarterly">Plătitor TVA trimestrial</option>
+                <option value="none">Neplătitor TVA</option>
               </select>
             </label>
             <label class="bp-field">
               <span class="bp-field__label">Monedă</span>
-              <select class="bp-select">
-                <option>RON (lei)</option>
-                <option>EUR (€)</option>
-                <option>USD ($)</option>
+              <select class="bp-select" name="currency">
+                <option value="RON" selected>RON (lei)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="USD">USD ($)</option>
               </select>
             </label>
           </div>
