@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem('bp-color-scheme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <title>Business PRO DS — Sandbox macOS / iOS</title>
+  <link rel="stylesheet" href="./css/bp.css">
+  <style>
+    /* Showcase-only layout spacing (not part of DS) */
+    .ds-main { padding-block: 2rem 5rem; display: flex; flex-direction: column; gap: 2.5rem; }
+    .ds-swatch { display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem; border-radius: var(--bp-radius-md); background: var(--bp-surface); border: 0.5px solid var(--bp-border); }
+    .ds-swatch__dot { width: 2.25rem; height: 2.25rem; border-radius: var(--bp-radius-sm); flex-shrink: 0; border: 0.5px solid var(--bp-border); }
+    .ds-two-col { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+    @media (min-width: 900px) { .ds-two-col { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <script src="./js/bp.js" defer></script>
+</head>
+<body class="bp-root">
+  <header class="bp-header">
+    <div class="bp-header__inner">
+      <a class="bp-header__brand" href="#top">
+        <span style="width:1.625rem;height:1.625rem;border-radius:7px;background:var(--bp-brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:0.8125rem">BP</span>
+        <span>Design System <span class="bp-badge bp-badge--brand">next</span></span>
+      </a>
+
+      <nav class="bp-header__nav" aria-label="Secțiuni DS">
+        <a class="bp-header__link" href="#culori" aria-current="page">Fundație</a>
+        <a class="bp-header__link" href="#controale">Controale</a>
+        <a class="bp-header__link" href="#liste">Liste &amp; Formulare</a>
+        <a class="bp-header__link" href="#date">Date &amp; Overlay</a>
+      </nav>
+
+      <div class="bp-cluster">
+        <div class="bp-segmented" role="group" aria-label="Temă culoare">
+          <button class="bp-segmented__item" type="button" data-bp-theme-choice="system" aria-pressed="true">Auto</button>
+          <button class="bp-segmented__item" type="button" data-bp-theme-choice="light" aria-pressed="false">Light</button>
+          <button class="bp-segmented__item" type="button" data-bp-theme-choice="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="bp-container ds-main">
+    <section class="bp-stack" style="--bp-gap: 0.75rem">
+      <div class="bp-cluster">
+        <span class="bp-badge bp-badge--brand">Sandbox izolat (ds/next)</span>
+        <span class="bp-badge bp-badge--info">1280px max-width</span>
+        <span class="bp-badge bp-badge--success">~35 KB CSS + ~6.5 KB JS (vs 403 KB + 86 KB)</span>
+      </div>
+      <h1 class="bp-title-lg">Business PRO — limbaj nativ macOS &amp; iOS.</h1>
+      <p class="bp-muted" style="max-width: 62ch">
+        Copie curată construită de la 0 cu <code class="bp-mono">@layer</code>, <code class="bp-mono">light-dark()</code>,
+        <code class="bp-mono">&lt;dialog&gt;</code> și <code class="bp-mono">popover</code> nativ.
+        <code class="bp-mono">ds/dev/</code> rămâne neatins până validăm și standardizăm tot.
+      </p>
+    </section>
+
+    <!-- 1. Palette & Surfaces -->
+    <section id="culori" class="bp-stack" style="--bp-gap: 0.75rem">
+      <h2 class="bp-title">Paletă &amp; Suprafețe Apple HIG</h2>
+      <div class="bp-grid" style="--bp-col-min: 12.5rem; --bp-gap: 0.75rem">
+        <div class="ds-swatch"><span class="ds-swatch__dot" style="background: var(--bp-brand)"></span><div><strong>Brand</strong><div class="bp-caption bp-mono">--bp-brand</div></div></div>
+        <div class="ds-swatch"><span class="ds-swatch__dot" style="background: var(--bp-bg)"></span><div><strong>Canvas</strong><div class="bp-caption bp-mono">--bp-bg</div></div></div>
+        <div class="ds-swatch"><span class="ds-swatch__dot" style="background: var(--bp-surface)"></span><div><strong>Surface</strong><div class="bp-caption bp-mono">--bp-surface</div></div></div>
+        <div class="ds-swatch"><span class="ds-swatch__dot" style="background: var(--bp-surface-subtle)"></span><div><strong>Subtle</strong><div class="bp-caption bp-mono">--bp-surface-subtle</div></div></div>
+        <div class="ds-swatch"><span class="ds-swatch__dot" style="background: var(--bp-success)"></span><div><strong>Success</strong><div class="bp-caption bp-mono">--bp-success</div></div></div>
+        <div class="ds-swatch"><span class="ds-swatch__dot" style="background: var(--bp-danger)"></span><div><strong>Danger</strong><div class="bp-caption bp-mono">--bp-danger</div></div></div>
+        <div class="ds-swatch"><span class="ds-swatch__dot" style="background: var(--bp-info)"></span><div><strong>Info</strong><div class="bp-caption bp-mono">--bp-info</div></div></div>
+        <div class="ds-swatch"><span class="ds-swatch__dot" style="background: var(--bp-warning)"></span><div><strong>Warning</strong><div class="bp-caption bp-mono">--bp-warning</div></div></div>
+      </div>
+    </section>
+
+    <!-- 2. Buttons, Segmented Controls, Badges, Alerts -->
+    <section id="controale" class="bp-stack">
+      <h2 class="bp-title">Acțiuni, Segmented Control &amp; Status</h2>
+      <div class="bp-card bp-stack">
+        <div class="bp-cluster">
+          <button class="bp-button" type="button">Acțiune principală</button>
+          <button class="bp-button bp-button--secondary" type="button">Secundar</button>
+          <button class="bp-button bp-button--tinted" type="button">Tinted</button>
+          <button class="bp-button bp-button--ghost" type="button">Ghost</button>
+          <button class="bp-button bp-button--danger" type="button">Șterge</button>
+          <button class="bp-button bp-button--sm bp-button--pill" type="button">Pill sm</button>
+          <button class="bp-button" type="button" disabled>Dezactivat</button>
+        </div>
+
+        <div class="bp-split">
+          <div class="bp-segmented" data-bp-segmented role="group" aria-label="Perioadă">
+            <button class="bp-segmented__item" type="button" aria-pressed="true">Zi</button>
+            <button class="bp-segmented__item" type="button" aria-pressed="false">Săptămână</button>
+            <button class="bp-segmented__item" type="button" aria-pressed="false">Lună</button>
+            <button class="bp-segmented__item" type="button" aria-pressed="false">An</button>
+          </div>
+
+          <div class="bp-cluster">
+            <span class="bp-badge bp-badge--success">Încasat</span>
+            <span class="bp-badge bp-badge--warning">Scadent</span>
+            <span class="bp-badge bp-badge--danger">Restant</span>
+            <span class="bp-badge bp-badge--info">Trimis</span>
+            <span class="bp-badge">Draft</span>
+          </div>
+        </div>
+
+        <div class="ds-two-col">
+          <div class="bp-alert bp-alert--success">
+            <div><strong>Sincronizare completă</strong><div class="bp-caption">Toate facturile e-Factura au fost validate.</div></div>
+          </div>
+          <div class="bp-alert bp-alert--warning">
+            <div><strong>Token ANAF expiră în 5 zile</strong><div class="bp-caption">Reînnoiește certificatul din Setări.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Inset Grouped List (iOS/macOS Settings) & Form -->
+    <section id="liste" class="ds-two-col">
+      <div class="bp-stack" style="--bp-gap: 0.5rem">
+        <div class="bp-section-label">Setări aplicație (Inset Grouped List)</div>
+        <div class="bp-list">
+          <div class="bp-list__row">
+            <div class="bp-list__leading">
+              <span class="bp-list__badge-icon" style="background: var(--bp-brand)">★</span>
+              <div><div>Notificări push</div><div class="bp-caption">Alerte instant pentru încasări</div></div>
+            </div>
+            <input class="bp-switch" type="checkbox" checked aria-label="Notificări push">
+          </div>
+          <div class="bp-list__row">
+            <div class="bp-list__leading">
+              <span class="bp-list__badge-icon" style="background: var(--bp-info)">↻</span>
+              <div><div>Sincronizare automată BNR</div><div class="bp-caption">Actualizare curs zilnic la 13:05</div></div>
+            </div>
+            <input class="bp-switch" type="checkbox" checked aria-label="Sincronizare automată BNR">
+          </div>
+          <button class="bp-list__row" type="button" onclick="BPToast('Exportul CSV a fost pregătit.', 'success')">
+            <div class="bp-list__leading">
+              <span class="bp-list__badge-icon" style="background: var(--bp-success)">↓</span>
+              <span>Exportă registru clienți</span>
+            </div>
+            <span class="bp-list__trailing">CSV ›</span>
+          </button>
+          <button class="bp-list__row" type="button" command="show-modal" commandfor="demo-modal">
+            <div class="bp-list__leading">
+              <span class="bp-list__badge-icon" style="background: var(--bp-danger)">!</span>
+              <span>Șterge sesiunile inactive</span>
+            </div>
+            <span class="bp-list__trailing">3 active ›</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bp-stack" style="--bp-gap: 0.5rem">
+        <div class="bp-section-label">Formular rapid</div>
+        <form class="bp-card bp-stack" style="--bp-gap: 0.875rem" onsubmit="event.preventDefault(); BPToast('Clientul a fost salvat.', 'success')">
+          <div class="bp-search">
+            <span class="bp-search__icon" aria-hidden="true">⌕</span>
+            <input class="bp-input" type="search" placeholder="Caută după CUI sau denumire..." aria-label="Caută client">
+          </div>
+          <div class="ds-two-col" style="gap: 0.75rem">
+            <label class="bp-field">
+              <span class="bp-field__label">Denumire firmă</span>
+              <input class="bp-input" type="text" value="Business PRO SRL">
+            </label>
+            <label class="bp-field">
+              <span class="bp-field__label">Regim TVA</span>
+              <select class="bp-select">
+                <option>Plătitor TVA lunar</option>
+                <option>Plătitor TVA trimestrial</option>
+                <option>Neplătitor TVA</option>
+              </select>
+            </label>
+          </div>
+          <div class="bp-split">
+            <span class="bp-caption">Lățime container blocată la 1280px.</span>
+            <button class="bp-button" type="submit">Salvează</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. KPIs, Data Table & Native Overlays -->
+    <section id="date" class="bp-stack">
+      <div class="bp-split">
+        <h2 class="bp-title">KPI, Tabel &amp; Overlays native</h2>
+        <div class="bp-cluster">
+          <button class="bp-button bp-button--secondary" type="button" command="toggle-popover" commandfor="demo-menu">Meniu ▾</button>
+          <button class="bp-button bp-button--tinted" type="button" command="show-modal" commandfor="demo-modal">Deschide Modal</button>
+          <button class="bp-button bp-button--secondary" type="button" onclick="BPToast('Factură trimisă în SPV.', 'info')">Toast</button>
+        </div>
+      </div>
+
+      <div class="bp-metric-grid">
+        <article class="bp-kpi">
+          <span class="bp-kpi__label">Venituri lună</span>
+          <span class="bp-kpi__value">148.920 lei</span>
+          <span class="bp-badge bp-badge--success" style="align-self:flex-start">+12,4%</span>
+        </article>
+        <article class="bp-kpi">
+          <span class="bp-kpi__label">Facturi emise</span>
+          <span class="bp-kpi__value">64</span>
+          <span class="bp-caption">98% încasate la termen</span>
+        </article>
+        <article class="bp-kpi">
+          <span class="bp-kpi__label">De încasat</span>
+          <span class="bp-kpi__value">11.450 lei</span>
+          <span class="bp-badge bp-badge--warning" style="align-self:flex-start">3 scadente</span>
+        </article>
+        <article class="bp-kpi">
+          <span class="bp-kpi__label">Profit net</span>
+          <span class="bp-kpi__value">42.180 lei</span>
+          <span class="bp-caption">Marjă 28,3%</span>
+        </article>
+      </div>
+
+      <div class="bp-table-shell">
+        <table class="bp-table">
+          <thead>
+            <tr>
+              <th>Factură</th>
+              <th>Client</th>
+              <th>Data</th>
+              <th>Status</th>
+              <th class="bp-table__num">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="bp-mono">BP-2026-0412</td>
+              <td><strong>Apex Logistics SRL</strong></td>
+              <td class="bp-muted bp-tabular">22.11.2026</td>
+              <td><span class="bp-badge bp-badge--success">Încasat</span></td>
+              <td class="bp-table__num"><strong>8.450,00 lei</strong></td>
+            </tr>
+            <tr>
+              <td class="bp-mono">BP-2026-0411</td>
+              <td><strong>Nordic Tech SA</strong></td>
+              <td class="bp-muted bp-tabular">20.11.2026</td>
+              <td><span class="bp-badge bp-badge--warning">Scadent</span></td>
+              <td class="bp-table__num"><strong>4.200,00 lei</strong></td>
+            </tr>
+            <tr>
+              <td class="bp-mono">BP-2026-0410</td>
+              <td><strong>Studio Meridian SRL</strong></td>
+              <td class="bp-muted bp-tabular">18.11.2026</td>
+              <td><span class="bp-badge bp-badge--danger">Restant</span></td>
+              <td class="bp-table__num"><strong>2.980,00 lei</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bp-stack" style="--bp-gap: 0.5rem; align-items: center; padding-block-start: 0.5rem">
+        <span class="bp-caption">Preview bară mobilă flotantă (iOS capsule tab bar)</span>
+        <nav class="bp-mobile-nav" aria-label="Preview navigare mobilă">
+          <a class="bp-mobile-nav__item" href="#top" aria-current="page"><span>◉</span><span>Acasă</span></a>
+          <a class="bp-mobile-nav__item" href="#controale"><span>▤</span><span>Facturi</span></a>
+          <a class="bp-mobile-nav__item" href="#liste"><span>◎</span><span>Clienți</span></a>
+          <a class="bp-mobile-nav__item" href="#date"><span>⚙</span><span>Setări</span></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Popover Menu -->
+  <div id="demo-menu" class="bp-menu" popover>
+    <button class="bp-menu__item" type="button" onclick="BPToast('Factură duplicată.', 'info')">
+      <span>Duplică factura</span><span class="bp-menu__kbd">⌘D</span>
+    </button>
+    <button class="bp-menu__item" type="button" onclick="BPToast('PDF descărcat.', 'success')">
+      <span>Descarcă PDF</span><span class="bp-menu__kbd">⌘P</span>
+    </button>
+    <div class="bp-menu__sep" role="separator"></div>
+    <button class="bp-menu__item bp-menu__item--danger" type="button" command="show-modal" commandfor="demo-modal">
+      <span>Anulează factura</span><span class="bp-menu__kbd">⌫</span>
+    </button>
+  </div>
+
+  <!-- Native Modal Dialog -->
+  <dialog id="demo-modal" class="bp-dialog" closedby="any" aria-labelledby="demo-modal-title">
+    <div class="bp-dialog__header">
+      <h2 id="demo-modal-title" class="bp-headline">Confirmare acțiune</h2>
+      <button class="bp-icon-button" type="button" command="close" commandfor="demo-modal" aria-label="Închide">×</button>
+    </div>
+    <div class="bp-dialog__body bp-stack" style="--bp-gap: 0.75rem">
+      <p>Acesta este un <code class="bp-mono">&lt;dialog&gt;</code> nativ cu animație top-layer, backdrop blur și focus trap oferite direct de browser.</p>
+      <p class="bp-caption">Apasă <code class="bp-mono">Esc</code> sau click în afara ferestrei pentru închidere.</p>
+    </div>
+    <div class="bp-dialog__footer">
+      <button class="bp-button bp-button--secondary" type="button" command="close" commandfor="demo-modal" autofocus>Renunță</button>
+      <button class="bp-button bp-button--danger" type="button" command="close" commandfor="demo-modal" onclick="BPToast('Acțiune confirmată.', 'danger')">Confirmă</button>
+    </div>
+  </dialog>
+</body>
+</html>
