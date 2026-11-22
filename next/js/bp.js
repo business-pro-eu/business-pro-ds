@@ -416,6 +416,19 @@
     });
   }
 
+  // Password visibility toggle ([data-bp-password-toggle="#id"])
+  function initPasswordToggles() {
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-bp-password-toggle]');
+      if (!btn) return;
+      const input = document.querySelector(btn.dataset.bpPasswordToggle);
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', String(show));
+    });
+  }
+
   window.BPDesignSystem = {
     toast: window.BPToast,
     setTheme: setScheme,
@@ -429,4 +442,5 @@
   initTabs();
   initSteppers();
   initLegacyDropdowns();
+  initPasswordToggles();
 })();

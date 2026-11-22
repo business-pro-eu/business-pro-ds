@@ -12,10 +12,11 @@ const dist = path.join(root, 'dist');
 mkdirSync(dist, { recursive: true });
 
 function minifyCss(css) {
+  // Never strip whitespace before ':' (would break descendant pseudo-classes like '.bp-root :where(...)')
   return css
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/\s+/g, ' ')
-    .replace(/\s*([{}:;,>~])\s*/g, '$1')
+    .replace(/\s*([{};,>~])\s*/g, '$1')
     .replace(/;}/g, '}')
     .trim();
 }
@@ -47,10 +48,11 @@ const cssParts = [
 const cssMin = minifyCss(cssParts.join('\n'));
 const jsMin = minifyJs(readFileSync(path.join(root, 'js/bp.js'), 'utf8'));
 
-// Self-check assertions: balanced CSS braces + valid JS syntax
+// Self-check assertions: balanced CSS braces, preserved descendant :where(), valid JS syntax
 const openBraces = (cssMin.match(/\{/g) || []).length;
 const closeBraces = (cssMin.match(/\}/g) || []).length;
 assert.equal(openBraces, closeBraces, `Unbalanced CSS braces: {=${openBraces} }=${closeBraces}`);
+assert.ok(cssMin.includes('.bp-root :where('), 'Descendant :where() selector must keep leading space');
 new Function(jsMin);
 
 const cssPath = path.join(dist, 'bp.min.css');

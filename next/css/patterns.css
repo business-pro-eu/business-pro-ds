@@ -164,9 +164,19 @@
 
   .bp-login-page {
     min-height: 100dvh;
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     padding: var(--bp-space-4);
+    gap: var(--bp-space-6);
+  }
+
+  .bp-login-stack {
+    width: min(100%, 24rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-4);
   }
 
   .bp-login-card {
@@ -180,6 +190,38 @@
     display: flex;
     flex-direction: column;
     gap: var(--bp-space-4);
+
+    .bp-login-card__brand {
+      display: flex;
+      justify-content: center;
+      padding-block-end: var(--bp-space-2);
+    }
+  }
+
+  .bp-input-action {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    .bp-input {
+      padding-inline-end: 2.5rem;
+    }
+
+    .bp-input-action__button {
+      position: absolute;
+      inset-inline-end: 0.375rem;
+      border-color: transparent;
+      background: transparent;
+      color: var(--bp-text-muted);
+
+      &:hover { background: var(--bp-fill-tertiary); color: var(--bp-text); }
+    }
+  }
+
+  .bp-app-footer--credit {
+    margin-block-start: 0;
+    border-block-start: 0;
+    text-align: center;
   }
 
   .bp-theme-logo {
