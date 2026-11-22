@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Minimal zero-dependency production builder + self-check for ds/next
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
@@ -37,13 +37,21 @@ function sri(buf) {
 
 const cssParts = [
   readFileSync(path.join(root, 'vendor/fontawesome/css/fontawesome.subset.min.css'), 'utf8')
-    .replace(/\.\.\/webfonts\//g, '../vendor/fontawesome/webfonts/'),
+    .replace(/\.\.\/webfonts\//g, './webfonts/'),
   readFileSync(path.join(root, 'css/tokens.css'), 'utf8'),
   readFileSync(path.join(root, 'css/foundation.css'), 'utf8'),
   readFileSync(path.join(root, 'css/components.css'), 'utf8'),
   readFileSync(path.join(root, 'css/patterns.css'), 'utf8'),
   readFileSync(path.join(root, 'css/compat.css'), 'utf8'),
 ];
+
+// Keep dist/ self-contained with all woff2 webfonts next to bp.min.css
+const srcFonts = path.join(root, 'vendor/fontawesome/webfonts');
+const distFonts = path.join(dist, 'webfonts');
+mkdirSync(distFonts, { recursive: true });
+for (const f of readdirSync(srcFonts)) {
+  if (f.endsWith('.woff2')) copyFileSync(path.join(srcFonts, f), path.join(distFonts, f));
+}
 
 const cssMin = minifyCss(cssParts.join('\n'));
 const jsMin = minifyJs(readFileSync(path.join(root, 'js/bp.js'), 'utf8'));

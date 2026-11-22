@@ -1,13 +1,13 @@
 {
   "name": "business-pro-ds-next",
   "version": "2.0.0-next",
-  "builtAt": "2026-11-22T18:15:09.390Z",
+  "builtAt": "2026-11-22T18:18:53.466Z",
   "containerMaxWidth": "1280px",
   "files": {
     "dist/bp.min.css": {
-      "bytes": 81503,
-      "gzipBytes": 15605,
-      "integrity": "sha256-9tDfHalVy8g/d07MA/K2g3ETQiIzQKDCGVILNeV7O2c="
+      "bytes": 81423,
+      "gzipBytes": 15592,
+      "integrity": "sha256-dOv6NPtgWyBgktM44nTJz1OE4mzg6i17cSu8JSezJdE="
     },
     "dist/bp.min.js": {
       "bytes": 19391,
