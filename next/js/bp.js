@@ -181,7 +181,7 @@
 
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
-    closeBtn.className = 'bp-button bp-button--ghost bp-button--sm';
+    closeBtn.className = 'bp-toast__close';
     closeBtn.setAttribute('aria-label', 'Închide notificarea');
     closeBtn.textContent = '×';
     closeBtn.addEventListener('click', () => toast.remove());
@@ -272,6 +272,11 @@
           const vis = visibleOptions();
           if (vis[activeIdx]) { e.preventDefault(); selectOption(vis[activeIdx]); }
         } else if (e.key === 'Escape') { setOpen(false); }
+      });
+
+      list.addEventListener('mousemove', (e) => {
+        const opt = e.target.closest('[role="option"]');
+        if (opt) options.forEach((o) => delete o.dataset.active);
       });
 
       list.addEventListener('mousedown', (e) => {

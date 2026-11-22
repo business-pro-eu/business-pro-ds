@@ -148,10 +148,10 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--bp-col-min, 16rem)), 1fr));
   }
 
-  /* Accessible focus ring across all interactive elements */
+  /* Accessible focus ring across all interactive elements (clean Apple-style ring, preserves HCM) */
   .bp-root :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2px solid var(--bp-brand);
-    outline-offset: 2px;
+    outline: 2px solid transparent;
+    box-shadow: var(--bp-focus-ring);
   }
 }
 
