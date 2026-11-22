@@ -1120,6 +1120,25 @@
     }
   }
 
+  @media (pointer: coarse) {
+    .bp-button:not(.bp-button--sm),
+    .bp-input,
+    .bp-select,
+    .bp-menu__item,
+    .bp-combobox__option {
+      min-height: 2.75rem;
+    }
+
+    .bp-icon-button {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    .bp-segmented__item {
+      min-height: 2.5rem;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     dialog.bp-dialog,
     .bp-menu[popover] {
