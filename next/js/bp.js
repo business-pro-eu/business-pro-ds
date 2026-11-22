@@ -365,13 +365,16 @@
     });
   }
 
-  // Tabs switching ([role="tablist"] / .bp-tabs — supports aria-controls & data-bp-tab-target)
+  // Tabs switching ([role="tablist"] / .bp-tabs — supports aria-controls, data-bp-tab-target & data-bp-tab-group)
   function initTabs() {
     document.addEventListener('click', (e) => {
       const tab = e.target.closest('.bp-tabs .bp-tab, [role="tablist"] [role="tab"], [data-bp-tab-target]');
       if (!tab) return;
+      const groupName = tab.dataset.bpTabGroup;
       const list = tab.closest('.bp-tabs, [role="tablist"]');
-      const group = list ? [...list.querySelectorAll('.bp-tab, [role="tab"], [data-bp-tab-target]')] : [tab];
+      const group = groupName
+        ? [...document.querySelectorAll(`[data-bp-tab-group="${CSS.escape(groupName)}"]`)]
+        : (list ? [...list.querySelectorAll('.bp-tab, [role="tab"], [data-bp-tab-target]')] : [tab]);
       group.forEach((t) => {
         const active = t === tab;
         t.setAttribute('aria-selected', String(active));

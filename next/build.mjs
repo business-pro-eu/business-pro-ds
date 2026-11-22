@@ -47,6 +47,7 @@ const cssParts = [
 
 const cssMin = minifyCss(cssParts.join('\n'));
 const jsMin = minifyJs(readFileSync(path.join(root, 'js/bp.js'), 'utf8'));
+const themeMin = minifyJs(readFileSync(path.join(root, 'js/theme.js'), 'utf8'));
 
 // Self-check assertions: balanced CSS braces, preserved descendant :where(), valid JS syntax
 const openBraces = (cssMin.match(/\{/g) || []).length;
@@ -54,14 +55,18 @@ const closeBraces = (cssMin.match(/\}/g) || []).length;
 assert.equal(openBraces, closeBraces, `Unbalanced CSS braces: {=${openBraces} }=${closeBraces}`);
 assert.ok(cssMin.includes('.bp-root :where('), 'Descendant :where() selector must keep leading space');
 new Function(jsMin);
+new Function(themeMin);
 
 const cssPath = path.join(dist, 'bp.min.css');
 const jsPath = path.join(dist, 'bp.min.js');
+const themePath = path.join(dist, 'theme.min.js');
 writeFileSync(cssPath, cssMin + '\n');
 writeFileSync(jsPath, jsMin + '\n');
+writeFileSync(themePath, themeMin + '\n');
 
 const cssBuf = readFileSync(cssPath);
 const jsBuf = readFileSync(jsPath);
+const themeBuf = readFileSync(themePath);
 const manifest = {
   name: 'business-pro-ds-next',
   version: '2.0.0-next',
@@ -78,6 +83,11 @@ const manifest = {
       gzipBytes: gzipSync(jsBuf).length,
       integrity: sri(jsBuf),
     },
+    'dist/theme.min.js': {
+      bytes: themeBuf.length,
+      gzipBytes: gzipSync(themeBuf).length,
+      integrity: sri(themeBuf),
+    },
   },
 };
 
@@ -88,10 +98,12 @@ writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
 const parsed = JSON.parse(readFileSync(manifestPath, 'utf8'));
 assert.equal(parsed.files['dist/bp.min.css'].integrity, sri(cssBuf));
 assert.equal(parsed.files['dist/bp.min.js'].integrity, sri(jsBuf));
+assert.equal(parsed.files['dist/theme.min.js'].integrity, sri(themeBuf));
 
 console.log(
   `Built ds/next/dist:\n` +
-  `  bp.min.css: ${(cssBuf.length / 1024).toFixed(1)} KB (${(manifest.files['dist/bp.min.css'].gzipBytes / 1024).toFixed(1)} KB gzip)\n` +
-  `  bp.min.js:  ${(jsBuf.length / 1024).toFixed(1)} KB (${(manifest.files['dist/bp.min.js'].gzipBytes / 1024).toFixed(1)} KB gzip)\n` +
+  `  bp.min.css:   ${(cssBuf.length / 1024).toFixed(1)} KB (${(manifest.files['dist/bp.min.css'].gzipBytes / 1024).toFixed(1)} KB gzip)\n` +
+  `  bp.min.js:    ${(jsBuf.length / 1024).toFixed(1)} KB (${(manifest.files['dist/bp.min.js'].gzipBytes / 1024).toFixed(1)} KB gzip)\n` +
+  `  theme.min.js: ${(themeBuf.length / 1024).toFixed(1)} KB (${(manifest.files['dist/theme.min.js'].gzipBytes / 1024).toFixed(1)} KB gzip)\n` +
   `  manifest.json OK`
 );
