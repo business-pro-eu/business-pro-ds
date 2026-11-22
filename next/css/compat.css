@@ -1,0 +1,65 @@
+/* Thin compatibility layer for drop-in migration from ds/dev.
+   Remove this import once all PHP apps use the new bp-* tokens/classes directly. */
+
+@layer tokens {
+  :root {
+    --bp-color-bg: var(--bp-bg);
+    --bp-color-surface: var(--bp-surface);
+    --bp-color-surface-subtle: var(--bp-surface-subtle);
+    --bp-color-text: var(--bp-text);
+    --bp-color-text-strong: var(--bp-text);
+    --bp-color-text-muted: var(--bp-text-muted);
+    --bp-color-border: var(--bp-border);
+    --bp-color-border-strong: var(--bp-border-strong);
+    --bp-color-brand-500: var(--bp-brand);
+    --bp-color-brand-text: var(--bp-brand-text);
+    --bp-color-on-brand: var(--bp-on-brand);
+    --bp-color-success-600: var(--bp-success);
+    --bp-color-danger-600: var(--bp-danger);
+    --bp-color-info-600: var(--bp-info);
+    --bp-color-warning-600: var(--bp-warning);
+  }
+}
+
+@layer components {
+  .bp-app-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 40;
+    background: var(--bp-chrome);
+    border-block-end: 0.5px solid var(--bp-border);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  .bp-app-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bp-space-3);
+    min-height: var(--bp-header-height);
+    max-width: var(--bp-container-max);
+    margin-inline: auto;
+    padding-inline: var(--bp-gutter);
+  }
+
+  .bp-dashboard-section--glass,
+  .bp-card--glass {
+    background: var(--bp-surface);
+  }
+}
+
+@layer utilities {
+  .bp-heading-1 { font-family: var(--bp-font-display); font-size: var(--bp-text-xl); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  .bp-heading-2 { font-family: var(--bp-font-display); font-size: var(--bp-text-lg); font-weight: 650; letter-spacing: -0.015em; line-height: 1.25; }
+  .bp-heading-3 { font-size: var(--bp-text-md); font-weight: 600; line-height: 1.3; }
+  .bp-text-muted { color: var(--bp-text-muted); }
+  .bp-text-strong { font-weight: 600; color: var(--bp-text); }
+  .bp-text-brand { color: var(--bp-brand-text); }
+  .bp-text-xs { font-size: var(--bp-text-xs); }
+  .bp-text-sm { font-size: var(--bp-text-sm); }
+  .bp-text-right { text-align: end; }
+  .bp-text-center, .bp-cell-center { text-align: center; }
+  .bp-mb-0 { margin-block-end: 0; }
+  .bp-mb-3, .bp-mb-md { margin-block-end: var(--bp-space-3); }
+}

@@ -348,11 +348,118 @@
           <a class="bp-mobile-nav__item" href="#top" aria-current="page"><i class="bp-icon fa-solid fa-house" aria-hidden="true"></i><span>Acasă</span></a>
           <a class="bp-mobile-nav__item" href="#controale"><i class="bp-icon fa-solid fa-file-invoice" aria-hidden="true"></i><span>Facturi</span></a>
           <a class="bp-mobile-nav__item" href="#liste"><i class="bp-icon fa-solid fa-users" aria-hidden="true"></i><span>Clienți</span></a>
-          <a class="bp-mobile-nav__item" href="#avansate"><i class="bp-icon fa-solid fa-gear" aria-hidden="true"></i><span>Setări</span></a>
+          <a class="bp-mobile-nav__item" href="#patterns"><i class="bp-icon fa-solid fa-gear" aria-hidden="true"></i><span>Patterns</span></a>
         </nav>
       </div>
     </section>
+
+    <!-- 6. Production Patterns (Toolbar, Tabs, Stepper, File Drop, Empty, Loading, Launcher) -->
+    <section id="patterns" class="bp-stack">
+      <div class="bp-page-header bp-page-header--inline" style="margin-block-end:0">
+        <div>
+          <h2 class="bp-title">Tipare de producție &amp; Compatibilitate</h2>
+          <p class="bp-caption">Portate din cele 10 aplicații PHP + strat izolat <code class="bp-mono">compat.css</code>.</p>
+        </div>
+        <div class="bp-tabs" role="tablist" aria-label="Vizualizare">
+          <button class="bp-tab" type="button" role="tab" aria-selected="true">Toate</button>
+          <button class="bp-tab" type="button" role="tab" aria-selected="false">Active</button>
+          <button class="bp-tab" type="button" role="tab" aria-selected="false">Arhivate</button>
+        </div>
+      </div>
+
+      <div class="bp-data-toolbar">
+        <div class="bp-action-group">
+          <div class="bp-filter-dropdown">
+            <button class="bp-filter-trigger" type="button" aria-expanded="false">
+              <span>Status: Toate</span>
+              <i class="bp-icon fa-solid fa-chevron-down" style="font-size:0.75em" aria-hidden="true"></i>
+            </button>
+            <div class="bp-filter-dropdown__menu">
+              <button class="bp-menu__item" type="button" onclick="BPToast('Filtru: Încasate', 'info')">Încasate</button>
+              <button class="bp-menu__item" type="button" onclick="BPToast('Filtru: Scadente', 'warning')">Scadente</button>
+              <button class="bp-menu__item" type="button" onclick="BPToast('Filtru: Restante', 'danger')">Restante</button>
+            </div>
+          </div>
+
+          <div class="bp-quantity-stepper" aria-label="Cantitate">
+            <button type="button" data-step="-1" aria-label="Scade">−</button>
+            <input type="number" value="2" min="1" max="99" aria-label="Valoare">
+            <button type="button" data-step="1" aria-label="Crește">+</button>
+          </div>
+        </div>
+
+        <div class="bp-action-group">
+          <button class="bp-button bp-button--secondary bp-button--sm" type="button" data-bp-tooltip="Exportă selecția curentă">Hover Tooltip</button>
+          <div class="bp-overflow">
+            <button class="bp-icon-button" type="button" aria-expanded="false" aria-label="Mai multe acțiuni">⋯</button>
+            <div class="bp-overflow__menu">
+              <button class="bp-menu__item" type="button" onclick="BPToast('Acțiune 1 executată.', 'info')">Exportă CSV</button>
+              <button class="bp-menu__item bp-menu__item--danger" type="button" onclick="BPToast('Arhivat.', 'danger')">Arhivează</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-two-col">
+        <div class="bp-card bp-stack" style="--bp-gap: 0.875rem">
+          <div class="bp-form-grid bp-form-grid--2">
+            <label class="bp-choice-card">
+              <input type="radio" name="plan" checked style="margin-top:0.2rem;accent-color:var(--bp-brand)">
+              <div><strong>Lunar</strong><div class="bp-caption">Facturare automată</div></div>
+            </label>
+            <label class="bp-choice-card">
+              <input type="radio" name="plan" style="margin-top:0.2rem;accent-color:var(--bp-brand)">
+              <div><strong>Anual</strong><div class="bp-caption">2 luni incluse</div></div>
+            </label>
+          </div>
+
+          <label class="bp-file-drop">
+            <i class="bp-icon fa-solid fa-download" style="font-size:1.25rem;color:var(--bp-brand-text)" aria-hidden="true"></i>
+            <strong>Încarcă document PDF sau XML</strong>
+            <span class="bp-caption">Trage fișierul aici sau apasă pentru selecție</span>
+            <input type="file" hidden>
+          </label>
+
+          <div class="bp-stack" style="--bp-gap: 0.5rem">
+            <div class="bp-split">
+              <span class="bp-caption">Sincronizare ANAF</span>
+              <span class="bp-cluster"><span class="bp-spinner" aria-hidden="true"></span><span class="bp-caption bp-tabular">72%</span></span>
+            </div>
+            <div class="bp-progress" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100">
+              <div class="bp-progress__bar" style="width:72%"></div>
+            </div>
+            <div class="bp-skeleton" style="width:65%;height:0.75rem"></div>
+          </div>
+        </div>
+
+        <div class="bp-stack" style="--bp-gap: 0.875rem">
+          <div class="bp-empty">
+            <span class="bp-empty__icon"><i class="bp-icon fa-solid fa-file-invoice" aria-hidden="true"></i></span>
+            <strong>Nicio factură restantă</strong>
+            <span class="bp-caption">Toți clienții sunt la zi cu plățile.</span>
+          </div>
+
+          <div class="bp-nav-grid">
+            <a class="bp-setting-tile bp-setting-tile--compact" href="#top">
+              <span class="bp-list__badge-icon" style="background:var(--bp-brand)"><i class="bp-icon fa-solid fa-file-invoice" aria-hidden="true"></i></span>
+              <div><strong>Profit</strong><div class="bp-caption">Facturare</div></div>
+            </a>
+            <a class="bp-setting-tile bp-setting-tile--compact" href="#top">
+              <span class="bp-list__badge-icon" style="background:var(--bp-info)"><i class="bp-icon fa-solid fa-users" aria-hidden="true"></i></span>
+              <div><strong>CRM</strong><div class="bp-caption">Clienți &amp; Lead-uri</div></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="bp-app-footer">
+    <div class="bp-container bp-split">
+      <span>Business PRO Design System <code class="bp-mono">next</code> — 1280px max-width</span>
+      <span>Apple HIG · @layer · light-dark()</span>
+    </div>
+  </footer>
 
   <!-- Native Popover Menu -->
   <div id="demo-menu" class="bp-menu" popover>

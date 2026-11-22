@@ -26,8 +26,13 @@
       metaScheme.content = value ?? 'light dark';
     }
     const mode = value ?? 'system';
+    const isDark = value === 'dark' || (!value && darkMQ.matches);
     document.querySelectorAll('[data-bp-theme-choice]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.bpThemeChoice === mode));
+    });
+    document.querySelectorAll('img[data-bp-logo-light][data-bp-logo-dark]').forEach((img) => {
+      const nextSrc = isDark ? img.dataset.bpLogoDark : img.dataset.bpLogoLight;
+      if (nextSrc && img.getAttribute('src') !== nextSrc) img.setAttribute('src', nextSrc);
     });
   }
 
@@ -355,8 +360,73 @@
     });
   }
 
+  // Tabs switching ([role="tablist"] / .bp-tabs)
+  function initTabs() {
+    document.addEventListener('click', (e) => {
+      const tab = e.target.closest('.bp-tabs .bp-tab, [role="tablist"] [role="tab"]');
+      if (!tab) return;
+      const list = tab.closest('.bp-tabs, [role="tablist"]');
+      list.querySelectorAll('.bp-tab, [role="tab"]').forEach((t) => {
+        const active = t === tab;
+        t.setAttribute('aria-selected', String(active));
+        t.classList.toggle('is-active', active);
+        const panelId = t.getAttribute('aria-controls');
+        if (panelId) {
+          const panel = document.getElementById(panelId);
+          if (panel) panel.hidden = !active;
+        }
+      });
+    });
+  }
+
+  // Quantity stepper (- / + buttons around input[type="number"])
+  function initSteppers() {
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.bp-quantity-stepper button[data-step]');
+      if (!btn) return;
+      const input = btn.closest('.bp-quantity-stepper')?.querySelector('input');
+      if (!input) return;
+      const step = Number(btn.dataset.step) || 0;
+      const min = input.min !== '' ? Number(input.min) : -Infinity;
+      const max = input.max !== '' ? Number(input.max) : Infinity;
+      const next = Math.min(max, Math.max(min, (Number(input.value) || 0) + step));
+      input.value = String(next);
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  }
+
+  // Legacy overflow & filter dropdown toggles
+  function initLegacyDropdowns() {
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('.bp-overflow > button, .bp-filter-trigger');
+      const openMenus = document.querySelectorAll('.bp-overflow__menu.is-open, .bp-filter-dropdown__menu.is-open');
+      if (!trigger) {
+        if (!e.target.closest('.bp-overflow__menu, .bp-filter-dropdown__menu')) {
+          openMenus.forEach((m) => m.classList.remove('is-open'));
+        }
+        return;
+      }
+      const wrap = trigger.closest('.bp-overflow, .bp-filter-dropdown');
+      const menu = wrap?.querySelector('.bp-overflow__menu, .bp-filter-dropdown__menu');
+      if (!menu) return;
+      const willOpen = !menu.classList.contains('is-open');
+      openMenus.forEach((m) => m.classList.remove('is-open'));
+      menu.classList.toggle('is-open', willOpen);
+      trigger.setAttribute('aria-expanded', String(willOpen));
+    });
+  }
+
+  window.BPDesignSystem = {
+    toast: window.BPToast,
+    setTheme: setScheme,
+    getTheme: () => getStoredScheme() ?? 'system',
+  };
+
   initResponsiveTables();
   initComboboxes();
   initCalendars();
   initPdfViewers();
+  initTabs();
+  initSteppers();
+  initLegacyDropdowns();
 })();

@@ -40,6 +40,8 @@ const cssParts = [
   readFileSync(path.join(root, 'css/tokens.css'), 'utf8'),
   readFileSync(path.join(root, 'css/foundation.css'), 'utf8'),
   readFileSync(path.join(root, 'css/components.css'), 'utf8'),
+  readFileSync(path.join(root, 'css/patterns.css'), 'utf8'),
+  readFileSync(path.join(root, 'css/compat.css'), 'utf8'),
 ];
 
 const cssMin = minifyCss(cssParts.join('\n'));
