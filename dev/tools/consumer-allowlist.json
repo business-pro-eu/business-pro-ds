@@ -16,6 +16,10 @@
     {
       "pattern": "^php/bookings/public/[a-z-]+\\.php$",
       "reason": "<style id=\"bp-brand-theme\">: doar token-uri --bp-* ale brandului EscapeIn (albastru, verde, bleumarin), calculate la rulare ca în Fleet."
+    },
+    {
+      "pattern": "^php/[a-z-]+/(src|modules/document-library)/PageLayout\\.php$",
+      "reason": "modules/document-library (PageLayout): documentul HTML al unui PDF (Dompdf) are propriul <style> (@page A4, antet cu logo, paginare): Dompdf nu poate încărca DS-ul."
     }
   ],
   "inlineStyle": [
@@ -74,6 +78,14 @@
     {
       "pattern": "^php/profit/src/ContractPdf\\.php$",
       "reason": "HTML pentru PDF (Dompdf): nu poate încărca DS-ul, stilurile sunt inline."
+    },
+    {
+      "pattern": "^php/[a-z-]+/(src|modules/document-library)/(PageLayout|SignatureBlocks)\\.php$",
+      "reason": "modules/document-library: HTML pentru PDF (Dompdf): imaginile semnăturilor și paragraful de audit au stilul inline; Dompdf nu poate încărca DS-ul."
+    },
+    {
+      "pattern": "^php/[a-z-]+/(src|modules/ro-hr-templates)/HrTemplates\\.php$",
+      "reason": "modules/ro-hr-templates: textele șabloanelor de documente (HTML pentru PDF, Dompdf; formularul ANAF are câmpuri poziționate în puncte): stilul e inline, DS-ul nu se încarcă în PDF."
     }
   ],
   "runtimeStyle": [
