@@ -20,6 +20,10 @@
     {
       "pattern": "^php/[a-z-]+/(src|modules/document-library)/PageLayout\\.php$",
       "reason": "modules/document-library (PageLayout): documentul HTML al unui PDF (Dompdf) are propriul <style> (@page A4, antet cu logo, paginare): Dompdf nu poate încărca DS-ul."
+    },
+    {
+      "pattern": "^php/[a-z-]+/(src|modules/document-library)/FormPages\\.php$",
+      "reason": "modules/document-library (FormPages): documentul HTML al unui formular oficial randat cu Dompdf are propriul <style> (pagină letter, imaginea formularului, texte poziționate): Dompdf nu poate încărca DS-ul."
     }
   ],
   "inlineStyle": [
@@ -86,6 +90,10 @@
     {
       "pattern": "^php/[a-z-]+/(src|modules/ro-hr-templates)/HrTemplates\\.php$",
       "reason": "modules/ro-hr-templates: textele șabloanelor de documente (HTML pentru PDF, Dompdf; formularul ANAF are câmpuri poziționate în puncte): stilul e inline, DS-ul nu se încarcă în PDF."
+    },
+    {
+      "pattern": "^php/[a-z-]+/(src|modules/document-library)/FormPages\\.php$",
+      "reason": "modules/document-library (FormPages): fiecare valoare a formularului e un text poziționat absolut (left/top/width/font-size calculate la rulare din coordonatele câmpului) pentru Dompdf; nu poate încărca DS-ul."
     }
   ],
   "runtimeStyle": [
