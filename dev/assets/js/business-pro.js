@@ -1841,36 +1841,134 @@
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { flush(); } });
   })();
 
-  // Tooltip-urile (.bp-tooltip) se centrează pe element; lângă marginea ecranului bula ar ieși din fereastră. La deschidere (hover/focus) și la
-  // redimensionare se măsoară bula și se setează --bp-tooltip-shift (px) cu care CSS o aduce înapoi în ecran.
+  // Afișează bula în afara containerelor care decupează conținutul, cum sunt tabelele cu scroll.
   (function () {
     const margin = 8;
-    const clamp = (tip) => {
-      const bubble = tip.querySelector(':scope > .bp-tooltip__bubble');
-      if (!bubble) { return; }
-      bubble.style.setProperty('--bp-tooltip-shift', '0px');
-      const rect = bubble.getBoundingClientRect();
-      if (!rect.width) { return; }
+    const selector = '.bp-tooltip:has(> .bp-tooltip__bubble), :is(.bp-tooltip, .bp-smart-tip, .bp-info-tip, .bp-tooltip--field)[data-tooltip]';
+    let anchor = null, hovered = null, focused = null, bubble = null;
+    let dismissed = false, anchorVisible = true;
+    let leaveTimer = 0, frame = 0;
+
+    const find = (element) => element instanceof Element ? element.closest(selector) : null;
+    const inBubble = (element) => element instanceof Node && bubble?.contains(element);
+    const native = typeof HTMLElement.prototype.showPopover === 'function';
+
+    const hide = () => {
+      if (!bubble || bubble.hidden) return;
+      if (native) bubble.hidePopover();
+      bubble.hidden = true;
+    };
+
+    const position = () => {
+      if (!anchor?.isConnected || !anchorVisible || dismissed) { hide(); return; }
+      const trigger = anchor.getBoundingClientRect();
       const width = document.documentElement.clientWidth;
-      let shift = 0;
-      if (rect.left < margin) { shift = margin - rect.left; }
-      else if (rect.right > width - margin) { shift = (width - margin) - rect.right; }
-      bubble.style.setProperty('--bp-tooltip-shift', Math.round(shift) + 'px');
+      const height = document.documentElement.clientHeight;
+      if (!trigger.width || trigger.bottom <= 0 || trigger.top >= height || trigger.right <= 0 || trigger.left >= width) {
+        hide();
+        return;
+      }
+      bubble.hidden = false;
+      if (native && !bubble.matches(':popover-open')) bubble.showPopover();
+      const { width: w, height: h } = bubble.getBoundingClientRect();
+      const above = trigger.top - margin - h;
+      const below = trigger.bottom + margin;
+      const preferBelow = anchor.matches('.bp-tooltip--bottom, .bp-smart-tip--bottom, .bp-tooltip--field, .bp-info-tip');
+      const fitsAbove = above >= margin;
+      const fitsBelow = below + h <= height - margin;
+      const useBelow = fitsBelow && (preferBelow || !fitsAbove)
+        || !fitsAbove && !fitsBelow && height - trigger.bottom > trigger.top;
+      const x = anchor.matches('.bp-tooltip--end, .bp-smart-tip--end') ? trigger.right - w
+        : anchor.querySelector(':scope > .bp-tooltip__bubble') ? (trigger.left + trigger.right - w) / 2 : trigger.left;
+      const clamp = (value, size, available) => Math.round(Math.max(margin, Math.min(value, available - size - margin)));
+      bubble.style.setProperty('--bp-tip-left', clamp(x, w, width) + 'px');
+      bubble.style.setProperty('--bp-tip-top', clamp(useBelow ? below : above, h, height) + 'px');
     };
-    const open = (event) => {
-      const tip = event.target instanceof Element ? event.target.closest('.bp-tooltip') : null;
-      if (tip) { window.requestAnimationFrame(() => clamp(tip)); }
+
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries.find(item => item.target === anchor);
+      if (!entry) return;
+      anchorVisible = entry.isIntersecting;
+      position();
+    });
+
+    const sync = () => {
+      const next = hovered || focused;
+      if (next === anchor) return;
+      if (anchor) {
+        observer.unobserve(anchor);
+        anchor.removeAttribute('data-bp-tooltip-managed');
+      }
+      hide();
+      anchor = next;
+      dismissed = false;
+      anchorVisible = true;
+      if (!anchor) return;
+
+      const inline = anchor.querySelector(':scope > .bp-tooltip__bubble');
+      const text = anchor.getAttribute('data-tooltip');
+      if (!inline && !text?.trim()) return;
+      if (!bubble) {
+        bubble = document.createElement('div');
+        bubble.className = 'bp-tooltip--floating';
+        bubble.setAttribute('data-bp-tooltip-portal', '');
+        bubble.setAttribute('aria-hidden', 'true');
+        if (native) bubble.setAttribute('popover', 'manual');
+        bubble.hidden = true;
+      }
+      const host = (native && anchor.closest('dialog[open]')) || document.body;
+      if (bubble.parentElement !== host) host.append(bubble);
+      if (inline) {
+        const copy = inline.cloneNode(true);
+        copy.querySelectorAll('[id]').forEach(child => child.removeAttribute('id'));
+        bubble.replaceChildren(...copy.childNodes);
+      } else {
+        bubble.textContent = text;
+      }
+      anchor.setAttribute('data-bp-tooltip-managed', '');
+      observer.observe(anchor);
+      position();
     };
-    let tooltipResizeFrame = 0;
-    document.addEventListener('mouseover', open);
-    document.addEventListener('focusin', open);
-    window.addEventListener('resize', () => {
-      if (tooltipResizeFrame) return;
-      tooltipResizeFrame = window.requestAnimationFrame(() => {
-        tooltipResizeFrame = 0;
-        document.querySelectorAll('.bp-tooltip:hover, .bp-tooltip:focus-within').forEach(clamp);
-      });
-    }, { passive: true });
+
+    document.addEventListener('pointerover', (event) => {
+      if (event.pointerType === 'touch') return;
+      if (inBubble(event.target)) {
+        clearTimeout(leaveTimer);
+        hovered = anchor;
+        return;
+      }
+      const tip = find(event.target);
+      if (!tip) return;
+      clearTimeout(leaveTimer);
+      hovered = tip;
+      sync();
+    });
+    document.addEventListener('pointerout', (event) => {
+      if (event.pointerType === 'touch' || !hovered || hovered.contains(event.relatedTarget) || inBubble(event.relatedTarget)) return;
+      clearTimeout(leaveTimer);
+      leaveTimer = window.setTimeout(() => { hovered = null; sync(); }, 150);
+    });
+    document.addEventListener('focusin', (event) => {
+      focused = event.target.matches?.(':focus-visible') ? find(event.target) : null;
+      if (focused) hovered = null;
+      sync();
+    });
+    document.addEventListener('focusout', (event) => {
+      if (focused?.contains(event.relatedTarget)) return;
+      focused = null;
+      sync();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !bubble || bubble.hidden) return;
+      dismissed = true;
+      hide();
+    });
+    const schedulePosition = () => {
+      if (!anchor?.hasAttribute('data-bp-tooltip-managed') || frame) return;
+      frame = window.requestAnimationFrame(() => { frame = 0; position(); });
+    };
+    document.addEventListener('scroll', schedulePosition, { capture: true, passive: true });
+    window.addEventListener('resize', schedulePosition, { passive: true });
   })();
 
   window.dispatchEvent(new CustomEvent('bp:ready', { detail: { version: document.documentElement.dataset.bpVersion || '' } }));

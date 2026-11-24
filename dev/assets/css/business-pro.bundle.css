@@ -3236,8 +3236,7 @@
     display: none;
     width: max-content;
     max-width: min(var(--bp-tooltip-max-width), calc(100vw - 2rem));
-    /* --bp-tooltip-shift: deplasare (px) calculată din JS la deschidere, ca bula să rămână în ecran (business-pro.js). */
-    transform: translateX(calc(-50% + var(--bp-tooltip-shift, 0px)));
+    transform: translateX(-50%);
   }
 
   .bp-tooltip__line {
@@ -3250,9 +3249,9 @@
     border-top: 1px dotted var(--bp-color-tooltip-divider);
   }
 
-  .bp-tooltip:hover .bp-tooltip__bubble,
-  .bp-tooltip:focus-visible .bp-tooltip__bubble,
-  .bp-tooltip:focus-within .bp-tooltip__bubble {
+  .bp-tooltip:not([data-bp-tooltip-managed]):hover .bp-tooltip__bubble,
+  .bp-tooltip:not([data-bp-tooltip-managed]):focus-visible .bp-tooltip__bubble,
+  .bp-tooltip:not([data-bp-tooltip-managed]):focus-within .bp-tooltip__bubble {
     display: block;
   }
 
@@ -3274,8 +3273,8 @@
     content: attr(data-tooltip);
   }
 
-  .bp-tooltip[data-tooltip]:is(:hover, :focus-visible)::after,
-  .bp-smart-tip:is(:hover, :focus-visible)::after {
+  .bp-tooltip[data-tooltip]:not([data-bp-tooltip-managed]):is(:hover, :focus-visible)::after,
+  .bp-smart-tip:not([data-bp-tooltip-managed]):is(:hover, :focus-visible)::after {
     display: block;
   }
 
@@ -3323,8 +3322,8 @@
     text-align: left;
   }
 
-  .bp-info-tip:is(:hover, :focus-visible)::after,
-  .bp-tooltip--field:is(:hover, :focus-visible)::after {
+  .bp-info-tip:not([data-bp-tooltip-managed]):is(:hover, :focus-visible)::after,
+  .bp-tooltip--field:not([data-bp-tooltip-managed]):is(:hover, :focus-visible)::after {
     display: block;
   }
 
@@ -3359,6 +3358,16 @@
     left: var(--bp-tip-left, 0);
     width: max-content;
     max-width: min(var(--bp-tooltip-max-width), calc(100vw - 1rem));
+  }
+
+  .bp-tooltip--floating[data-bp-tooltip-portal] {
+    right: auto;
+    bottom: auto;
+    margin: 0;
+    max-height: calc(100dvh - 1rem);
+    overflow: auto;
+    overflow-wrap: anywhere;
+    pointer-events: auto;
   }
 
   .bp-tooltip--floating[hidden],
