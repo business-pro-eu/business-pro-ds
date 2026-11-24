@@ -164,9 +164,13 @@ for (const [f, s] of corpus) {
   }
 }
 
+const isModuleVersionFallback = (file) => /\/(?:modules\/(?:sso-client\/SsoClient|traffic-guard\/TrafficPages)|src\/SsoClient)\.php$/.test(file);
+
 // 7. Versiunea DS din link-urile literale.
 const dsVersion = read(path.join(dsRoot, 'VERSION')).trim();
 for (const [f, s] of corpus) {
+  // These fallbacks are owned by the module copies, not by the platform.
+  if (isModuleVersionFallback(rel(f))) continue;
   for (const m of s.matchAll(/(?:business-pro(?:\.bundle)?(?:\.min)?\.(?:css|js)|theme(?:\.min)?\.js)\?v=(\d{8}-\d+)/g)) {
     if (m[1] !== dsVersion) fail(`Versiune DS ${m[1]} în ${rel(f)}; versiunea curentă este ${dsVersion}`, `version|${rel(f)}`);
   }

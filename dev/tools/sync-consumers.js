@@ -31,6 +31,8 @@ function walk(dir) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) { walk(full); continue; }
     if (!/\.(php|html|js)$/.test(entry.name) || /\.min\./.test(entry.name)) continue;
+    // Keep module-owned fallbacks consistent with their generated source.
+    if (/\/(?:modules\/(?:sso-client\/SsoClient|traffic-guard\/TrafficPages)|src\/SsoClient)\.php$/.test(full)) continue;
     const text = fs.readFileSync(full, 'utf8');
     const bump = (m, head, v) => (v === version ? m : head + version);
     const next = text
