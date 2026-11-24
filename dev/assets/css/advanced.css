@@ -1335,6 +1335,7 @@ main[tabindex="-1"]:is(:focus, :focus-visible) { outline: 0; }
 }
 /* Pe ecrane mobile (< 48rem), acțiunile din antet devin compacte rotunde (icon-only) */
 @media (max-width: 47.999rem) {
+  #bpLoginLangTrigger,
   .bp-app-header .bp-action-group > :is(.bp-button, .bp-filter-dropdown > .bp-button) {
     width: var(--bp-control-height-sm);
     min-width: var(--bp-control-height-sm);
@@ -1344,7 +1345,8 @@ main[tabindex="-1"]:is(:focus, :focus-visible) { outline: 0; }
     justify-content: center;
     border-radius: var(--bp-radius-full);
   }
-  .bp-app-header .bp-action-group > :is(.bp-button, .bp-filter-dropdown > .bp-button) > :not(.bp-icon) {
+  #bpLoginLangTrigger > span,
+  .bp-app-header .bp-action-group > :is(.bp-button, .bp-filter-dropdown > .bp-button) > :not(.bp-icon, .bp-flag) {
     display: none;
   }
 }
@@ -1377,7 +1379,7 @@ main[tabindex="-1"]:is(:focus, :focus-visible) { outline: 0; }
 .bp-header-profile .bp-header-profile__logout { border: 0; box-shadow: none; outline: 0; background-image: none; transition: background-color .15s ease, border-color .15s ease; }
 .bp-header-profile .bp-header-profile__logout:focus-visible { outline: 2px solid var(--bp-color-danger-600); outline-offset: 2px; }
 .bp-header-profile .bp-header-profile__logout:hover { background: var(--bp-icon-button-icon-contrast); border-color: var(--bp-icon-button-icon-contrast); color: var(--bp-icon-button-icon); }
-.bp-preview-toggle {width: 36px; height: 36px; min-width: 36px; padding: 0; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; margin-right: var(--bp-space-2); background: var(--bp-card-bg); border: 1px solid var(--bp-card-border); color: var(--bp-color-text-muted); transition: background-color .15s ease, color .15s ease; }
+.bp-preview-toggle {width: 36px; height: 36px; min-width: 36px; padding: 0; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: var(--bp-card-bg); border: 1px solid var(--bp-card-border); color: var(--bp-color-text-muted); transition: background-color .15s ease, color .15s ease; }
 .bp-preview-toggle:hover, .bp-preview-toggle:focus-visible { background: var(--bp-fill-tertiary); color: var(--bp-color-text-strong); }
 .bp-preview-toggle.is-active { background: var(--bp-color-brand-500); border-color: var(--bp-color-brand-500); color: var(--bp-icon-button-icon); }
 .bp-preview-banner { background: color-mix(in srgb, var(--bp-color-brand-500) 14%, var(--bp-card-bg)); border-bottom: 1px solid color-mix(in srgb, var(--bp-color-brand-500) 35%, transparent); font-size: var(--bp-font-size-sm); }
