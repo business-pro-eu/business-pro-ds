@@ -501,4 +501,53 @@
     window.addEventListener('resize', schedulePosition, { passive: true });
   })();
 
+  function installPwaRefresh() {
+    if (!document.querySelector('link[rel="manifest"]')) return;
+    if (!window.matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches && navigator.standalone !== true) return;
+
+    const romanian = document.documentElement.lang.toLowerCase().startsWith('ro');
+    const label = romanian ? 'Reîmprospătează pagina' : 'Refresh page';
+    const editedForms = new WeakSet();
+    for (const type of ['input', 'change']) {
+      document.addEventListener(type, (event) => {
+        // Custom controls dispatch input and change themselves during the user's activation.
+        if (event.target.form && (event.isTrusted || navigator.userActivation?.isActive)) {
+          editedForms.add(event.target.form);
+        }
+      }, true);
+    }
+    for (const type of ['reset', 'submit']) {
+      window.addEventListener(type, (event) => {
+        if (!event.defaultPrevented) editedForms.delete(event.target);
+      });
+    }
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'bp-icon-button bp-overflow__trigger';
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    button.append(bpIcon('fa-solid', 'fa-arrows-rotate'));
+    button.addEventListener('click', async () => {
+      if (Array.from(document.forms).some(form => editedForms.has(form) && form.getClientRects().length > 0)) {
+        const confirmed = await confirmDialog({
+          message: romanian ? 'Modificările nesalvate se vor pierde.' : 'Unsaved changes will be lost.',
+          confirmLabel: label,
+          cancelLabel: romanian ? 'Anulează' : 'Cancel',
+          danger: true,
+        });
+        if (!confirmed) return;
+      }
+      window.dispatchEvent(new Event('bp:page-refresh'));
+      window.location.reload();
+    });
+
+    const control = document.createElement('div');
+    control.className = 'bp-pwa-refresh';
+    control.append(button);
+    document.body.append(control);
+  }
+  if (document.body) installPwaRefresh();
+  else document.addEventListener('DOMContentLoaded', installPwaRefresh, { once: true });
+
   window.dispatchEvent(new CustomEvent('bp:ready', { detail: { version: document.documentElement.dataset.bpVersion || '' } }));
