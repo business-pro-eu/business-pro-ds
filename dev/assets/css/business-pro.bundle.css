@@ -3213,7 +3213,8 @@
   }
 
   /* Suprafață unificată de bulă: un singur stil vizual și dimensiuni standard pentru toate variantele de tooltip (decizie Grupa 1). */
-  :where(.bp-tooltip__bubble, .bp-tooltip[data-tooltip]::after, .bp-smart-tip::after, .bp-info-tip::after, .bp-tooltip--field::after, .bp-tooltip--floating, .bp-tip, .bp-custom-tooltip) {
+  :where(.bp-tooltip__bubble, .bp-tooltip--floating, .bp-tip, .bp-custom-tooltip),
+  :where(.bp-tooltip[data-tooltip], .bp-smart-tip, .bp-info-tip, .bp-tooltip--field)::after {
     padding: var(--bp-tooltip-padding);
     color: var(--bp-color-tooltip-text);
     background: var(--bp-color-tooltip-bg);
