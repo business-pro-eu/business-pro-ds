@@ -271,6 +271,21 @@ main[tabindex="-1"]:is(:focus, :focus-visible) { outline: 0; }
     justify-content: center;
     border-radius: var(--bp-radius-full);
   }
+  #bpLoginLangTrigger {
+    vertical-align: top;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+  }
+  #bpLoginLangTrigger > .bp-flag {
+    width: 100%;
+    height: 100%;
+    scale: calc(26 / 24); /* Compensează marginea transparentă de 1px din SVG. */
+  }
+  #bpLoginLangTrigger:focus-visible {
+    outline: 2px solid var(--bp-color-text-strong);
+    outline-offset: 2px;
+  }
   #bpLoginLangTrigger > span,
   .bp-app-header .bp-action-group > :is(.bp-button, .bp-filter-dropdown > .bp-button) > :not(.bp-icon, .bp-flag) {
     display: none;
