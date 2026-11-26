@@ -36,7 +36,7 @@
       "reason": "HTML pentru PDF (dompdf): nu poate încărca DS-ul, stilul e inline."
     },
     {
-      "pattern": "src/Mailer\\.php$",
+      "pattern": "(^|/)(src|modules/domain-tools-core)/Mailer\\.php$",
       "reason": "Email HTML: clienții de mail cer CSS inline."
     },
     {
