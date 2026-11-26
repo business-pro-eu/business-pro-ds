@@ -56,7 +56,7 @@
       "reason": "Corpuri de e-mail: CSS inline obligatoriu."
     },
     {
-      "pattern": "^php/family-hub/src/Auth\\.php$",
+      "pattern": "^php/family-hub/(src|modules/family-hub-core)/Auth\\.php$",
       "reason": "Antetul e-mailului cu codul de autentificare: CSS inline obligatoriu."
     },
     {
