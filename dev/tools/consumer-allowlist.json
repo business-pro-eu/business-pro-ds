@@ -44,11 +44,11 @@
       "reason": "E-mailul raportului de diagnostic: clienții de mail cer CSS inline."
     },
     {
-      "pattern": "src/ExtensionStopNotifier\\.php$",
+      "pattern": "(src|modules/crm-discovery)/ExtensionStopNotifier\\.php$",
       "reason": "Email HTML."
     },
     {
-      "pattern": "^php/crm/(src/(EmailTemplate|EmailHtml|Unsubscribe)|modules/opt-out/OptOut)\\.php$",
+      "pattern": "^php/crm/((src|modules/crm-messaging)/(EmailTemplate|EmailHtml|Unsubscribe)|modules/opt-out/OptOut)\\.php$",
       "reason": "Corpuri de e-mail: CSS inline obligatoriu."
     },
     {
