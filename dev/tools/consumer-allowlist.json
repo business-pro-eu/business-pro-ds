@@ -36,7 +36,7 @@
       "reason": "HTML pentru PDF (dompdf): nu poate încărca DS-ul, stilul e inline."
     },
     {
-      "pattern": "(^|/)(src|modules/domain-tools-core)/Mailer\\.php$",
+      "pattern": "(^|/)(src|modules/domain-tools-core|modules/profit-core)/Mailer\\.php$",
       "reason": "Email HTML: clienții de mail cer CSS inline."
     },
     {
@@ -80,7 +80,7 @@
       "reason": "Bibliotecă terță pentru PDF."
     },
     {
-      "pattern": "^php/profit/src/ContractPdf\\.php$",
+      "pattern": "^php/profit/(src|modules/profit-contracts)/ContractPdf\\.php$",
       "reason": "HTML pentru PDF (Dompdf): nu poate încărca DS-ul, stilurile sunt inline."
     },
     {
