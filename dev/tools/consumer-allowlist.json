@@ -52,7 +52,7 @@
       "reason": "Corpuri de e-mail: CSS inline obligatoriu."
     },
     {
-      "pattern": "^php/pusculita/src/EmailTemplate\\.php$",
+      "pattern": "^php/pusculita/(src|modules/pusculita-core)/EmailTemplate\\.php$",
       "reason": "Corpuri de e-mail: CSS inline obligatoriu."
     },
     {
