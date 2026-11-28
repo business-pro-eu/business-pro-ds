@@ -12,8 +12,9 @@ const path = require('path');
 
 const dsRoot = path.resolve(__dirname, '..');
 const repoRoot = path.resolve(dsRoot, '../..');
-const platforms = ['php/crm', 'php/profit', 'php/fleet', 'php/domain-tools', 'php/family-hub', 'php/pusculita', 'php/idp', 'php/bookings', 'php/accounting', 'php/store'];
-const skipped = new Set(['node_modules', '.git', 'vendor', 'tests', 'mockups', 'graphify-out', 'docs', 'imports', 'database']);
+// jobfinder (React, în afara php/) ține adresele DS în index.html, ca să fie aliniate odată cu platformele.
+const platforms = ['php/crm', 'php/profit', 'php/fleet', 'php/domain-tools', 'php/family-hub', 'php/pusculita', 'php/idp', 'php/bookings', 'php/accounting', 'php/store', 'jobfinder'];
+const skipped = new Set(['node_modules', '.git', 'vendor', 'tests', 'mockups', 'graphify-out', 'docs', 'imports', 'database', 'dist']);
 const dry = process.argv.includes('--dry-run');
 const version = fs.readFileSync(path.join(dsRoot, 'VERSION'), 'utf8').trim();
 const rx = /((?:business-pro(?:\.bundle)?(?:\.min)?\.(?:css|js)|theme(?:\.min)?\.js)\?v=)(\d{8}-\d+)/g;

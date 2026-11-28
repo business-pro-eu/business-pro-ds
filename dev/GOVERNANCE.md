@@ -4,7 +4,7 @@
 
 ## Migrări de clase (redenumiri, unificări, ștergeri)
 
-Când o clasă din DS se redenumește sau dispare, markup-ul se migrează în **toate** locurile care o folosesc: platformele PHP (`php/*`), galeria și JS-ul DS (`ds/dev/index.html`, `ds/dev/assets/js`), **extensia CRM** (`php/crm/extension/options.html` și `options.js`, care încarcă DS-ul) și copiile de lucru. Model de script: `tools/migrate-buttons-20261031.js`. `tools/sync-consumers.js` aliniază versiunea DS și în extensie; auditul de consumatori nu scanează extensia (conține scripturi injectate în pagini terțe), deci verificarea ei rămâne manuală: caută clasa veche în `php/crm/extension`.
+Când o clasă din DS se redenumește sau dispare, markup-ul se migrează în **toate** locurile care o folosesc: platformele PHP (`php/*`), galeria și JS-ul DS (`ds/dev/index.html`, `ds/dev/assets/js`), **extensia CRM** (`php/crm/extension/options.html` și `options.js`, care încarcă DS-ul), **jobfinder** (`jobfinder/src/ds`, aplicație React care încarcă DS-ul; auditul de consumatori nu o scanează) și copiile de lucru. Model de script: `tools/migrate-buttons-20261031.js`. `tools/sync-consumers.js` aliniază versiunea DS și în extensie; auditul de consumatori nu scanează extensia (conține scripturi injectate în pagini terțe), deci verificarea ei rămâne manuală: caută clasa veche în `php/crm/extension`.
 
 ## Ce interzice `tools/audit-consumers.js`
 
