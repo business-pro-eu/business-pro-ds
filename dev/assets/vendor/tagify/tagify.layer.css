@@ -1,0 +1,3 @@
+/* Tagify în stratul „vendor” al design system-ului, ca regulile `bp-tags` să aibă prioritate. Paginile cu etichete încarcă
+   acest fișier, nu direct tagify.css. La schimbarea versiunii bibliotecii, actualizează și `?v=` de mai jos. */
+@import url("tagify.css?v=4.37.1") layer(vendor);

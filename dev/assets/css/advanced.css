@@ -323,6 +323,11 @@ select.bp-native-select[hidden],
 .bp-tags.tagify { --tags-border-color: var(--bp-color-border); --tags-hover-border-color: var(--bp-color-border-strong); --tags-focus-border-color: var(--bp-color-focus); width: 100%; min-height: var(--bp-control-height-md); color: var(--bp-color-text); background: var(--bp-color-surface); border-radius: var(--bp-input-radius); }
 .bp-tags .tagify__tag { --tag-border-radius: var(--bp-input-radius); --tag-bg: var(--bp-color-brand-100); --tag-text-color: var(--bp-color-brand-800); --tag-hover: var(--bp-color-brand-200); --tag-inset-shadow-size: 10em; --tag-remove-btn-color: var(--bp-color-brand-800); --tag-remove-btn-bg--hover: var(--bp-color-danger-600); --tag-remove-bg: color-mix(in srgb, var(--bp-color-danger-600) 22%, transparent); }
 .bp-tags .tagify__input { color: var(--bp-color-text); --placeholder-color: var(--bp-color-text-muted); --placeholder-color-focus: var(--bp-color-text-muted); }
+/* Pe un singur rând câmpul are înălțimea inputurilor: chenar 1px + margine 5px + etichetă 24px. Cere tagify încărcat în stratul „vendor” (tagify.layer.css). */
+.bp-tags .tagify__tag { height: var(--bp-space-6); align-items: stretch; }
+.bp-tags .tagify__tag > div { align-items: center; padding-block: 0; }
+.bp-tags .tagify__tag__removeBtn { align-self: center; }
+.bp-tags .tagify__input { min-height: var(--bp-space-6); padding-block: 0; line-height: var(--bp-space-6); }
 
 .bp-file-drop { padding: var(--bp-space-2); }
 .bp-file-drop__input { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); }
