@@ -25,9 +25,10 @@
 .bp-rich-editor .ql-snow .ql-picker { color: var(--bp-color-text); }
 .bp-rich-editor .ql-snow .ql-picker-options { color: var(--bp-color-text); background: var(--bp-color-surface); border-color: var(--bp-color-border); }
 
+/* tagify.css stă în afara straturilor și își declară variabilele pe .tagify: valorile care trebuie să câștige se pun pe elementele din interior. */
 .bp-tags.tagify { --tags-border-color: var(--bp-color-border); --tags-hover-border-color: var(--bp-color-border-strong); --tags-focus-border-color: var(--bp-color-focus); width: 100%; min-height: var(--bp-control-height-md); color: var(--bp-color-text); background: var(--bp-color-surface); border-radius: var(--bp-radius-md); }
-.bp-tags .tagify__tag { --tag-bg: var(--bp-color-brand-100); --tag-text-color: var(--bp-color-brand-800); }
-.bp-tags .tagify__input { color: var(--bp-color-text); }
+.bp-tags .tagify__tag { --tag-bg: var(--bp-color-brand-100); --tag-text-color: var(--bp-color-brand-800); --tag-hover: var(--bp-color-brand-200); --tag-inset-shadow-size: 10em; --tag-remove-btn-color: var(--bp-color-brand-800); --tag-remove-btn-bg--hover: var(--bp-color-danger-600); --tag-remove-bg: color-mix(in srgb, var(--bp-color-danger-600) 22%, transparent); }
+.bp-tags .tagify__input { color: var(--bp-color-text); --placeholder-color: var(--bp-color-text-muted); --placeholder-color-focus: var(--bp-color-text-muted); }
 
 .bp-file-drop { padding: var(--bp-space-2); }
 .bp-file-drop__input { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); }
