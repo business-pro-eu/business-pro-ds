@@ -328,13 +328,30 @@
   enhanceInputActions();
 
   // Telemetrie de diagnostic: erori JavaScript și încărcări lente, trimise către endpointul din <html data-bp-client-events="…">.
-  // Fără atributul respectiv nu se face nimic. Max. 20 de evenimente pe încărcare de pagină; fără date personale (doar calea și mesajul).
+  // Fără atribut nu colectăm nimic. Max. 20 evenimente/pagină, inclusiv cel mult 5 observații de ecran.
   (function () {
     const endpoint = document.documentElement.getAttribute('data-bp-client-events');
     if (!endpoint) { return; }
     const queue = [];
     let sent = 0;
     let timer = null;
+    let model = '';
+    const displayContext = () => {
+      const visual = window.visualViewport;
+      return {
+        viewport_width: window.innerWidth,
+        viewport_height: window.innerHeight,
+        visual_width: Math.round(visual?.width ?? window.innerWidth),
+        visual_height: Math.round(visual?.height ?? window.innerHeight),
+        screen_width: window.screen?.width,
+        screen_height: window.screen?.height,
+        dpr: window.devicePixelRatio || 1,
+        scale: visual?.scale || 1,
+        orientation: window.innerWidth > window.innerHeight ? 'landscape' : 'portrait',
+        platform: String(navigator.userAgentData?.platform || navigator.platform || '').slice(0, 80),
+        model,
+      };
+    };
     const flush = () => {
       timer = null;
       if (!queue.length) { return; }
@@ -348,9 +365,35 @@
     };
     const push = (type, message, value) => {
       if (sent + queue.length >= 20) { return; }
-      queue.push({ type, page: location.pathname, message: String(message || '').slice(0, 200), value });
+      queue.push({ type, page: location.pathname, message: String(message || '').slice(0, 200), value, display: displayContext() });
       if (!timer) { timer = window.setTimeout(flush, 2000); }
     };
+    let observations = 0;
+    let lastDisplay = '';
+    let resizeTimer = null;
+    const observeDisplay = () => {
+      const snapshot = JSON.stringify(displayContext());
+      if (observations >= 5 || snapshot === lastDisplay) return;
+      lastDisplay = snapshot;
+      observations++;
+      push('display', '');
+    };
+    const scheduleDisplay = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(observeDisplay, 500);
+    };
+    observeDisplay();
+    window.addEventListener('resize', scheduleDisplay, { passive: true });
+    window.visualViewport?.addEventListener('resize', scheduleDisplay, { passive: true });
+    // UA-CH poate lipsi, refuza cererea sau întoarce un model gol. Nu ghicim modelul din rezoluție.
+    try {
+      if (typeof navigator.userAgentData?.getHighEntropyValues === 'function') {
+        navigator.userAgentData.getHighEntropyValues(['model']).then(hints => {
+          model = String(hints.model || '').slice(0, 80);
+          observeDisplay();
+        }).catch(() => {});
+      }
+    } catch (e) { /* informațiile despre ecran rămân disponibile */ }
     window.addEventListener('error', (e) => {
       const t = e.target;
       if (t && t !== window && t.tagName) {
