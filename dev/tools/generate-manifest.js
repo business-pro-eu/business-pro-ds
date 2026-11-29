@@ -3,12 +3,14 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+require('./generate-responsive-manifest.js');
 
 const dsRoot = path.resolve(__dirname, '..');
 const versionFile = path.join(dsRoot, 'VERSION');
 const version = fs.existsSync(versionFile) ? fs.readFileSync(versionFile, 'utf8').trim() : 'dev';
 
 const publicFiles = [
+  'responsive-manifest.json',
   'index.html',
   'assets/css/business-pro.bundle.min.css',
   'assets/css/business-pro.bundle.css',

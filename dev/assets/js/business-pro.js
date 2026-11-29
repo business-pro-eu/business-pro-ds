@@ -1806,6 +1806,11 @@
     let sent = 0;
     let timer = null;
     let model = '';
+    // Familie de browser pentru reproducerea testului; nu păstrăm user-agent-ul brut.
+    const brands = navigator.userAgentData?.brands || [];
+    const brand = brands.find(item => /Microsoft Edge/i.test(item.brand)) || brands.find(item => /Google Chrome/i.test(item.brand)) || brands.find(item => /Chromium/i.test(item.brand));
+    const ua = navigator.userAgent || '';
+    const browser = brand?.brand || (/Firefox\//.test(ua) ? 'Firefox' : /Edg\//.test(ua) ? 'Microsoft Edge' : /Chrome\//.test(ua) ? 'Google Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Unknown');
     const displayContext = () => {
       const visual = window.visualViewport;
       return {
@@ -1820,6 +1825,9 @@
         orientation: window.innerWidth > window.innerHeight ? 'landscape' : 'portrait',
         platform: String(navigator.userAgentData?.platform || navigator.platform || '').slice(0, 80),
         model,
+        browser,
+        input: window.matchMedia?.('(pointer: coarse)').matches ? 'touch' : 'mouse',
+        theme: document.documentElement.getAttribute('data-bp-theme') === 'dark' || (document.documentElement.getAttribute('data-bp-theme') !== 'light' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light',
       };
     };
     const flush = () => {

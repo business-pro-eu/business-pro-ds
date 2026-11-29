@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "version": "20261129-2",
+  "dependencies": {
+    "ds:base": "311c4d6babe256b3d734e007f2354c94d6413de9c4670c0dfe0cd25c091bddfe",
+    "ds:all": "4edd11a9796f8491a0e9c1329ffadd74af14bbd7e4ebb61cd36d26da85a2fe24",
+    "ds:select": "08579d82c550aab371be2feb01c1edf0facc3acb6d70bdfe0bfc1d325178c3c3",
+    "ds:input": "b7938bb59986320e28359cc894cc525a5e6d08c77c0fa8976db5a72f4917b7d9",
+    "ds:modal": "f2f5fd6fdefd54cd4f59dde5f14ae460415c9b94e5d4f60d4fece0a8eaddc4a6",
+    "ds:table": "459b6bc96d9e5efff73b943f4239c309f587965fd5c07dbada6bda3063f3cff7",
+    "ds:navigation": "c7b66fed6219a1a0c5035a76c1fef051c0ff7d12115afcb03258b4449d04e0da",
+    "ds:breakpoints": "9b4e0b0de2c091ae1e9dfdf3c44e5a694912d216a0ee05b0741e238d2c2a0c1f"
+  },
+  "root_font_px": 16,
+  "breakpoints": [
+    359,
+    380,
+    480,
+    520,
+    576,
+    640,
+    641,
+    768,
+    896,
+    1024,
+    1200,
+    1312
+  ]
+}

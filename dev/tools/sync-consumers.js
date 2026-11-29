@@ -49,4 +49,9 @@ function walk(dir) {
   }
 }
 for (const p of platforms) if (fs.existsSync(path.join(repoRoot, p))) walk(path.join(repoRoot, p));
+for (const p of platforms) {
+  const target = path.join(repoRoot, p, 'modules/diagnostics-report/responsive-ds.json');
+  const source = path.join(dsRoot, 'responsive-manifest.json');
+  if (fs.existsSync(path.dirname(target)) && fs.existsSync(source) && !dry) fs.copyFileSync(source, target);
+}
 console.log(`${changed} fișiere ${dry ? 'de actualizat' : 'actualizate'} la DS ${version}.`);
