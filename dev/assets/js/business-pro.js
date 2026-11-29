@@ -1943,9 +1943,25 @@
       position();
     });
 
+    // Sursa accesibilă rămâne lângă control; portalul vizual urmărește schimbările ei.
+    const refreshContent = () => {
+      if (!anchor || !bubble || dismissed) return;
+      const inline = anchor.querySelector(':scope > .bp-tooltip__bubble');
+      if (inline) {
+        const copy = inline.cloneNode(true);
+        copy.querySelectorAll('[id]').forEach(child => child.removeAttribute('id'));
+        bubble.replaceChildren(...copy.childNodes);
+      } else {
+        bubble.textContent = anchor.getAttribute('data-tooltip') || '';
+      }
+      position();
+    };
+    const contentObserver = new MutationObserver(refreshContent);
+
     const sync = () => {
       const next = hovered || focused;
       if (next === anchor) return;
+      contentObserver.disconnect();
       if (anchor) {
         observer.unobserve(anchor);
         anchor.removeAttribute('data-bp-tooltip-managed');
@@ -1969,16 +1985,10 @@
       }
       const host = (native && anchor.closest('dialog[open]')) || document.body;
       if (bubble.parentElement !== host) host.append(bubble);
-      if (inline) {
-        const copy = inline.cloneNode(true);
-        copy.querySelectorAll('[id]').forEach(child => child.removeAttribute('id'));
-        bubble.replaceChildren(...copy.childNodes);
-      } else {
-        bubble.textContent = text;
-      }
       anchor.setAttribute('data-bp-tooltip-managed', '');
+      contentObserver.observe(anchor, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['data-tooltip', 'hidden'] });
       observer.observe(anchor);
-      position();
+      refreshContent();
     };
 
     document.addEventListener('pointerover', (event) => {
