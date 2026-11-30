@@ -37,6 +37,8 @@
   .bp-data-toolbar .bp-pagination-controls .bp-search-box--toolbar { max-width: none; }
   .bp-root:has(> .bp-mobile-nav) > .bp-app-footer { padding-bottom: calc(var(--bp-bottom-nav-height) + var(--bp-mobile-nav-bottom-offset) + var(--bp-space-6) + env(safe-area-inset-bottom)); }
 }
+/* Wide screens have room for the whole search hint in a data toolbar. */
+@media (min-width: 64rem) { .bp-data-toolbar .bp-search-box--toolbar { max-width: 24rem; } }
 .bp-bar-chart { display: flex; height: var(--bp-chart-height); padding-top: var(--bp-space-4); align-items: stretch; gap: var(--bp-space-2); }
 .bp-bar-chart__bar { position: relative; width: 100%; height: var(--bp-bar-value, auto); min-height: 2px; background: var(--bp-chart-primary-bg); border-radius: var(--bp-radius-md) var(--bp-radius-md) 0 0; opacity: .85; transition: opacity var(--bp-transition-fast); }
 .bp-bar-chart__bar:hover { opacity: 1; }
@@ -155,7 +157,8 @@
   min-height: var(--bp-input-height);
   border-radius: var(--bp-input-radius);
 }
-.bp-email-test-controls { display: grid; width: 100%; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); column-gap: var(--bp-space-4); row-gap: var(--bp-space-4); align-items: center; }
+/* Two per row: with four narrow columns the longer choices were cut. */
+.bp-email-test-controls { display: grid; width: 100%; min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--bp-space-4); row-gap: var(--bp-space-4); align-items: center; }
 .bp-email-test-controls > .bp-input,
 .bp-email-test-controls > .bp-select-control,
 .bp-email-test-controls > .bp-select-control.bp-select-control--content { display: block; width: 100%; min-width: 0; max-width: 100%; }

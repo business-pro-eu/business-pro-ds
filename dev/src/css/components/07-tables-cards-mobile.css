@@ -294,12 +294,14 @@
   .bp-record-card__details {
     display: grid;
     margin: 0;
-    grid-template-columns: minmax(5rem, auto) minmax(0, 1fr);
+    /* A long label wraps instead of taking the whole row: the value keeps at least 38% (with a shorter limit it broke one letter per line on phones). */
+    grid-template-columns: fit-content(62%) minmax(0, 1fr);
     gap: var(--bp-space-2) var(--bp-space-3);
     font-size: var(--bp-font-size-sm);
   }
 
   .bp-record-card__details dt {
+    min-width: 5rem;
     color: var(--bp-table-card-label);
     font-weight: 750;
   }

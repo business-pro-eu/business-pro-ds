@@ -122,6 +122,8 @@
 .bp-ops-row__version--danger { color: var(--bp-status-danger-text); }
 .bp-ops-row__value { display: block; overflow: hidden; font: inherit; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
 .bp-ops-row__sub { display: block; overflow: hidden; color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); text-overflow: ellipsis; white-space: nowrap; }
+.bp-ops-row__sub.bp-ops-row__sub--wrap { overflow: visible; white-space: normal; }
+.bp-ops-row__title.bp-ops-row__title--wrap { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
 .bp-ops-row__actions { display: flex; align-items: center; justify-content: center; gap: var(--bp-space-2); }
 .bp-ops-row__actions > .bp-overflow { display: flex; align-items: center; }
 .bp-ops-row__actions .bp-icon-button { flex: none; margin: 0; }

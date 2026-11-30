@@ -305,6 +305,7 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-cluster`
 - `bp-cluster--between`
 - `bp-cluster--centered`
+- `bp-cluster--nowrap`
 - `bp-cluster--start`
 - `bp-constrain-md`
 - `bp-container`
@@ -718,6 +719,8 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-textarea`
 - `bp-textarea--tall`
 - `bp-truncate`
+- `bp-ops-row__sub--wrap`
+- `bp-ops-row__title--wrap`
 
 ### iOS/iPadOS 27 family coverage additions
 

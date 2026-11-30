@@ -22,6 +22,9 @@ const rx = /((?:business-pro(?:\.bundle)?(?:\.min)?\.(?:css|js)|theme(?:\.min)?\
 const rxMinJs = /(\/assets\/js\/(?:business-pro|theme))\.js(\b)/g;
 // Pușculița: versiunea DS de rezervă din `max((string)bppusculita_cfg('ds_version', ''), 'YYYYMMDD-N')`
 const rxFallback = /(bppusculita_cfg\('ds_version', ''\), ')(\d{8}-\d+)/g;
+// Versiunea dată ca opțiune (`'ds_version' => '...'`) în fișierele platformei din src/ și public/ (nu în module și nu în config.php):
+// fără ea Pușculița și Profit au rămas pe o versiune veche, servită din cache.
+const rxOption = /('ds_version'\s*=>\s*')(\d{8}-\d+)(')/g;
 // Bookings: versiunea DS fixată în variabila PHP `$dsVersion = '...'` (sau `max(cfg, '...')`).
 const rxVar = /(\$dsVersion\s*=[^;\n]*?')(\d{8}-\d+)(')/g;
 
@@ -36,11 +39,14 @@ function walk(dir) {
     if (/\/(?:modules\/(?:sso-client\/SsoClient|traffic-guard\/TrafficPages)|src\/SsoClient)\.php$/.test(full)) continue;
     const text = fs.readFileSync(full, 'utf8');
     const bump = (m, head, v) => (v === version ? m : head + version);
-    const next = text
+    let next = text
       .replace(rxMinJs, '$1.min.js$2')
       .replace(rx, bump)
       .replace(rxFallback, bump)
       .replace(rxVar, (m, head, v, tail) => (v === version ? m : head + version + tail));
+    if (/^php\/[^/]+\/(src|public)\//.test(path.relative(repoRoot, full).split(path.sep).join('/'))) {
+      next = next.replace(rxOption, (m, head, v, tail) => (v === version ? m : head + version + tail));
+    }
     if (next !== text) {
       changed++;
       console.log(`${dry ? 'would update' : 'updated'} ${path.relative(repoRoot, full)}`);

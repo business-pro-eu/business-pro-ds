@@ -215,6 +215,8 @@ html:has(.bp-pwa-refresh):has(.bp-floating-notify) { scroll-padding-bottom: calc
 
 /* Câmpurile cu o singură linie sunt pastile (--bp-input-radius): textul are mai mult aer față de curbă; câmpurile pe mai multe rânduri păstrează colțurile rotunjite. */
 :is(.bp-input, .bp-select, .bp-select-control__trigger):not(textarea) { padding-inline-start: var(--bp-space-4); }
+/* The rounded-field padding above must not push the text under a leading icon. */
+.bp-input-icon .bp-input:not(textarea) { padding-inline-start: calc(var(--bp-space-8) + var(--bp-space-1)); }
 .bp-search-box { padding-inline: var(--bp-space-4); }
 .bp-textarea { border-radius: var(--bp-textarea-radius); }
 .bp-rich-editor { border-radius: var(--bp-textarea-radius); }
