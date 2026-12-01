@@ -370,6 +370,20 @@
     syncSelectControl(select);
   }
 
+  // A click on a field's label reaches the visually hidden native select, and the browser then opens its own list beside ours.
+  // The focus goes to our trigger instead; buttons, links and fields that sit inside the label keep their own click.
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const label = target?.closest('label');
+    const select = label?.control;
+    const trigger = select?.matches('select.bp-select') ? select.closest('.bp-select-control')?.querySelector('.bp-select-control__trigger') : null;
+    if (!trigger || target.closest('button, a[href], input, textarea, select')) return;
+    event.preventDefault();
+    // An element of the label that takes the focus itself (an info tip) keeps it.
+    const focusable = target.closest('[tabindex]');
+    if (!focusable || !label.contains(focusable)) trigger.focus();
+  }, true);
+
   function enhanceSelects(root = document) {
     if (root.matches?.('select.bp-select')) {
       enhanceSelect(root);

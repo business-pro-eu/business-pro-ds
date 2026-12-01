@@ -2,9 +2,9 @@
   "schema": 1,
   "version": "20261130-2",
   "dependencies": {
-    "ds:base": "e013002c88b8040a741483d94b06c86347a0b0e4fd80291fc54fe98e4656a779",
-    "ds:all": "ce2ade792a67c983fad3507dc9822eadc1933e79efedfc7bc6539397e2d7fae3",
-    "ds:select": "08579d82c550aab371be2feb01c1edf0facc3acb6d70bdfe0bfc1d325178c3c3",
+    "ds:base": "846cef605309c8d9e9c9d1036e28ad083cd461223a3cc1ca3e3fe9684062f6e6",
+    "ds:all": "68a7edad5acb84ce3658dadc86f6a7e577d80e3d832d9881d0f92c60814a81aa",
+    "ds:select": "dc269fcba49af506d96c7b53fd05048935beb4d94af22942962e32b26eccfbb5",
     "ds:input": "126f48924a68b1eccb650f27517902d8fa7c645e7ecfeab51477b58b18de99d2",
     "ds:modal": "f2f5fd6fdefd54cd4f59dde5f14ae460415c9b94e5d4f60d4fece0a8eaddc4a6",
     "ds:table": "84272052c44222ed06e3933611b2fb804cc2dcbe9bb4044fb0d736170c3d5beb",
