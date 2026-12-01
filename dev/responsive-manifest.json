@@ -3,10 +3,10 @@
   "version": "20261201-1",
   "dependencies": {
     "ds:base": "846cef605309c8d9e9c9d1036e28ad083cd461223a3cc1ca3e3fe9684062f6e6",
-    "ds:all": "68a7edad5acb84ce3658dadc86f6a7e577d80e3d832d9881d0f92c60814a81aa",
+    "ds:all": "9e7c45d10677d78a49c5c10bd3f84764dee45a5c4179fed961a0797873b8d854",
     "ds:select": "dc269fcba49af506d96c7b53fd05048935beb4d94af22942962e32b26eccfbb5",
     "ds:input": "126f48924a68b1eccb650f27517902d8fa7c645e7ecfeab51477b58b18de99d2",
-    "ds:modal": "f2f5fd6fdefd54cd4f59dde5f14ae460415c9b94e5d4f60d4fece0a8eaddc4a6",
+    "ds:modal": "e0b676116810a576d03f46cdf6ae80f3c12adeb160eadb00d3a850f1119ae682",
     "ds:table": "84272052c44222ed06e3933611b2fb804cc2dcbe9bb4044fb0d736170c3d5beb",
     "ds:navigation": "c7b66fed6219a1a0c5035a76c1fef051c0ff7d12115afcb03258b4449d04e0da",
     "ds:breakpoints": "9b4e0b0de2c091ae1e9dfdf3c44e5a694912d216a0ee05b0741e238d2c2a0c1f"

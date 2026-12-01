@@ -5111,6 +5111,17 @@
     margin-top: var(--bp-space-4);
   }
 
+  /* A form grid that scrolls as a modal body sizes every row by its content. A tab bar that scrolls sideways has no minimum height
+     of its own, so with fields overflowing its row was squeezed and the first fields ended up against the tabs. */
+  .bp-modal__body.bp-form-grid {
+    grid-auto-rows: max-content;
+    align-content: start;
+  }
+
+  .bp-modal__body > .bp-segmented-control--scrollable {
+    flex-shrink: 0;
+  }
+
   .bp-toast {
     position: fixed;
     z-index: var(--bp-z-toast);
