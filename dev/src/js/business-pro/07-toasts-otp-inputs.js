@@ -327,8 +327,8 @@
   });
   enhanceInputActions();
 
-  // Telemetrie de diagnostic: erori JavaScript și încărcări lente, trimise către endpointul din <html data-bp-client-events="…">.
-  // Fără atribut nu colectăm nimic. Max. 20 evenimente/pagină, inclusiv cel mult 5 observații de ecran.
+  // Telemetrie de diagnostic: erori JavaScript, încărcări lente, depășire orizontală, încălcări CSP și Web Vitals, trimise către endpointul din <html data-bp-client-events="…">.
+  // Fără atribut nu colectăm nimic. Max. 20 evenimente/pagină, inclusiv cel mult 5 observații de ecran și 5 încălcări CSP.
   (function () {
     const endpoint = document.documentElement.getAttribute('data-bp-client-events');
     if (!endpoint) { return; }
@@ -357,6 +357,7 @@
         model,
         browser,
         input: window.matchMedia?.('(pointer: coarse)').matches ? 'touch' : 'mouse',
+        overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 ? 1 : 0,
         theme: document.documentElement.getAttribute('data-bp-theme') === 'dark' || (document.documentElement.getAttribute('data-bp-theme') !== 'light' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light',
       };
     };
@@ -419,7 +420,47 @@
         if (nav && nav.loadEventEnd > 4000) { push('slow_load', location.pathname, Math.round(nav.loadEventEnd)); }
       }, 0);
     });
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { flush(); } });
+    // Depășirea apare adesea după ce datele ajung în pagină: o mai verificăm o dată, la câteva secunde după încărcare.
+    window.addEventListener('load', () => { window.setTimeout(observeDisplay, 4000); });
+    // Doar directiva și gazda blocată: fără URL complet, eșantion de script sau query string.
+    const cspSeen = new Set();
+    document.addEventListener('securitypolicyviolation', (e) => {
+      const blocked = String(e.blockedURI || '');
+      let host = blocked.split(':')[0];
+      try { if (blocked.includes('://')) host = new URL(blocked).host; } catch (error) { /* rămâne schema */ }
+      const message = `${e.effectiveDirective || e.violatedDirective || ''} ${host}${e.disposition === 'report' ? ' (doar raportat)' : ''}`;
+      if (cspSeen.size >= 5 || cspSeen.has(message)) return;
+      cspSeen.add(message);
+      push('csp', message);
+    });
+    // Web Vitals (LCP, INP, CLS ×1000) din PerformanceObserver, trimise o singură dată, când pagina e ascunsă.
+    const vitals = {};
+    let vitalsSent = false;
+    const observe = (type, handle, options) => {
+      try {
+        if (typeof window.PerformanceObserver !== 'function' || !window.PerformanceObserver.supportedEntryTypes?.includes(type)) return;
+        new window.PerformanceObserver(list => list.getEntries().forEach(handle)).observe({ type, buffered: true, ...options });
+      } catch (error) { /* browser fără suport */ }
+    };
+    observe('largest-contentful-paint', entry => { vitals.LCP = Math.round(entry.startTime); });
+    let shiftSum = 0, shiftStart = 0, shiftLast = 0;
+    observe('layout-shift', entry => {
+      if (entry.hadRecentInput) return;
+      // Fereastra CLS: mutări la cel mult 1 s una de alta și 5 s în total; contează fereastra cea mai mare.
+      if (!shiftSum || entry.startTime - shiftLast > 1000 || entry.startTime - shiftStart > 5000) { shiftSum = 0; shiftStart = entry.startTime; }
+      shiftSum += entry.value;
+      shiftLast = entry.startTime;
+      vitals.CLS = Math.max(vitals.CLS || 0, Math.round(shiftSum * 1000));
+    });
+    observe('event', entry => { if (entry.interactionId) vitals.INP = Math.max(vitals.INP || 0, Math.round(entry.duration)); }, { durationThreshold: 40 });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'hidden') return;
+      if (!vitalsSent && Object.keys(vitals).length) {
+        vitalsSent = true;
+        Object.entries(vitals).forEach(([name, value]) => push('vitals', name, value));
+      }
+      flush();
+    });
   })();
 
   // Afișează bula în afara containerelor care decupează conținutul, cum sunt tabelele cu scroll.
