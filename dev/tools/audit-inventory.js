@@ -14,8 +14,11 @@ const dsRoot = path.resolve(__dirname, '..');
 const baselineFile = path.join(__dirname, 'inventory-baseline.json');
 const bundle = fs.readFileSync(path.join(dsRoot, 'assets/css/business-pro.bundle.css'), 'utf8');
 const inventory = fs.readFileSync(path.join(dsRoot, 'DS-COMPONENT-INVENTORY.md'), 'utf8');
-// Pictogramele (bp-outline-icon--<nume>) sunt generate din tools/icon-map.json și documentate în ICONS.md, nu una câte una în inventar.
-const classes = [...new Set([...bundle.matchAll(/\.(bp-[a-zA-Z0-9_-]+)/g)].map((m) => m[1]))].filter((c) => !c.startsWith('bp-outline-icon--')).sort();
+// Pictogramele generate (bp-icon--<nume>, cu excepția modificatorilor sm/lg/xl/spin) sunt documentate în ICONS.md, nu una câte una în inventar.
+const ICON_MODIFIERS = new Set(['bp-icon--sm', 'bp-icon--lg', 'bp-icon--xl']);
+const classes = [...new Set([...bundle.matchAll(/\.(bp-[a-zA-Z0-9_-]+)/g)].map((m) => m[1]))]
+  .filter((c) => !c.startsWith('bp-outline-icon--') && (!c.startsWith('bp-icon--') || ICON_MODIFIERS.has(c)))
+  .sort();
 const documented = new Set([...inventory.matchAll(/bp-[a-zA-Z0-9_-]+/g)].map((m) => m[0]));
 
 const baseline = new Set(fs.existsSync(baselineFile) ? JSON.parse(fs.readFileSync(baselineFile, 'utf8')) : []);

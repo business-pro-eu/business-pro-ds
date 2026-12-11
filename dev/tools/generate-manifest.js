@@ -22,6 +22,7 @@ const publicFiles = [
   'assets/css/documents.css',
   'assets/css/advanced.css',
   'assets/css/gallery.css',
+  'assets/vendor/lucide/lucide.min.css',
   'assets/vendor/fontawesome/css/fontawesome.subset.min.css',
   'assets/vendor/fontawesome/css/fontawesome.min.css',
   'assets/vendor/fontawesome/css/solid.min.css',

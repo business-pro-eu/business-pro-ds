@@ -95,7 +95,7 @@ const APP_WORD = /(^|[^a-z])(lead|leads|crm|campaign|invoice|driver|vehicle|bene
 const BARE_STATE = /\.(open|active|done|current|visible|selected|dragging|drag-over)(?![a-zA-Z0-9_-])/;
 const VENDOR_SELECTOR = /flatpickr|\.ql-|tagify|maplibregl/;
 function checkNamingGovernance(file, source) {
-  const withoutVendor = source.replace(/\/\* ===== vendor:fontawesome start ===== \*\/[\s\S]*?\/\* ===== vendor:fontawesome end ===== \*\//g, '');
+  const withoutVendor = source.replace(/\/\* ===== vendor:(?:fontawesome|icons) start ===== \*\/[\s\S]*?\/\* ===== vendor:(?:fontawesome|icons) end ===== \*\//g, '');
   const stripped = withoutVendor.replace(/\/\*[\s\S]*?\*\//g, '');
   for (const match of stripped.matchAll(/([^{};]+)\{/g)) {
     const selector = match[1];

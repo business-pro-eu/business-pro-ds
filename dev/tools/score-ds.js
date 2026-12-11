@@ -180,8 +180,9 @@ const themeJs = path.join(dsRoot, 'assets/js/theme.js');
 const themeJsMin = path.join(dsRoot, 'assets/js/theme.min.js');
 const galleryJs = path.join(dsRoot, 'assets/js/gallery.js');
 const performanceBudgets = [
-  [bundle, 80 * 1024, 'CSS bundle gzip'],
-  [bundleMin, 55 * 1024, 'CSS bundle min gzip'],
+  // Include cele 324 de pictograme Lucide SVG + 6 branduri (înlocuiește cele ~32 KB de fonturi .woff2 separate).
+  [bundle, 100 * 1024, 'CSS bundle gzip'],
+  [bundleMin, 75 * 1024, 'CSS bundle min gzip'],
   [appJs, 25 * 1024, 'business-pro.js gzip'],
   [appJsMin, 16 * 1024, 'business-pro.min.js gzip'],
   [themeJs, 2 * 1024, 'theme.js gzip'],
