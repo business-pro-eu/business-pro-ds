@@ -84,6 +84,8 @@ html:has(.bp-pwa-refresh):has(.bp-floating-notify) { scroll-padding-bottom: calc
 .bp-file-thumb--add .bp-file-thumb__open .bp-icon { width: 1.125rem; min-width: 1.125rem; height: 1.125rem; font-size: 1.125rem; line-height: 1; }
 /* Insignă doar cu pictogramă (ex. stare validă pe cardurile de documente): cerc exact 28 × 28 px. */
 .bp-badge[role="img"] { width: 1.75rem; height: 1.75rem; min-width: 1.75rem; min-height: 1.75rem; padding: 0; justify-content: center; }
+/* Subantet în interiorul unui card: aceeași înălțime de 36 px ca antetul principal al cardului. */
+.bp-dashboard-section__body .bp-dashboard-section__header { min-height: var(--bp-control-height-sm); }
 .bp-scan__status { margin: 0; font-size: var(--bp-font-size-sm); color: var(--bp-color-text-muted); }
 .bp-scan__status.is-warning { color: var(--bp-status-warning-text); }
 .bp-scan__meta { margin: 0; font-size: var(--bp-font-size-xs); color: var(--bp-color-text-muted); }
