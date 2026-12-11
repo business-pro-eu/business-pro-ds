@@ -224,20 +224,14 @@
     border-color: var(--bp-button-primary-bg-hover);
   }
 
-  /* Butonul de 28px poartă o pictogramă de 12px; cromul de 36px (antet, modale, paginare) păstrează 16px. */
+  /* Pictogramele din toate butoanele (.bp-button și .bp-icon-button) au dimensiune uniformă de 16px (1rem). */
+  .bp-button .bp-icon,
   .bp-icon-button .bp-icon {
-    width: 0.75rem;
-    min-width: 0.75rem;
-    height: 0.75rem;
-    font-size: 0.75rem;
-  }
-
-  :where(.bp-modal__header, .bp-header-tools, .bp-pagination--inline, .bp-modal__footer--actions, .bp-pwa-install) .bp-icon-button .bp-icon,
-  [data-fleet-modal-close].bp-icon-button .bp-icon {
     width: 1rem;
     min-width: 1rem;
     height: 1rem;
     font-size: 1rem;
+    line-height: 1;
   }
 
   .bp-icon-button--sm {
