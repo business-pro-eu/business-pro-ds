@@ -24,6 +24,10 @@
     {
       "pattern": "^php/[a-z-]+/(src|modules/document-library)/FormPages\\.php$",
       "reason": "modules/document-library (FormPages): documentul HTML al unui formular oficial randat cu Dompdf are propriul <style> (pagină letter, imaginea formularului, texte poziționate): Dompdf nu poate încărca DS-ul."
+    },
+    {
+      "pattern": "^php/[a-z-]+/(src|modules/driver-ops-settlements)/PaymentOrderPdf\\.php$",
+      "reason": "modules/driver-ops-settlements (PaymentOrderPdf): documentul HTML pentru Dispoziția de plată PDF (Dompdf, 4 pe pagină A4) are propriul <style>; Dompdf nu poate încărca DS-ul."
     }
   ],
   "inlineStyle": [
