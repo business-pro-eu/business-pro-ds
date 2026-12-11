@@ -16,7 +16,7 @@ const mapData = JSON.parse(fs.readFileSync(path.join(__dirname, 'icon-map.json')
 const iconsDir = path.join(__dirname, 'icons-src');
 const brandsDir = path.join(__dirname, 'brands-src');
 const outDir = path.join(dsRoot, 'assets/vendor/lucide');
-const STROKE = '1.75';
+const STROKE = '2';
 
 function extractInner(file) {
   const svg = fs.readFileSync(file, 'utf8');

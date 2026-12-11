@@ -175,7 +175,7 @@
     toggle.className = 'bp-icon-button bp-combobox__toggle';
     toggle.setAttribute('aria-label', 'Afișează opțiunile');
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.appendChild(bpIcon('fa-solid', 'fa-list'));
+    toggle.appendChild(bpIcon('bp-icon--list'));
     wrapper.appendChild(toggle);
 
     const menu = document.createElement('div');

@@ -46,7 +46,7 @@
         heading.textContent = title;
         titleWrap.appendChild(heading);
         const closeButton = make('button', 'bp-icon-button', { type: 'button', 'data-bp-dialog-close': '', 'aria-label': 'Închide' });
-        closeButton.appendChild(make('i', 'bp-icon fa-solid fa-xmark', { 'aria-hidden': 'true' }));
+        closeButton.appendChild(make('i', 'bp-icon bp-icon--x', { 'aria-hidden': 'true' }));
         header.append(titleWrap, closeButton);
         dialog.appendChild(header);
       }
@@ -204,8 +204,8 @@
         passwordToggle.setAttribute('aria-label', showPassword ? 'Ascunde parola' : 'Afișează parola');
         passwordToggle.setAttribute('title', showPassword ? 'Ascunde parola' : 'Afișează parola');
         const icon = passwordToggle.querySelector('.bp-icon');
-        icon?.classList.toggle('fa-eye', !showPassword);
-        icon?.classList.toggle('fa-eye-slash', showPassword);
+        icon?.classList.toggle('bp-icon--eye', !showPassword);
+        icon?.classList.toggle('bp-icon--eye-off', showPassword);
       }
       return;
     }

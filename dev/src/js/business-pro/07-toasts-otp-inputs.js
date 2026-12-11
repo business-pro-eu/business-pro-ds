@@ -26,10 +26,10 @@
     if (!content) return null;
 
     const icons = {
-      success: 'fa-circle-check',
-      danger: 'fa-circle-xmark',
-      warning: 'fa-triangle-exclamation',
-      info: 'fa-circle-info'
+      success: 'bp-icon--circle-check',
+      danger: 'bp-icon--circle-x',
+      warning: 'bp-icon--triangle-alert',
+      info: 'bp-icon--info'
     };
     const toast = document.createElement('div');
     toast.className = `bp-toast bp-toast--${validType}`;
@@ -37,13 +37,13 @@
     toast.setAttribute('aria-live', validType === 'danger' ? 'assertive' : 'polite');
     toast.setAttribute('aria-atomic', 'true');
 
-    const icon = bpIcon('fa-solid', icons[validType]);
+    const icon = bpIcon(icons[validType]);
     const text = textElement('span', 'bp-toast__message', content);
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'bp-toast__close';
     close.setAttribute('aria-label', 'Închide notificarea');
-    close.appendChild(bpIcon('fa-solid', 'fa-xmark'));
+    close.appendChild(bpIcon('bp-icon--x'));
     toast.append(icon, text, close);
 
     let dismissed = false;
@@ -629,7 +629,7 @@
     button.className = 'bp-icon-button bp-overflow__trigger';
     button.setAttribute('aria-label', label);
     button.title = label;
-    button.append(bpIcon('fa-solid', 'fa-arrows-rotate'));
+    button.append(bpIcon('bp-icon--refresh-cw'));
     button.addEventListener('click', async () => {
       if (Array.from(document.forms).some(form => editedForms.has(form) && form.getClientRects().length > 0)) {
         const confirmed = await confirmDialog({

@@ -96,8 +96,8 @@
       button.setAttribute('title', nextLabel);
       button.setAttribute('aria-pressed', String(theme === 'dark'));
       const icon = button.querySelector('.bp-icon');
-      icon?.classList.toggle('fa-sun', theme === 'dark');
-      icon?.classList.toggle('fa-moon', theme !== 'dark');
+      icon?.classList.toggle('bp-icon--sun', theme === 'dark');
+      icon?.classList.toggle('bp-icon--moon', theme !== 'dark');
     });
   }
 

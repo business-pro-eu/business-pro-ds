@@ -123,8 +123,8 @@
       button.setAttribute('title', nextLabel);
       button.setAttribute('aria-pressed', String(theme === 'dark'));
       const icon = button.querySelector('.bp-icon');
-      icon?.classList.toggle('fa-sun', theme === 'dark');
-      icon?.classList.toggle('fa-moon', theme !== 'dark');
+      icon?.classList.toggle('bp-icon--sun', theme === 'dark');
+      icon?.classList.toggle('bp-icon--moon', theme !== 'dark');
     });
   }
 
@@ -565,7 +565,7 @@
     toggle.className = 'bp-icon-button bp-combobox__toggle';
     toggle.setAttribute('aria-label', 'Afișează opțiunile');
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.appendChild(bpIcon('fa-solid', 'fa-list'));
+    toggle.appendChild(bpIcon('bp-icon--list'));
     wrapper.appendChild(toggle);
 
     const menu = document.createElement('div');
@@ -1207,7 +1207,7 @@
         heading.textContent = title;
         titleWrap.appendChild(heading);
         const closeButton = make('button', 'bp-icon-button', { type: 'button', 'data-bp-dialog-close': '', 'aria-label': 'Închide' });
-        closeButton.appendChild(make('i', 'bp-icon fa-solid fa-xmark', { 'aria-hidden': 'true' }));
+        closeButton.appendChild(make('i', 'bp-icon bp-icon--x', { 'aria-hidden': 'true' }));
         header.append(titleWrap, closeButton);
         dialog.appendChild(header);
       }
@@ -1365,8 +1365,8 @@
         passwordToggle.setAttribute('aria-label', showPassword ? 'Ascunde parola' : 'Afișează parola');
         passwordToggle.setAttribute('title', showPassword ? 'Ascunde parola' : 'Afișează parola');
         const icon = passwordToggle.querySelector('.bp-icon');
-        icon?.classList.toggle('fa-eye', !showPassword);
-        icon?.classList.toggle('fa-eye-slash', showPassword);
+        icon?.classList.toggle('bp-icon--eye', !showPassword);
+        icon?.classList.toggle('bp-icon--eye-off', showPassword);
       }
       return;
     }
@@ -1510,10 +1510,10 @@
     if (!content) return null;
 
     const icons = {
-      success: 'fa-circle-check',
-      danger: 'fa-circle-xmark',
-      warning: 'fa-triangle-exclamation',
-      info: 'fa-circle-info'
+      success: 'bp-icon--circle-check',
+      danger: 'bp-icon--circle-x',
+      warning: 'bp-icon--triangle-alert',
+      info: 'bp-icon--info'
     };
     const toast = document.createElement('div');
     toast.className = `bp-toast bp-toast--${validType}`;
@@ -1521,13 +1521,13 @@
     toast.setAttribute('aria-live', validType === 'danger' ? 'assertive' : 'polite');
     toast.setAttribute('aria-atomic', 'true');
 
-    const icon = bpIcon('fa-solid', icons[validType]);
+    const icon = bpIcon(icons[validType]);
     const text = textElement('span', 'bp-toast__message', content);
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'bp-toast__close';
     close.setAttribute('aria-label', 'Închide notificarea');
-    close.appendChild(bpIcon('fa-solid', 'fa-xmark'));
+    close.appendChild(bpIcon('bp-icon--x'));
     toast.append(icon, text, close);
 
     let dismissed = false;
@@ -2113,7 +2113,7 @@
     button.className = 'bp-icon-button bp-overflow__trigger';
     button.setAttribute('aria-label', label);
     button.title = label;
-    button.append(bpIcon('fa-solid', 'fa-arrows-rotate'));
+    button.append(bpIcon('bp-icon--refresh-cw'));
     button.addEventListener('click', async () => {
       if (Array.from(document.forms).some(form => editedForms.has(form) && form.getClientRects().length > 0)) {
         const confirmed = await confirmDialog({

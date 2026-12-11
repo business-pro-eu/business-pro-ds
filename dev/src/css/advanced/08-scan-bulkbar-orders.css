@@ -82,7 +82,7 @@ html:has(.bp-pwa-refresh):has(.bp-floating-notify) { scroll-padding-bottom: calc
 .bp-file-thumb--add .bp-file-thumb__open { display: grid; place-items: center; border-style: dashed; background: transparent; }
 .bp-button > .bp-icon,
 .bp-icon-button > .bp-icon,
-.bp-file-thumb--add .bp-file-thumb__open .bp-icon { width: 0.875rem; min-width: 0.875rem; height: 0.875rem; font-size: 0.875rem; line-height: 1; }
+.bp-file-thumb--add .bp-file-thumb__open .bp-icon { width: 1rem; min-width: 1rem; height: 1rem; font-size: 1rem; line-height: 1; }
 /* Insignă doar cu pictogramă (ex. stare validă pe cardurile de documente): cerc exact 28 × 28 px. */
 .bp-badge[role="img"] { width: 1.75rem; height: 1.75rem; min-width: 1.75rem; min-height: 1.75rem; padding: 0; justify-content: center; }
 /* Subantet în interiorul unui card: aceeași înălțime de 36 px ca antetul principal al cardului. */
@@ -193,7 +193,7 @@ html:has(.bp-pwa-refresh):has(.bp-floating-notify) { scroll-padding-bottom: calc
 
 /* Fila/segmentul cu pictogramă și text (și ca <a>): pe aceeași linie, centrate vertical, cu spațiu egal; pictogramele au aceeași lățime ca textul să nu danseze. */
 .bp-segmented-control__item { display: inline-flex; align-items: center; justify-content: center; gap: var(--bp-space-2); text-decoration: none; white-space: nowrap; line-height: 1.2; }
-.bp-segmented-control__item > .bp-icon { flex: none; inline-size: 0.875rem; text-align: center; line-height: 1; }
+.bp-segmented-control__item > .bp-icon { flex: none; inline-size: 1rem; text-align: center; line-height: 1; }
 
 /* Paginare: prima pagină nu are săgeată înapoi, ultima nu are săgeată înainte; un buton de pagină dezactivat nu se afișează. */
 .bp-pagination .bp-icon-button:is(:disabled, [aria-disabled="true"]) { display: none; }
