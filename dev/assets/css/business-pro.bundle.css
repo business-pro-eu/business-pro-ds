@@ -7818,9 +7818,27 @@ main[tabindex="-1"]:is(:focus, :focus-visible) { outline: 0; }
 @media (min-width: 48rem) and (pointer: fine) {
   :where(.bp-app-header, .bp-action-group) .bp-icon-button--sm { width: 1.75rem; min-width: 1.75rem; height: 1.75rem; min-height: 1.75rem; }
 }
-/* Pe ecrane mobile (< 48rem), acțiunile din antet devin compacte rotunde (icon-only) */
+/* Selectorul de limbă: cerc compact monocrom cu codul ISO (RO / EN), uniform cu butoanele rotunde din antet pe desktop și mobil. */
+#bpLoginLangTrigger,
+.bp-app-header .bp-action-group > :is(.bp-button, .bp-filter-dropdown > .bp-button):has(> .bp-flag) {
+  width: var(--bp-control-height-sm);
+  min-width: var(--bp-control-height-sm);
+  height: var(--bp-control-height-sm);
+  min-height: var(--bp-control-height-sm);
+  padding: 0;
+  gap: 0;
+  justify-content: center;
+  border-radius: var(--bp-radius-full);
+  font-size: var(--bp-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+#bpLoginLangTrigger > .bp-flag,
+.bp-app-header .bp-action-group > :is(.bp-button, .bp-filter-dropdown > .bp-button):has(> .bp-flag) > .bp-flag {
+  display: none;
+}
+/* Pe ecrane mobile (< 48rem), acțiunile din antet devin compacte rotunde (icon-only), păstrând codul ISO în selectorul de limbă. */
 @media (max-width: 47.999rem) {
-  #bpLoginLangTrigger,
   .bp-app-header .bp-action-group > :is(.bp-button, .bp-filter-dropdown > .bp-button) {
     width: var(--bp-control-height-sm);
     min-width: var(--bp-control-height-sm);
@@ -7830,23 +7848,7 @@ main[tabindex="-1"]:is(:focus, :focus-visible) { outline: 0; }
     justify-content: center;
     border-radius: var(--bp-radius-full);
   }
-  #bpLoginLangTrigger {
-    vertical-align: top;
-    overflow: hidden;
-    border: 0;
-    background: transparent;
-  }
-  #bpLoginLangTrigger > .bp-flag {
-    width: 100%;
-    height: 100%;
-    scale: calc(26 / 24); /* Compensează marginea transparentă de 1px din SVG. */
-  }
-  #bpLoginLangTrigger:focus-visible {
-    outline: 2px solid var(--bp-color-text-strong);
-    outline-offset: 2px;
-  }
-  #bpLoginLangTrigger > span,
-  .bp-app-header .bp-action-group > :is(.bp-button, .bp-filter-dropdown > .bp-button) > :not(.bp-icon, .bp-flag) {
+  .bp-app-header .bp-action-group > :is(.bp-button, .bp-filter-dropdown > .bp-button):not(:has(> .bp-flag)) > :not(.bp-icon, .bp-flag) {
     display: none;
   }
 }
