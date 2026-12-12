@@ -592,7 +592,8 @@
    ═══════════════════════════════════════════ */
 
 .bp-bar-chart {
-  min-height: 18rem;
+  inline-size: 100%;
+  min-block-size: 0;
 }
 .bp-bar-chart__legend {
   display: flex;
@@ -617,9 +618,10 @@
 .bp-bar-chart__plot {
   display: grid;
   grid-template-columns: repeat(10, minmax(3.5rem, 1fr));
+  inline-size: 100%;
+  min-inline-size: 0;
   align-items: end;
   gap: var(--bp-space-3);
-  min-height: 15rem;
   overflow-x: auto;
   padding-bottom: var(--bp-space-1);
 }
