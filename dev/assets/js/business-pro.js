@@ -340,21 +340,14 @@
         const panelTop = Math.round(triggerRect.bottom + 16);
         let panelWidth = hostRect.width;
         if (menu.matches('.bp-nav-grid')) {
-          // One section: its title is redundant. On desktop the panel is only as wide as its busiest section needs (never wider than the content area) and sits against the right edge.
+          // One section: its title is redundant. The panel is two columns wide (22.5rem, the width of a phone screen minus the gutters), against the right edge, so a button is as wide on desktop as on mobile.
           const sections = Array.from(menu.querySelectorAll('.bp-nav-grid__section')).filter((section) => !section.hidden);
           menu.classList.toggle('bp-nav-grid--single', sections.length <= 1);
           if (viewportWidth >= 768) requestAnimationFrame(() => menu.querySelector('[data-bp-nav-search]')?.focus({ preventScroll: true }));
-          if (viewportWidth >= 768) {
-            if (menu.matches('.bp-nav-grid--switcher')) {
-              panelWidth = Math.min(hostRect.width, Math.max(340, Math.round(22 * rootFontSize)));
-            } else {
-              const perSection = sections.map((section) => Array.from(section.querySelectorAll('.bp-nav-grid__item')).filter((item) => !item.hidden).length);
-              const columns = Math.max(1, ...perSection);
-              const itemsEl = menu.querySelector('.bp-nav-grid__items');
-              const gap = parseFloat(itemsEl ? getComputedStyle(itemsEl).columnGap : '8') || 8;
-              const chrome = parseFloat(menuComputedStyle.paddingLeft) + parseFloat(menuComputedStyle.paddingRight) + parseFloat(menuComputedStyle.borderLeftWidth) + parseFloat(menuComputedStyle.borderRightWidth);
-              panelWidth = Math.min(hostRect.width, Math.ceil(chrome + columns * 11 * rootFontSize + (columns - 1) * gap) + 1);
-            }
+          if (!menu.matches('.bp-nav-grid--switcher')) {
+            panelWidth = Math.min(hostRect.width, 22.5 * rootFontSize);
+          } else if (viewportWidth >= 768) {
+            panelWidth = Math.min(hostRect.width, Math.max(340, Math.round(22 * rootFontSize)));
           }
         }
         if (menu.matches('.bp-filter-panel') && viewportWidth >= 768) {
