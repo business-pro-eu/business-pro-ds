@@ -2224,11 +2224,12 @@ html:has(.bp-pwa-refresh):has(.bp-floating-notify) { scroll-padding-bottom: calc
 .bp-receipt__row--muted { font-size: var(--bp-font-size-sm); color: var(--bp-color-text-muted); }
 .bp-receipt__row--total { font-size: var(--bp-font-size-xl); }
 .bp-receipt__rule { border-block-start: 1px dashed var(--bp-color-border); }
-/* Fixed columns after the text, so logos and buttons line up across rows: a 16px-high logo, then the action. */
-.bp-receipt__logo { display: flex; flex: 0 0 6rem; justify-content: center; }
-.bp-receipt__logo > img { block-size: 1rem; inline-size: auto; max-inline-size: 100%; object-fit: contain; }
+/* A provider logo in place of a list card's icon: a wider, plain box so wide wordmarks stay legible. */
+.bp-list-card__icon.bp-list-card__icon--logo { width: 6rem; padding-inline: var(--bp-space-1); background: var(--bp-color-surface); border: 1px solid var(--bp-color-border); }
+.bp-list-card__icon--logo > img { block-size: 1rem; inline-size: auto; max-inline-size: 100%; object-fit: contain; }
+/* A fixed action column, so rows with and without a button line up. */
 .bp-receipt__action { display: flex; flex: 0 0 2.75rem; justify-content: flex-end; }
-@media (max-width: 40rem) { .bp-receipt__logo { flex-basis: 4.5rem; } }
+@media (max-width: 40rem) { .bp-list-card__icon.bp-list-card__icon--logo { width: 4.5rem; } }
 .bp-grid > .bp-dashboard-section { align-content: start; }   /* alăturate și întinse la aceeași înălțime: conținutul rămâne sus */
 .bp-tooltip--inline { vertical-align: text-bottom; }   /* a tooltip icon that sits in a line of text, centred on it */
 .bp-media-cell { display: flex; align-items: center; gap: var(--bp-space-3); min-width: 0; }
