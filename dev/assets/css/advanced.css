@@ -2215,9 +2215,8 @@ html:has(.bp-pwa-refresh):has(.bp-floating-notify) { scroll-padding-bottom: calc
 .bp-thumb { display: inline-grid; place-items: center; flex: none; box-sizing: border-box; padding: var(--bp-thumb-pad, 0.375rem); inline-size: 3.5rem; block-size: 3.5rem; overflow: hidden; border: 1px solid var(--bp-color-border); border-radius: var(--bp-thumb-radius); background: var(--bp-fill-tertiary); color: var(--bp-color-text-muted); }
 .bp-thumb > img { display: block; inline-size: 100%; block-size: 100%; min-inline-size: 0; min-block-size: 0; object-fit: contain; border-radius: calc(var(--bp-thumb-radius) - var(--bp-thumb-pad, 0.375rem)); }
 .bp-thumb__mark { display: block; inline-size: 100%; block-size: 100%; color: var(--bp-color-text-strong); }   /* desen SVG inline care ia culoarea textului: alb sau negru după temă */
-.bp-provider-logo { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; block-size: 2.5rem; min-inline-size: 2.5rem; padding: 0.25rem 0.5rem; border: 1px solid var(--bp-color-border); border-radius: var(--bp-thumb-radius); background: white; }   /* sigla unui furnizor: fond alb în ambele teme, siglele sunt desenate pentru alb */
+.bp-provider-logo { display: inline-flex; align-items: center; justify-content: center; block-size: 2rem; }   /* sigla unui furnizor, direct pe fundal; cele desenate separat pe teme folosesc .bp-theme-logo */
 .bp-provider-logo > img { block-size: 100%; inline-size: auto; max-inline-size: 7rem; object-fit: contain; }
-.bp-provider-logo--themed { background: transparent; }   /* siglă cu variante pe teme (.bp-theme-logo): stă direct pe fundalul paginii */
 .bp-thumb--lg { --bp-thumb-pad: var(--bp-space-2); inline-size: 7rem; block-size: 7rem; }
 .bp-media-cell { display: flex; align-items: center; gap: var(--bp-space-3); min-width: 0; }
 .bp-media-cell > :last-child { min-width: 0; }
