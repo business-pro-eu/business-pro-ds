@@ -340,12 +340,12 @@
         const panelTop = Math.round(triggerRect.bottom + 16);
         let panelWidth = hostRect.width;
         if (menu.matches('.bp-nav-grid')) {
-          // One section: its title is redundant. The panel is two columns wide (22.5rem, the width of a phone screen minus the gutters), against the right edge, so a button is as wide on desktop as on mobile.
+          // One section: its title is redundant. The panel is two columns wide (23.5rem, a phone screen minus 8px on each side), against the right edge, so a button is as wide on desktop as on mobile.
           const sections = Array.from(menu.querySelectorAll('.bp-nav-grid__section')).filter((section) => !section.hidden);
           menu.classList.toggle('bp-nav-grid--single', sections.length <= 1);
           if (viewportWidth >= 768) requestAnimationFrame(() => menu.querySelector('[data-bp-nav-search]')?.focus({ preventScroll: true }));
           if (!menu.matches('.bp-nav-grid--switcher')) {
-            panelWidth = Math.min(hostRect.width, 22.5 * rootFontSize);
+            panelWidth = Math.min(viewportWidth - 16, 23.5 * rootFontSize);
           } else if (viewportWidth >= 768) {
             panelWidth = Math.min(hostRect.width, Math.max(340, Math.round(22 * rootFontSize)));
           }
@@ -362,7 +362,7 @@
         const panelUp = preferUp && menu.matches('.bp-filter-panel');
         menu.classList.toggle('is-opening-up', panelUp);
         Object.assign(menu.style, {
-          left: `${Math.round(menu.matches('.bp-nav-grid') ? hostRect.right - panelWidth : hostRect.left)}px`,
+          left: `${Math.round(menu.matches('.bp-nav-grid') ? Math.max(8, Math.min(hostRect.right - panelWidth, viewportWidth - 8 - panelWidth)) : hostRect.left)}px`,
           right: 'auto',
           width: `${Math.round(panelWidth)}px`,
           maxWidth: `${Math.round(panelWidth)}px`,
