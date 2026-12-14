@@ -1,7 +1,7 @@
 @layer vendor, tokens, foundation, components, documents, advanced;
-@import url("../vendor/lucide/lucide.min.css?v=20261214-9") layer(vendor);
-@import url("./tokens.css?v=20261214-9") layer(tokens);
-@import url("./foundation.css?v=20261214-9") layer(foundation);
-@import url("./components.css?v=20261214-9") layer(components);
-@import url("./documents.css?v=20261214-9") layer(documents);
-@import url("./advanced.css?v=20261214-9") layer(advanced);
+@import url("../vendor/lucide/lucide.min.css?v=20261214-10") layer(vendor);
+@import url("./tokens.css?v=20261214-10") layer(tokens);
+@import url("./foundation.css?v=20261214-10") layer(foundation);
+@import url("./components.css?v=20261214-10") layer(components);
+@import url("./documents.css?v=20261214-10") layer(documents);
+@import url("./advanced.css?v=20261214-10") layer(advanced);
