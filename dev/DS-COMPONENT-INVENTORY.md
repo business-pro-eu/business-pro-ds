@@ -394,6 +394,7 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 
 - `bp-modal`
 - `bp-modal--fullscreen-mobile`
+- `bp-modal--search` (căutare rapidă: pe telefon card compact sub marginea de sus, nu foaie pe tot ecranul)
 - `bp-modal--wide`
 - `bp-modal-backdrop`
 - `bp-modal__body`

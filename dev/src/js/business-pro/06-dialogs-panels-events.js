@@ -273,9 +273,9 @@
     const filterSearch = event.target.closest('[data-bp-filter-menu-search]');
     if (filterSearch) {
       const menu = filterSearch.closest('.bp-filter-menu');
-      const query = String(filterSearch.value || '').trim().toLocaleLowerCase();
+      const query = bpFold(String(filterSearch.value || '').trim());
       filterMenuItems(menu).forEach((item) => {
-        const text = String(item.textContent || '').toLocaleLowerCase();
+        const text = bpFold(item.textContent || '');
         item.hidden = !!query && !text.includes(query);
       });
       positionOpenDropdowns();

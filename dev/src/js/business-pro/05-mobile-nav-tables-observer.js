@@ -367,11 +367,13 @@
         unportalMenu(target);
         continue;
       }
-      const openedMenu = target.matches('[data-bp-floating-menu]:not([hidden]), .bp-filter-dropdown__menu.is-open, .bp-menu-toggle-state.is-open')
-        ? target
-        : target.matches('.bp-nav-dropdown.is-open')
-          ? target.querySelector('.nav-dropdown-menu')
-          : null;
+      const panelOfFilter = mutation.attributeName === 'hidden' && target.matches('[data-bp-mobile-filter-source] > *') ? target.closest('.bp-filter-panel.is-open') : null;
+      const openedMenu = panelOfFilter
+        || (target.matches('[data-bp-floating-menu]:not([hidden]), .bp-filter-dropdown__menu.is-open, .bp-menu-toggle-state.is-open')
+          ? target
+          : target.matches('.bp-nav-dropdown.is-open')
+            ? target.querySelector('.nav-dropdown-menu')
+            : null);
       if (openedMenu) scheduleOpenDropdownSync(openedMenu);
     }
   }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });

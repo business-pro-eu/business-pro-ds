@@ -47,6 +47,28 @@
     max-height: none;
   }
 
+  /* Quick search: on a phone a compact card under the top edge (not a full-screen sheet); it grows with the results and scrolls beyond ~60% of the screen. */
+  @media (max-width: 47.999rem) {
+    .bp-modal-backdrop:has(> .bp-modal--search) {
+      padding: max(var(--bp-space-3), env(safe-area-inset-top)) var(--bp-space-3) var(--bp-space-3);
+      align-items: flex-start;
+    }
+
+    .bp-modal--search {
+      height: auto;
+      max-height: min(32rem, calc(100dvh - var(--bp-space-6)));
+      border-radius: var(--bp-modal-radius);
+    }
+
+    .bp-modal--search .bp-modal__header {
+      padding-block: var(--bp-space-3) 0;
+    }
+
+    .bp-modal--search .bp-list-card--flat.bp-list-card--interactive {
+      padding: var(--bp-space-2) var(--bp-space-3);
+    }
+  }
+
   .bp-modal__header,
   .bp-modal__footer {
     display: flex;

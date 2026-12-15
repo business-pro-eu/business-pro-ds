@@ -150,14 +150,16 @@
     const above = Math.max(0, triggerRect.top - gap - gutter);
     // Under a list (the bottom toolbar) a menu opens upward whenever there is room above; elsewhere only when it does not fit below.
     const preferUp = !!trigger.closest?.('.bp-data-toolbar--bottom');
-    const openUp = preferUp ? above > 0 && (above >= rect.height || above > below) : rect.height > below && above > below;
-    // The list itself shows at most ten rows (CSS: --bp-menu-visible-rows); the menu only has to fit the viewport.
-    const maxHeight = Math.max(96, Math.min(openUp ? above : below, viewportHeight - gutter * 2));
+    const openUp = isFilterMenu
+      ? (preferUp ? above >= rect.height : rect.height > below && above >= rect.height)
+      : preferUp ? above > 0 && (above >= rect.height || above > below) : rect.height > below && above > below;
+    const pinFilterMenu = isFilterMenu && rect.height > 0 && !openUp && rect.height > below;
+    const maxHeight = Math.max(96, Math.min(isFilterMenu ? Infinity : openUp ? above : below, viewportHeight - gutter * 2));
 
     Object.assign(menu.style, {
       left: `${Math.round(leftInViewport - parentRect.left)}px`,
       right: 'auto',
-      top: openUp ? 'auto' : `${Math.round(triggerRect.bottom + gap - parentRect.top)}px`,
+      top: pinFilterMenu ? `${Math.round(Math.max(gutter, viewportHeight - gutter - rect.height) - parentRect.top)}px` : openUp ? 'auto' : `${Math.round(triggerRect.bottom + gap - parentRect.top)}px`,
       bottom: openUp ? `${Math.round(parentRect.bottom - triggerRect.top + gap)}px` : 'auto',
       maxHeight: `${Math.round(maxHeight)}px`,
       maxWidth: `${Math.round(maxMenuWidth)}px`,
@@ -188,7 +190,9 @@
           const columns = Math.max(1, ...sources.map((source) => Array.from(source.children).filter((child) => !child.hidden).length));
           const gap = parseFloat(sources[0] ? getComputedStyle(sources[0]).columnGap : '8') || 8;
           const chrome = parseFloat(menuComputedStyle.paddingLeft) + parseFloat(menuComputedStyle.paddingRight) + parseFloat(menuComputedStyle.borderLeftWidth) + parseFloat(menuComputedStyle.borderRightWidth);
-          panelWidth = Math.min(hostRect.width, Math.ceil(chrome + columns * 12 * rootFontSize + (columns - 1) * gap) + 1);
+          const maxColumns = Math.max(1, Math.floor((hostRect.width - chrome + gap) / (12 * rootFontSize + gap)));
+          const balanced = Math.ceil(columns / Math.ceil(columns / maxColumns));
+          panelWidth = Math.min(hostRect.width, Math.ceil(chrome + balanced * 12 * rootFontSize + (balanced - 1) * gap) + 1);
         }
         // The filter panel under a list opens upward, 16px above its button.
         const panelUp = preferUp && menu.matches('.bp-filter-panel');

@@ -123,7 +123,7 @@
     if (!input) return;
     const menu = input.closest('.bp-nav-grid');
     if (!menu) return;
-    const fold = (text) => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const fold = (text) => bpFold(text).trim();
     const query = fold(input.value);
     let shown = 0;
     menu.querySelectorAll('.bp-nav-grid__item').forEach((item) => {

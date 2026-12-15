@@ -362,7 +362,8 @@
     scrollbar-color: color-mix(in srgb, var(--bp-color-text-muted) 36%, transparent) transparent;
     scrollbar-width: thin;
     background: transparent;
-    border-radius: inherit;
+    /* The list clips its rows: with the menu's own (larger) radius the first and last row lost their corners; the row radius keeps all rows alike. */
+    border-radius: var(--bp-menu-item-radius);
   }
 
   .bp-filter-menu .bp-dropdown-list::-webkit-scrollbar,

@@ -1,4 +1,8 @@
 (() => {
+  // Text pentru căutare fără majuscule și diacritice (global, folosit și de module).
+  const bpFold = (value) => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  window.bpFold = bpFold;
+
   const focusableSelector = [
     'a[href]',
     'button:not([disabled])',
@@ -150,7 +154,7 @@
     if (!input) return;
     const menu = input.closest('.bp-nav-grid');
     if (!menu) return;
-    const fold = (text) => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const fold = (text) => bpFold(text).trim();
     const query = fold(input.value);
     let shown = 0;
     menu.querySelectorAll('.bp-nav-grid__item').forEach((item) => {
@@ -318,14 +322,16 @@
     const above = Math.max(0, triggerRect.top - gap - gutter);
     // Under a list (the bottom toolbar) a menu opens upward whenever there is room above; elsewhere only when it does not fit below.
     const preferUp = !!trigger.closest?.('.bp-data-toolbar--bottom');
-    const openUp = preferUp ? above > 0 && (above >= rect.height || above > below) : rect.height > below && above > below;
-    // The list itself shows at most ten rows (CSS: --bp-menu-visible-rows); the menu only has to fit the viewport.
-    const maxHeight = Math.max(96, Math.min(openUp ? above : below, viewportHeight - gutter * 2));
+    const openUp = isFilterMenu
+      ? (preferUp ? above >= rect.height : rect.height > below && above >= rect.height)
+      : preferUp ? above > 0 && (above >= rect.height || above > below) : rect.height > below && above > below;
+    const pinFilterMenu = isFilterMenu && rect.height > 0 && !openUp && rect.height > below;
+    const maxHeight = Math.max(96, Math.min(isFilterMenu ? Infinity : openUp ? above : below, viewportHeight - gutter * 2));
 
     Object.assign(menu.style, {
       left: `${Math.round(leftInViewport - parentRect.left)}px`,
       right: 'auto',
-      top: openUp ? 'auto' : `${Math.round(triggerRect.bottom + gap - parentRect.top)}px`,
+      top: pinFilterMenu ? `${Math.round(Math.max(gutter, viewportHeight - gutter - rect.height) - parentRect.top)}px` : openUp ? 'auto' : `${Math.round(triggerRect.bottom + gap - parentRect.top)}px`,
       bottom: openUp ? `${Math.round(parentRect.bottom - triggerRect.top + gap)}px` : 'auto',
       maxHeight: `${Math.round(maxHeight)}px`,
       maxWidth: `${Math.round(maxMenuWidth)}px`,
@@ -356,7 +362,9 @@
           const columns = Math.max(1, ...sources.map((source) => Array.from(source.children).filter((child) => !child.hidden).length));
           const gap = parseFloat(sources[0] ? getComputedStyle(sources[0]).columnGap : '8') || 8;
           const chrome = parseFloat(menuComputedStyle.paddingLeft) + parseFloat(menuComputedStyle.paddingRight) + parseFloat(menuComputedStyle.borderLeftWidth) + parseFloat(menuComputedStyle.borderRightWidth);
-          panelWidth = Math.min(hostRect.width, Math.ceil(chrome + columns * 12 * rootFontSize + (columns - 1) * gap) + 1);
+          const maxColumns = Math.max(1, Math.floor((hostRect.width - chrome + gap) / (12 * rootFontSize + gap)));
+          const balanced = Math.ceil(columns / Math.ceil(columns / maxColumns));
+          panelWidth = Math.min(hostRect.width, Math.ceil(chrome + balanced * 12 * rootFontSize + (balanced - 1) * gap) + 1);
         }
         // The filter panel under a list opens upward, 16px above its button.
         const panelUp = preferUp && menu.matches('.bp-filter-panel');
@@ -396,45 +404,34 @@
     return [...new Set(items)];
   }
 
-  // Regula „un filtru cu o singură opțiune nu se afișează": nu are ce să filtreze. Se aplică filtrelor din bare de unelte care au o
-  // opțiune „Toate" (semnătura unui filtru): rămâne cel mult o opțiune reală, deci se ascunde, în afară de cazul în care are o valoare
-  // aplicată (`is-active`, ca să poată fi golit) sau e marcat `data-bp-keep-visible`. Ascunderea o face DS-ul (`data-bp-single-option`),
-  // deci tot DS-ul o scoate când apar opțiuni; ce a ascuns platforma prin `hidden` rămâne neatins.
+  // Un filtru cu o singură opțiune reală (pe lângă „Toate") se ascunde; rămâne vizibil dacă are valoare aplicată (is-active) sau data-bp-keep-visible.
   const FILTER_ALL_LABEL = /^\s*(toate|toți|toti|tot|all|any|oricare)\b/i;
 
   function filterItemIsAll(item) {
-    if (item.hasAttribute('data-bp-filter-all')) return true;
-    for (const attr of item.attributes) {
-      if ((attr.name === 'value' || attr.name === 'data-value' || /^data-.*value$/.test(attr.name)) && (attr.value === 'all' || attr.value === '')) return true;
-    }
-    return FILTER_ALL_LABEL.test(item.textContent || '');
+    return item.hasAttribute('data-bp-filter-all')
+      || [...item.attributes].some((attr) => /^(data-.*)?value$/.test(attr.name) && (attr.value === 'all' || attr.value === ''))
+      || FILTER_ALL_LABEL.test(item.textContent || '');
   }
 
   function syncSingleOptionFilter(node) {
     const dropdown = node?.closest?.('.bp-filter-dropdown');
-    if (!dropdown || !dropdown.closest('.bp-data-toolbar, [data-bp-mobile-filter-source], .bp-toolbar-row, [data-bp-filter-region]')) return;
-    if (dropdown.hasAttribute('data-bp-keep-visible')) return;
+    if (!dropdown?.closest('.bp-data-toolbar, [data-bp-mobile-filter-source], .bp-toolbar-row, [data-bp-filter-region]') || dropdown.hasAttribute('data-bp-keep-visible')) return;
     const trigger = dropdown.querySelector('button[aria-controls], button[data-bp-menu-toggle]');
-    const menu = menuForFilterTrigger(trigger) || dropdown.querySelector('.bp-filter-dropdown__menu');
-    const items = filterMenuItems(menu);
+    const items = filterMenuItems(menuForFilterTrigger(trigger) || dropdown.querySelector('.bp-filter-dropdown__menu'));
     const ours = dropdown.hasAttribute('data-bp-single-option');
     if (dropdown.hidden && !ours) return;
-    const real = items.filter((item) => !filterItemIsAll(item));
-    const nothingToChoose = items.length > 0 && real.length < items.length && real.length <= 1
+    const real = items.filter((item) => !filterItemIsAll(item)).length;
+    const hide = items.length > 0 && real < items.length && real <= 1
       && !trigger?.classList.contains('is-active') && trigger?.getAttribute('aria-expanded') !== 'true';
-    if (nothingToChoose) {
-      dropdown.hidden = true;
-      dropdown.setAttribute('data-bp-single-option', '');
-    } else if (ours) {
-      dropdown.hidden = false;
-      dropdown.removeAttribute('data-bp-single-option');
+    if (hide !== ours) {
+      dropdown.hidden = hide;
+      dropdown.toggleAttribute('data-bp-single-option', hide);
     }
   }
 
   function syncSingleOptionFilters(root = document) {
-    if (root.matches?.('.bp-filter-dropdown')) syncSingleOptionFilter(root);
+    syncSingleOptionFilter(root);
     root.querySelectorAll?.('.bp-filter-dropdown').forEach(syncSingleOptionFilter);
-    if (!root.matches?.('.bp-filter-dropdown')) syncSingleOptionFilter(root);
   }
 
   // More options than this and the menu gets a search box; up to ten rows show at once (scrollbar beyond that).
@@ -546,11 +543,11 @@
     const menu = control?.querySelector('.bp-combobox__menu');
     if (!menu) return;
     const raw = String(input.value || '').trim();
-    const query = raw.toLocaleLowerCase();
+    const query = bpFold(raw);
     const digits = raw.replace(/\D/g, '');
     const items = comboboxItems(input).filter((item) => !query
-      || item.value.toLocaleLowerCase().includes(query)
-      || item.label.toLocaleLowerCase().includes(query)
+      || bpFold(item.value).includes(query)
+      || bpFold(item.label).includes(query)
       || (digits.length >= 3 && item.label.replace(/\D/g, '').includes(digits)));
     const nodes = items.map((item) => {
       const option = document.createElement('button');
@@ -1192,11 +1189,13 @@
         unportalMenu(target);
         continue;
       }
-      const openedMenu = target.matches('[data-bp-floating-menu]:not([hidden]), .bp-filter-dropdown__menu.is-open, .bp-menu-toggle-state.is-open')
-        ? target
-        : target.matches('.bp-nav-dropdown.is-open')
-          ? target.querySelector('.nav-dropdown-menu')
-          : null;
+      const panelOfFilter = mutation.attributeName === 'hidden' && target.matches('[data-bp-mobile-filter-source] > *') ? target.closest('.bp-filter-panel.is-open') : null;
+      const openedMenu = panelOfFilter
+        || (target.matches('[data-bp-floating-menu]:not([hidden]), .bp-filter-dropdown__menu.is-open, .bp-menu-toggle-state.is-open')
+          ? target
+          : target.matches('.bp-nav-dropdown.is-open')
+            ? target.querySelector('.nav-dropdown-menu')
+            : null);
       if (openedMenu) scheduleOpenDropdownSync(openedMenu);
     }
   }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
@@ -1475,9 +1474,9 @@
     const filterSearch = event.target.closest('[data-bp-filter-menu-search]');
     if (filterSearch) {
       const menu = filterSearch.closest('.bp-filter-menu');
-      const query = String(filterSearch.value || '').trim().toLocaleLowerCase();
+      const query = bpFold(String(filterSearch.value || '').trim());
       filterMenuItems(menu).forEach((item) => {
-        const text = String(item.textContent || '').toLocaleLowerCase();
+        const text = bpFold(item.textContent || '');
         item.hidden = !!query && !text.includes(query);
       });
       positionOpenDropdowns();

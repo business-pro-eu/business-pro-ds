@@ -13,45 +13,34 @@
     return [...new Set(items)];
   }
 
-  // Regula „un filtru cu o singură opțiune nu se afișează": nu are ce să filtreze. Se aplică filtrelor din bare de unelte care au o
-  // opțiune „Toate" (semnătura unui filtru): rămâne cel mult o opțiune reală, deci se ascunde, în afară de cazul în care are o valoare
-  // aplicată (`is-active`, ca să poată fi golit) sau e marcat `data-bp-keep-visible`. Ascunderea o face DS-ul (`data-bp-single-option`),
-  // deci tot DS-ul o scoate când apar opțiuni; ce a ascuns platforma prin `hidden` rămâne neatins.
+  // Un filtru cu o singură opțiune reală (pe lângă „Toate") se ascunde; rămâne vizibil dacă are valoare aplicată (is-active) sau data-bp-keep-visible.
   const FILTER_ALL_LABEL = /^\s*(toate|toți|toti|tot|all|any|oricare)\b/i;
 
   function filterItemIsAll(item) {
-    if (item.hasAttribute('data-bp-filter-all')) return true;
-    for (const attr of item.attributes) {
-      if ((attr.name === 'value' || attr.name === 'data-value' || /^data-.*value$/.test(attr.name)) && (attr.value === 'all' || attr.value === '')) return true;
-    }
-    return FILTER_ALL_LABEL.test(item.textContent || '');
+    return item.hasAttribute('data-bp-filter-all')
+      || [...item.attributes].some((attr) => /^(data-.*)?value$/.test(attr.name) && (attr.value === 'all' || attr.value === ''))
+      || FILTER_ALL_LABEL.test(item.textContent || '');
   }
 
   function syncSingleOptionFilter(node) {
     const dropdown = node?.closest?.('.bp-filter-dropdown');
-    if (!dropdown || !dropdown.closest('.bp-data-toolbar, [data-bp-mobile-filter-source], .bp-toolbar-row, [data-bp-filter-region]')) return;
-    if (dropdown.hasAttribute('data-bp-keep-visible')) return;
+    if (!dropdown?.closest('.bp-data-toolbar, [data-bp-mobile-filter-source], .bp-toolbar-row, [data-bp-filter-region]') || dropdown.hasAttribute('data-bp-keep-visible')) return;
     const trigger = dropdown.querySelector('button[aria-controls], button[data-bp-menu-toggle]');
-    const menu = menuForFilterTrigger(trigger) || dropdown.querySelector('.bp-filter-dropdown__menu');
-    const items = filterMenuItems(menu);
+    const items = filterMenuItems(menuForFilterTrigger(trigger) || dropdown.querySelector('.bp-filter-dropdown__menu'));
     const ours = dropdown.hasAttribute('data-bp-single-option');
     if (dropdown.hidden && !ours) return;
-    const real = items.filter((item) => !filterItemIsAll(item));
-    const nothingToChoose = items.length > 0 && real.length < items.length && real.length <= 1
+    const real = items.filter((item) => !filterItemIsAll(item)).length;
+    const hide = items.length > 0 && real < items.length && real <= 1
       && !trigger?.classList.contains('is-active') && trigger?.getAttribute('aria-expanded') !== 'true';
-    if (nothingToChoose) {
-      dropdown.hidden = true;
-      dropdown.setAttribute('data-bp-single-option', '');
-    } else if (ours) {
-      dropdown.hidden = false;
-      dropdown.removeAttribute('data-bp-single-option');
+    if (hide !== ours) {
+      dropdown.hidden = hide;
+      dropdown.toggleAttribute('data-bp-single-option', hide);
     }
   }
 
   function syncSingleOptionFilters(root = document) {
-    if (root.matches?.('.bp-filter-dropdown')) syncSingleOptionFilter(root);
+    syncSingleOptionFilter(root);
     root.querySelectorAll?.('.bp-filter-dropdown').forEach(syncSingleOptionFilter);
-    if (!root.matches?.('.bp-filter-dropdown')) syncSingleOptionFilter(root);
   }
 
   // More options than this and the menu gets a search box; up to ten rows show at once (scrollbar beyond that).
@@ -163,11 +152,11 @@
     const menu = control?.querySelector('.bp-combobox__menu');
     if (!menu) return;
     const raw = String(input.value || '').trim();
-    const query = raw.toLocaleLowerCase();
+    const query = bpFold(raw);
     const digits = raw.replace(/\D/g, '');
     const items = comboboxItems(input).filter((item) => !query
-      || item.value.toLocaleLowerCase().includes(query)
-      || item.label.toLocaleLowerCase().includes(query)
+      || bpFold(item.value).includes(query)
+      || bpFold(item.label).includes(query)
       || (digits.length >= 3 && item.label.replace(/\D/g, '').includes(digits)));
     const nodes = items.map((item) => {
       const option = document.createElement('button');
