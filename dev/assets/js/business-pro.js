@@ -396,6 +396,47 @@
     return [...new Set(items)];
   }
 
+  // Regula „un filtru cu o singură opțiune nu se afișează": nu are ce să filtreze. Se aplică filtrelor din bare de unelte care au o
+  // opțiune „Toate" (semnătura unui filtru): rămâne cel mult o opțiune reală, deci se ascunde, în afară de cazul în care are o valoare
+  // aplicată (`is-active`, ca să poată fi golit) sau e marcat `data-bp-keep-visible`. Ascunderea o face DS-ul (`data-bp-single-option`),
+  // deci tot DS-ul o scoate când apar opțiuni; ce a ascuns platforma prin `hidden` rămâne neatins.
+  const FILTER_ALL_LABEL = /^\s*(toate|toți|toti|tot|all|any|oricare)\b/i;
+
+  function filterItemIsAll(item) {
+    if (item.hasAttribute('data-bp-filter-all')) return true;
+    for (const attr of item.attributes) {
+      if ((attr.name === 'value' || attr.name === 'data-value' || /^data-.*value$/.test(attr.name)) && (attr.value === 'all' || attr.value === '')) return true;
+    }
+    return FILTER_ALL_LABEL.test(item.textContent || '');
+  }
+
+  function syncSingleOptionFilter(node) {
+    const dropdown = node?.closest?.('.bp-filter-dropdown');
+    if (!dropdown || !dropdown.closest('.bp-data-toolbar, [data-bp-mobile-filter-source], .bp-toolbar-row, [data-bp-filter-region]')) return;
+    if (dropdown.hasAttribute('data-bp-keep-visible')) return;
+    const trigger = dropdown.querySelector('button[aria-controls], button[data-bp-menu-toggle]');
+    const menu = menuForFilterTrigger(trigger) || dropdown.querySelector('.bp-filter-dropdown__menu');
+    const items = filterMenuItems(menu);
+    const ours = dropdown.hasAttribute('data-bp-single-option');
+    if (dropdown.hidden && !ours) return;
+    const real = items.filter((item) => !filterItemIsAll(item));
+    const nothingToChoose = items.length > 0 && real.length < items.length && real.length <= 1
+      && !trigger?.classList.contains('is-active') && trigger?.getAttribute('aria-expanded') !== 'true';
+    if (nothingToChoose) {
+      dropdown.hidden = true;
+      dropdown.setAttribute('data-bp-single-option', '');
+    } else if (ours) {
+      dropdown.hidden = false;
+      dropdown.removeAttribute('data-bp-single-option');
+    }
+  }
+
+  function syncSingleOptionFilters(root = document) {
+    if (root.matches?.('.bp-filter-dropdown')) syncSingleOptionFilter(root);
+    root.querySelectorAll?.('.bp-filter-dropdown').forEach(syncSingleOptionFilter);
+    if (!root.matches?.('.bp-filter-dropdown')) syncSingleOptionFilter(root);
+  }
+
   // More options than this and the menu gets a search box; up to ten rows show at once (scrollbar beyond that).
   const FILTER_MENU_SEARCH_MIN = 20;
 
@@ -478,6 +519,8 @@
       trigger.classList.add('bp-button', 'bp-button--sm', 'bp-filter-trigger');
       enhanceFilterMenu(menu);
     });
+
+    syncSingleOptionFilters(root);
 
     const menu = root.matches?.('.bp-filter-menu, .bp-filter-dropdown__menu, [data-bp-floating-menu], .bp-overflow__menu') ? root : root.closest?.('.bp-filter-menu');
     if (menu?.classList?.contains('bp-filter-menu')) {
@@ -1110,6 +1153,11 @@
       const mutationElement = mutation.target.nodeType === Node.ELEMENT_NODE
         ? mutation.target
         : mutation.target.parentElement;
+      const changedDropdown = mutation.type === 'childList' ? mutationElement?.closest?.('.bp-filter-dropdown') : null;
+      if (changedDropdown) {
+        pendingAddedNodes.add(changedDropdown);
+        hasWork = true;
+      }
       const changedDetails = mutationElement?.closest?.('.bp-record-card__details, .bp-data-card__meta');
       if (changedDetails) {
         pendingDetails.add(changedDetails);

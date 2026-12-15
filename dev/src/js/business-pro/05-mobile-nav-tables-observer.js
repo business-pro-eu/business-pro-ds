@@ -328,6 +328,11 @@
       const mutationElement = mutation.target.nodeType === Node.ELEMENT_NODE
         ? mutation.target
         : mutation.target.parentElement;
+      const changedDropdown = mutation.type === 'childList' ? mutationElement?.closest?.('.bp-filter-dropdown') : null;
+      if (changedDropdown) {
+        pendingAddedNodes.add(changedDropdown);
+        hasWork = true;
+      }
       const changedDetails = mutationElement?.closest?.('.bp-record-card__details, .bp-data-card__meta');
       if (changedDetails) {
         pendingDetails.add(changedDetails);
