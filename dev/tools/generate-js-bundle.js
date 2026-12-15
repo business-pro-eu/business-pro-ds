@@ -27,6 +27,10 @@ if (fs.existsSync(srcJsRoot)) {
       .join('\n');
     fs.writeFileSync(path.join(jsRoot, 'business-pro.js'), `(() => {\n${body}\n})();\n`);
   }
+  const timingsSrc = path.join(srcJsRoot, 'bp-timings.js');
+  if (fs.existsSync(timingsSrc)) {
+    fs.copyFileSync(timingsSrc, path.join(jsRoot, 'bp-timings.js'));
+  }
   const themeSrc = path.join(srcJsRoot, 'theme.js');
   if (fs.existsSync(themeSrc)) {
     fs.copyFileSync(themeSrc, path.join(jsRoot, 'theme.js'));
@@ -36,6 +40,7 @@ if (fs.existsSync(srcJsRoot)) {
 const targets = [
   ['business-pro.js', 'business-pro.min.js'],
   ['theme.js', 'theme.min.js'],
+  ['bp-timings.js', 'bp-timings.min.js'],
 ];
 
 for (const [srcName, dstName] of targets) {

@@ -35,6 +35,8 @@ const publicFiles = [
   'assets/js/theme.min.js',
   'assets/js/business-pro.js',
   'assets/js/business-pro.min.js',
+  'assets/js/bp-timings.js',
+  'assets/js/bp-timings.min.js',
   'assets/js/gallery.js',
   'assets/brand/logo-lightmode.svg',
   'assets/brand/logo-darkmode.svg',
