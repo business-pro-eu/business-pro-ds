@@ -213,6 +213,7 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-dashboard__grid--2`
 - `bp-kpi`
 - `bp-kpi--centered`
+- `bp-kpi--success`
 - `bp-kpi__label`
 - `bp-kpi__value`
 - `bp-metric-grid`

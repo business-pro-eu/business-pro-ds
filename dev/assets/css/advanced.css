@@ -1405,18 +1405,11 @@ main[tabindex="-1"]:is(:focus, :focus-visible) { outline: 0; }
     .bp-data-cards.bp-data-cards--always { display: grid; }
     .bp-data-cards--always.bp-data-cards--grid { grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr)); }
 }
-.bp-metric-grid--cards .bp-kpi { position: relative; overflow: hidden; padding: var(--bp-space-4); background: var(--bp-card-bg); border: 1px solid var(--bp-card-border); border-radius: var(--bp-card-radius); }
-.bp-metric-grid--cards .bp-kpi__icon { position: absolute; top: 50%; right: var(--bp-space-3); transform: translateY(-50%); font-size: 2.5rem; pointer-events: none; }
+/* Indicatorii din .bp-metric-grid--cards au aceeași structură ca plăcile din Fleet (stil în 06-calendar-files-documents.css): etichetă + icon sus, valoare mare, text mic dedesubt, stare colorată (.bp-kpi--alert / --success / --warning). */
 .bp-kpi__icon--brand { color: var(--bp-color-brand-500); }
 .bp-kpi__icon--danger { color: var(--bp-color-danger-600); }
 .bp-kpi__icon--info { color: var(--bp-color-info-600); }
 .bp-kpi__icon--success { color: var(--bp-color-success-600); }
-.bp-metric-grid--cards .bp-kpi__label { text-transform: uppercase; letter-spacing: 0.02em; font-size: var(--bp-font-size-xs); }
-.bp-metric-grid--cards .bp-kpi__value { font-size: var(--bp-font-size-xl); font-weight: 700; }
-@media (max-width: 40rem) {
-    .bp-metric-grid--cards .bp-kpi { padding: var(--bp-space-3) var(--bp-space-4); }
-    .bp-metric-grid--cards .bp-kpi__value { font-size: var(--bp-font-size-lg); }
-}
 .bp-list-chip { display: flex; align-items: center; gap: var(--bp-space-2); }
 .bp-list-chip .bp-icon { color: var(--bp-color-text-muted); }
 .bp-balance-card { display: flex; align-items: center; justify-content: space-between; margin-top: var(--bp-space-3); }
@@ -1913,9 +1906,11 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   .bp-list-card--directory .bp-list-card__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; overflow-wrap: anywhere; }
 }
 /* KPI tile with an icon: it sits in the top-right corner, the label keeps clear of it. */
-.bp-card--glass.bp-kpi:has(> .bp-kpi__icon) { position: relative; overflow: hidden; }
-.bp-card--glass.bp-kpi > .bp-kpi__icon { position: absolute; top: var(--bp-space-4); right: var(--bp-space-4); font-size: 1.25rem; opacity: 0.9; pointer-events: none; }
-.bp-card--glass.bp-kpi:has(> .bp-kpi__icon) > .bp-kpi__label { padding-inline-end: 1.75rem; }
+.bp-card--glass.bp-kpi:has(> .bp-kpi__icon), .bp-metric-grid--cards > .bp-kpi:has(> .bp-kpi__icon) { position: relative; overflow: hidden; }
+.bp-card--glass.bp-kpi > .bp-kpi__icon, .bp-metric-grid--cards > .bp-kpi > .bp-kpi__icon { position: absolute; top: var(--bp-space-4); right: var(--bp-space-4); font-size: 1.25rem; opacity: 0.9; pointer-events: none; }
+.bp-card--glass.bp-kpi:has(> .bp-kpi__icon) > .bp-kpi__label, .bp-metric-grid--cards > .bp-kpi:has(> .bp-kpi__icon) > .bp-kpi__label { padding-inline-end: 1.75rem; }
+.bp-kpi--success { background: var(--bp-status-success-bg); border-color: color-mix(in srgb, var(--bp-color-success-600) 45%, transparent); }
+.bp-kpi--success .bp-kpi__label { color: var(--bp-status-success-text); }
 /* Content that is not ready to be shown yet (the first paint of a page waits for all its data); the page removes the attribute, the value names the group. */
 [data-bp-pending] { display: none !important; }
 /* Diagnostic: cards in a two-column grid keep their own height, and long tables scroll inside their card instead of stretching the page. */

@@ -407,9 +407,11 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   .bp-list-card--directory .bp-list-card__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; overflow-wrap: anywhere; }
 }
 /* KPI tile with an icon: it sits in the top-right corner, the label keeps clear of it. */
-.bp-card--glass.bp-kpi:has(> .bp-kpi__icon) { position: relative; overflow: hidden; }
-.bp-card--glass.bp-kpi > .bp-kpi__icon { position: absolute; top: var(--bp-space-4); right: var(--bp-space-4); font-size: 1.25rem; opacity: 0.9; pointer-events: none; }
-.bp-card--glass.bp-kpi:has(> .bp-kpi__icon) > .bp-kpi__label { padding-inline-end: 1.75rem; }
+.bp-card--glass.bp-kpi:has(> .bp-kpi__icon), .bp-metric-grid--cards > .bp-kpi:has(> .bp-kpi__icon) { position: relative; overflow: hidden; }
+.bp-card--glass.bp-kpi > .bp-kpi__icon, .bp-metric-grid--cards > .bp-kpi > .bp-kpi__icon { position: absolute; top: var(--bp-space-4); right: var(--bp-space-4); font-size: 1.25rem; opacity: 0.9; pointer-events: none; }
+.bp-card--glass.bp-kpi:has(> .bp-kpi__icon) > .bp-kpi__label, .bp-metric-grid--cards > .bp-kpi:has(> .bp-kpi__icon) > .bp-kpi__label { padding-inline-end: 1.75rem; }
+.bp-kpi--success { background: var(--bp-status-success-bg); border-color: color-mix(in srgb, var(--bp-color-success-600) 45%, transparent); }
+.bp-kpi--success .bp-kpi__label { color: var(--bp-status-success-text); }
 /* Content that is not ready to be shown yet (the first paint of a page waits for all its data); the page removes the attribute, the value names the group. */
 [data-bp-pending] { display: none !important; }
 /* Diagnostic: cards in a two-column grid keep their own height, and long tables scroll inside their card instead of stretching the page. */

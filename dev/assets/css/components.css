@@ -1091,6 +1091,7 @@
   }
 
   .bp-card--glass,
+:where(.bp-metric-grid--cards) > .bp-kpi,
 .bp-card.bp-card--flush,
 .bp-dashboard-section--glass,
 .bp-record-card--glass {
