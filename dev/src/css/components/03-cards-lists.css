@@ -65,6 +65,10 @@
     box-shadow: none;
   }
 
+  :where(.bp-metric-grid--cards) > .bp-kpi {
+    border: 1px solid var(--bp-card-border);
+  }
+
   .bp-card.bp-card--flush {
     padding: 0;
     overflow: hidden;
