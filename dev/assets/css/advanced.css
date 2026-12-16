@@ -1985,6 +1985,13 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 /* ═══════════════════════════════════════════════════════════════════════
    Room gallery, rating symbol, map, instant tooltip, date picker, contained modals
    (moved from the Bookings platform stylesheet)
+
+/* Calendar with the whole week (Mon–Sun), e.g. the driver's worked days in Fleet: same card cells, seven columns. */
+.bp-day-cal__grid--7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+@media (max-width: 40rem) {
+  .bp-day-cal__grid--7 .bp-day-cal__cell { padding: var(--bp-space-1); gap: var(--bp-space-1); }
+  .bp-day-cal__grid--7 .bp-day-cal__count { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+}
    ═══════════════════════════════════════════════════════════════════════ */
 .bp-room-gallery { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--bp-gallery-radius); background-color: var(--bp-color-surface-subtle); user-select: none; }
 .bp-room-gallery__image { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity 180ms ease; }
