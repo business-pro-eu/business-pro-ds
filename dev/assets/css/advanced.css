@@ -24,6 +24,32 @@
 /* Acțiunile din antet sunt butoane directe: dacă nu încap lângă titlu, trec pe rândul următor și se împachetează în loc să iasă din ecran. */
 .bp-page-header--inline { flex-wrap: wrap; }
 .bp-page-header--inline .bp-page-header__actions { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+/* Telefon: titlul are tot rândul și se rupe pe maxim 2 rânduri (cu „…”), iar acțiunile stau sub el, pe toată lățimea, împărțite egal când sunt mai multe.
+   Titlul e primul copil, acțiunile sunt ultimul (în Fleet un `bp-cluster`, în CRM `bp-page-header__actions`). */
+@media (max-width: 47.99rem) {
+  .bp-page-header--inline { flex-direction: row; flex-wrap: wrap; align-items: stretch; }
+  .bp-page-header--inline > :first-child { flex: 1 1 100%; min-width: 0; }
+  .bp-page-header--inline > :first-child :is(h1, .bp-heading-1) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  .bp-page-header--inline > :not(:first-child) {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: var(--bp-space-2);
+    width: 100%;
+    max-width: 100%;
+    justify-content: stretch;
+  }
+  .bp-page-header--inline > :not(:first-child) > :not(:only-child) { flex: 1 1 7rem; min-width: 0; }
+  .bp-page-header--inline > :not(:first-child) > :not(:only-child) .bp-button,
+  .bp-page-header--inline > :not(:first-child) > .bp-button:not(:only-child) { width: 100%; justify-content: center; }
+}
 @media (min-width: 48rem) {
   .bp-page-header.bp-page-header--inline { margin-bottom: var(--bp-space-8); }
 }
