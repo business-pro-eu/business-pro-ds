@@ -2,7 +2,7 @@
   "name": "Business PRO Design System",
   "environment": "dev",
   "version": "20261217-3",
-  "generatedAt": "2026-12-17T20:04:04.931Z",
+  "generatedAt": "2026-12-23T17:35:14.342Z",
   "entrypoints": {
     "css": "assets/css/business-pro.bundle.min.css?v=20261217-3",
     "cssBundle": "assets/css/business-pro.bundle.css?v=20261217-3",
@@ -172,6 +172,51 @@
       "path": "assets/brand/logo-darkmode-mobile.svg",
       "bytes": 3949,
       "sha256": "88f280bb30d6da503ac21cf44ab1ebfd776fc0b1c5959612d3a13b8cd4ad5859"
+    },
+    {
+      "path": "widgets/maps/v1/fonts/inter-c940764593d0.woff2",
+      "bytes": 48432,
+      "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4"
+    },
+    {
+      "path": "widgets/maps/v1/index.html",
+      "bytes": 688,
+      "sha256": "3cab16db0be81a66ae9fa793e1024da29f9806f1863657bd2400c296a42c76a6"
+    },
+    {
+      "path": "widgets/maps/v1/map-embed.css",
+      "bytes": 1821,
+      "sha256": "c2af839b817795dec799c3152c2854c6b2ff8f70175f65fc605516ada3c6e67a"
+    },
+    {
+      "path": "widgets/maps/v1/map-embed.js",
+      "bytes": 3979,
+      "sha256": "62875847c076ebc0a8f44b71c9a290ad1b80adbb61fbeb93da814c87d3e9e06a"
+    },
+    {
+      "path": "widgets/maps/v1/profiles/duna-armatura-style.json",
+      "bytes": 25391,
+      "sha256": "c1716d4b4ff5e6b69d0f81cb9a4c456ed43a117ff31a24cc30e03b64b86f1b2b"
+    },
+    {
+      "path": "widgets/maps/v1/profiles/duna-armatura.json",
+      "bytes": 691,
+      "sha256": "2d209cc8735a325a60fef27a8d925924466119afcf65ea53457178f78e21b532"
+    },
+    {
+      "path": "assets/vendor/maplibre-5.11.0/LICENSE.txt",
+      "bytes": 5984,
+      "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2"
+    },
+    {
+      "path": "assets/vendor/maplibre-5.11.0/maplibre-gl.css",
+      "bytes": 69449,
+      "sha256": "1dae8925ee5906e442f0fd7028dded2884381b9acd7a780e5270025e09fc7c5e"
+    },
+    {
+      "path": "assets/vendor/maplibre-5.11.0/maplibre-gl.js",
+      "bytes": 958666,
+      "sha256": "736d9e8dcb9b042f5edbbf471c4468f38f04c333082fcf7345d85d78e6f19c0a"
     }
   ]
 }

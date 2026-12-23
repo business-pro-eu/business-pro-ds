@@ -923,3 +923,17 @@ Galeria foto a camerelor, simbolul de rating, harta interactivă, tooltip-ul ins
 - `bp-root--aligned-cards`
 - `bp-root--contained-modals`
 
+
+
+## Widget izolat de hartă — bp-map-embed
+
+`widgets/maps/v1/` este un document iframe separat, fără bundle-ul vizual al aplicațiilor. Clasele `bp-map-embed`, `bp-map-marker`, `bp-map-marker-label` și `bp-map-marker-dot` folosesc tokenuri `--bp-map-*`. Profilele JSON publice definesc centrul, eticheta, stilul cartografic și paleta consumatorului. Primul profil este Duna Armătura; aspectul existent se păstrează prin date, nu prin modificarea temei DS comune.
+
+Contract: parametrul `profile` acceptă numai litere mici, cifre și cratimă; `parentOrigin` este verificat față de profil și originile loopback HTTP pentru QA. Widgetul trimite `bp-map-embed:state` (`ready`/`unavailable`) numai părintelui configurat. Părintele poate trimite `bp-map-embed:viewport` cu `compact` boolean și lățimea numerică a cadrului. Lățimea fracționară este transmisă explicit pentru a păstra pozițiile controalelor până la subpixel. Ambele părți verifică originea și fereastra sursă. `compact` reproduce breakpointul viewportului părinte, inclusiv când iframe-ul este mai îngust decât pagina. Fără cookies, analytics, stocare sau geolocație implementate de widget.
+
+MapLibre 5.11.0 este separat de vendorul 4.7.1 existent. Fontul și profilul de hartă sunt copii publice cu bytes verificați ale resurselor consumatorului. Nu se schimbă randarea altor componente DS.
+
+Retenție: numai versiunea operațională a acestui contract `v1`, la căi fixe, fără backupuri/release-uri istorice generate. Publicarea incrementală verifică checksumurile live și salvează un singur manifest privat curent în proiectul consumator. Bundle-ul DS nu este recompilat pentru acest widget. Profilul și scripturile folosesc revalidare; fontul cu hash și vendorul cu versiune pot fi cache-uite independent.
+
+
+Verificare CDN: browserul Chromium nemodificat este folosit pentru checksumurile resurselor publice, deoarece Browser Integrity Check respinge clientul HTTP Python implicit. Nu se modifică protecțiile Cloudflare sau identitatea browserului. HTML-ul este verificat la origine prin FTPS și prin contractul documentului public; Cloudflare poate injecta cod variabil per răspuns. În WebKit, două probe Precursor prinse de provider pot fi raportate ca SecurityError (fullscreen refuzat și acces la părintele cross-origin refuzat). Sunt documentate separat de erorile aplicației, numai dacă stack-ul indică exact scriptul DS `/cdn-cgi/challenge-platform/.../scripts/precursor/`. Nu se acordă fullscreen și nu se relaxează same-origin policy.

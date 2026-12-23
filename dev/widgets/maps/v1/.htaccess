@@ -1,0 +1,10 @@
+Options -Indexes
+<IfModule mod_headers.c>
+Header always set X-Robots-Tag "noindex, nofollow"
+Header always set Referrer-Policy "no-referrer"
+Header always set X-Content-Type-Options "nosniff"
+Header always unset X-Frame-Options
+Header unset X-Frame-Options
+Header always set Content-Security-Policy "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.openfreemap.org; font-src 'self' data: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self' https://duna-armatura.ro http://127.0.0.1:* http://localhost:*"
+Header set Cache-Control "no-cache"
+</IfModule>

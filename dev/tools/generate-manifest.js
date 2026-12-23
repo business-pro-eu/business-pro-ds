@@ -44,6 +44,16 @@ const publicFiles = [
   'assets/brand/logo-darkmode-mobile.svg',
 ];
 
+// The isolated map widget has its own theme profile and never changes the DS bundle.
+for (const directory of ['widgets/maps/v1', 'assets/vendor/maplibre-5.11.0']) {
+  const collect = (folder) => { for (const entry of fs.readdirSync(path.join(dsRoot, folder), {withFileTypes:true})) {
+    const relative = path.posix.join(folder, entry.name);
+    if (entry.isDirectory()) collect(relative);
+    else if (!relative.endsWith('.md') && !entry.name.startsWith('.')) publicFiles.push(relative);
+  }};
+  collect(directory);
+}
+
 function sha256(buffer) {
   return crypto.createHash('sha256').update(buffer).digest('hex');
 }
