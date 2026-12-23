@@ -193,11 +193,11 @@
   }
 
   .bp-data-toolbar--glass {
-    padding: var(--bp-space-2);
-    background: var(--bp-toolbar-bg);
-    border: 1px solid var(--bp-toolbar-border);
-    border-radius: var(--bp-toolbar-radius);
-    box-shadow: none;
+    padding: var(--bp-space-3);
+    background: var(--bp-card-bg);
+    border: 1px solid transparent;
+    border-radius: var(--bp-card-radius);
+    box-shadow: var(--bp-shadow-card);
   }
 
   .bp-data-toolbar__pagination {

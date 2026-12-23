@@ -15,11 +15,9 @@
   }
 
   .bp-table-shell--glass {
-    background:
-      linear-gradient(135deg, var(--bp-color-glass-highlight), transparent 36%),
-      var(--bp-color-glass-surface);
-    border-color: var(--bp-color-glass-border);
-    box-shadow: none;
+    background: var(--bp-card-bg);
+    border-color: transparent;
+    box-shadow: var(--bp-shadow-card);
   }
 
   .bp-disclosure,
@@ -132,10 +130,10 @@
 
   .bp-table th {
     color: var(--bp-table-header-text);
-    background: var(--bp-table-header-bg);
+    background: transparent;
     white-space: nowrap; /* header labels stay on one line ("Date / Time"); long ones are truncated in fixed tables */
     font-size: var(--bp-font-size-xs);
-    font-weight: 750;
+    font-weight: 650;
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
@@ -278,6 +276,10 @@
     line-clamp: 2;
     overflow: hidden;
     overflow-wrap: break-word;
+    color: var(--bp-color-text-strong);
+    font-size: var(--bp-font-size-md);
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
 
   .bp-record-card__subtitle {
@@ -303,14 +305,15 @@
   .bp-record-card__details dt {
     min-width: 5rem;
     color: var(--bp-table-card-label);
-    font-weight: 750;
+    font-weight: 550;
   }
 
   .bp-record-card__details dd {
     min-width: 0;
     margin: 0;
     color: var(--bp-table-card-value);
-    font-weight: 400;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
     text-align: right;
   }
@@ -388,35 +391,41 @@
     overflow: hidden;
     box-sizing: border-box;
     width: auto;
-    height: var(--bp-control-height-sm);
+    min-height: var(--bp-control-height-sm);
     align-items: center;
-    gap: 0;
-    padding: 0;
-    background: transparent;
-    border: 1px solid var(--bp-color-border);
+    gap: 0.125rem;
+    padding: 0.125rem;
+    background: var(--bp-fill-tertiary);
+    border: 0;
+    border-radius: var(--bp-radius-full);
     box-shadow: none;
   }
 
   .bp-pagination--inline .bp-icon-button {
-    width: var(--bp-control-height-sm);
-    height: calc(var(--bp-control-height-sm) - 2px);
-    min-height: calc(var(--bp-control-height-sm) - 2px);
-    background: var(--bp-color-bg);
+    width: calc(var(--bp-control-height-sm) - 0.25rem);
+    min-width: calc(var(--bp-control-height-sm) - 0.25rem);
+    height: calc(var(--bp-control-height-sm) - 0.25rem);
+    min-height: calc(var(--bp-control-height-sm) - 0.25rem);
+    background: transparent;
     border: 0;
-    border-radius: 0;
+    border-radius: var(--bp-radius-full);
+  }
+
+  .bp-pagination--inline .bp-icon-button:hover {
+    background: var(--bp-fill-quaternary);
   }
 
   .bp-pagination--inline .bp-pagination__label {
     display: grid;
-    min-width: var(--bp-control-height-sm);
-    height: calc(var(--bp-control-height-sm) - 2px);
+    min-width: 1.875rem;
+    height: calc(var(--bp-control-height-sm) - 0.25rem);
     padding-inline: var(--bp-space-2);
     place-items: center;
     color: var(--bp-color-text-strong);
-    background: var(--bp-color-bg);
+    background: transparent;
     border: 0;
     font-size: var(--bp-font-size-xs);
-    font-weight: 650;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
 
@@ -430,8 +439,9 @@
     color: var(--bp-color-text-muted);
     text-align: center;
     background: var(--bp-empty-bg);
-    border: 1px solid var(--bp-empty-border);
+    border: 1px solid transparent;
     border-radius: var(--bp-card-radius);
+    box-shadow: var(--bp-shadow-card);
     font-size: var(--bp-font-size-sm);
     line-height: var(--bp-line-height-normal);
   }
@@ -445,6 +455,7 @@
     background: transparent;
     border: 0;
     border-radius: 0;
+    box-shadow: none;
   }
 
   .bp-empty > :is(h2, h3, p) {
@@ -453,15 +464,13 @@
 
   .bp-empty__icon {
     display: grid;
+    width: 3.5rem;
+    height: 3.5rem;
     place-items: center;
-    color: var(--bp-color-brand-700);
-    background: color-mix(in srgb, var(--bp-color-brand-700) 14%, transparent);
-  }
-
-  .bp-empty__icon {
-    width: 3.25rem;
-    height: 3.25rem;
-    border-radius: var(--bp-radius-xl);
+    color: var(--bp-color-brand-text);
+    background: var(--bp-kpi-brand-bg);
+    border-radius: var(--bp-radius-full);
+    font-size: 1.5rem;
   }
 
   .bp-section-title,

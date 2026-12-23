@@ -105,6 +105,20 @@
     max-height: none;
   }
 
+  /* iOS 27 Large Detent Sheet on mobile: 38px top radius, flush bottom, opaque elevated surface */
+  @media (max-width: 47.999rem) {
+    .bp-modal-backdrop:has(> .bp-modal--fullscreen-mobile) {
+      padding: max(var(--bp-space-6), env(safe-area-inset-top)) 0 0;
+    }
+
+    .bp-modal--fullscreen-mobile {
+      width: 100%;
+      background: var(--bp-color-surface);
+      border-radius: var(--bp-radius-sheet-lg) var(--bp-radius-sheet-lg) 0 0;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  }
+
   /* Quick search: on a phone a compact card under the top edge (not a full-screen sheet); it grows with the results and scrolls beyond ~60% of the screen. */
   @media (max-width: 47.999rem) {
     .bp-modal-backdrop:has(> .bp-modal--search) {
@@ -496,11 +510,12 @@
   }
 
   .bp-login-card--glass {
-    background:
-      linear-gradient(135deg, var(--bp-color-glass-highlight), transparent 34%),
-      var(--bp-color-glass-surface);
-    border: 1px solid var(--bp-color-glass-border);
-    box-shadow: none;
+    background: var(--bp-sheet-bg);
+    border: 1px solid transparent;
+    border-radius: var(--bp-radius-sheet);
+    box-shadow: var(--bp-sheet-shadow);
+    -webkit-backdrop-filter: var(--bp-sheet-backdrop);
+    backdrop-filter: var(--bp-sheet-backdrop);
   }
 
   .bp-login-card__brand {

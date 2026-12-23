@@ -45,6 +45,20 @@
     box-shadow: var(--bp-shadow-focus);
   }
 
+  .bp-button--secondary {
+    color: var(--bp-color-text-strong);
+    background: var(--bp-button-bg);
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .bp-button--secondary:hover:not(:disabled) {
+    color: var(--bp-color-text-strong);
+    background: var(--bp-button-bg-hover);
+    border-color: transparent;
+    filter: none;
+  }
+
   .bp-button--danger {
     color: var(--bp-button-destructive-text);
     background: var(--bp-button-destructive-bg);
@@ -446,22 +460,30 @@
     display: inline-grid;
   }
 
-  /* Compact search treatment for data-directory toolbars. */
+  /* Compact search treatment for data-directory toolbars (iOS 27 capsule Search Field). */
   .bp-search-box--toolbar {
     width: min(18.75rem, 100%);
     max-width: 18.75rem;
     min-height: var(--bp-control-height-sm);
     flex: 0 1 18.75rem;
     color: var(--bp-color-text);
-    background: var(--bp-color-bg);
-    border-color: var(--bp-button-border);
+    background: var(--bp-fill-tertiary);
+    border-color: transparent;
     border-radius: var(--bp-radius-full);
   }
 
-  .bp-search-box--toolbar:is(:hover, :focus-within, .has-value) {
+  .bp-search-box--toolbar:hover {
+    background: var(--bp-fill-secondary);
+  }
+
+  .bp-search-box--toolbar:is(:focus-within, .has-value) {
     color: var(--bp-color-text);
     background: var(--bp-search-bg-focus);
     border-color: var(--bp-search-border-focus);
+  }
+
+  .bp-search-box--toolbar:focus-within {
+    box-shadow: var(--bp-shadow-focus);
   }
 
   .bp-search-box--toolbar:is(:hover, :focus-within, .has-value) :is(input, .bp-search-box__clear) {

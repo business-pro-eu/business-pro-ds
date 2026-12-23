@@ -462,7 +462,12 @@
     width: min(1.1rem, 42%);
     min-height: 0.25rem;
     background: var(--bp-chart-income-bg);
-    border-radius: var(--bp-radius-sm) var(--bp-radius-sm) 0 0;
+    border-radius: var(--bp-radius-full) var(--bp-radius-full) 0.1875rem 0.1875rem;
+    transition: opacity var(--bp-transition-fast);
+  }
+
+  .bp-chart__bar:hover {
+    opacity: 0.85;
   }
 
   .bp-chart__bar--cost {
@@ -576,7 +581,9 @@
     background: var(--bp-color-tooltip-bg);
     border: 0;
     border-radius: var(--bp-tooltip-radius);
-    box-shadow: none;
+    box-shadow: var(--bp-shadow-sm);
+    -webkit-backdrop-filter: var(--bp-chrome-backdrop);
+    backdrop-filter: var(--bp-chrome-backdrop);
     font-size: var(--bp-tooltip-font-size);
     font-weight: 500;
     line-height: var(--bp-tooltip-line-height);

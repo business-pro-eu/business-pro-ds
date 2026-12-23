@@ -121,8 +121,9 @@
     border: 1px solid var(--bp-field-border);
     border-radius: var(--bp-input-radius);
     outline: none;
+    caret-color: var(--bp-color-brand-500);
     font-size: 1rem;
-    transition: background var(--bp-transition-fast), border-color var(--bp-transition-fast), opacity var(--bp-transition-fast);
+    transition: background var(--bp-transition-fast), border-color var(--bp-transition-fast), box-shadow var(--bp-transition-fast), opacity var(--bp-transition-fast);
   }
 
   .bp-textarea {

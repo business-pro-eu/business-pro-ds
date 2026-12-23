@@ -6,6 +6,8 @@
 @supports (corner-shape: squircle) {
   :where(
     .bp-card,
+    .bp-data-toolbar--glass,
+    .bp-empty,
     .bp-table-shell,
     .bp-record-card,
     .bp-dashboard-section,
@@ -18,6 +20,9 @@
     .bp-login-card,
     .bp-modal,
     .bp-alert,
+    .bp-input,
+    .bp-select,
+    .bp-textarea,
     .bp-overflow__menu,
     .bp-filter-dropdown__menu,
     .bp-select-control__menu,
