@@ -948,3 +948,17 @@ Clase aditive pentru compoziție mobile-first, chrome flotant Liquid Glass și i
 - `bp-search-orb`: buton circular flotant Liquid Glass (`62×62px`) pentru căutare rapidă lângă bara de navigare mobilă.
 - `bp-sheet-grabber`: indicator tactil de tragere (`36×5px`) pentru foi și modale mobile.
 - `bp-scroll-fade`: fade dinamic pe marginile containerelor cu scroll orizontal (bazat pe `animation-timeline: scroll(self inline)` cu fallback curat).
+
+
+## Adăugate în DS v2 (2026-12-23-2 — Shell Split Liquid Glass, Bento KPI & Inset Lists)
+
+Primitive complete pentru structura mobile-first cu Sidebar Liquid Glass pe desktop (≥ 64rem) și Tab Bar + Search Orb flotant pe mobil (< 64rem):
+
+- `bp-shell`, `bp-shell__main`, `bp-shell__content`: layout responsive cu sidebar lateral flotant `260px` pe desktop și canvas fluid pe mobil cu spațiu sigur jos.
+- `bp-sidebar`, `bp-sidebar__brand`, `bp-sidebar__brand-copy`, `bp-sidebar__brand-title`, `bp-sidebar__brand-sub`, `bp-sidebar__group`, `bp-sidebar__label`, `bp-sidebar__nav`, `bp-sidebar__item`, `bp-sidebar__footer`, `bp-sidebar__search`, `bp-sidebar__kbd`: sidebar flotant Liquid Glass sticky pe desktop.
+- `bp-chrome-bar`, `bp-chrome-bar__inner`, `bp-chrome-bar__brand`, `bp-chrome-bar__tools`, `bp-chrome-pill`, `bp-chrome-pill__btn`: bară de navigație superioară cu scroll edge veil și pilule flotante Liquid Glass.
+- `bp-bottom-chrome`, `bp-tabbar`, `bp-tabbar__item`, `bp-tabbar__label`: bară mobilă flotantă Liquid Glass (`62px`) împerecheată cu `bp-search-orb` (`62×62px`).
+- `bp-large-header`, `bp-large-title`, `bp-large-subtitle`, `bp-section-group`, `bp-section-group__head`, `bp-section-group__title`: titlu mare tipografic și antete proeminente deasupra cardurilor opace.
+- `bp-inset-list`, `bp-inset-list__mobile`: listă grupată continuă (`r=26px`) cu separatoare hairline inset de `1px`.
+- `bp-kpi__head`, `bp-kpi__icon-pill`, `bp-kpi__icon-pill--success`, `bp-kpi__icon-pill--danger`, `bp-kpi__icon-pill--brand`, `bp-kpi__icon-pill--info`, `bp-kpi__delta`, `bp-kpi__delta--positive`, `bp-kpi__delta--negative`, `bp-kpi__spark-row`, `bp-kpi__spark`, `bp-kpi__meta`: sub-elemente pentru Bento Hero KPI și carduri secundare.
+- `bp-chip-strip`, `bp-chip`: bară orizontală de chip-uri filtrabile cu scroll-fade pur CSS.

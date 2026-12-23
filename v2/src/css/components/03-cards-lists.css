@@ -57,12 +57,9 @@
 .bp-card.bp-card--flush,
 .bp-dashboard-section--glass,
 .bp-record-card--glass {
-    background:
-      linear-gradient(135deg, var(--bp-color-glass-highlight), transparent 34%),
-      linear-gradient(135deg, var(--bp-color-glass-tint), transparent 64%),
-      var(--bp-color-glass-surface);
-    border-color: var(--bp-color-glass-border);
-    box-shadow: none;
+    background: var(--bp-card-bg);
+    border-color: transparent;
+    box-shadow: var(--bp-shadow-card);
   }
 
   :where(.bp-metric-grid--cards) > .bp-kpi {

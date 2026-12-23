@@ -1,42 +1,42 @@
 {
   "name": "Business PRO Design System",
   "environment": "dev",
-  "version": "20261223-1",
-  "generatedAt": "2026-12-23T21:37:25.770Z",
+  "version": "20261223-2",
+  "generatedAt": "2026-12-23T21:52:33.202Z",
   "entrypoints": {
-    "css": "assets/css/business-pro.bundle.min.css?v=20261223-1",
-    "cssBundle": "assets/css/business-pro.bundle.css?v=20261223-1",
-    "cssModules": "assets/css/business-pro.css?v=20261223-1",
-    "js": "assets/js/business-pro.min.js?v=20261223-1",
-    "jsSource": "assets/js/business-pro.js?v=20261223-1",
-    "theme": "assets/js/theme.min.js?v=20261223-1",
-    "themeSource": "assets/js/theme.js?v=20261223-1"
+    "css": "assets/css/business-pro.bundle.min.css?v=20261223-2",
+    "cssBundle": "assets/css/business-pro.bundle.css?v=20261223-2",
+    "cssModules": "assets/css/business-pro.css?v=20261223-2",
+    "js": "assets/js/business-pro.min.js?v=20261223-2",
+    "jsSource": "assets/js/business-pro.js?v=20261223-2",
+    "theme": "assets/js/theme.min.js?v=20261223-2",
+    "themeSource": "assets/js/theme.js?v=20261223-2"
   },
   "files": [
     {
       "path": "responsive-manifest.json",
       "bytes": 906,
-      "sha256": "c52c1e9644c5add36d422d723b7d96170de742fee66b3e3530a3be543f8fd582"
+      "sha256": "25f78950c02d9dc1281ee452acb9a3c472b2612c4f36bb5e8a7695f2fc4c2979"
     },
     {
       "path": "index.html",
       "bytes": 41065,
-      "sha256": "d5839664524da78c1ea219186a1a962e2b453450f274c9aeb47d5594a9a5b7aa"
+      "sha256": "c9d7f89397ca0a5a72cba2b36fca1293df604965311fe53accad090b8a100088"
     },
     {
       "path": "assets/css/business-pro.bundle.min.css",
-      "bytes": 457844,
-      "sha256": "9e994e718ed9800dcd3062f909d55486a1dbe14900463b940e2f6e2afea80698"
+      "bytes": 470233,
+      "sha256": "8901ce15f5e1d18aa50260178a4bc2583940c3e476832e29432f09c5f57d364a"
     },
     {
       "path": "assets/css/business-pro.bundle.css",
-      "bytes": 558692,
-      "sha256": "fc774f64b5899650aabe88d13994ea1ea7f2f671e70ff26cac8faf96f18c418f"
+      "bytes": 573541,
+      "sha256": "3b6eeccb6d15ff5631627e5f222b02d7e15d0b997ef4aabb6d05706954821146"
     },
     {
       "path": "assets/css/business-pro.css",
       "bytes": 635,
-      "sha256": "6fb33170f0de302c3bdc1a25f0faa522c4f4cca54a0e53deb45fe1fea51ab683"
+      "sha256": "604b9000d4234d4c18f4ee928dfbf808c93fdce8b06b2283dd7114dcdb9cc3ef"
     },
     {
       "path": "assets/css/business-pro-brands.css",
@@ -45,8 +45,8 @@
     },
     {
       "path": "assets/css/tokens.css",
-      "bytes": 40433,
-      "sha256": "cf8374c817ca2c0c0e53434cd6f0d37a2eef3a19786cbac092deef12e0788c06"
+      "bytes": 41146,
+      "sha256": "fbeeed2bc720cc3b197c6cf7a19655a0ba7d1e765600e73ea3c322a22b07df14"
     },
     {
       "path": "assets/css/foundation.css",
@@ -55,8 +55,8 @@
     },
     {
       "path": "assets/css/components.css",
-      "bytes": 145432,
-      "sha256": "391e571462fa6b26ebb377dc7b1e723f63396cf236d69a8679ae8428e4139f1f"
+      "bytes": 159568,
+      "sha256": "e2e9a9ef1f9872cf2a3eaa0b2e295f3aaa9a41fb50b005aaa6f9757d61d07313"
     },
     {
       "path": "assets/css/documents.css",
@@ -126,7 +126,7 @@
     {
       "path": "assets/js/theme.min.js",
       "bytes": 2008,
-      "sha256": "17e0839350fcf31f66f814eafdae547dbb5cc199893825b2637b6fe738d6ae5c"
+      "sha256": "0ef9379f5c271a64cfb21006e7b1862c7e60b83c02535ce0ec38599d44f3f8a3"
     },
     {
       "path": "assets/js/business-pro.js",
@@ -136,7 +136,7 @@
     {
       "path": "assets/js/business-pro.min.js",
       "bytes": 54450,
-      "sha256": "5860a6cb79067d9d5fcc5ca02f908e61b0fedaa338682b170c0b52602ff8be20"
+      "sha256": "3b26f149ebd072a04c53a0d5c4c678b11f1d23790c1a6d268af1bb6eb8874efe"
     },
     {
       "path": "assets/js/bp-timings.js",
@@ -146,7 +146,7 @@
     {
       "path": "assets/js/bp-timings.min.js",
       "bytes": 3008,
-      "sha256": "9022d3588db99350664c20c753931b15264b490083e63756996420881c09807f"
+      "sha256": "1c5227956513e6fbd547f0351b7b71129b6945e32ae09af5981aca2d30eed8d7"
     },
     {
       "path": "assets/js/gallery.js",

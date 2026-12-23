@@ -75,13 +75,28 @@
   }
 
   .bp-list-card--flat {
+    position: relative;
+    min-height: 3.75rem;
+    padding: var(--bp-space-3) var(--bp-space-4);
     background: transparent;
-    border-color: color-mix(in srgb, var(--bp-color-border) 72%, transparent);
+    border: 0;
+    border-radius: 0;
     box-shadow: none;
+  }
+
+  .bp-list-card--flat:not(:last-child)::after {
+    position: absolute;
+    inset-inline: 4.25rem 0;
+    inset-block-end: 0;
+    height: 1px;
+    content: "";
+    background: var(--bp-separator);
+    pointer-events: none;
   }
 
   .bp-list-card--flat:hover {
     background: var(--bp-fill-quaternary);
+    border-color: transparent;
   }
 
   .bp-directory-grid {
@@ -153,38 +168,39 @@
 
   .bp-list-card__icon {
     display: grid;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.5rem;
+    height: 2.5rem;
     flex: 0 0 auto;
     place-items: center;
     color: var(--bp-list-icon-color);
     background: var(--bp-list-icon-bg);
-    border-radius: var(--bp-radius-lg);
+    border-radius: var(--bp-radius-md);
+    font-weight: 700;
   }
 
   .bp-list-card__icon--info {
-    color: var(--bp-color-info-700);
-    background: var(--bp-color-info-100);
+    color: var(--bp-status-info-text);
+    background: var(--bp-kpi-info-bg);
   }
 
   .bp-list-card__icon--primary {
-    color: var(--bp-color-brand-700);
-    background: var(--bp-color-brand-50);
+    color: var(--bp-color-brand-text);
+    background: var(--bp-kpi-brand-bg);
   }
 
   .bp-list-card__icon--warning {
-    color: var(--bp-color-warning-700);
-    background: var(--bp-color-warning-100);
+    color: var(--bp-status-warning-text);
+    background: var(--bp-kpi-brand-bg);
   }
 
   .bp-list-card__icon--success {
-    color: var(--bp-color-success-700);
-    background: var(--bp-color-success-100);
+    color: var(--bp-status-success-text);
+    background: var(--bp-kpi-positive-bg);
   }
 
   .bp-list-card__icon--danger {
-    color: var(--bp-color-danger-700);
-    background: var(--bp-color-danger-100);
+    color: var(--bp-status-danger-text);
+    background: var(--bp-kpi-negative-bg);
   }
 
   .bp-list-card--danger .bp-list-card__icon {

@@ -146,6 +146,11 @@
     --bp-lens-bg: radial-gradient(120% 100% at 50% 0%, rgb(255 255 255 / 0.84), rgb(240 240 244 / 0.52));
     --bp-lens-shadow: 0 6px 18px rgb(0 0 0 / 0.16), 0 0 0 0.5px rgb(0 0 0 / 0.10), inset 0 1.5px 0.5px rgb(255 255 255 / 0.95);
     --bp-edge-veil-top: linear-gradient(180deg, rgb(242 242 247 / 0.92) 0%, rgb(242 242 247 / 0.65) 58%, rgb(242 242 247 / 0) 100%);
+    --bp-edge-veil-bottom: linear-gradient(0deg, rgb(242 242 247 / 0.94) 0%, rgb(242 242 247 / 0.68) 58%, rgb(242 242 247 / 0) 100%);
+    --bp-kpi-positive-bg: color-mix(in oklab, var(--bp-system-green) 14%, transparent);
+    --bp-kpi-negative-bg: color-mix(in oklab, var(--bp-system-red) 14%, transparent);
+    --bp-kpi-brand-bg: color-mix(in oklab, var(--bp-color-brand-500) 15%, transparent);
+    --bp-kpi-info-bg: color-mix(in oklab, var(--bp-system-blue) 14%, transparent);
     --bp-grabber-color: #cfcfcf;
     --bp-tab-pill-bg: var(--bp-fill-secondary);
     --bp-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Inter, ui-sans-serif, sans-serif;
@@ -596,6 +601,7 @@
     --bp-lens-bg: radial-gradient(120% 100% at 50% 0%, rgb(255 255 255 / 0.36), rgb(160 160 170 / 0.20));
     --bp-lens-shadow: 0 6px 20px rgb(0 0 0 / 0.55), 0 0 0 0.5px rgb(255 255 255 / 0.28), inset 0 1.5px 0.5px rgb(255 255 255 / 0.44);
     --bp-edge-veil-top: linear-gradient(180deg, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.68) 58%, rgb(0 0 0 / 0) 100%);
+    --bp-edge-veil-bottom: linear-gradient(0deg, rgb(0 0 0 / 0.94) 0%, rgb(0 0 0 / 0.70) 58%, rgb(0 0 0 / 0) 100%);
     --bp-grabber-color: rgb(255 255 255 / 0.32);
     --bp-tab-pill-bg: rgb(255 255 255 / 0.14);
     --bp-segment-bg-selected: #636366;
@@ -770,6 +776,7 @@
       --bp-lens-bg: radial-gradient(120% 100% at 50% 0%, rgb(255 255 255 / 0.36), rgb(160 160 170 / 0.20));
       --bp-lens-shadow: 0 6px 20px rgb(0 0 0 / 0.55), 0 0 0 0.5px rgb(255 255 255 / 0.28), inset 0 1.5px 0.5px rgb(255 255 255 / 0.44);
       --bp-edge-veil-top: linear-gradient(180deg, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.68) 58%, rgb(0 0 0 / 0) 100%);
+      --bp-edge-veil-bottom: linear-gradient(0deg, rgb(0 0 0 / 0.94) 0%, rgb(0 0 0 / 0.70) 58%, rgb(0 0 0 / 0) 100%);
       --bp-grabber-color: rgb(255 255 255 / 0.32);
       --bp-tab-pill-bg: rgb(255 255 255 / 0.14);
       --bp-segment-bg-selected: #636366;
