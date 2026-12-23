@@ -1,0 +1,232 @@
+{
+  "name": "Business PRO Design System",
+  "environment": "dev",
+  "version": "20261223-1",
+  "generatedAt": "2026-12-23T21:37:25.770Z",
+  "entrypoints": {
+    "css": "assets/css/business-pro.bundle.min.css?v=20261223-1",
+    "cssBundle": "assets/css/business-pro.bundle.css?v=20261223-1",
+    "cssModules": "assets/css/business-pro.css?v=20261223-1",
+    "js": "assets/js/business-pro.min.js?v=20261223-1",
+    "jsSource": "assets/js/business-pro.js?v=20261223-1",
+    "theme": "assets/js/theme.min.js?v=20261223-1",
+    "themeSource": "assets/js/theme.js?v=20261223-1"
+  },
+  "files": [
+    {
+      "path": "responsive-manifest.json",
+      "bytes": 906,
+      "sha256": "c52c1e9644c5add36d422d723b7d96170de742fee66b3e3530a3be543f8fd582"
+    },
+    {
+      "path": "index.html",
+      "bytes": 41065,
+      "sha256": "d5839664524da78c1ea219186a1a962e2b453450f274c9aeb47d5594a9a5b7aa"
+    },
+    {
+      "path": "assets/css/business-pro.bundle.min.css",
+      "bytes": 457844,
+      "sha256": "9e994e718ed9800dcd3062f909d55486a1dbe14900463b940e2f6e2afea80698"
+    },
+    {
+      "path": "assets/css/business-pro.bundle.css",
+      "bytes": 558692,
+      "sha256": "fc774f64b5899650aabe88d13994ea1ea7f2f671e70ff26cac8faf96f18c418f"
+    },
+    {
+      "path": "assets/css/business-pro.css",
+      "bytes": 635,
+      "sha256": "6fb33170f0de302c3bdc1a25f0faa522c4f4cca54a0e53deb45fe1fea51ab683"
+    },
+    {
+      "path": "assets/css/business-pro-brands.css",
+      "bytes": 57,
+      "sha256": "b9cc228029bb6df68022e42ebd3bcd8ed6e3de5aecdac95a11453bd1ef8cddaa"
+    },
+    {
+      "path": "assets/css/tokens.css",
+      "bytes": 40433,
+      "sha256": "cf8374c817ca2c0c0e53434cd6f0d37a2eef3a19786cbac092deef12e0788c06"
+    },
+    {
+      "path": "assets/css/foundation.css",
+      "bytes": 7243,
+      "sha256": "10a53008ccae68d56198714df31eadc4cc61d58d345ebca38fdf868f751d85f9"
+    },
+    {
+      "path": "assets/css/components.css",
+      "bytes": 145432,
+      "sha256": "391e571462fa6b26ebb377dc7b1e723f63396cf236d69a8679ae8428e4139f1f"
+    },
+    {
+      "path": "assets/css/documents.css",
+      "bytes": 587,
+      "sha256": "cd0078410814ab9a66cd8ccbcfbb0f47dd0519ad22686448791827e4fbf48482"
+    },
+    {
+      "path": "assets/css/advanced.css",
+      "bytes": 216787,
+      "sha256": "089bb0ddb29fc098821821dee1cf073a6591cfd35a901bdc4c63b78a569a08b0"
+    },
+    {
+      "path": "assets/css/gallery.css",
+      "bytes": 3498,
+      "sha256": "4c04ad641e6bed47ac7a5df62bd51b5cba461dc9a8ba237619181c1541808cd7"
+    },
+    {
+      "path": "assets/vendor/lucide/lucide.min.css",
+      "bytes": 147441,
+      "sha256": "55195ada453f55304233de21a2b058f6f456defa7db887748c0911ebcb95a1ed"
+    },
+    {
+      "path": "assets/vendor/fontawesome/css/fontawesome.subset.min.css",
+      "bytes": 19781,
+      "sha256": "3b82ceb966d0dd48ddc065556471a7bf3692959a3d827f3f86ab363b3a647064"
+    },
+    {
+      "path": "assets/vendor/fontawesome/css/fontawesome.min.css",
+      "bytes": 57644,
+      "sha256": "b164a2d2905748e1d48512f1e985606b4282c9438bbc0ee2958e56f658695d2b"
+    },
+    {
+      "path": "assets/vendor/fontawesome/css/solid.min.css",
+      "bytes": 619,
+      "sha256": "abb7189386e7601b342822b2a72812cf972daeb3442b796d7a785ea6f860f7e6"
+    },
+    {
+      "path": "assets/vendor/fontawesome/css/brands.min.css",
+      "bytes": 16024,
+      "sha256": "9e2091a3026c87116c2ee1948fbad3bffbf1b1f733c2f89d351d3dc7aab082f9"
+    },
+    {
+      "path": "assets/vendor/fontawesome/webfonts/fa-solid-900.subset.woff2",
+      "bytes": 30284,
+      "sha256": "478b8103a5df043bb5a996fd576a944197577956fcc4ecd49ff41c9a8149ce91"
+    },
+    {
+      "path": "assets/vendor/fontawesome/webfonts/fa-brands-400.subset.woff2",
+      "bytes": 1688,
+      "sha256": "2de9a12b1aa9d9d41cfb2d61c6831f3c0d218d9862db8705eaffdcb48cb1c84f"
+    },
+    {
+      "path": "assets/vendor/fontawesome/webfonts/fa-solid-900.woff2",
+      "bytes": 114740,
+      "sha256": "ff58a6b0a01dbce082458f6e5a58719df4e80e0c2b50f744bb5871e21eca6878"
+    },
+    {
+      "path": "assets/vendor/fontawesome/webfonts/fa-brands-400.woff2",
+      "bytes": 110088,
+      "sha256": "70c632ba73c7ad942141bb2f56994b8eddf0a284c01aab9f21e0cd10021530c4"
+    },
+    {
+      "path": "assets/js/theme.js",
+      "bytes": 4509,
+      "sha256": "e97e61dc0e7194c56acbfcc50acfb3acfaaaa79ce2ee684d8538dbd3243f4797"
+    },
+    {
+      "path": "assets/js/theme.min.js",
+      "bytes": 2008,
+      "sha256": "17e0839350fcf31f66f814eafdae547dbb5cc199893825b2637b6fe738d6ae5c"
+    },
+    {
+      "path": "assets/js/business-pro.js",
+      "bytes": 101784,
+      "sha256": "f67ccdfae32a74e7e2dfff24e37f7cc67159c6304a97ed34e7808e5c5db9c3d7"
+    },
+    {
+      "path": "assets/js/business-pro.min.js",
+      "bytes": 54450,
+      "sha256": "5860a6cb79067d9d5fcc5ca02f908e61b0fedaa338682b170c0b52602ff8be20"
+    },
+    {
+      "path": "assets/js/bp-timings.js",
+      "bytes": 4955,
+      "sha256": "c82b5642ad7d87f45d26fbd5a439053abdb4ac7ced7eb915af7713b3b7afb474"
+    },
+    {
+      "path": "assets/js/bp-timings.min.js",
+      "bytes": 3008,
+      "sha256": "9022d3588db99350664c20c753931b15264b490083e63756996420881c09807f"
+    },
+    {
+      "path": "assets/js/gallery.js",
+      "bytes": 5469,
+      "sha256": "84135e930271da74570f8e51fa3b151a0644737f3c995d95918b6bc83751e229"
+    },
+    {
+      "path": "assets/brand/logo-lightmode.svg",
+      "bytes": 6554,
+      "sha256": "1b13267f4013f0b51c31caa1ff8e2ffc55f7eb2db70b20d95f199f3ed4e7a2c9"
+    },
+    {
+      "path": "assets/brand/logo-darkmode.svg",
+      "bytes": 6632,
+      "sha256": "bc3eafa1cd60b638749543ee839a7d88572d991db2738fc4164b51724faa88ce"
+    },
+    {
+      "path": "assets/brand/logo-lightmode-mobile.svg",
+      "bytes": 3916,
+      "sha256": "c7508fc89ea5d01cad8b5e23a8a5088db1c8b944cff1c9218a87e7beffdb81a8"
+    },
+    {
+      "path": "assets/brand/logo-darkmode-mobile.svg",
+      "bytes": 3949,
+      "sha256": "88f280bb30d6da503ac21cf44ab1ebfd776fc0b1c5959612d3a13b8cd4ad5859"
+    },
+    {
+      "path": "widgets/maps/v1/fonts/inter-c940764593d0.woff2",
+      "bytes": 48432,
+      "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4"
+    },
+    {
+      "path": "widgets/maps/v1/index.html",
+      "bytes": 701,
+      "sha256": "a33209148437a7eee8619e4845aa2cfa3a9bda141de61467cd99db1416df969e"
+    },
+    {
+      "path": "widgets/maps/v1/map-embed.css",
+      "bytes": 1821,
+      "sha256": "c2af839b817795dec799c3152c2854c6b2ff8f70175f65fc605516ada3c6e67a"
+    },
+    {
+      "path": "widgets/maps/v1/map-embed.js",
+      "bytes": 3979,
+      "sha256": "62875847c076ebc0a8f44b71c9a290ad1b80adbb61fbeb93da814c87d3e9e06a"
+    },
+    {
+      "path": "widgets/maps/v1/profiles/duna-armatura-style.json",
+      "bytes": 25391,
+      "sha256": "c1716d4b4ff5e6b69d0f81cb9a4c456ed43a117ff31a24cc30e03b64b86f1b2b"
+    },
+    {
+      "path": "widgets/maps/v1/profiles/duna-armatura.json",
+      "bytes": 691,
+      "sha256": "2d209cc8735a325a60fef27a8d925924466119afcf65ea53457178f78e21b532"
+    },
+    {
+      "path": "assets/vendor/maplibre-6.23.1/LICENSE.txt",
+      "bytes": 5984,
+      "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2"
+    },
+    {
+      "path": "assets/vendor/maplibre-6.23.1/maplibre-gl-worker.mjs",
+      "bytes": 506836,
+      "sha256": "e3fcb6ebf12f6192267019387b9d430c84303a78102e8270340f5366099dbd57"
+    },
+    {
+      "path": "assets/vendor/maplibre-6.23.1/maplibre-gl.css",
+      "bytes": 71325,
+      "sha256": "f93fe18e5d97ae0253cd2466781e5fb0f44504f89506b8d7a6eb5913c10a5f08"
+    },
+    {
+      "path": "assets/vendor/maplibre-6.23.1/maplibre-gl.mjs",
+      "bytes": 1040808,
+      "sha256": "f99eb3be858d8282bb7d02c7b5523e733b5a1dbd2ed9fcd80ca0439d9ee2b2f5"
+    },
+    {
+      "path": "assets/vendor/maplibre-6.23.1/maplibre-global.mjs",
+      "bytes": 295,
+      "sha256": "2777500aab844167419bedc459c0c95c04d3a941d78e31b3bfb0dfe3558ec0fa"
+    }
+  ]
+}

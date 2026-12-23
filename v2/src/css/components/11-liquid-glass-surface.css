@@ -1,0 +1,214 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   DS v2 — Liquid Glass Chrome, Opaque Continuous Surfaces & Additive Patterns
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Continuous corner curvature (progressive enhancement over border-radius) */
+@supports (corner-shape: squircle) {
+  :where(
+    .bp-card,
+    .bp-table-shell,
+    .bp-record-card,
+    .bp-dashboard-section,
+    .bp-list-card,
+    .bp-kpi,
+    .bp-city-card,
+    .bp-balance-card,
+    .bp-login-card,
+    .bp-modal,
+    .bp-alert,
+    .bp-overflow__menu,
+    .bp-filter-dropdown__menu,
+    .bp-select-control__menu,
+    .bp-combobox__menu,
+    .bp-popover
+  ) {
+    corner-shape: squircle;
+  }
+}
+
+/* 2. Opaque grouped content surfaces (zero glass on data containers; subtle hairline elevation) */
+:where(
+  .bp-card,
+  .bp-table-shell,
+  .bp-record-card,
+  .bp-dashboard-section,
+  .bp-list-card,
+  .bp-kpi,
+  .bp-city-card,
+  .bp-balance-card,
+  .bp-login-card
+) {
+  box-shadow: var(--bp-shadow-card);
+}
+
+/* 3. Floating Liquid Glass mobile navigation capsule (62px height, 54px tab items) */
+.bp-mobile-nav {
+  min-height: 3.875rem;
+  -webkit-backdrop-filter: var(--bp-chrome-backdrop);
+  backdrop-filter: var(--bp-chrome-backdrop);
+  box-shadow: var(--bp-mobile-nav-shadow);
+}
+
+.bp-mobile-nav__item {
+  min-height: 3.375rem;
+}
+
+.bp-mobile-nav__item:hover:not([aria-current="page"]) {
+  color: var(--bp-color-text-strong);
+  background: var(--bp-tab-pill-bg);
+}
+
+.bp-mobile-nav__item:active:not([aria-current="page"]) {
+  background: var(--bp-lens-bg);
+  box-shadow: var(--bp-lens-shadow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bp-mobile-nav__item:active {
+    transform: scale(0.95);
+  }
+}
+
+/* 4. Additive v2 patterns: Bento KPI Grid, Hero KPI, Detached Search Orb, Sheet Grabber, Scroll Fade */
+.bp-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bp-metric-grid-gap);
+}
+
+.bp-bento-grid > .bp-kpi--hero {
+  grid-column: 1 / -1;
+}
+
+.bp-kpi--hero .bp-kpi__value {
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+@media (min-width: 48rem) {
+  .bp-bento-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .bp-bento-grid > .bp-kpi--hero {
+    grid-column: span 2;
+  }
+}
+
+.bp-search-orb {
+  display: inline-grid;
+  width: 3.875rem;
+  height: 3.875rem;
+  min-width: 3.875rem;
+  min-height: 3.875rem;
+  padding: 0;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--bp-color-text-strong);
+  background: var(--bp-chrome-bg);
+  border: 1px solid transparent;
+  border-radius: var(--bp-radius-full);
+  box-shadow: var(--bp-chrome-shadow);
+  -webkit-backdrop-filter: var(--bp-chrome-backdrop);
+  backdrop-filter: var(--bp-chrome-backdrop);
+  cursor: pointer;
+  transition: transform var(--bp-transition-fast), background var(--bp-transition-fast), box-shadow var(--bp-transition-fast);
+}
+
+.bp-search-orb:hover:not(:disabled) {
+  background: var(--bp-lens-bg);
+}
+
+.bp-search-orb:focus-visible {
+  outline: 2px solid var(--bp-color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bp-search-orb:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+}
+
+.bp-sheet-grabber {
+  display: block;
+  width: 2.25rem;
+  height: 0.3125rem;
+  margin: var(--bp-space-2) auto 0;
+  flex: 0 0 auto;
+  background: var(--bp-grabber-color);
+  border-radius: var(--bp-radius-full);
+}
+
+/* Horizontal scroll-affordance edge fades driven purely by CSS scroll timeline */
+@supports (animation-timeline: scroll(self inline)) {
+  .bp-scroll-fade {
+    --bp-fade-size: 2.5rem;
+    --bp-fade-dir: right;
+    --bp-fade-start-pos: 0;
+    --bp-fade-end-pos: 100%;
+    overflow-x: auto;
+    scroll-padding-inline: var(--bp-fade-size);
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to var(--bp-fade-dir), black, transparent) var(--bp-fade-start-pos) 0 / var(--bp-fade-start) 100% no-repeat no-clip,
+      linear-gradient(to var(--bp-fade-dir), transparent, black) var(--bp-fade-end-pos) 0 / var(--bp-fade-end) 100% no-repeat no-clip;
+    animation: bp-reveal-fade-start linear both, bp-hide-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--bp-fade-size), calc(100% - var(--bp-fade-size)) 100%;
+  }
+
+  .bp-scroll-fade:dir(rtl) {
+    --bp-fade-dir: left;
+    --bp-fade-start-pos: 100%;
+    --bp-fade-end-pos: 0;
+  }
+
+  @keyframes bp-reveal-fade-start {
+    to {
+      --bp-fade-start: var(--bp-fade-size);
+    }
+  }
+
+  @keyframes bp-hide-fade-end {
+    from {
+      --bp-fade-end: var(--bp-fade-size);
+    }
+  }
+}
+
+/* 5. Forced Colors Mode (High Contrast): explicit structural boundaries when shadows/gradients are stripped */
+@media (forced-colors: active) {
+  :where(
+    .bp-app-header__inner,
+    .bp-mobile-nav,
+    .bp-modal,
+    .bp-toast,
+    .bp-search-orb,
+    .bp-card,
+    .bp-table-shell,
+    .bp-record-card,
+    .bp-kpi,
+    .bp-overflow__menu,
+    .bp-select-control__menu,
+    .bp-combobox__menu,
+    .bp-popover
+  ) {
+    border: 1px solid CanvasText;
+  }
+
+  .bp-button {
+    border: 1px solid ButtonBorder;
+  }
+
+  .bp-switch__track {
+    border: 1px solid ButtonBorder;
+  }
+
+  .bp-switch__track::after {
+    border: 1px solid ButtonText;
+  }
+}

@@ -29,11 +29,17 @@ const path = require('path');
 
 const dsRoot = path.resolve(__dirname, '..');
 const repoRoot = path.resolve(dsRoot, '../..');
+const channelName = path.basename(dsRoot);
+const channelsFile = path.resolve(dsRoot, '../channels.json');
+const channelCfg = fs.existsSync(channelsFile) ? JSON.parse(fs.readFileSync(channelsFile, 'utf8')) : { default: 'dev', platforms: {} };
+const channelOf = (p) => (channelCfg.platforms && channelCfg.platforms[p]) || channelCfg.default || 'dev';
 // Layout since 2026-10-11: every PHP platform is its own repository under php/ (the CRM is php/crm, formerly "leads").
-const allPlatforms = ['php/crm', 'php/profit', 'php/fleet', 'php/domain-tools', 'php/family-hub', 'php/pusculita', 'php/idp', 'php/bookings', 'php/accounting', 'php/store', 'php/studio'];
+const allPlatforms = ['php/crm', 'php/profit', 'php/fleet', 'php/domain-tools', 'php/family-hub', 'php/pusculita', 'php/idp', 'php/bookings', 'php/accounting', 'php/store', 'php/studio']
+  .filter((p) => channelOf(p) === channelName);
 const onlyArg = process.argv.find((a) => a.startsWith('--platform='));
 const platforms = onlyArg ? allPlatforms.filter((p) => p === onlyArg.split('=')[1]) : allPlatforms;
-if (!platforms.length) { console.error('Platformă necunoscută.'); process.exit(1); }
+if (onlyArg && !platforms.length) { console.error(`Platformă necunoscută pentru canalul DS "${channelName}".`); process.exit(1); }
+if (!platforms.length) { console.log(`Consumer audit passed (canal ${channelName}: 0 platforme).`); process.exit(0); }
 
 // Excepții documentate, în tools/consumer-allowlist.json.
 const allowlist = JSON.parse(fs.readFileSync(path.join(__dirname, 'consumer-allowlist.json'), 'utf8'));

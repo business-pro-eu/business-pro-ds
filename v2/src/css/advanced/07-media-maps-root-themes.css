@@ -1,0 +1,131 @@
+   ═══════════════════════════════════════════════════════════════════════ */
+.bp-room-gallery { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--bp-gallery-radius); background-color: var(--bp-color-surface-subtle); user-select: none; }
+.bp-room-gallery__image { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity 180ms ease; }
+.bp-room-gallery__image.is-loading { opacity: 0.35; }
+.bp-room-gallery__counter { position: absolute; right: 0.75rem; bottom: 0.75rem; z-index: 3; display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.5rem; color: var(--bp-color-on-dark); background: rgba(18, 18, 22, 0.78); border-radius: 999px; box-shadow: var(--bp-shadow-sm); font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; pointer-events: auto; }
+.bp-room-gallery__btn { display: inline-flex; width: 1.5rem; height: 1.5rem; padding: 0; align-items: center; justify-content: center; color: var(--bp-color-on-dark); background: transparent; border: 0; border-radius: 50%; font-size: 0.75rem; cursor: pointer; transition: background-color 140ms ease, transform 100ms ease; user-select: none; -webkit-user-select: none; }
+.bp-room-gallery__btn * { pointer-events: none; }
+.bp-room-gallery__btn:hover { background: rgba(255, 255, 255, 0.25); }
+.bp-room-gallery__btn:active { transform: scale(0.92); }
+.bp-room-gallery__btn:focus-visible { outline: 2px solid var(--bp-color-brand-500); outline-offset: 1px; }
+.bp-room-gallery__text { padding-inline: 0.375rem; letter-spacing: 0.02em; }
+.bp-daisy-symbol { display: inline-block; margin: 0 1px; color: var(--bp-color-warning-600); font-style: normal; line-height: 1; }
+
+/* Page header with the title on the left and the actions on the right, vertically centred. */
+.bp-page-header--split { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--bp-space-4); }
+.bp-page-header--split .bp-page-header__copy { flex: 1 1 auto; }
+.bp-page-header--split .bp-page-header__actions { display: inline-flex; align-items: center; justify-content: flex-end; margin-left: auto; gap: var(--bp-space-2); }
+
+/* Small helpers used by cards and forms. */
+.bp-m-0 { margin: 0; }
+.bp-block { display: block; }
+.bp-input--narrow { max-width: 4rem; }
+.bp-input-group__text { display: inline-flex; padding-inline: var(--bp-space-3); align-items: center; color: var(--bp-color-text-muted); }
+.bp-row-divided { padding-block: var(--bp-space-2); border-bottom: 1px solid var(--bp-color-border); }
+
+/* Interactive map (MapLibre): frame, popup content and the library's controls in the DS look. */
+.bp-interactive-map { width: 100%; height: var(--bp-map-height, 23.75rem); overflow: hidden; border: 1px solid var(--bp-color-neutral-300); border-radius: var(--bp-map-radius); }
+.bp-map-popup { min-width: 140px; padding: 4px 6px; font-family: inherit; }
+.bp-map-popup__title { display: block; color: var(--bp-map-popup-title); font-size: 13px; }
+.bp-map-popup__address { margin-top: 2px; color: var(--bp-map-popup-address); font-size: 11px; }
+.bp-interactive-map .maplibregl-popup-content { padding: 8px 12px; border-radius: 8px; box-shadow: var(--bp-shadow-md); }
+.bp-interactive-map .maplibregl-ctrl-attrib:not(.maplibregl-compact) { padding: 2px 6px; background-color: rgba(255, 255, 255, 0.88); border-radius: 4px; font-size: 11px; }
+.bp-interactive-map .maplibregl-ctrl-attrib.maplibregl-compact { margin: 10px; background-color: rgba(255, 255, 255, 0.94); border-radius: 12px; box-shadow: var(--bp-shadow-sm); }
+.bp-interactive-map .maplibregl-ctrl-attrib.maplibregl-compact:not(.maplibregl-compact-show) { width: 24px !important; height: 24px !important; min-height: 24px !important; padding: 0 !important; overflow: hidden !important; box-sizing: border-box !important; }
+.bp-interactive-map .maplibregl-ctrl-attrib.maplibregl-compact:not(.maplibregl-compact-show) .maplibregl-ctrl-attrib-inner { display: none !important; }
+.bp-interactive-map .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button { background-color: rgba(255, 255, 255, 0.94); border-radius: 12px; transition: transform 0.15s ease, background-color 0.15s ease; }
+.bp-interactive-map .maplibregl-ctrl-attrib.maplibregl-compact:hover .maplibregl-ctrl-attrib-button { background-color: var(--bp-color-paper); }
+.bp-interactive-map .maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show { padding: 4px 28px 4px 10px; font-size: 11px; line-height: 18px; }
+.bp-interactive-map .maplibregl-ctrl-group { overflow: hidden; background: var(--bp-color-paper); border: 1px solid var(--bp-color-neutral-300); border-radius: 8px; box-shadow: var(--bp-shadow-sm); }
+
+/* Date picker popup (DD.MM.YYYY): unificat pe suprafața standard DS (--bp-menu-*). */
+.bp-datepicker-popup { width: 18rem; max-width: calc(100vw - 1rem); padding: var(--bp-space-3); color: var(--bp-color-text); background: var(--bp-menu-bg); border: 1px solid var(--bp-menu-border); border-radius: var(--bp-menu-radius); box-shadow: var(--bp-shadow-md); z-index: calc(var(--bp-z-overlay) + 20); }
+.bp-datepicker-popup .bp-calendar__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.bp-datepicker-popup .bp-calendar__cell { display: flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; border-radius: var(--bp-radius-sm); font-size: var(--bp-font-size-xs); cursor: pointer; }
+.bp-datepicker-popup .bp-calendar__cell--header { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 600; cursor: default; }
+.bp-datepicker-popup .bp-calendar__cell--interactive:hover { background-color: var(--bp-fill-secondary); }
+.bp-datepicker-popup .bp-calendar__cell--selected { color: var(--bp-color-on-brand); background-color: var(--bp-color-brand-500); font-weight: 700; }
+.bp-datepicker-popup .bp-calendar__cell--today { border: 1px solid var(--bp-color-brand-500); }
+
+/* A form that is itself the body of a modal: header and footer stay put, only the fields scroll. */
+.bp-modal__form { display: flex; min-height: 0; flex: 1 1 auto; flex-direction: column; overflow: hidden; }
+.bp-modal__form .bp-modal__body { min-height: 0; flex: 1 1 auto; padding: 1.25rem 1.5rem; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.bp-modal__form .bp-modal__footer { flex-shrink: 0; margin-top: auto; padding: 0.875rem 1.5rem 1rem; background: var(--bp-modal-bg, var(--bp-color-surface)); border-top: 1px solid var(--bp-color-border, rgba(0, 0, 0, 0.08)); }
+.bp-modal > form.bp-modal__body { max-height: calc(90vh - 8rem); overflow-x: hidden; overflow-y: auto; }
+
+/* Root modifiers (opt in on <body>): badges with a white halo, equal-height record cards, modals that never overflow. */
+.bp-root--halo-badges .bp-badge--warning { border: 1px solid var(--bp-color-neutral-0); box-shadow: var(--bp-shadow-sm); }
+.bp-root--halo-badges .bp-badge--plain { color: var(--bp-color-neutral-600); background: var(--bp-color-neutral-0); border: 1px solid var(--bp-color-neutral-0); box-shadow: var(--bp-shadow-sm); }
+.bp-root--halo-badges .bp-badge--info { border: 1px solid var(--bp-color-neutral-0); box-shadow: var(--bp-shadow-sm); }
+.bp-root--aligned-cards .bp-record-card:not([hidden]) { display: flex; height: 100%; flex-direction: column; }
+.bp-root--aligned-cards .bp-record-card__details:not([hidden]) { display: grid; flex: 1 1 auto; align-content: start; }
+.bp-root--aligned-cards .bp-record-card__full-row { grid-column: 1 / -1; width: 100%; margin-top: 0.375rem; }
+.bp-root--aligned-cards .bp-record-card__full-row .bp-badge:not([hidden]) { display: flex; width: 100%; padding: 0.375rem 0.75rem; align-items: center; justify-content: center; font-size: 0.8125rem; font-weight: 700; text-align: center; white-space: nowrap; }
+.bp-root--aligned-cards .bp-record-card__full-row--spacer { display: none; }
+@media (min-width: 48rem) { .bp-root--aligned-cards .bp-record-card__full-row--spacer { display: block; height: 1.85rem; min-height: 1.85rem; visibility: hidden; pointer-events: none; } }
+.bp-root--aligned-cards .bp-record-card__footer:not([hidden]) { display: flex; width: 100%; margin-top: auto; padding-top: 0.75rem; align-items: center; justify-content: flex-end; border-top: 1px solid var(--bp-table-row-border); }
+.bp-root--aligned-cards .bp-record-card__footer .bp-action-group:not([hidden]) { display: inline-flex; margin-left: auto; align-items: center; justify-content: flex-end; gap: var(--bp-action-group-gap); }
+.bp-root--contained-modals .bp-modal-backdrop:not([hidden]) { display: flex; padding: var(--bp-space-4); align-items: center; justify-content: center; }
+.bp-root--contained-modals .bp-modal:not([hidden]) { position: relative; display: flex; max-height: min(90vh, 90dvh); flex-direction: column; overflow: hidden; }
+.bp-root--contained-modals .bp-modal__header { flex-shrink: 0; }
+.bp-root--contained-modals .bp-modal__form:not([hidden]) { display: flex; min-height: 0; flex: 1 1 auto; flex-direction: column; overflow: hidden; }
+
+/* Desktop: button and badge labels stay on one line (they used to wrap into two when a toolbar was tight: "Importă din / Booking.com").
+   Phones keep wrapping so long labels never push a narrow layout wider than the screen. */
+@media (min-width: 48rem) {
+  .bp-button, .bp-badge { white-space: nowrap; }
+}
+
+/* Attendance calendar, week + month: the date row (number, tag, count) is on top, the activity chips under it; the week view uses taller cells. */
+.bp-day-cal__cell { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-content: start; align-items: center; justify-content: stretch; gap: var(--bp-space-2); min-height: 3.5rem; }
+.bp-day-cal__num { grid-column: 1; grid-row: 1; }
+.bp-day-cal__tag { grid-column: 2; grid-row: 1; justify-self: start; }
+.bp-day-cal__count { position: static; grid-column: 3; grid-row: 1; justify-self: end; }
+.bp-day-cal__acts { grid-column: 1 / -1; grid-row: 2; }
+.bp-day-cal__cell:has(.bp-day-cal__count) .bp-day-cal__acts { margin-bottom: 0; }
+.bp-day-cal__grid--week .bp-day-cal__cell { min-height: 9rem; }
+/* view toggle (week / month) and period navigation share the right-hand side of the toolbar */
+.bp-day-cal__end { display: flex; align-items: center; justify-content: flex-end; gap: var(--bp-space-2); }
+.bp-day-cal__toolbar > .bp-day-cal__end { grid-column: 3; justify-self: end; }
+@media (max-width: 40rem) {
+  .bp-day-cal__grid--week .bp-day-cal__cell { min-height: 6rem; }
+  .bp-day-cal__count .bp-icon { display: none; }
+  .bp-day-cal__toolbar { grid-template-columns: auto minmax(0, 1fr); row-gap: var(--bp-space-2); }
+  .bp-day-cal__toolbar > .bp-day-cal__drop { grid-column: 2; grid-row: 1; justify-self: start; }
+  .bp-day-cal__toolbar > .bp-day-cal__end { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; justify-content: space-between; }
+}
+@media (max-width: 359px) {
+  .bp-day-cal__toolbar > .bp-day-cal__drop { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  .bp-day-cal__toolbar > .bp-day-cal__end { grid-row: 3; }
+}
+
+/* Inside the filter panel every dropdown keeps its full label (e.g. "Absențe: Toate"), also on phones, where the toolbar shows icons only. */
+.bp-filter-panel .bp-responsive-label__desktop { display: inline; }
+.bp-filter-panel .bp-responsive-label__mobile { display: none; }
+/* Calendar toolbar of a parent (own child only): the view toggle on the left, the period navigation on the right, one row also on phones. */
+@media (max-width: 40rem) {
+  .bp-day-cal__toolbar--own { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .bp-day-cal__toolbar--own > .bp-day-cal__drop { grid-column: 2; grid-row: 1; }
+  .bp-day-cal__toolbar--own > .bp-day-cal__end { grid-column: 3; grid-row: 1; justify-self: end; }
+}
+/* Filter panel on phones: two columns; the trigger text shrinks with an ellipsis instead of widening a column. */
+@media (max-width: 40rem) {
+  .bp-filter-panel [data-bp-mobile-filter-source] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bp-filter-panel .bp-filter-dropdown > button, .bp-filter-panel .bp-overflow > button { min-width: 0; justify-content: flex-start; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-inline: var(--bp-space-3); }
+}
+
+
+/* Icon buttons in an action group (cards, tables, file rows) are 28px; the ones in the app header keep the 36px control height. */
+.bp-action-group:not(.bp-app-header .bp-action-group) .bp-icon-button { width: 1.75rem; min-width: 1.75rem; height: 1.75rem; min-height: 1.75rem; }
+
+/* Parents of a child on a card: its own block under the details (label column sized by the label, addresses on one line). */
+.bp-record-card__parents { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--bp-space-2) var(--bp-space-3); align-items: start; font-size: var(--bp-font-size-sm); }
+.bp-record-card__parents-label { color: var(--bp-table-card-label); font-weight: 750; }
+.bp-record-card__parents-list { min-width: 0; text-align: right; } /* addresses and the "no parent" note are right-aligned like the values above */
+.bp-record-card:has(> .bp-record-card__parents) { grid-template-rows: auto auto 1fr auto auto; } /* the parents block sits right above the balance, so it lines up across the cards of a row */
+.bp-record-card:has(> .bp-record-card__parents) > .bp-record-card__parents { grid-row: 4; align-self: start; min-height: 2.875rem; } /* room for two addresses: the label stays on the same line across the cards */
+.bp-record-card:has(> .bp-record-card__parents) > .bp-balance-card { grid-row: 5; }
+.bp-record-card:has(> .bp-record-card__parents) > .bp-record-card__details { grid-template-columns: minmax(0, 1fr) auto; } /* values take what they need, the labels the rest */
+/* Icon buttons next to the page-header buttons (e.g. the danger-zone menu beside "Acțiuni") match their 36px height. */
+.bp-page-header__actions .bp-icon-button { width: var(--bp-control-height-sm); min-width: var(--bp-control-height-sm); height: var(--bp-control-height-sm); min-height: var(--bp-control-height-sm); }
+

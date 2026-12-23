@@ -1,0 +1,132 @@
+{
+  "_readme": "Excepții de la audit-consumers. Fiecare intrare are 'pattern' (regex pe calea relativă la rădăcina repo-ului) și 'reason'. Fără motiv documentat, o excepție nu se acceptă. Nu se adaugă excepții pentru comoditate: dacă un stil lipsește, se creează în DS.",
+  "styleBlocks": [
+    {
+      "pattern": "^php/fleet/public/(index|app|join|sign)\\.php$",
+      "reason": "<style id=\"bp-brand-theme\">: doar token-uri --bp-* per tenant, calculate la rulare."
+    },
+    {
+      "pattern": "^php/fleet/modules/driver-ops-documents/DocumentEngine\\.php$",
+      "reason": "HTML pentru PDF (dompdf): nu poate încărca DS-ul."
+    },
+    {
+      "pattern": "^php/[a-z-]+/(src|modules/brand-palette)/BrandTheme\\.php$",
+      "reason": "modules/brand-palette (BrandTheme): emite <style id=\"bp-brand-theme\"> doar cu token-uri --bp-* calculate la rulare din culoarea de brand a platformei (config brand.primary); fără culoare nu emite nimic."
+    },
+    {
+      "pattern": "^php/bookings/public/[a-z-]+\\.php$",
+      "reason": "<style id=\"bp-brand-theme\">: doar token-uri --bp-* ale brandului EscapeIn (albastru, verde, bleumarin), calculate la rulare ca în Fleet."
+    },
+    {
+      "pattern": "^php/[a-z-]+/(src|modules/document-library)/PageLayout\\.php$",
+      "reason": "modules/document-library (PageLayout): documentul HTML al unui PDF (Dompdf) are propriul <style> (@page A4, antet cu logo, paginare): Dompdf nu poate încărca DS-ul."
+    },
+    {
+      "pattern": "^php/[a-z-]+/(src|modules/document-library)/FormPages\\.php$",
+      "reason": "modules/document-library (FormPages): documentul HTML al unui formular oficial randat cu Dompdf are propriul <style> (pagină letter, imaginea formularului, texte poziționate): Dompdf nu poate încărca DS-ul."
+    },
+    {
+      "pattern": "^php/[a-z-]+/(src|modules/driver-ops-settlements)/PaymentOrderPdf\\.php$",
+      "reason": "modules/driver-ops-settlements (PaymentOrderPdf): documentul HTML pentru Dispoziția de plată PDF (Dompdf, 4 pe pagină A4) are propriul <style>; Dompdf nu poate încărca DS-ul."
+    }
+  ],
+  "inlineStyle": [
+    {
+      "pattern": "^php/fleet/modules/driver-ops-documents/CompanyStamp\\.php$",
+      "reason": "Imaginea ștampilei din HTML-ul pentru PDF (dompdf): nu poate încărca DS-ul, stilul e inline."
+    },
+    {
+      "pattern": "^php/fleet/modules/driver-ops-documents/DocumentEngine\\.php$",
+      "reason": "HTML pentru PDF (dompdf): nu poate încărca DS-ul, stilul e inline."
+    },
+    {
+      "pattern": "(^|/)(src|modules/web-ops-core|modules/billing-core)/Mailer\\.php$",
+      "reason": "Email HTML: clienții de mail cer CSS inline."
+    },
+    {
+      "pattern": "(^|/)(src|modules/diagnostics-report)/DiagReport\\.php$",
+      "reason": "E-mailul raportului de diagnostic: clienții de mail cer CSS inline."
+    },
+    {
+      "pattern": "(src|modules/company-discovery)/ExtensionStopNotifier\\.php$",
+      "reason": "Email HTML."
+    },
+    {
+      "pattern": "^php/crm/((src|modules/campaign-messaging)/(EmailTemplate|EmailHtml|Unsubscribe)|modules/opt-out/OptOut)\\.php$",
+      "reason": "Corpuri de e-mail: CSS inline obligatoriu."
+    },
+    {
+      "pattern": "^php/pusculita/(src|modules/group-treasury-core)/EmailTemplate\\.php$",
+      "reason": "Corpuri de e-mail: CSS inline obligatoriu."
+    },
+    {
+      "pattern": "^php/family-hub/(src|modules/household-core)/Auth\\.php$",
+      "reason": "Antetul e-mailului cu codul de autentificare: CSS inline obligatoriu."
+    },
+    {
+      "pattern": "^php/bookings/src/EmailTemplate\\.php$",
+      "reason": "Corpuri de e-mail: CSS inline obligatoriu."
+    },
+    {
+      "pattern": "^php/fleet/modules/driver-ops-documents/EmailTemplate\\.php$",
+      "reason": "Corpuri de e-mail: CSS inline obligatoriu."
+    },
+    {
+      "pattern": "^php/accounting/src/EmailTemplate\\.php$",
+      "reason": "Corpuri de e-mail: CSS inline obligatoriu."
+    },
+    {
+      "pattern": "^php/(accounting|bookings|crm|family-hub|fleet|pusculita|store)/(src|modules/email-layout)/EmailLayout\\.php$",
+      "reason": "Corpuri de e-mail (modules/email-layout): CSS inline obligatoriu."
+    },
+    {
+      "pattern": "^php/pusculita/src/lib/tfpdf/",
+      "reason": "Bibliotecă terță pentru PDF."
+    },
+    {
+      "pattern": "^php/profit/(src|modules/service-contracts)/ContractPdf\\.php$",
+      "reason": "HTML pentru PDF (Dompdf): nu poate încărca DS-ul, stilurile sunt inline."
+    },
+    {
+      "pattern": "^php/[a-z-]+/(src|modules/document-library)/(PageLayout|SignatureBlocks)\\.php$",
+      "reason": "modules/document-library: HTML pentru PDF (Dompdf): imaginile semnăturilor și paragraful de audit au stilul inline; Dompdf nu poate încărca DS-ul."
+    },
+    {
+      "pattern": "^php/[a-z-]+/(src|modules/ro-hr-templates)/HrTemplates\\.php$",
+      "reason": "modules/ro-hr-templates: textele șabloanelor de documente (HTML pentru PDF, Dompdf; formularul ANAF are câmpuri poziționate în puncte): stilul e inline, DS-ul nu se încarcă în PDF."
+    },
+    {
+      "pattern": "^php/[a-z-]+/(src|modules/document-library)/FormPages\\.php$",
+      "reason": "modules/document-library (FormPages): fiecare valoare a formularului e un text poziționat absolut (left/top/width/font-size calculate la rulare din coordonatele câmpului) pentru Dompdf; nu poate încărca DS-ul."
+    }
+  ],
+  "runtimeStyle": [
+    {
+      "pattern": "^php/(crm|fleet|domain-tools|pusculita)/public/assets/[a-z-]+\\.js$",
+      "props": [],
+      "reason": "Nicio proprietate directă: poziționarea se face prin custom properties --bp-* (sunt permise oriunde)."
+    }
+  ],
+  "styleLinks": [],
+  "unknownClasses": [],
+  "thirdParty": [
+    {
+      "pattern": "^php/store/(src/Shop/Storefront/|modules/commerce-storefront/)",
+      "reason": "Șabloanele paginilor de magazin ale site-ului clientului: reproduc markup-ul și clasele CSS ale site-ului Astro (nu interfața platformei și nu DS). Paritatea se verifică pagină cu pagină cu scripts/compare-storefront.mjs din proiectul Astro."
+    },
+    {
+      "pattern": "^php/profit/src/lib/dompdf/",
+      "reason": "Dompdf (copiat din fleet): bibliotecă terță pentru PDF, nu este cod de aplicație."
+    },
+    {
+      "pattern": "^php/store/public/assets/lib/quill\\.js$",
+      "reason": "Quill 2.0.3 (editor de text formatat), copiat din npm (aceeași versiune și sumă de control ca în CRM); bibliotecă terță, nu cod de aplicație. Stilul editorului vine din DS (vendor/quill/quill.snow.css)."
+    }
+  ],
+  "outOfScope": [
+    {
+      "pattern": "^php/spartan/",
+      "reason": "Vitrina publică Spartan Campervan (spartancampervan.ro): site de brand al clientului, cu design propriu (site.css, desktop.css, gallery.css, project.css, scrollbar.css, age-gate.css, consent.css), nu platformă Business PRO. Decizie 2026-11-17: rămâne separat de DS și nu intră în audit; portalul și API-ul magazinului (php/store) rămân strict pe DS."
+    }
+  ]
+}

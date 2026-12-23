@@ -1,0 +1,27 @@
+{
+  "name": "Duna Armătura",
+  "address": "Bulevardul Ghencea 79",
+  "regionLabel": "Hartă: Bulevardul Ghencea 79, București",
+  "position": [
+    26.03577375,
+    44.41375047
+  ],
+  "zoom": 15.5,
+  "minZoom": 10,
+  "maxZoom": 18,
+  "style": "./profiles/duna-armatura-style.json",
+  "url": "https://maps.app.goo.gl/VhggCGh34CB3o9SL7",
+  "markerLabel": "Duna Armătura, Bulevardul Ghencea 79 — deschide în Google Maps",
+  "parentOrigins": [
+    "https://duna-armatura.ro"
+  ],
+  "theme": {
+    "accent": "#104b82",
+    "surface": "#ffffff",
+    "line": "#b7ccdf",
+    "shadow": "#10283f14",
+    "dotShadow": "#10283f44",
+    "controlLine": "#c9d7e4",
+    "attribution": "#294762"
+  }
+}
