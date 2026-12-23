@@ -45,7 +45,7 @@ const publicFiles = [
 ];
 
 // The isolated map widget has its own theme profile and never changes the DS bundle.
-for (const directory of ['widgets/maps/v1', 'assets/vendor/maplibre-5.11.0']) {
+for (const directory of ['widgets/maps/v1', 'assets/vendor/maplibre-6.23.1']) {
   const collect = (folder) => { for (const entry of fs.readdirSync(path.join(dsRoot, folder), {withFileTypes:true})) {
     const relative = path.posix.join(folder, entry.name);
     if (entry.isDirectory()) collect(relative);
