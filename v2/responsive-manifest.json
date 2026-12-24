@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "20261224-14",
+  "version": "20261224-15",
   "dependencies": {
     "ds:base": "0aeaf1102e19b5f745edca958f040759cddeea162414d8713ee6d1f95262cdaa",
     "ds:all": "8b0efb6c0c8538a8281f53057823b58e138aefdf80153b3e2a48ba9e9aab8f10",
