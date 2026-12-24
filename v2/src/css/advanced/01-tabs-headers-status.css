@@ -22,13 +22,13 @@
    (which already adds its own gap). */
 .bp-page-header.bp-page-header--inline { margin-bottom: var(--bp-space-6); }
 /* Acțiunile din antet sunt butoane directe: dacă nu încap lângă titlu, trec pe rândul următor și se împachetează în loc să iasă din ecran. */
-.bp-page-header--inline { flex-wrap: wrap; }
+.bp-page-header--inline { flex-wrap: wrap; align-items: center; }
 .bp-page-header--inline .bp-page-header__actions { flex: 0 1 auto; min-width: 0; max-width: 100%; }
 /* Telefon: dacă acțiunile încap lângă titlu, rămân alături. Dacă nu încap, coboară sub titlu, pe toată lățimea, împărțite egal, iar titlul se rupe pe maxim 2 rânduri
    (cu „…”). Titlul e primul copil, acțiunile ultimul (în Fleet un `bp-cluster`, în CRM `bp-page-header__actions`). Titlul ia tot spațiul liber (flex-grow mare),
    așa că acțiunile se întind doar când rămân singure pe rând. */
 @media (max-width: 47.99rem) {
-  .bp-page-header--inline { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .bp-page-header--inline { flex-direction: row; flex-wrap: wrap; }
   .bp-page-header--inline > :first-child { flex: 999 1 auto; min-width: 0; max-width: 100%; }
   .bp-page-header--inline > :first-child :is(h1, .bp-heading-1) {
     display: -webkit-box;
