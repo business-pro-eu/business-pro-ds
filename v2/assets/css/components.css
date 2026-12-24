@@ -5497,9 +5497,7 @@
 
 .bp-sidebar__footer {
   display: grid;
-  padding-top: var(--bp-space-3);
   gap: var(--bp-space-2);
-  border-top: 1px solid var(--bp-separator);
 }
 
 .bp-sidebar__search {
