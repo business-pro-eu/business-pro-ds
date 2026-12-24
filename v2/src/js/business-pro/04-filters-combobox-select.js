@@ -39,7 +39,7 @@
   }
 
   function mkComboInput(cls, exp = 'false') {
-    return mk('input', cls, { type: 'text', role: 'combobox', 'aria-expanded': exp, 'aria-haspopup': 'listbox', 'aria-autocomplete': 'list', autocomplete: 'off', spellcheck: 'false' });
+    return mk('input', cls, { type: 'text', size: '1', role: 'combobox', 'aria-expanded': exp, 'aria-haspopup': 'listbox', 'aria-autocomplete': 'list', autocomplete: 'off', spellcheck: 'false' });
   }
 
   function mkOpt(cls, val, text, sel, dis) {
@@ -88,7 +88,7 @@
     if (!combo || !trig) return;
     const inp = $(combo, '.bp-filter-dropdown__input');
     if (open && combo.hidden) {
-      combo.style.minWidth = `${Math.max(rd(trig.getBoundingClientRect().width), 160)}px`;
+      combo.style.minWidth = d.closest('.bp-filter-panel') ? '' : `${Math.max(rd(trig.getBoundingClientRect().width), 160)}px`;
       inp.placeholder = trig.textContent.trim();
       inp.value = '';
       trig.hidden = true;
