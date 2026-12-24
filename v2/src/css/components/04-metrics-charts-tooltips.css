@@ -66,7 +66,7 @@
   }
 
   .bp-list-card--flat.bp-list-card--interactive {
-    padding: var(--bp-space-4);
+    padding: var(--bp-space-3) var(--bp-space-4);
   }
 
   .bp-list-card__accessory {
@@ -86,7 +86,7 @@
 
   .bp-list-card--flat:not(:last-child)::after {
     position: absolute;
-    inset-inline: 4.25rem 0;
+    inset-inline: 0;
     inset-block-end: 0;
     height: 1px;
     content: "";
