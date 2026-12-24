@@ -330,13 +330,10 @@
 
   .bp-page-header {
     display: flex;
+    flex-direction: column;
     margin-bottom: var(--bp-space-6);
     align-items: flex-start;
     gap: var(--bp-space-4);
-  }
-
-  .bp-page-header {
-    flex-direction: column;
   }
 
   .bp-page-header__copy,

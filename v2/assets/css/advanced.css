@@ -54,24 +54,15 @@
 @media (min-width: 48rem) {
   .bp-page-header.bp-page-header--inline { margin-bottom: var(--bp-space-8); }
 }
-.bp-stack > .bp-page-header,
-.bp-stack > .bp-page-header--inline,
-.bp-stack > .bp-page-header.bp-page-header--inline,
-.bp-stack--page > .bp-page-header,
-.bp-stack--page > .bp-page-header--inline,
-.bp-stack--page > .bp-page-header.bp-page-header--inline {
+:is(.bp-stack, .bp-stack--page) > :is(.bp-page-header, .bp-page-header--inline, .bp-page-header.bp-page-header--inline) {
   margin-bottom: 0;
 }
-.bp-page.bp-stack > .bp-page-header,
-.bp-page.bp-stack > .bp-page-header--inline,
-.bp-page.bp-stack > .bp-page-header.bp-page-header--inline {
-  margin-top: var(--bp-stack-gap, var(--bp-space-4));
-  margin-bottom: var(--bp-stack-gap, var(--bp-space-4));
+.bp-page.bp-stack > :is(.bp-page-header, .bp-page-header--inline, .bp-page-header.bp-page-header--inline) {
+  margin-block: var(--bp-stack-gap, var(--bp-space-4));
 }
 
 .bp-menu-toggle-state:not(.is-open) { display: none; }
-.bp-menu-toggle-state.is-open { display: grid; }
-.bp-overflow.is-open > .bp-menu-toggle-state { display: grid; }
+.bp-menu-toggle-state.is-open, .bp-overflow.is-open > .bp-menu-toggle-state { display: grid; }
 
 .bp-metric-panel {
   width: min(22.5rem, calc(100vw - (2 * var(--bp-page-gutter))));
@@ -245,18 +236,20 @@ textarea.bp-textarea--short,
   align-items: center;
   max-width: 34rem;
   margin: 0 auto;
-  padding: var(--bp-space-3);
-  background: var(--bp-color-surface);
+  padding: var(--bp-space-4);
+  background: var(--bp-sheet-bg);
   border: 1px solid var(--bp-color-border);
   border-radius: var(--bp-radius-xl);
-  box-shadow: none;
+  box-shadow: var(--bp-sheet-shadow);
+  -webkit-backdrop-filter: var(--bp-sheet-backdrop);
+  backdrop-filter: var(--bp-sheet-backdrop);
 }
-.bp-pwa-install__icon { display: inline-flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; overflow: hidden; border-radius: var(--bp-radius-lg); }
+.bp-pwa-install__icon { width: 2.75rem; height: 2.75rem; overflow: hidden; border-radius: var(--bp-radius-lg); }
 .bp-pwa-install__icon img { display: block; width: 100%; height: 100%; }
 .bp-pwa-install__content { display: grid; gap: .15rem; min-width: 0; }
-.bp-pwa-install__content strong { color: var(--bp-color-text-strong); font-size: var(--bp-font-size-sm); font-weight: 900; }
-.bp-pwa-install__content span { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 750; }
-.bp-pwa-install__close { width: 2.25rem; height: 2.25rem; }
+.bp-pwa-install__content strong { color: var(--bp-color-text-strong); font-size: var(--bp-font-size-sm); font-weight: 600; }
+.bp-pwa-install__content span { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); }
+.bp-pwa-install__close { --bp-icon-button-size: 2rem; }
 .bp-pwa-status {
   position: fixed;
   top: max(var(--bp-space-3), env(safe-area-inset-top));
@@ -283,8 +276,9 @@ textarea.bp-textarea--short,
 .bp-pwa-status.is-offline { color: var(--bp-color-danger-700); background: color-mix(in srgb, var(--bp-color-danger-50) 88%, var(--bp-color-surface)); border-color: color-mix(in srgb, var(--bp-color-danger-600) 32%, var(--bp-color-border)); }
 .bp-pwa-status.is-online { color: var(--bp-color-success-700); }
 @media (max-width: 32.5rem) {
-  .bp-pwa-install { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .bp-pwa-install .bp-button { grid-column: 1 / -1; width: 100%; }
+  .bp-pwa-install { grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; }
+  .bp-pwa-install__close { grid-area: 1 / 3; }
+  .bp-pwa-install .bp-button { grid-area: 2 / 1 / 3 / -1; width: 100%; }
 }
 
 .bp-mobile-group-menu { position: fixed; z-index: calc(var(--bp-z-header) + 1); right: var(--bp-page-gutter); bottom: calc(var(--bp-bottom-nav-height) + var(--bp-space-4) + env(safe-area-inset-bottom)); left: var(--bp-page-gutter); display: grid; max-height: calc(100dvh - var(--bp-bottom-nav-height) - var(--bp-space-10) - env(safe-area-inset-bottom)); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bp-space-2); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
