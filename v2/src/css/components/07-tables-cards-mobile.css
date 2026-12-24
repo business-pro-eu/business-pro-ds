@@ -391,34 +391,35 @@
     overflow: hidden;
     box-sizing: border-box;
     width: auto;
+    height: var(--bp-control-height-sm);
     min-height: var(--bp-control-height-sm);
     align-items: center;
     gap: 0.125rem;
     padding: 0.125rem;
-    background: var(--bp-fill-tertiary);
-    border: 0;
+    background: var(--bp-button-bg);
+    border: 1px solid var(--bp-field-border);
     border-radius: var(--bp-radius-full);
     box-shadow: none;
   }
 
   .bp-pagination--inline .bp-icon-button {
-    width: calc(var(--bp-control-height-sm) - 0.25rem);
-    min-width: calc(var(--bp-control-height-sm) - 0.25rem);
-    height: calc(var(--bp-control-height-sm) - 0.25rem);
-    min-height: calc(var(--bp-control-height-sm) - 0.25rem);
+    width: calc(var(--bp-control-height-sm) - 0.375rem);
+    min-width: calc(var(--bp-control-height-sm) - 0.375rem);
+    height: calc(var(--bp-control-height-sm) - 0.375rem);
+    min-height: calc(var(--bp-control-height-sm) - 0.375rem);
     background: transparent;
     border: 0;
     border-radius: var(--bp-radius-full);
   }
 
   .bp-pagination--inline .bp-icon-button:hover {
-    background: var(--bp-fill-quaternary);
+    background: var(--bp-button-bg-hover);
   }
 
   .bp-pagination--inline .bp-pagination__label {
     display: grid;
     min-width: 1.875rem;
-    height: calc(var(--bp-control-height-sm) - 0.25rem);
+    height: calc(var(--bp-control-height-sm) - 0.375rem);
     padding-inline: var(--bp-space-2);
     place-items: center;
     color: var(--bp-color-text-strong);

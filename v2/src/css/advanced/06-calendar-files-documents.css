@@ -328,7 +328,7 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   border-color: var(--bp-button-border);
 }
 .bp-pagination--inline .bp-icon-button:not(:disabled):is(:hover, :focus-visible, :active) {
-  background: var(--bp-color-bg);
+  background: transparent;
   border-color: transparent;
 }
 
