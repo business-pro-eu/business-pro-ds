@@ -37,7 +37,7 @@
   function visibleDropdownTrigger(m) {
     if (!m) return null;
     if (m.id) {
-      const id = m.id.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+      const id = CSS.escape(m.id);
       const ms = $$(D, `[data-bp-menu-toggle="#${id}"],[aria-controls="${id}"]`);
       const ex = ms.find((e) => e.getClientRects().length) || ms[0];
       if (ex) return ex;
@@ -47,7 +47,7 @@
 
   // Menus opened inside the mobile filter sheet are moved to <body> while open: the sheet clips its content
   // (overflow + rounded corners), which would cut the menu. They go back to their place when closed.
-  const clearMenuPos = (m) => 'left top right bottom width minWidth maxHeight maxWidth overflowY'.split(' ').forEach((p) => { m.style[p] = ''; });
+  const clearMenuPos = (m) => 'left top right bottom width minWidth maxHeight maxWidth overflowY paddingTop paddingBottom'.split(' ').forEach((p) => { m.style[p] = ''; });
 
   function portalMenu(m, trig = null) {
     if (m._bpHome) return;
@@ -90,24 +90,26 @@
     const fixed = m.hasAttribute('data-bp-floating-menu') || cs.position === 'fixed';
     const pr = fixed ? { left: 0, top: 0, bottom: vh } : (m.offsetParent || m.parentElement || D.body).getBoundingClientRect();
     const tr = trig.getBoundingClientRect();
-    const isFM = m.classList.contains('bp-filter-menu'), isCombo = !!$(m, ':scope>.bp-filter-dropdown__combo:not([hidden])'), fm = isFM && !isCombo, gap = isCombo ? 0 : 6;
-    const yD = isCombo ? tr.top : tr.bottom, yU = isCombo ? tr.bottom : tr.top;
+    const st = m.style, isFM = m.classList.contains('bp-filter-menu'), isAct = m.classList.contains('bp-overflow__menu--actions'), isCombo = !!$(m, ':scope>.bp-filter-dropdown__combo:not([hidden])'), fm = isFM && !isCombo;
+    const isExt = !isFM && !isCombo && isAct && trig.matches('.bp-button:not(.bp-icon-button)'), pad = isExt ? 4 : 0, att = isCombo || isExt, gap = att ? 0 : 6;
+    const yD = att ? tr.top - pad : tr.bottom, yU = att ? tr.bottom + pad : tr.top;
     const maxW = Math.min(vw - g * 2, isCombo ? rd(tr.width * 2) : isFM ? 400 : vw - g * 2);
 
     clearMenuPos(m);
-    if (m.hasAttribute('data-bp-menu-match-trigger')) { m.style.width = `${rd(tr.width)}px`; m.style.minWidth = '0'; }
-    else if (isCombo) { m.style.width = 'max-content'; m.style.minWidth = `${rd(tr.width)}px`; m.style.maxWidth = `${rd(maxW)}px`; }
-    const rect = m.getBoundingClientRect(), mw = Math.min(rect.width || m.offsetWidth || 260, maxW);
+    if (m.hasAttribute('data-bp-menu-match-trigger')) { st.width = `${rd(tr.width)}px`; st.minWidth = '0'; }
+    else if (att) { if (isCombo) { st.width = 'max-content'; st.maxWidth = `${rd(maxW)}px`; } st.minWidth = `${rd(tr.width + pad * 2)}px`; }
+    const rect = m.getBoundingClientRect(), mw = Math.min(rect.width || m.offsetWidth || 260, maxW), eh = isExt ? rd(tr.height + 8) : 0, rh = rect.height + eh;
     const start = m.dataset.bpMenuAlign === 'start' || m.matches('.bp-overflow__menu--start,.bp-filter-dropdown__menu,.bp-filter-menu')
-      || (m.classList.contains('bp-overflow__menu--actions') && m.dataset.bpMenuAlign !== 'end' && (tr.left + tr.width / 2) < vw / 2);
-    const left = Math.min(Math.max(g, start ? tr.left : tr.right - mw), Math.max(g, vw - mw - g));
+      || (isAct && m.dataset.bpMenuAlign !== 'end' && (tr.left + tr.width / 2) < vw / 2);
+    const left = Math.min(Math.max(g, start ? tr.left - pad : tr.right + pad - mw), Math.max(g, vw - mw - g));
     const below = Math.max(0, vh - yD - gap - g), above = Math.max(0, yU - gap - g), upPref = !!trig.closest?.('.bp-data-toolbar--bottom');
-    const openUp = isFM ? (upPref ? above >= rect.height : rect.height > below && above >= rect.height) : upPref ? above > 0 && (above >= rect.height || above > below) : rect.height > below && above > below;
-    const pinFM = fm && rect.height > 0 && !openUp && rect.height > below;
+    const openUp = isFM ? (upPref ? above >= rh : rh > below && above >= rh) : upPref ? above > 0 && (above >= rh || above > below) : rh > below && above > below;
+    const pinFM = fm && rh > 0 && !openUp && rh > below;
     const maxH = Math.max(96, Math.min(fm ? Infinity : openUp ? above : below, vh - g * 2));
     if (isCombo) m.classList.toggle('is-opening-up', openUp);
+    if (isExt) st[openUp ? 'paddingBottom' : 'paddingTop'] = `${eh}px`;
 
-    Object.assign(m.style, {
+    Object.assign(st, {
       left: `${rd(left - pr.left)}px`, right: 'auto',
       top: pinFM ? `${rd(Math.max(g, vh - g - rect.height) - pr.top)}px` : openUp ? 'auto' : `${rd(yD + gap - pr.top)}px`,
       bottom: openUp ? `${rd(pr.bottom - yU + gap)}px` : 'auto',
@@ -121,7 +123,7 @@
         m.classList.toggle('bp-nav-grid--single', $$(m, '.bp-nav-grid__section').filter((s) => !s.hidden).length <= 1);
         if (vw >= 768) requestAnimationFrame(() => $(m, '[data-bp-nav-search]')?.focus({ preventScroll: true }));
         const pw = !m.matches('.bp-nav-grid--switcher') ? Math.min(vw - 16, 23.5 * fs) : vw >= 768 ? Math.min(hr.width, Math.max(340, rd(22 * fs))) : hr.width;
-        Object.assign(m.style, {
+        Object.assign(st, {
           left: `${rd(Math.max(8, Math.min(hr.right - pw, vw - 8 - pw)))}px`, right: 'auto',
           width: `${rd(pw)}px`, maxWidth: `${rd(pw)}px`, top: `${top}px`, bottom: 'auto',
           maxHeight: `${Math.max(96, rd(vh - top - g))}px`,

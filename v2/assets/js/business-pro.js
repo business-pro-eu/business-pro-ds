@@ -184,7 +184,7 @@
   function visibleDropdownTrigger(m) {
     if (!m) return null;
     if (m.id) {
-      const id = m.id.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+      const id = CSS.escape(m.id);
       const ms = $$(D, `[data-bp-menu-toggle="#${id}"],[aria-controls="${id}"]`);
       const ex = ms.find((e) => e.getClientRects().length) || ms[0];
       if (ex) return ex;
@@ -194,7 +194,7 @@
 
   // Menus opened inside the mobile filter sheet are moved to <body> while open: the sheet clips its content
   // (overflow + rounded corners), which would cut the menu. They go back to their place when closed.
-  const clearMenuPos = (m) => 'left top right bottom width minWidth maxHeight maxWidth overflowY'.split(' ').forEach((p) => { m.style[p] = ''; });
+  const clearMenuPos = (m) => 'left top right bottom width minWidth maxHeight maxWidth overflowY paddingTop paddingBottom'.split(' ').forEach((p) => { m.style[p] = ''; });
 
   function portalMenu(m, trig = null) {
     if (m._bpHome) return;
@@ -237,24 +237,26 @@
     const fixed = m.hasAttribute('data-bp-floating-menu') || cs.position === 'fixed';
     const pr = fixed ? { left: 0, top: 0, bottom: vh } : (m.offsetParent || m.parentElement || D.body).getBoundingClientRect();
     const tr = trig.getBoundingClientRect();
-    const isFM = m.classList.contains('bp-filter-menu'), isCombo = !!$(m, ':scope>.bp-filter-dropdown__combo:not([hidden])'), fm = isFM && !isCombo, gap = isCombo ? 0 : 6;
-    const yD = isCombo ? tr.top : tr.bottom, yU = isCombo ? tr.bottom : tr.top;
+    const st = m.style, isFM = m.classList.contains('bp-filter-menu'), isAct = m.classList.contains('bp-overflow__menu--actions'), isCombo = !!$(m, ':scope>.bp-filter-dropdown__combo:not([hidden])'), fm = isFM && !isCombo;
+    const isExt = !isFM && !isCombo && isAct && trig.matches('.bp-button:not(.bp-icon-button)'), pad = isExt ? 4 : 0, att = isCombo || isExt, gap = att ? 0 : 6;
+    const yD = att ? tr.top - pad : tr.bottom, yU = att ? tr.bottom + pad : tr.top;
     const maxW = Math.min(vw - g * 2, isCombo ? rd(tr.width * 2) : isFM ? 400 : vw - g * 2);
 
     clearMenuPos(m);
-    if (m.hasAttribute('data-bp-menu-match-trigger')) { m.style.width = `${rd(tr.width)}px`; m.style.minWidth = '0'; }
-    else if (isCombo) { m.style.width = 'max-content'; m.style.minWidth = `${rd(tr.width)}px`; m.style.maxWidth = `${rd(maxW)}px`; }
-    const rect = m.getBoundingClientRect(), mw = Math.min(rect.width || m.offsetWidth || 260, maxW);
+    if (m.hasAttribute('data-bp-menu-match-trigger')) { st.width = `${rd(tr.width)}px`; st.minWidth = '0'; }
+    else if (att) { if (isCombo) { st.width = 'max-content'; st.maxWidth = `${rd(maxW)}px`; } st.minWidth = `${rd(tr.width + pad * 2)}px`; }
+    const rect = m.getBoundingClientRect(), mw = Math.min(rect.width || m.offsetWidth || 260, maxW), eh = isExt ? rd(tr.height + 8) : 0, rh = rect.height + eh;
     const start = m.dataset.bpMenuAlign === 'start' || m.matches('.bp-overflow__menu--start,.bp-filter-dropdown__menu,.bp-filter-menu')
-      || (m.classList.contains('bp-overflow__menu--actions') && m.dataset.bpMenuAlign !== 'end' && (tr.left + tr.width / 2) < vw / 2);
-    const left = Math.min(Math.max(g, start ? tr.left : tr.right - mw), Math.max(g, vw - mw - g));
+      || (isAct && m.dataset.bpMenuAlign !== 'end' && (tr.left + tr.width / 2) < vw / 2);
+    const left = Math.min(Math.max(g, start ? tr.left - pad : tr.right + pad - mw), Math.max(g, vw - mw - g));
     const below = Math.max(0, vh - yD - gap - g), above = Math.max(0, yU - gap - g), upPref = !!trig.closest?.('.bp-data-toolbar--bottom');
-    const openUp = isFM ? (upPref ? above >= rect.height : rect.height > below && above >= rect.height) : upPref ? above > 0 && (above >= rect.height || above > below) : rect.height > below && above > below;
-    const pinFM = fm && rect.height > 0 && !openUp && rect.height > below;
+    const openUp = isFM ? (upPref ? above >= rh : rh > below && above >= rh) : upPref ? above > 0 && (above >= rh || above > below) : rh > below && above > below;
+    const pinFM = fm && rh > 0 && !openUp && rh > below;
     const maxH = Math.max(96, Math.min(fm ? Infinity : openUp ? above : below, vh - g * 2));
     if (isCombo) m.classList.toggle('is-opening-up', openUp);
+    if (isExt) st[openUp ? 'paddingBottom' : 'paddingTop'] = `${eh}px`;
 
-    Object.assign(m.style, {
+    Object.assign(st, {
       left: `${rd(left - pr.left)}px`, right: 'auto',
       top: pinFM ? `${rd(Math.max(g, vh - g - rect.height) - pr.top)}px` : openUp ? 'auto' : `${rd(yD + gap - pr.top)}px`,
       bottom: openUp ? `${rd(pr.bottom - yU + gap)}px` : 'auto',
@@ -268,7 +270,7 @@
         m.classList.toggle('bp-nav-grid--single', $$(m, '.bp-nav-grid__section').filter((s) => !s.hidden).length <= 1);
         if (vw >= 768) requestAnimationFrame(() => $(m, '[data-bp-nav-search]')?.focus({ preventScroll: true }));
         const pw = !m.matches('.bp-nav-grid--switcher') ? Math.min(vw - 16, 23.5 * fs) : vw >= 768 ? Math.min(hr.width, Math.max(340, rd(22 * fs))) : hr.width;
-        Object.assign(m.style, {
+        Object.assign(st, {
           left: `${rd(Math.max(8, Math.min(hr.right - pw, vw - 8 - pw)))}px`, right: 'auto',
           width: `${rd(pw)}px`, maxWidth: `${rd(pw)}px`, top: `${top}px`, bottom: 'auto',
           maxHeight: `${Math.max(96, rd(vh - top - g))}px`,
@@ -1062,32 +1064,29 @@
   }
 
   function showToast(message, type = 'info', duration = 4000, onDismiss) {
-    const norm = type === 'error' ? 'danger' : type;
-    const valid = ['success', 'danger', 'warning', 'info'].includes(norm) ? norm : 'info';
-    const content = str(message);
+    const icons = { success: 'circle-check', danger: 'circle-x', warning: 'triangle-alert', info: 'info' };
+    const norm = type === 'error' ? 'danger' : type, valid = icons[norm] ? norm : 'info', content = str(message);
     if (!content) return null;
-    const icons = { success: 'bp-icon--circle-check', danger: 'bp-icon--circle-x', warning: 'bp-icon--triangle-alert', info: 'bp-icon--info' };
     const toast = mk('div', `bp-toast bp-toast--${valid}`, { role: valid === 'danger' ? 'alert' : 'status', 'aria-live': valid === 'danger' ? 'assertive' : 'polite', 'aria-atomic': 'true' });
     const close = mk('button', 'bp-toast__close', { type: 'button', 'aria-label': 'Închide notificarea' });
     close.append(bpIcon('bp-icon--x'));
-    toast.append(bpIcon(icons[valid]), mk('span', 'bp-toast__message', null, content), close);
+    toast.append(bpIcon(`bp-icon--${icons[valid]}`), mk('span', 'bp-toast__message', null, content), close);
 
     let dismissed = false, timer = null;
     const dismiss = () => {
       if (dismissed) return;
       dismissed = true;
-      if (timer) clearTimeout(timer);
-      toast.classList.remove('is-visible');
-      toast.classList.add('is-leaving');
+      clearTimeout(timer);
+      toast.classList.replace('is-visible', 'is-leaving');
       setTimeout(() => toast.remove(), 240);
-      if (typeof onDismiss === 'function') onDismiss();
+      onDismiss?.();
       dispatchEvent(new CustomEvent('bp:toastdismiss', { detail: { element: toast, type: valid } }));
     };
 
     on(close, 'click', dismiss);
     getToastStack().append(toast);
     requestAnimationFrame(() => toast.classList.add('is-visible'));
-    if (Number(duration) > 0) timer = setTimeout(dismiss, Number(duration));
+    if (+duration > 0) timer = setTimeout(dismiss, +duration);
     dispatchEvent(new CustomEvent('bp:toast', { detail: { element: toast, dismiss, type: valid } }));
     return { element: toast, dismiss };
   }
@@ -1246,35 +1245,32 @@
 
   // Telemetrie opțională către <html data-bp-client-events>.
   (function () {
-    const endpoint = document.documentElement.getAttribute('data-bp-client-events');
-    if (!endpoint) { return; }
+    const de = D.documentElement, endpoint = ga(de, 'data-bp-client-events');
+    if (!endpoint) return;
     const queue = [];
-    let sent = 0;
-    let timer = null;
-    let model = '';
-    // Familie de browser pentru reproducerea testului; nu păstrăm user-agent-ul brut.
+    let sent = 0, timer = null, model = '';
     const brands = navigator.userAgentData?.brands || [];
-    const brand = brands.find(item => /Microsoft Edge/i.test(item.brand)) || brands.find(item => /Google Chrome/i.test(item.brand)) || brands.find(item => /Chromium/i.test(item.brand));
+    const brand = brands.find((i) => /Microsoft Edge|Google Chrome|Chromium/i.test(i.brand));
     const ua = navigator.userAgent || '';
     const browser = brand?.brand || (/Firefox\//.test(ua) ? 'Firefox' : /Edg\//.test(ua) ? 'Microsoft Edge' : /Chrome\//.test(ua) ? 'Google Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Unknown');
     const displayContext = () => {
-      const visual = window.visualViewport;
+      const visual = visualViewport, th = ga(de, 'data-bp-theme');
       return {
-        viewport_width: window.innerWidth,
-        viewport_height: window.innerHeight,
-        visual_width: Math.round(visual?.width ?? window.innerWidth),
-        visual_height: Math.round(visual?.height ?? window.innerHeight),
-        screen_width: window.screen?.width,
-        screen_height: window.screen?.height,
-        dpr: window.devicePixelRatio || 1,
+        viewport_width: innerWidth,
+        viewport_height: innerHeight,
+        visual_width: rd(visual?.width ?? innerWidth),
+        visual_height: rd(visual?.height ?? innerHeight),
+        screen_width: screen?.width,
+        screen_height: screen?.height,
+        dpr: devicePixelRatio || 1,
         scale: visual?.scale || 1,
-        orientation: window.innerWidth > window.innerHeight ? 'landscape' : 'portrait',
+        orientation: innerWidth > innerHeight ? 'landscape' : 'portrait',
         platform: String(navigator.userAgentData?.platform || navigator.platform || '').slice(0, 80),
         model,
         browser,
-        input: window.matchMedia?.('(pointer: coarse)').matches ? 'touch' : 'mouse',
-        overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 ? 1 : 0,
-        theme: document.documentElement.getAttribute('data-bp-theme') === 'dark' || (document.documentElement.getAttribute('data-bp-theme') !== 'light' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light',
+        input: matchMedia?.('(pointer: coarse)').matches ? 'touch' : 'mouse',
+        overflow: de.scrollWidth > de.clientWidth + 1 ? 1 : 0,
+        theme: th === 'dark' || (th !== 'light' && matchMedia?.('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light',
       };
     };
     const flush = () => {
@@ -1304,82 +1300,72 @@
       push('display', '');
     };
     const scheduleDisplay = () => {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(observeDisplay, 500);
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(observeDisplay, 500);
     };
     observeDisplay();
-    window.addEventListener('resize', scheduleDisplay, { passive: true });
-    window.visualViewport?.addEventListener('resize', scheduleDisplay, { passive: true });
-    // UA-CH poate lipsi, refuza cererea sau întoarce un model gol. Nu ghicim modelul din rezoluție.
+    on(window, 'resize', scheduleDisplay, { passive: true });
+    on(visualViewport, 'resize', scheduleDisplay, { passive: true });
     try {
-      if (typeof navigator.userAgentData?.getHighEntropyValues === 'function') {
-        navigator.userAgentData.getHighEntropyValues(['model']).then(hints => {
-          model = String(hints.model || '').slice(0, 80);
-          observeDisplay();
-        }).catch(() => {});
-      }
-    } catch (e) { /* informațiile despre ecran rămân disponibile */ }
-    window.addEventListener('error', (e) => {
+      navigator.userAgentData?.getHighEntropyValues?.(['model']).then((h) => { model = String(h.model || '').slice(0, 80); observeDisplay(); }).catch(() => {});
+    } catch (_) {}
+    on(window, 'error', (e) => {
       const t = e.target;
       if (t && t !== window && t.tagName) {
-        if (['IMG', 'SCRIPT', 'LINK'].includes(t.tagName)) { push('resource_error', String(t.src || t.href || '').split('?')[0]); }
+        if (['IMG', 'SCRIPT', 'LINK'].includes(t.tagName)) push('resource_error', String(t.src || t.href || '').split('?')[0]);
         return;
       }
       const file = String(e.filename || '');
-      if (!file || /^(chrome|moz|safari)-extension:/.test(file)) { return; }   // extensii de browser, nu codul nostru
-      push('js_error', (e.message || 'error') + ' @' + file.split('/').pop().split('?')[0] + ':' + (e.lineno || 0));
+      if (!file || /^(chrome|moz|safari)-extension:/.test(file)) return;
+      push('js_error', `${e.message || 'error'} @${file.split('/').pop().split('?')[0]}:${e.lineno || 0}`);
     }, true);
-    window.addEventListener('unhandledrejection', (e) => { push('unhandled_rejection', e.reason && e.reason.message ? e.reason.message : e.reason); });
-    window.addEventListener('load', () => {
-      window.setTimeout(() => {
-        const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-        if (nav && nav.loadEventEnd > 4000) { push('slow_load', location.pathname, Math.round(nav.loadEventEnd)); }
+    on(window, 'unhandledrejection', (e) => { push('unhandled_rejection', e.reason?.message || e.reason); });
+    on(window, 'load', () => {
+      setTimeout(() => {
+        const nav = performance.getEntriesByType?.('navigation')[0];
+        if (nav && nav.loadEventEnd > 4000) push('slow_load', location.pathname, rd(nav.loadEventEnd));
       }, 0);
+      setTimeout(observeDisplay, 4000);
     });
-    // Depășirea apare adesea după ce datele ajung în pagină: o mai verificăm o dată, la câteva secunde după încărcare.
-    window.addEventListener('load', () => { window.setTimeout(observeDisplay, 4000); });
     // Doar directiva și gazda blocată: fără URL complet, eșantion de script sau query string.
     const cspSeen = new Set();
-    document.addEventListener('securitypolicyviolation', (e) => {
+    on(D, 'securitypolicyviolation', (e) => {
       const blocked = String(e.blockedURI || '');
       let host = blocked.split(':')[0];
-      try { if (blocked.includes('://')) host = new URL(blocked).host; } catch (error) { /* rămâne schema */ }
+      try { if (blocked.includes('://')) host = new URL(blocked).host; } catch (_) {}
       const message = `${e.effectiveDirective || e.violatedDirective || ''} ${host}${e.disposition === 'report' ? ' (doar raportat)' : ''}`;
       if (cspSeen.size >= 5 || cspSeen.has(message)) return;
       cspSeen.add(message);
       push('csp', message);
     });
-    // Web Vitals (LCP, INP, CLS ×1000) din PerformanceObserver, trimise o singură dată, când pagina e ascunsă.
     const vitals = {};
     let vitalsSent = false;
     const observe = (type, handle, options) => {
       try {
-        if (typeof window.PerformanceObserver !== 'function' || !window.PerformanceObserver.supportedEntryTypes?.includes(type)) return;
-        new window.PerformanceObserver(list => list.getEntries().forEach(handle)).observe({ type, buffered: true, ...options });
+        if (typeof PerformanceObserver !== 'function' || !PerformanceObserver.supportedEntryTypes?.includes(type)) return;
+        new PerformanceObserver((list) => list.getEntries().forEach(handle)).observe({ type, buffered: true, ...options });
       } catch (error) { /* browser fără suport */ }
     };
-    observe('largest-contentful-paint', entry => { vitals.LCP = Math.round(entry.startTime); });
+    observe('largest-contentful-paint', (e) => { vitals.LCP = rd(e.startTime); });
     let shiftSum = 0, shiftStart = 0, shiftLast = 0;
-    observe('layout-shift', entry => {
-      if (entry.hadRecentInput) return;
-      // Fereastra CLS: mutări la cel mult 1 s una de alta și 5 s în total; contează fereastra cea mai mare.
-      if (!shiftSum || entry.startTime - shiftLast > 1000 || entry.startTime - shiftStart > 5000) { shiftSum = 0; shiftStart = entry.startTime; }
-      shiftSum += entry.value;
-      shiftLast = entry.startTime;
-      vitals.CLS = Math.max(vitals.CLS || 0, Math.round(shiftSum * 1000));
+    observe('layout-shift', (e) => {
+      if (e.hadRecentInput) return;
+      if (!shiftSum || e.startTime - shiftLast > 1000 || e.startTime - shiftStart > 5000) { shiftSum = 0; shiftStart = e.startTime; }
+      shiftSum += e.value;
+      shiftLast = e.startTime;
+      vitals.CLS = Math.max(vitals.CLS || 0, rd(shiftSum * 1000));
     });
-    observe('event', entry => { if (entry.interactionId) vitals.INP = Math.max(vitals.INP || 0, Math.round(entry.duration)); }, { durationThreshold: 40 });
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState !== 'hidden') return;
+    observe('event', (e) => { if (e.interactionId) vitals.INP = Math.max(vitals.INP || 0, rd(e.duration)); }, { durationThreshold: 40 });
+    on(D, 'visibilitychange', () => {
+      if (D.visibilityState !== 'hidden') return;
       if (!vitalsSent && Object.keys(vitals).length) {
         vitalsSent = true;
         Object.entries(vitals).forEach(([name, value]) => push('vitals', name, value));
       }
       flush();
     });
-    // Timpii detaliați (resurse, cadre lungi, interacțiuni): scriptul separat vine după încărcare, numai cu telemetria pornită.
-    const base = document.currentScript?.src;
-    if (base) window.addEventListener('load', () => document.head.append(Object.assign(document.createElement('script'), { async: true, src: base.replace(/business-pro(\.min)?\.js/, 'bp-timings.min.js') })));
+    const base = D.currentScript?.src;
+    if (base) on(window, 'load', () => D.head.append(Object.assign(D.createElement('script'), { async: true, src: base.replace(/business-pro(\.min)?\.js/, 'bp-timings.min.js') })));
   })();
 
   // Afișează bula în afara containerelor care decupează conținutul, cum sunt tabelele cu scroll.
