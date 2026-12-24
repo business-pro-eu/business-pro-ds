@@ -376,7 +376,6 @@
   .bp-icon-button:focus-visible {
     color: var(--bp-color-text-strong);
     background: var(--bp-fill-primary);
-    border-color: transparent;
   }
 
   .bp-button .bp-icon,
