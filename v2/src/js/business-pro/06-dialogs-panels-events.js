@@ -55,15 +55,19 @@
     each(root, '[data-bp-mobile-filter-open]', (trigger) => {
       const sources = String(trigger.dataset.bpMobileFilterOpen || '').split(',').map((s) => s.trim()).filter(Boolean).map((s) => $(D, s)).filter(Boolean);
       if (!sources.length) return;
-      const id = `bp-filter-panel-${++filterPanelSeq}`;
-      const wrap = mk('div', 'bp-overflow', { 'data-bp-floating-root': '' });
-      const menu = mk('div', 'bp-overflow__menu bp-overflow__menu--start bp-filter-panel', { id, 'data-bp-floating-menu': '', 'aria-label': trigger.dataset.bpMobileFilterTitle || 'Filtre' });
+      const id = `bp-filter-panel-${++filterPanelSeq}`, tb = trigger.closest('.bp-data-toolbar');
+      const menu = mk('div', tb ? 'bp-filter-panel' : 'bp-overflow__menu bp-overflow__menu--start bp-filter-panel', { id, ...(tb ? {} : { 'data-bp-floating-menu': '' }), 'aria-label': trigger.dataset.bpMobileFilterTitle || 'Filtre' });
       menu.hidden = true;
-      const host = trigger.parentElement;
-      if (host?.closest?.('.bp-data-toolbar')) host.prepend(wrap);
-      else trigger.before(wrap);
-      wrap.append(trigger, menu);
       menu.append(...sources);
+      if (tb) {
+        trigger.parentElement?.prepend(trigger);
+        if (!$(trigger, '.bp-filter-trigger__chevron')) trigger.append(bpIcon('bp-icon--chevron-down', 'bp-filter-trigger__chevron'));
+        tb.append(menu);
+      } else {
+        const wrap = mk('div', 'bp-overflow', { 'data-bp-floating-root': '' });
+        trigger.before(wrap);
+        wrap.append(trigger, menu);
+      }
       const syncActive = () => trigger.classList.toggle('is-active', sources.some((s) => $(s, '.bp-filter-trigger.is-active,.bp-filter-trigger[aria-pressed="true"]')));
       syncActive();
       sources.forEach((s) => new MutationObserver(syncActive).observe(s, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed'] }));
@@ -105,14 +109,14 @@
     if (!m) return;
     event.preventDefault();
     event.stopPropagation();
-    const open = m.hidden;
-    closeAllDropdowns(open ? m : null);
+    const open = m.hidden, inlineFP = m.matches('.bp-data-toolbar>.bp-filter-panel');
+    closeAllDropdowns(open && !inlineFP ? m : null);
     if (open) closeNavDocks();
     m.hidden = !open;
     m.classList.toggle('is-open', open);
     sa(ft, 'aria-expanded', String(open));
     syncFilterDropdownCombo(m, open);
-    if (open) requestAnimationFrame(() => {
+    if (open && !inlineFP) requestAnimationFrame(() => {
       enhanceFilterMenu(m);
       positionDropdownInViewport(m, visibleDropdownTrigger(m) || ft);
       const af = $(m, '[data-bp-menu-autofocus]');
@@ -222,7 +226,11 @@
       closeComboboxes();
       closeLegacyDropdowns();
       if (activeDialog) closeDialog();
-      else { closeFloatingMenus(); if ($(D, '[data-bp-nav-dock].is-open')) closeNavDocks(null, true); }
+      else {
+        closeFloatingMenus();
+        $$(D, '.bp-data-toolbar>.bp-filter-panel.is-open').forEach((p) => { p.hidden = true; p.classList.remove('is-open'); $$(D, `[data-bp-menu-toggle="#${p.id}"]`).forEach((t) => sa(t, 'aria-expanded', 'false')); });
+        if ($(D, '[data-bp-nav-dock].is-open')) closeNavDocks(null, true);
+      }
       return;
     }
     if (e.key !== 'Tab' || !activeDialog) return;

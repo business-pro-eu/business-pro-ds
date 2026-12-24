@@ -520,6 +520,13 @@
     transition: transform var(--bp-transition-fast), color var(--bp-transition-fast);
   }
 
+  .bp-filter-trigger[aria-expanded="true"] .bp-filter-trigger__chevron,
+  .bp-filter-dropdown__combo .bp-filter-trigger__chevron {
+    color: var(--bp-color-brand-text);
+    opacity: 1;
+    transform: rotate(180deg);
+  }
+
   .bp-filter-dropdown__combo {
     display: inline-flex;
     min-width: 0;
@@ -547,9 +554,6 @@
   }
 
   .bp-filter-dropdown__combo .bp-filter-trigger__chevron {
-    color: var(--bp-color-brand-text);
-    opacity: 1;
-    transform: rotate(180deg);
     cursor: pointer;
   }
 
@@ -573,7 +577,6 @@
   .bp-filter-panel .bp-filter-dropdown__combo {
     display: flex;
     width: 100%;
-    min-width: 0;
     max-width: 100%;
   }
 

@@ -258,33 +258,17 @@
       maxHeight: `${rd(maxH)}px`, maxWidth: `${rd(maxW)}px`, overflowY: isFM ? 'hidden' : 'auto',
     });
 
-    const isNav = m.matches('.bp-nav-grid'), isFP = m.matches('.bp-filter-panel');
-    if (isNav || isFP) {
-      const host = trig.closest(isNav ? '.bp-app-header__inner' : '.bp-data-toolbar');
+    if (m.matches('.bp-nav-grid')) {
+      const host = trig.closest('.bp-app-header__inner');
       if (host) {
         const hr = host.getBoundingClientRect(), top = rd(tr.bottom + 16);
-        let pw = hr.width;
-        if (isNav) {
-          m.classList.toggle('bp-nav-grid--single', $$(m, '.bp-nav-grid__section').filter((s) => !s.hidden).length <= 1);
-          if (vw >= 768) requestAnimationFrame(() => $(m, '[data-bp-nav-search]')?.focus({ preventScroll: true }));
-          pw = !m.matches('.bp-nav-grid--switcher') ? Math.min(vw - 16, 23.5 * fs) : vw >= 768 ? Math.min(hr.width, Math.max(340, rd(22 * fs))) : pw;
-        }
-        if (isFP && vw >= 768) {
-          const srcs = $$(m, '[data-bp-mobile-filter-source]');
-          const cols = Math.max(1, ...srcs.map((s) => [...s.children].filter((c) => !c.hidden).length));
-          const cg = parseFloat(srcs[0] ? getComputedStyle(srcs[0]).columnGap : '8') || 8;
-          const chr = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth'].reduce((a, k) => a + parseFloat(cs[k]), 0);
-          const maxC = Math.max(1, Math.floor((hr.width - chr + cg) / (12 * fs + cg)));
-          const bal = Math.ceil(cols / Math.ceil(cols / maxC));
-          pw = Math.min(hr.width, Math.ceil(chr + bal * 12 * fs + (bal - 1) * cg) + 1);
-        }
-        const pUp = upPref && isFP;
-        m.classList.toggle('is-opening-up', pUp);
+        m.classList.toggle('bp-nav-grid--single', $$(m, '.bp-nav-grid__section').filter((s) => !s.hidden).length <= 1);
+        if (vw >= 768) requestAnimationFrame(() => $(m, '[data-bp-nav-search]')?.focus({ preventScroll: true }));
+        const pw = !m.matches('.bp-nav-grid--switcher') ? Math.min(vw - 16, 23.5 * fs) : vw >= 768 ? Math.min(hr.width, Math.max(340, rd(22 * fs))) : hr.width;
         Object.assign(m.style, {
-          left: `${rd(isNav ? Math.max(8, Math.min(hr.right - pw, vw - 8 - pw)) : hr.left)}px`, right: 'auto',
-          width: `${rd(pw)}px`, maxWidth: `${rd(pw)}px`,
-          top: pUp ? 'auto' : `${top}px`, bottom: pUp ? `${rd(vh - tr.top + 16)}px` : 'auto',
-          maxHeight: `${Math.max(96, rd(pUp ? tr.top - 16 - g : vh - top - g))}px`,
+          left: `${rd(Math.max(8, Math.min(hr.right - pw, vw - 8 - pw)))}px`, right: 'auto',
+          width: `${rd(pw)}px`, maxWidth: `${rd(pw)}px`, top: `${top}px`, bottom: 'auto',
+          maxHeight: `${Math.max(96, rd(vh - top - g))}px`,
         });
       }
     }
@@ -858,15 +842,19 @@
     each(root, '[data-bp-mobile-filter-open]', (trigger) => {
       const sources = String(trigger.dataset.bpMobileFilterOpen || '').split(',').map((s) => s.trim()).filter(Boolean).map((s) => $(D, s)).filter(Boolean);
       if (!sources.length) return;
-      const id = `bp-filter-panel-${++filterPanelSeq}`;
-      const wrap = mk('div', 'bp-overflow', { 'data-bp-floating-root': '' });
-      const menu = mk('div', 'bp-overflow__menu bp-overflow__menu--start bp-filter-panel', { id, 'data-bp-floating-menu': '', 'aria-label': trigger.dataset.bpMobileFilterTitle || 'Filtre' });
+      const id = `bp-filter-panel-${++filterPanelSeq}`, tb = trigger.closest('.bp-data-toolbar');
+      const menu = mk('div', tb ? 'bp-filter-panel' : 'bp-overflow__menu bp-overflow__menu--start bp-filter-panel', { id, ...(tb ? {} : { 'data-bp-floating-menu': '' }), 'aria-label': trigger.dataset.bpMobileFilterTitle || 'Filtre' });
       menu.hidden = true;
-      const host = trigger.parentElement;
-      if (host?.closest?.('.bp-data-toolbar')) host.prepend(wrap);
-      else trigger.before(wrap);
-      wrap.append(trigger, menu);
       menu.append(...sources);
+      if (tb) {
+        trigger.parentElement?.prepend(trigger);
+        if (!$(trigger, '.bp-filter-trigger__chevron')) trigger.append(bpIcon('bp-icon--chevron-down', 'bp-filter-trigger__chevron'));
+        tb.append(menu);
+      } else {
+        const wrap = mk('div', 'bp-overflow', { 'data-bp-floating-root': '' });
+        trigger.before(wrap);
+        wrap.append(trigger, menu);
+      }
       const syncActive = () => trigger.classList.toggle('is-active', sources.some((s) => $(s, '.bp-filter-trigger.is-active,.bp-filter-trigger[aria-pressed="true"]')));
       syncActive();
       sources.forEach((s) => new MutationObserver(syncActive).observe(s, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed'] }));
@@ -908,14 +896,14 @@
     if (!m) return;
     event.preventDefault();
     event.stopPropagation();
-    const open = m.hidden;
-    closeAllDropdowns(open ? m : null);
+    const open = m.hidden, inlineFP = m.matches('.bp-data-toolbar>.bp-filter-panel');
+    closeAllDropdowns(open && !inlineFP ? m : null);
     if (open) closeNavDocks();
     m.hidden = !open;
     m.classList.toggle('is-open', open);
     sa(ft, 'aria-expanded', String(open));
     syncFilterDropdownCombo(m, open);
-    if (open) requestAnimationFrame(() => {
+    if (open && !inlineFP) requestAnimationFrame(() => {
       enhanceFilterMenu(m);
       positionDropdownInViewport(m, visibleDropdownTrigger(m) || ft);
       const af = $(m, '[data-bp-menu-autofocus]');
@@ -1025,7 +1013,11 @@
       closeComboboxes();
       closeLegacyDropdowns();
       if (activeDialog) closeDialog();
-      else { closeFloatingMenus(); if ($(D, '[data-bp-nav-dock].is-open')) closeNavDocks(null, true); }
+      else {
+        closeFloatingMenus();
+        $$(D, '.bp-data-toolbar>.bp-filter-panel.is-open').forEach((p) => { p.hidden = true; p.classList.remove('is-open'); $$(D, `[data-bp-menu-toggle="#${p.id}"]`).forEach((t) => sa(t, 'aria-expanded', 'false')); });
+        if ($(D, '[data-bp-nav-dock].is-open')) closeNavDocks(null, true);
+      }
       return;
     }
     if (e.key !== 'Tab' || !activeDialog) return;

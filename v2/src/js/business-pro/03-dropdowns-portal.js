@@ -112,33 +112,17 @@
       maxHeight: `${rd(maxH)}px`, maxWidth: `${rd(maxW)}px`, overflowY: isFM ? 'hidden' : 'auto',
     });
 
-    const isNav = m.matches('.bp-nav-grid'), isFP = m.matches('.bp-filter-panel');
-    if (isNav || isFP) {
-      const host = trig.closest(isNav ? '.bp-app-header__inner' : '.bp-data-toolbar');
+    if (m.matches('.bp-nav-grid')) {
+      const host = trig.closest('.bp-app-header__inner');
       if (host) {
         const hr = host.getBoundingClientRect(), top = rd(tr.bottom + 16);
-        let pw = hr.width;
-        if (isNav) {
-          m.classList.toggle('bp-nav-grid--single', $$(m, '.bp-nav-grid__section').filter((s) => !s.hidden).length <= 1);
-          if (vw >= 768) requestAnimationFrame(() => $(m, '[data-bp-nav-search]')?.focus({ preventScroll: true }));
-          pw = !m.matches('.bp-nav-grid--switcher') ? Math.min(vw - 16, 23.5 * fs) : vw >= 768 ? Math.min(hr.width, Math.max(340, rd(22 * fs))) : pw;
-        }
-        if (isFP && vw >= 768) {
-          const srcs = $$(m, '[data-bp-mobile-filter-source]');
-          const cols = Math.max(1, ...srcs.map((s) => [...s.children].filter((c) => !c.hidden).length));
-          const cg = parseFloat(srcs[0] ? getComputedStyle(srcs[0]).columnGap : '8') || 8;
-          const chr = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth'].reduce((a, k) => a + parseFloat(cs[k]), 0);
-          const maxC = Math.max(1, Math.floor((hr.width - chr + cg) / (12 * fs + cg)));
-          const bal = Math.ceil(cols / Math.ceil(cols / maxC));
-          pw = Math.min(hr.width, Math.ceil(chr + bal * 12 * fs + (bal - 1) * cg) + 1);
-        }
-        const pUp = upPref && isFP;
-        m.classList.toggle('is-opening-up', pUp);
+        m.classList.toggle('bp-nav-grid--single', $$(m, '.bp-nav-grid__section').filter((s) => !s.hidden).length <= 1);
+        if (vw >= 768) requestAnimationFrame(() => $(m, '[data-bp-nav-search]')?.focus({ preventScroll: true }));
+        const pw = !m.matches('.bp-nav-grid--switcher') ? Math.min(vw - 16, 23.5 * fs) : vw >= 768 ? Math.min(hr.width, Math.max(340, rd(22 * fs))) : hr.width;
         Object.assign(m.style, {
-          left: `${rd(isNav ? Math.max(8, Math.min(hr.right - pw, vw - 8 - pw)) : hr.left)}px`, right: 'auto',
-          width: `${rd(pw)}px`, maxWidth: `${rd(pw)}px`,
-          top: pUp ? 'auto' : `${top}px`, bottom: pUp ? `${rd(vh - tr.top + 16)}px` : 'auto',
-          maxHeight: `${Math.max(96, rd(pUp ? tr.top - 16 - g : vh - top - g))}px`,
+          left: `${rd(Math.max(8, Math.min(hr.right - pw, vw - 8 - pw)))}px`, right: 'auto',
+          width: `${rd(pw)}px`, maxWidth: `${rd(pw)}px`, top: `${top}px`, bottom: 'auto',
+          maxHeight: `${Math.max(96, rd(vh - top - g))}px`,
         });
       }
     }

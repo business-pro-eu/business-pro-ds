@@ -163,9 +163,26 @@
     font-size: var(--bp-font-size-xs);
   }
 
-  /* Filter panel ("Filtre"): the toolbar keeps one button; the filters open in a dropdown like the navigation menu. */
-  .bp-overflow__menu.bp-filter-panel {
+  .bp-filter-panel {
     display: grid;
+    gap: var(--bp-space-2);
+  }
+
+  .bp-data-toolbar > .bp-filter-panel {
+    flex: 1 0 100%;
+    width: 100%;
+    min-width: 0;
+    transition: opacity 180ms var(--bp-ease-spring), transform 200ms var(--bp-ease-spring);
+  }
+
+  @starting-style {
+    .bp-data-toolbar > .bp-filter-panel:not([hidden]) {
+      opacity: 0;
+      transform: translateY(-0.35rem);
+    }
+  }
+
+  .bp-overflow__menu.bp-filter-panel {
     width: min(36rem, calc(100vw - (2 * var(--bp-page-gutter))));
     padding: var(--bp-space-3);
     gap: var(--bp-space-3);
@@ -173,11 +190,10 @@
     overscroll-behavior: contain;
   }
 
-  .bp-overflow__menu.bp-filter-panel[hidden] {
+  .bp-filter-panel[hidden] {
     display: none;
   }
 
-  /* Equal columns (auto-fill keeps an odd last item in its column instead of stretching it). */
   .bp-filter-panel [data-bp-mobile-filter-source] {
     display: grid !important;
     width: 100%;
