@@ -70,25 +70,18 @@
       const syncActive = () => trigger.classList.toggle('is-active', sources.some((s) => $(s, '.bp-filter-trigger.is-active,.bp-filter-trigger[aria-pressed="true"]')));
       syncActive();
       sources.forEach((s) => new MutationObserver(syncActive).observe(s, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed'] }));
-      trigger.removeAttribute('data-bp-mobile-filter-open');
+      ra(trigger, 'data-bp-mobile-filter-open');
       trigger.dataset.bpMenuToggle = `#${id}`;
       attr(trigger, { 'aria-controls': id, 'aria-haspopup': 'true', 'aria-expanded': 'false' });
     });
   }
 
   function setFilterDock(p, open) {
-    const slot = p.parentElement, b = $(p, ':scope>[data-bp-filter-body]'), t = $(p, ':scope>.bp-mobile-filter-trigger'), ds = p.dataset;
-    if (open && !('closing' in ds)) slot.style.width = `${slot.getBoundingClientRect().width}px`;
-    p.style.width = open ? '' : slot.style.width;
+    const slot = p.parentElement, b = $(p, ':scope>[data-bp-filter-body]'), t = $(p, ':scope>.bp-mobile-filter-trigger');
+    slot.style.width = open ? `${slot.getBoundingClientRect().width}px` : '';
     p.classList.toggle('is-open', open);
     if (b) b.hidden = !open;
     sa(t, 'aria-expanded', String(open));
-    if (open) return delete ds.closing;
-    ds.closing = '';
-    const done = () => { if (!p.classList.contains('is-open')) { delete ds.closing; slot.style.width = p.style.width = ''; } };
-    const a = p.getAnimations?.() || [];
-    if (a.length) Promise.all(a.map((x) => x.finished)).then(done, done);
-    else done();
   }
 
   function closeFilterDocks(except = null, focus = false) {

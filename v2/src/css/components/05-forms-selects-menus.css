@@ -578,13 +578,17 @@
     color: var(--bp-color-text-muted);
   }
 
-  .bp-filter-panel .bp-filter-dropdown__combo {
+  .bp-filter-dropdown__menu > .bp-filter-dropdown__combo {
     display: flex;
     width: 100%;
-    max-width: 100%;
+    max-width: none;
     height: calc(var(--bp-control-height-sm) - 2px);
     min-height: 0;
     padding-inline: var(--bp-space-2);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    flex: none;
   }
 
   .bp-combobox .bp-input {

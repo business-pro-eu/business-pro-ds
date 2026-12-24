@@ -13,6 +13,7 @@
   const on = (t, e, f, o) => t.addEventListener(e, f, o);
   const ga = (e, k) => e?.getAttribute?.(k);
   const sa = (e, k, v) => e?.setAttribute?.(k, v);
+  const ra = (e, k) => e?.removeAttribute?.(k);
   const str = (v) => String(v ?? '').trim();
 
   let activeDialog = null;
@@ -59,7 +60,7 @@
     if (!c || !m) return;
     if (m.parentElement !== c) c.append(m);
     m.classList.remove('bp-select-control__menu--portal', 'is-opening-up');
-    m.removeAttribute('style');
+    ra(m, 'style');
   }
 
   function closeSelectControl(c) {
@@ -182,8 +183,6 @@
 
   function visibleDropdownTrigger(m) {
     if (!m) return null;
-    const d = filterDropFor(m), combo = $(d, ':scope>.bp-filter-dropdown__combo:not([hidden])');
-    if (combo) return combo;
     if (m.id) {
       const id = m.id.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
       const ms = $$(D, `[data-bp-menu-toggle="#${id}"],[aria-controls="${id}"]`);
@@ -207,7 +206,9 @@
     const table = m.closest('table[data-bp-responsive-cards]');
     m._bpHome = { parent: m.parentNode, next: m.nextSibling, table };
     m.classList.add('bp-menu-portal');
+    const af = m.contains(D.activeElement) ? D.activeElement : null;
     target.append(m);
+    af?.focus({ preventScroll: true });
     discardTableMutations(table);
   }
 
@@ -232,11 +233,12 @@
     if (m.hidden || cs.display === 'none' || cs.visibility === 'hidden') return;
     syncFilterMenuSearchVisibility(m);
 
-    const { vw, vh, fs, g } = vpMetrics(), gap = 6;
+    const { vw, vh, fs, g } = vpMetrics();
     const fixed = m.hasAttribute('data-bp-floating-menu') || cs.position === 'fixed';
     const pr = fixed ? { left: 0, top: 0, bottom: vh } : (m.offsetParent || m.parentElement || D.body).getBoundingClientRect();
     const tr = trig.getBoundingClientRect();
-    const isFM = m.classList.contains('bp-filter-menu'), isCombo = trig.classList.contains('bp-filter-dropdown__combo');
+    const isFM = m.classList.contains('bp-filter-menu'), isCombo = !!$(m, ':scope>.bp-filter-dropdown__combo:not([hidden])'), fm = isFM && !isCombo, gap = isCombo ? 0 : 6;
+    const yD = isCombo ? tr.top : tr.bottom, yU = isCombo ? tr.bottom : tr.top;
     const maxW = Math.min(vw - g * 2, isCombo ? rd(tr.width * 2) : isFM ? 400 : vw - g * 2);
 
     clearMenuPos(m);
@@ -246,15 +248,16 @@
     const start = m.dataset.bpMenuAlign === 'start' || m.matches('.bp-overflow__menu--start,.bp-filter-dropdown__menu,.bp-filter-menu')
       || (m.classList.contains('bp-overflow__menu--actions') && m.dataset.bpMenuAlign !== 'end' && (tr.left + tr.width / 2) < vw / 2);
     const left = Math.min(Math.max(g, start ? tr.left : tr.right - mw), Math.max(g, vw - mw - g));
-    const below = Math.max(0, vh - tr.bottom - gap - g), above = Math.max(0, tr.top - gap - g), upPref = !!trig.closest?.('.bp-data-toolbar--bottom');
+    const below = Math.max(0, vh - yD - gap - g), above = Math.max(0, yU - gap - g), upPref = !!trig.closest?.('.bp-data-toolbar--bottom');
     const openUp = isFM ? (upPref ? above >= rect.height : rect.height > below && above >= rect.height) : upPref ? above > 0 && (above >= rect.height || above > below) : rect.height > below && above > below;
-    const pinFM = isFM && rect.height > 0 && !openUp && rect.height > below;
-    const maxH = Math.max(96, Math.min(isFM ? Infinity : openUp ? above : below, vh - g * 2));
+    const pinFM = fm && rect.height > 0 && !openUp && rect.height > below;
+    const maxH = Math.max(96, Math.min(fm ? Infinity : openUp ? above : below, vh - g * 2));
+    if (isCombo) m.classList.toggle('is-opening-up', openUp);
 
     Object.assign(m.style, {
       left: `${rd(left - pr.left)}px`, right: 'auto',
-      top: pinFM ? `${rd(Math.max(g, vh - g - rect.height) - pr.top)}px` : openUp ? 'auto' : `${rd(tr.bottom + gap - pr.top)}px`,
-      bottom: openUp ? `${rd(pr.bottom - tr.top + gap)}px` : 'auto',
+      top: pinFM ? `${rd(Math.max(g, vh - g - rect.height) - pr.top)}px` : openUp ? 'auto' : `${rd(yD + gap - pr.top)}px`,
+      bottom: openUp ? `${rd(pr.bottom - yU + gap)}px` : 'auto',
       maxHeight: `${rd(maxH)}px`, maxWidth: `${rd(maxW)}px`, overflowY: isFM ? 'hidden' : 'auto',
     });
 
@@ -365,29 +368,24 @@
     $(m, '[data-bp-filter-empty]')?.remove();
   }
 
+  const comboFor = (d, m) => $(d, ':scope>.bp-filter-dropdown__combo') || $(m, ':scope>.bp-filter-dropdown__combo');
+
   function syncFilterDropdownCombo(m, open) {
-    const d = filterDropFor(m), combo = $(d, ':scope>.bp-filter-dropdown__combo'), trig = $(d, ':scope>.bp-filter-trigger');
-    if (!combo || !trig) return;
+    const d = filterDropFor(m), trig = $(d, ':scope>.bp-filter-trigger'), combo = comboFor(d, m);
+    if (!combo || !trig || open !== combo.hidden) return;
     const inp = $(combo, '.bp-filter-dropdown__input');
-    if (open && combo.hidden) {
-      combo.style.minWidth = d.closest('.bp-filter-panel') ? '' : `${Math.max(rd(trig.getBoundingClientRect().width), 160)}px`;
-      inp.placeholder = trig.textContent.trim();
-      inp.value = '';
-      trig.hidden = true;
-      combo.hidden = false;
-      resetFilterList(m);
-      inp.focus({ preventScroll: true });
-    } else if (!open && !combo.hidden) {
-      combo.hidden = true;
-      trig.hidden = false;
-      inp.value = '';
-      resetFilterList(m);
-    }
+    if (open) { m.prepend(combo); inp.placeholder = trig.textContent.trim(); }
+    else trig.after(combo);
+    combo.hidden = !open;
+    trig.style.opacity = open ? '0' : '';
+    inp.value = '';
+    resetFilterList(m);
+    if (open) inp.focus({ preventScroll: true });
   }
 
   function attachFilterDropdownCombo(d, trig, m) {
     if (!$(trig, '.bp-filter-trigger__chevron')) trig.append(bpIcon('bp-icon--chevron-down', 'bp-filter-trigger__chevron'));
-    if ($(d, ':scope>.bp-filter-dropdown__combo') || m.dataset.bpNoSearch === '1' || $(m, FILTER_SEARCH_SEL)) return;
+    if (comboFor(d, m) || m.dataset.bpNoSearch === '1' || $(m, FILTER_SEARCH_SEL)) return;
     const combo = mk('span', 'bp-filter-dropdown__combo'), inp = mkComboInput('bp-filter-dropdown__input', 'true'), chev = bpIcon('bp-icon--chevron-down', 'bp-filter-trigger__chevron');
     combo.hidden = true;
     combo.append(bpIcon('bp-icon--search'), inp, chev);
@@ -403,7 +401,7 @@
       else emp?.remove();
       if (q && vis.length) hiItem(vis, 0);
       else items.forEach((i) => i.classList.remove('is-highlighted'));
-      positionDropdownInViewport(m, combo);
+      positionDropdownInViewport(m, trig);
     });
     bindCombo(inp, m, () => filterMenuItems(m), () => {}, (el) => el.click(), close);
   }
@@ -454,7 +452,7 @@
     const listId = ga(inp, 'list');
     if (!listId) return;
     inp.dataset.bpComboboxList = listId;
-    inp.removeAttribute('list');
+    ra(inp, 'list');
     attr(inp, { role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false' });
     const wrap = mk('span', 'bp-combobox'), tog = mk('button', 'bp-icon-button bp-combobox__toggle', { type: 'button', tabindex: '-1', 'aria-label': 'Afișează opțiunile', 'aria-expanded': 'false' }), m = mk('div', 'bp-combobox__menu', { role: 'listbox' });
     tog.append(bpIcon('bp-icon--chevron-down'));
@@ -604,12 +602,12 @@
       const s = $(c, ':scope>select');
       if (!s) return;
       s.classList.remove('bp-sr-only');
-      s.removeAttribute('tabindex');
-      s.removeAttribute('aria-hidden');
+      ra(s, 'tabindex');
+      ra(s, 'aria-hidden');
       c.replaceWith(s);
     });
-    $$(w, '[id]').forEach((n) => n.removeAttribute('id'));
-    $$(w, '[for]').forEach((n) => n.removeAttribute('for'));
+    $$(w, '[id]').forEach((n) => ra(n, 'id'));
+    $$(w, '[for]').forEach((n) => ra(n, 'for'));
     $$(w, tableCardInteractiveSelector).forEach((n, i) => { n.dataset.bpProxyInteractive = String(i); });
     return w;
   }
@@ -857,25 +855,18 @@
       const syncActive = () => trigger.classList.toggle('is-active', sources.some((s) => $(s, '.bp-filter-trigger.is-active,.bp-filter-trigger[aria-pressed="true"]')));
       syncActive();
       sources.forEach((s) => new MutationObserver(syncActive).observe(s, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed'] }));
-      trigger.removeAttribute('data-bp-mobile-filter-open');
+      ra(trigger, 'data-bp-mobile-filter-open');
       trigger.dataset.bpMenuToggle = `#${id}`;
       attr(trigger, { 'aria-controls': id, 'aria-haspopup': 'true', 'aria-expanded': 'false' });
     });
   }
 
   function setFilterDock(p, open) {
-    const slot = p.parentElement, b = $(p, ':scope>[data-bp-filter-body]'), t = $(p, ':scope>.bp-mobile-filter-trigger'), ds = p.dataset;
-    if (open && !('closing' in ds)) slot.style.width = `${slot.getBoundingClientRect().width}px`;
-    p.style.width = open ? '' : slot.style.width;
+    const slot = p.parentElement, b = $(p, ':scope>[data-bp-filter-body]'), t = $(p, ':scope>.bp-mobile-filter-trigger');
+    slot.style.width = open ? `${slot.getBoundingClientRect().width}px` : '';
     p.classList.toggle('is-open', open);
     if (b) b.hidden = !open;
     sa(t, 'aria-expanded', String(open));
-    if (open) return delete ds.closing;
-    ds.closing = '';
-    const done = () => { if (!p.classList.contains('is-open')) { delete ds.closing; slot.style.width = p.style.width = ''; } };
-    const a = p.getAnimations?.() || [];
-    if (a.length) Promise.all(a.map((x) => x.finished)).then(done, done);
-    else done();
   }
 
   function closeFilterDocks(except = null, focus = false) {
@@ -1157,11 +1148,11 @@
         if (onMode) {
           wrap.prepend(plain);
           Object.assign(plain, { type: 'text', inputMode: 'numeric', autocomplete: 'one-time-code' });
-          plain.removeAttribute('maxlength');
+          ra(plain, 'maxlength');
           attr(plain, { pattern: `\\d{${LEN}}`, autocorrect: 'off', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'done', 'aria-label': otpLabel });
         } else {
           wrap.after(plain);
-          origAttrs.forEach(([k, v]) => v === null ? plain.removeAttribute(k) : sa(plain, k, v));
+          origAttrs.forEach(([k, v]) => v === null ? ra(plain, k) : sa(plain, k, v));
         }
         plain.required = true;
         renderSlots();
@@ -1416,7 +1407,7 @@
     const refresh = () => {
       if (!anchor || !bubble || dismissed) return;
       const inl = $(anchor, ':scope>.bp-tooltip__bubble');
-      if (inl) { const c = inl.cloneNode(true); $$(c, '[id]').forEach((x) => x.removeAttribute('id')); bubble.replaceChildren(...c.childNodes); }
+      if (inl) { const c = inl.cloneNode(true); $$(c, '[id]').forEach((x) => ra(x, 'id')); bubble.replaceChildren(...c.childNodes); }
       else bubble.textContent = ga(anchor, 'data-tooltip') || '';
       pos();
     };
@@ -1425,7 +1416,7 @@
       const next = hovered || focused;
       if (next === anchor) return;
       mo.disconnect();
-      if (anchor) { io.unobserve(anchor); anchor.removeAttribute('data-bp-tooltip-managed'); }
+      if (anchor) { io.unobserve(anchor); ra(anchor, 'data-bp-tooltip-managed'); }
       hide();
       anchor = next; dismissed = false; visible = true;
       if (!anchor) return;

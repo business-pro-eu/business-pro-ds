@@ -55,12 +55,12 @@
       const s = $(c, ':scope>select');
       if (!s) return;
       s.classList.remove('bp-sr-only');
-      s.removeAttribute('tabindex');
-      s.removeAttribute('aria-hidden');
+      ra(s, 'tabindex');
+      ra(s, 'aria-hidden');
       c.replaceWith(s);
     });
-    $$(w, '[id]').forEach((n) => n.removeAttribute('id'));
-    $$(w, '[for]').forEach((n) => n.removeAttribute('for'));
+    $$(w, '[id]').forEach((n) => ra(n, 'id'));
+    $$(w, '[for]').forEach((n) => ra(n, 'for'));
     $$(w, tableCardInteractiveSelector).forEach((n, i) => { n.dataset.bpProxyInteractive = String(i); });
     return w;
   }

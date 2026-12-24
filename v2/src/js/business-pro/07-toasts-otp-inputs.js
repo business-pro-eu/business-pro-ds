@@ -96,11 +96,11 @@
         if (onMode) {
           wrap.prepend(plain);
           Object.assign(plain, { type: 'text', inputMode: 'numeric', autocomplete: 'one-time-code' });
-          plain.removeAttribute('maxlength');
+          ra(plain, 'maxlength');
           attr(plain, { pattern: `\\d{${LEN}}`, autocorrect: 'off', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'done', 'aria-label': otpLabel });
         } else {
           wrap.after(plain);
-          origAttrs.forEach(([k, v]) => v === null ? plain.removeAttribute(k) : sa(plain, k, v));
+          origAttrs.forEach(([k, v]) => v === null ? ra(plain, k) : sa(plain, k, v));
         }
         plain.required = true;
         renderSlots();
@@ -355,7 +355,7 @@
     const refresh = () => {
       if (!anchor || !bubble || dismissed) return;
       const inl = $(anchor, ':scope>.bp-tooltip__bubble');
-      if (inl) { const c = inl.cloneNode(true); $$(c, '[id]').forEach((x) => x.removeAttribute('id')); bubble.replaceChildren(...c.childNodes); }
+      if (inl) { const c = inl.cloneNode(true); $$(c, '[id]').forEach((x) => ra(x, 'id')); bubble.replaceChildren(...c.childNodes); }
       else bubble.textContent = ga(anchor, 'data-tooltip') || '';
       pos();
     };
@@ -364,7 +364,7 @@
       const next = hovered || focused;
       if (next === anchor) return;
       mo.disconnect();
-      if (anchor) { io.unobserve(anchor); anchor.removeAttribute('data-bp-tooltip-managed'); }
+      if (anchor) { io.unobserve(anchor); ra(anchor, 'data-bp-tooltip-managed'); }
       hide();
       anchor = next; dismissed = false; visible = true;
       if (!anchor) return;

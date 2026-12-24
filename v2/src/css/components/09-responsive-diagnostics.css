@@ -176,19 +176,6 @@
       flex: 1 1 5rem;
     }
 
-    .bp-data-toolbar .bp-pagination-controls {
-      position: relative;
-    }
-
-    .bp-data-toolbar .bp-pagination-controls > [data-bp-filter-dock] {
-      position: static;
-    }
-
-    .bp-data-toolbar .bp-pagination-controls > [data-bp-filter-dock] > .bp-filter-panel.is-open {
-      width: 100%;
-      max-width: 100%;
-    }
-
     .bp-data-toolbar .bp-mobile-filter-trigger {
       flex: 0 0 auto;
     }

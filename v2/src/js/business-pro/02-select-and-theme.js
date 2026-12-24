@@ -5,7 +5,7 @@
     if (!c || !m) return;
     if (m.parentElement !== c) c.append(m);
     m.classList.remove('bp-select-control__menu--portal', 'is-opening-up');
-    m.removeAttribute('style');
+    ra(m, 'style');
   }
 
   function closeSelectControl(c) {

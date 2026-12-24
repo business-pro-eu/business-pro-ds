@@ -36,8 +36,6 @@
 
   function visibleDropdownTrigger(m) {
     if (!m) return null;
-    const d = filterDropFor(m), combo = $(d, ':scope>.bp-filter-dropdown__combo:not([hidden])');
-    if (combo) return combo;
     if (m.id) {
       const id = m.id.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
       const ms = $$(D, `[data-bp-menu-toggle="#${id}"],[aria-controls="${id}"]`);
@@ -61,7 +59,9 @@
     const table = m.closest('table[data-bp-responsive-cards]');
     m._bpHome = { parent: m.parentNode, next: m.nextSibling, table };
     m.classList.add('bp-menu-portal');
+    const af = m.contains(D.activeElement) ? D.activeElement : null;
     target.append(m);
+    af?.focus({ preventScroll: true });
     discardTableMutations(table);
   }
 
@@ -86,11 +86,12 @@
     if (m.hidden || cs.display === 'none' || cs.visibility === 'hidden') return;
     syncFilterMenuSearchVisibility(m);
 
-    const { vw, vh, fs, g } = vpMetrics(), gap = 6;
+    const { vw, vh, fs, g } = vpMetrics();
     const fixed = m.hasAttribute('data-bp-floating-menu') || cs.position === 'fixed';
     const pr = fixed ? { left: 0, top: 0, bottom: vh } : (m.offsetParent || m.parentElement || D.body).getBoundingClientRect();
     const tr = trig.getBoundingClientRect();
-    const isFM = m.classList.contains('bp-filter-menu'), isCombo = trig.classList.contains('bp-filter-dropdown__combo');
+    const isFM = m.classList.contains('bp-filter-menu'), isCombo = !!$(m, ':scope>.bp-filter-dropdown__combo:not([hidden])'), fm = isFM && !isCombo, gap = isCombo ? 0 : 6;
+    const yD = isCombo ? tr.top : tr.bottom, yU = isCombo ? tr.bottom : tr.top;
     const maxW = Math.min(vw - g * 2, isCombo ? rd(tr.width * 2) : isFM ? 400 : vw - g * 2);
 
     clearMenuPos(m);
@@ -100,15 +101,16 @@
     const start = m.dataset.bpMenuAlign === 'start' || m.matches('.bp-overflow__menu--start,.bp-filter-dropdown__menu,.bp-filter-menu')
       || (m.classList.contains('bp-overflow__menu--actions') && m.dataset.bpMenuAlign !== 'end' && (tr.left + tr.width / 2) < vw / 2);
     const left = Math.min(Math.max(g, start ? tr.left : tr.right - mw), Math.max(g, vw - mw - g));
-    const below = Math.max(0, vh - tr.bottom - gap - g), above = Math.max(0, tr.top - gap - g), upPref = !!trig.closest?.('.bp-data-toolbar--bottom');
+    const below = Math.max(0, vh - yD - gap - g), above = Math.max(0, yU - gap - g), upPref = !!trig.closest?.('.bp-data-toolbar--bottom');
     const openUp = isFM ? (upPref ? above >= rect.height : rect.height > below && above >= rect.height) : upPref ? above > 0 && (above >= rect.height || above > below) : rect.height > below && above > below;
-    const pinFM = isFM && rect.height > 0 && !openUp && rect.height > below;
-    const maxH = Math.max(96, Math.min(isFM ? Infinity : openUp ? above : below, vh - g * 2));
+    const pinFM = fm && rect.height > 0 && !openUp && rect.height > below;
+    const maxH = Math.max(96, Math.min(fm ? Infinity : openUp ? above : below, vh - g * 2));
+    if (isCombo) m.classList.toggle('is-opening-up', openUp);
 
     Object.assign(m.style, {
       left: `${rd(left - pr.left)}px`, right: 'auto',
-      top: pinFM ? `${rd(Math.max(g, vh - g - rect.height) - pr.top)}px` : openUp ? 'auto' : `${rd(tr.bottom + gap - pr.top)}px`,
-      bottom: openUp ? `${rd(pr.bottom - tr.top + gap)}px` : 'auto',
+      top: pinFM ? `${rd(Math.max(g, vh - g - rect.height) - pr.top)}px` : openUp ? 'auto' : `${rd(yD + gap - pr.top)}px`,
+      bottom: openUp ? `${rd(pr.bottom - yU + gap)}px` : 'auto',
       maxHeight: `${rd(maxH)}px`, maxWidth: `${rd(maxW)}px`, overflowY: isFM ? 'hidden' : 'auto',
     });
 

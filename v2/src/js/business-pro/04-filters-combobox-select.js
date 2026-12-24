@@ -83,29 +83,24 @@
     $(m, '[data-bp-filter-empty]')?.remove();
   }
 
+  const comboFor = (d, m) => $(d, ':scope>.bp-filter-dropdown__combo') || $(m, ':scope>.bp-filter-dropdown__combo');
+
   function syncFilterDropdownCombo(m, open) {
-    const d = filterDropFor(m), combo = $(d, ':scope>.bp-filter-dropdown__combo'), trig = $(d, ':scope>.bp-filter-trigger');
-    if (!combo || !trig) return;
+    const d = filterDropFor(m), trig = $(d, ':scope>.bp-filter-trigger'), combo = comboFor(d, m);
+    if (!combo || !trig || open !== combo.hidden) return;
     const inp = $(combo, '.bp-filter-dropdown__input');
-    if (open && combo.hidden) {
-      combo.style.minWidth = d.closest('.bp-filter-panel') ? '' : `${Math.max(rd(trig.getBoundingClientRect().width), 160)}px`;
-      inp.placeholder = trig.textContent.trim();
-      inp.value = '';
-      trig.hidden = true;
-      combo.hidden = false;
-      resetFilterList(m);
-      inp.focus({ preventScroll: true });
-    } else if (!open && !combo.hidden) {
-      combo.hidden = true;
-      trig.hidden = false;
-      inp.value = '';
-      resetFilterList(m);
-    }
+    if (open) { m.prepend(combo); inp.placeholder = trig.textContent.trim(); }
+    else trig.after(combo);
+    combo.hidden = !open;
+    trig.style.opacity = open ? '0' : '';
+    inp.value = '';
+    resetFilterList(m);
+    if (open) inp.focus({ preventScroll: true });
   }
 
   function attachFilterDropdownCombo(d, trig, m) {
     if (!$(trig, '.bp-filter-trigger__chevron')) trig.append(bpIcon('bp-icon--chevron-down', 'bp-filter-trigger__chevron'));
-    if ($(d, ':scope>.bp-filter-dropdown__combo') || m.dataset.bpNoSearch === '1' || $(m, FILTER_SEARCH_SEL)) return;
+    if (comboFor(d, m) || m.dataset.bpNoSearch === '1' || $(m, FILTER_SEARCH_SEL)) return;
     const combo = mk('span', 'bp-filter-dropdown__combo'), inp = mkComboInput('bp-filter-dropdown__input', 'true'), chev = bpIcon('bp-icon--chevron-down', 'bp-filter-trigger__chevron');
     combo.hidden = true;
     combo.append(bpIcon('bp-icon--search'), inp, chev);
@@ -121,7 +116,7 @@
       else emp?.remove();
       if (q && vis.length) hiItem(vis, 0);
       else items.forEach((i) => i.classList.remove('is-highlighted'));
-      positionDropdownInViewport(m, combo);
+      positionDropdownInViewport(m, trig);
     });
     bindCombo(inp, m, () => filterMenuItems(m), () => {}, (el) => el.click(), close);
   }
@@ -172,7 +167,7 @@
     const listId = ga(inp, 'list');
     if (!listId) return;
     inp.dataset.bpComboboxList = listId;
-    inp.removeAttribute('list');
+    ra(inp, 'list');
     attr(inp, { role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false' });
     const wrap = mk('span', 'bp-combobox'), tog = mk('button', 'bp-icon-button bp-combobox__toggle', { type: 'button', tabindex: '-1', 'aria-label': 'Afișează opțiunile', 'aria-expanded': 'false' }), m = mk('div', 'bp-combobox__menu', { role: 'listbox' });
     tog.append(bpIcon('bp-icon--chevron-down'));
