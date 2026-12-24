@@ -1,5 +1,6 @@
    Items or sections hidden by permission use the hidden attribute. */
-.bp-root--no-bottom-nav { --bp-bottom-nav-height: 0rem; }
+.bp-root--no-bottom-nav,
+.bp-root:not(:has(.bp-mobile-nav, .bp-bottom-chrome)) { --bp-bottom-nav-height: 0rem; }
 .bp-nav-launcher { display: flex; min-width: 0; align-items: center; gap: var(--bp-space-3); }
 .bp-app-header__inner:has(> .bp-nav-launcher) { gap: var(--bp-space-2); } /* same space between the tools and the menu button as between the tools themselves */ /* last item of the header (place it after .bp-header-tools in the markup) */
 .bp-nav-launcher .bp-button { border-color: transparent; } /* no visible border; a transparent one keeps the button at its 36px size */
