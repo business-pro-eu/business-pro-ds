@@ -582,6 +582,9 @@
     display: flex;
     width: 100%;
     max-width: 100%;
+    height: calc(var(--bp-control-height-sm) - 2px);
+    min-height: 0;
+    padding-inline: var(--bp-space-2);
   }
 
   .bp-combobox .bp-input {

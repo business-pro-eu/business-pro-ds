@@ -108,9 +108,9 @@
   .bp-day-cal__toolbar--own > .bp-day-cal__drop { grid-column: 2; grid-row: 1; }
   .bp-day-cal__toolbar--own > .bp-day-cal__end { grid-column: 3; grid-row: 1; justify-self: end; }
 }
-/* Filter panel on phones: two columns; the trigger text shrinks with an ellipsis instead of widening a column. */
+/* Filter panel on phones: trigger text shrinks with an ellipsis instead of widening the dock. */
 @media (max-width: 40rem) {
-  .bp-filter-panel .bp-filter-dropdown > button, .bp-filter-panel .bp-overflow > button { min-width: 0; justify-content: flex-start; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-inline: var(--bp-space-3); }
+  .bp-filter-panel .bp-filter-dropdown > button, .bp-filter-panel .bp-overflow > button { min-width: 0; justify-content: flex-start; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-inline: var(--bp-space-2); }
 }
 
 

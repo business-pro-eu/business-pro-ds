@@ -250,7 +250,6 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   border-radius: var(--bp-card-radius);
 }
 
-/* Familia „etichete”: aspect comun cu .bp-compact-stat__label (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
 :where(.bp-kpi__label, .bp-form-section-label, .bp-calendar__cell--header, .bp-diagnostic-row__label, .bp-facet__title, .bp-document-section__title, .bp-eyebrow, .bp-city-card__subtitle, .bp-record-card__chips-title) {
   color: var(--bp-color-text-muted);
   font-size: var(--bp-font-size-xs);
@@ -259,21 +258,18 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   text-transform: uppercase;
 }
 
-/* Familia „titluri”: aspect comun cu .bp-card__title (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
 :where(.bp-record-card__title, .bp-section-title, .bp-diagnostic-block__title, .bp-list-card__title, .bp-item-list__name) {
   color: var(--bp-color-text-strong);
   font-size: var(--bp-font-size-md);
   font-weight: 800;
 }
 
-/* Familia „goluri”: aspect comun cu .bp-autocomplete__empty (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
 :where(.bp-metric-panel__empty, .bp-metric-panel__loading, .bp-city-card__empty, .bp-combobox__empty) {
   padding: var(--bp-space-3);
   font-size: var(--bp-font-size-sm);
   color: var(--bp-color-text-muted);
 }
 
-/* Familia „cod”: aspect comun cu .bp-code-display (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
 :where(.bp-code-block, .bp-diagnostic-row--surface) {
   padding: var(--bp-space-3);
   background: var(--bp-color-surface-subtle);
@@ -281,7 +277,6 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   border-radius: var(--bp-radius-md);
 }
 
-/* Familia „rank”: aspect comun cu .bp-ranking__rank (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
 :where(.bp-rank-list__rank) {
   color: var(--bp-color-text-muted);
   background: var(--bp-fill-tertiary);
@@ -290,7 +285,6 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   font-weight: 700;
 }
 
-/* Familia „badge”: aspect comun cu .bp-badge (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
 :where(.bp-link-chip, .bp-list-chip, .bp-day-cal__tag) {
   padding-inline: var(--bp-space-2);
   color: var(--bp-status-text);
@@ -308,7 +302,6 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   box-shadow: none;
 }
 
-/* Familia „toggle”: aspect comun cu .bp-choice-toggle (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */
 :where(.bp-stepper__item) {
   padding: var(--bp-space-2) var(--bp-space-3);
   color: var(--bp-color-text);
@@ -317,11 +310,9 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   border-radius: var(--bp-radius-lg);
 }
 
-/* Subsol de modal fara padding propriu cand sta in grila unui formular (care are deja padding de la .bp-modal__body); --flush il cere explicit. */
 .bp-form-grid > .bp-modal__footer,
 .bp-modal__footer.bp-modal__footer--flush { padding: 0; }
 
-/* Sagetile paginarii: la hover/focus/apasare se schimba doar culoarea sagetii (brand); fundalul si bordura raman cele de repaus (diferite la varianta inline). */
 .bp-pagination .bp-icon-button:not(:disabled):is(:hover, :focus-visible, :active) {
   color: var(--bp-color-brand-600);
   background: var(--bp-button-bg);

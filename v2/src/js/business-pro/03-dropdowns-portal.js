@@ -49,8 +49,7 @@
 
   // Menus opened inside the mobile filter sheet are moved to <body> while open: the sheet clips its content
   // (overflow + rounded corners), which would cut the menu. They go back to their place when closed.
-  const PORTAL_RESET_PROPERTIES = ['left', 'top', 'right', 'bottom', 'width', 'minWidth', 'maxHeight', 'maxWidth', 'overflowY'];
-  const clearMenuPos = (m) => PORTAL_RESET_PROPERTIES.forEach((p) => m.style.removeProperty(p));
+  const clearMenuPos = (m) => 'left top right bottom width minWidth maxHeight maxWidth overflowY'.split(' ').forEach((p) => { m.style[p] = ''; });
 
   function portalMenu(m, trig = null) {
     if (m._bpHome) return;

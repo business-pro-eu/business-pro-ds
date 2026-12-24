@@ -76,15 +76,26 @@
     });
   }
 
+  function setFilterDock(p, open) {
+    const slot = p.parentElement, b = $(p, ':scope>[data-bp-filter-body]'), t = $(p, ':scope>.bp-mobile-filter-trigger'), ds = p.dataset;
+    if (open && !('closing' in ds)) slot.style.width = `${slot.getBoundingClientRect().width}px`;
+    p.style.width = open ? '' : slot.style.width;
+    p.classList.toggle('is-open', open);
+    if (b) b.hidden = !open;
+    sa(t, 'aria-expanded', String(open));
+    if (open) return delete ds.closing;
+    ds.closing = '';
+    const done = () => { if (!p.classList.contains('is-open')) { delete ds.closing; slot.style.width = p.style.width = ''; } };
+    const a = p.getAnimations?.() || [];
+    if (a.length) Promise.all(a.map((x) => x.finished)).then(done, done);
+    else done();
+  }
+
   function closeFilterDocks(except = null, focus = false) {
     $$(D, '[data-bp-filter-dock]>.bp-filter-panel.is-open').forEach((p) => {
       if (p === except) return;
-      p.classList.remove('is-open');
-      const b = $(p, ':scope>[data-bp-filter-body]'), t = $(p, ':scope>.bp-mobile-filter-trigger');
-      if (b) b.hidden = true;
-      p.parentElement.style.width = '';
-      sa(t, 'aria-expanded', 'false');
-      if (focus) t?.focus();
+      setFilterDock(p, false);
+      if (focus) $(p, ':scope>.bp-mobile-filter-trigger')?.focus();
     });
   }
 
@@ -121,14 +132,11 @@
     event.preventDefault();
     event.stopPropagation();
     if (m.matches('[data-bp-filter-dock]>.bp-filter-panel')) {
-      const open = !m.classList.contains('is-open'), slot = m.parentElement, body = $(m, ':scope>[data-bp-filter-body]');
+      const open = !m.classList.contains('is-open');
       closeAllDropdowns();
       closeFilterDocks(open ? m : null);
       if (open) closeNavDocks();
-      slot.style.width = open ? `${slot.getBoundingClientRect().width}px` : '';
-      m.classList.toggle('is-open', open);
-      if (body) body.hidden = !open;
-      sa(ft, 'aria-expanded', String(open));
+      setFilterDock(m, open);
       return;
     }
     const open = m.hidden;
