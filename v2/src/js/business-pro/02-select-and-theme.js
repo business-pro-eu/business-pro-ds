@@ -1,142 +1,93 @@
-  function selectMenuFor(control) {
-    return control?._bpSelectMenu || control?.querySelector('.bp-select-control__menu') || null;
+  function selectMenuFor(c) { return c?._bpSelectMenu || $(c, '.bp-select-control__menu'); }
+
+  function restoreSelectMenu(c) {
+    const m = selectMenuFor(c);
+    if (!c || !m) return;
+    if (m.parentElement !== c) c.append(m);
+    m.classList.remove('bp-select-control__menu--portal', 'is-opening-up');
+    m.removeAttribute('style');
   }
 
-  function restoreSelectMenu(control) {
-    const menu = selectMenuFor(control);
-    if (!control || !menu) return;
-    if (menu.parentElement !== control) control.appendChild(menu);
-    menu.classList.remove('bp-select-control__menu--portal', 'is-opening-up');
-    menu.removeAttribute('style');
+  function closeSelectControl(c) {
+    const m = selectMenuFor(c), t = $(c, '.bp-select-control__trigger');
+    if (m) m.hidden = true;
+    sa(t, 'aria-expanded', 'false');
+    if (t?.tagName === 'INPUT') {
+      const s = $(c, 'select.bp-select');
+      t.value = s?.options[s.selectedIndex]?.textContent || '';
+    }
+    restoreSelectMenu(c);
   }
 
-  function closeSelectControl(control) {
-    const menu = selectMenuFor(control);
-    if (menu) menu.hidden = true;
-    control?.querySelector('.bp-select-control__trigger')?.setAttribute('aria-expanded', 'false');
-    restoreSelectMenu(control);
+  function positionSelectMenu(c) {
+    const t = $(c, '.bp-select-control__trigger'), m = selectMenuFor(c);
+    if (!t || !m || m.hidden) return;
+    const r = t.getBoundingClientRect(), { vw, vh, g } = vpMetrics(), gap = 4;
+    const below = Math.max(0, vh - r.bottom - gap - g), above = Math.max(0, r.top - gap - g);
+    const up = below < 180 && above > below, w = Math.min(r.width, vw - g * 2);
+    const left = Math.min(Math.max(g, r.left), Math.max(g, vw - w - g));
+    m.classList.add('bp-select-control__menu--portal');
+    m.classList.toggle('is-opening-up', up);
+    Object.assign(m.style, { position: 'fixed', right: 'auto', left: `${left}px`, width: `${w}px`, maxHeight: `${Math.max(96, up ? above : below)}px`, top: up ? 'auto' : `${r.bottom + gap}px`, bottom: up ? `${vh - r.top + gap}px` : 'auto' });
   }
 
-  function positionSelectMenu(control) {
-    const trigger = control?.querySelector('.bp-select-control__trigger');
-    const menu = selectMenuFor(control);
-    if (!trigger || !menu || menu.hidden) return;
-
-    const rect = trigger.getBoundingClientRect();
-    const viewportWidth = window.visualViewport?.width || window.innerWidth;
-    const viewportHeight = window.visualViewport?.height || window.innerHeight;
-    const rootStyles = getComputedStyle(document.documentElement);
-    const cssGutter = Number.parseFloat(rootStyles.getPropertyValue('--bp-page-gutter'));
-    const gutter = Number.isFinite(cssGutter) && cssGutter > 0 ? cssGutter : 8;
-    const gap = 4;
-    const below = Math.max(0, viewportHeight - rect.bottom - gap - gutter);
-    const above = Math.max(0, rect.top - gap - gutter);
-    const openUp = below < 180 && above > below;
-    const width = Math.min(rect.width, viewportWidth - gutter * 2);
-    const left = Math.min(Math.max(gutter, rect.left), Math.max(gutter, viewportWidth - width - gutter));
-
-    menu.classList.add('bp-select-control__menu--portal');
-    menu.classList.toggle('is-opening-up', openUp);
-    Object.assign(menu.style, {
-      position: 'fixed',
-      right: 'auto',
-      left: `${left}px`,
-      width: `${width}px`,
-      maxHeight: `${Math.max(96, openUp ? above : below)}px`,
-      top: openUp ? 'auto' : `${rect.bottom + gap}px`,
-      bottom: openUp ? `${viewportHeight - rect.top + gap}px` : 'auto',
-    });
-  }
-
-  function openSelectControl(control) {
-    const menu = selectMenuFor(control);
-    const trigger = control?.querySelector('.bp-select-control__trigger');
-    if (!control || !menu || !trigger) return;
-    closeAllDropdowns(control);
-    // Apply fixed positioning before the menu becomes visible so it never
-    // joins the body flow layout: a transient in-flow menu can toggle the
-    // page scrollbar, firing a visualViewport resize that instantly closes it.
-    menu.classList.add('bp-select-control__menu--portal');
-    menu.style.position = 'fixed';
-    menu.hidden = false;
-    document.body.appendChild(menu);
-    trigger.setAttribute('aria-expanded', 'true');
-    positionSelectMenu(control);
-    menu.querySelector('[aria-selected="true"]')?.focus({ preventScroll: true });
+  function openSelectControl(c) {
+    const m = selectMenuFor(c), t = $(c, '.bp-select-control__trigger');
+    if (!c || !m || !t) return;
+    closeAllDropdowns(c);
+    m.classList.add('bp-select-control__menu--portal');
+    m.style.position = 'fixed';
+    m.hidden = false;
+    D.body.append(m);
+    sa(t, 'aria-expanded', 'true');
+    positionSelectMenu(c);
+    $(m, '[aria-selected="true"],.is-highlighted')?.scrollIntoView({ block: 'nearest' });
   }
 
   function resolvedTheme() {
     if (window.BPTheme?.resolved) return window.BPTheme.resolved;
-    if (document.documentElement.dataset.bpTheme === 'dark') return 'dark';
-    if (document.documentElement.dataset.bpTheme === 'light') return 'light';
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const t = D.documentElement.dataset.bpTheme;
+    return t === 'dark' || t === 'light' ? t : (matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   }
 
-  function syncThemeLogos(root = document) {
-    const theme = resolvedTheme();
-    const logos = [];
-    if (root instanceof Element && root.matches('img[data-bp-logo-light][data-bp-logo-dark]')) {
-      logos.push(root);
-    }
-    root.querySelectorAll?.('img[data-bp-logo-light][data-bp-logo-dark]').forEach((logo) => logos.push(logo));
-    logos.forEach((logo) => {
-      const nextSrc = theme === 'dark' ? logo.dataset.bpLogoDark : logo.dataset.bpLogoLight;
-      if (nextSrc && logo.getAttribute('src') !== nextSrc) {
-        logo.setAttribute('src', nextSrc);
-      }
+  function syncThemeLogos(r = D) {
+    const dark = resolvedTheme() === 'dark';
+    each(r, 'img[data-bp-logo-light][data-bp-logo-dark]', (l) => {
+      const n = dark ? l.dataset.bpLogoDark : l.dataset.bpLogoLight;
+      if (n && ga(l, 'src') !== n) sa(l, 'src', n);
     });
   }
 
   function syncThemeToggles() {
-    const theme = resolvedTheme();
+    const dark = resolvedTheme() === 'dark', label = dark ? 'Activează tema luminoasă' : 'Activează tema întunecată';
     syncThemeLogos();
-    document.querySelectorAll('[data-bp-theme-toggle]').forEach((button) => {
-      const nextLabel = theme === 'dark' ? 'Activează tema luminoasă' : 'Activează tema întunecată';
-      button.setAttribute('aria-label', nextLabel);
-      button.setAttribute('title', nextLabel);
-      button.setAttribute('aria-pressed', String(theme === 'dark'));
-      const icon = button.querySelector('.bp-icon');
-      icon?.classList.toggle('bp-icon--sun', theme === 'dark');
-      icon?.classList.toggle('bp-icon--moon', theme !== 'dark');
+    $$(D, '[data-bp-theme-toggle]').forEach((b) => {
+      attr(b, { 'aria-label': label, title: label, 'aria-pressed': String(dark) });
+      const i = $(b, '.bp-icon');
+      i?.classList.toggle('bp-icon--sun', dark);
+      i?.classList.toggle('bp-icon--moon', !dark);
     });
   }
 
   function setTheme(theme) {
-    if (window.BPTheme?.set) {
-      window.BPTheme.set(theme);
-    } else {
-      document.documentElement.dataset.bpTheme = theme;
-      document.documentElement.dataset.bpThemeSource = 'manual';
-      try {
-        localStorage.setItem(themeStorageKey, theme);
-        localStorage.setItem('bp-theme-preference', theme);
-      } catch (error) {
-        // The selected theme still applies for the current page.
-      }
+    if (window.BPTheme?.set) window.BPTheme.set(theme);
+    else {
+      Object.assign(D.documentElement.dataset, { bpTheme: theme, bpThemeSource: 'manual' });
+      try { localStorage.setItem(themeStorageKey, theme); localStorage.setItem('bp-theme-preference', theme); } catch (_) {}
     }
     syncThemeToggles();
   }
 
-  // Search inside a navigation panel (.bp-nav-grid with an input[data-bp-nav-search]): filters its items by text, ignoring case and diacritics.
-  document.addEventListener('input', (event) => {
-    const input = event.target instanceof Element ? event.target.closest('[data-bp-nav-search]') : null;
-    if (!input) return;
-    const menu = input.closest('.bp-nav-grid');
-    if (!menu) return;
-    const fold = (text) => bpFold(text).trim();
-    const query = fold(input.value);
+  on(D, 'input', (e) => {
+    const inp = e.target instanceof Element ? e.target.closest('[data-bp-nav-search]') : null, m = inp?.closest('.bp-nav-grid');
+    if (!m) return;
+    const q = bpFold(inp.value).trim();
     let shown = 0;
-    menu.querySelectorAll('.bp-nav-grid__item').forEach((item) => {
-      const match = !query || fold(item.textContent).includes(query);
-      item.hidden = !match;
-      if (match) shown += 1;
-    });
-    menu.querySelectorAll('.bp-nav-grid__section').forEach((section) => {
-      section.hidden = !section.querySelector('.bp-nav-grid__item:not([hidden])');
-    });
-    const empty = menu.querySelector('[data-bp-nav-empty]');
-    if (empty) empty.hidden = shown > 0;
+    $$(m, '.bp-nav-grid__item').forEach((i) => { const ok = !q || bpFold(i.textContent).trim().includes(q); i.hidden = !ok; if (ok) shown++; });
+    $$(m, '.bp-nav-grid__section').forEach((s) => { s.hidden = !$(s, '.bp-nav-grid__item:not([hidden])'); });
+    const emp = $(m, '[data-bp-nav-empty]');
+    if (emp) emp.hidden = shown > 0;
   });
 
-  window.addEventListener('bp:themechange', syncThemeToggles);
+  on(window, 'bp:themechange', syncThemeToggles);
 

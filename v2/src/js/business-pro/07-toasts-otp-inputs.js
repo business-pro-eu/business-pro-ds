@@ -4,67 +4,45 @@
 
   function getToastStack() {
     if (toastStack?.isConnected) return toastStack;
-    toastStack = document.createElement('div');
-    toastStack.className = 'bp-toast-stack';
-    toastStack.setAttribute('aria-label', 'Notificări');
-    (document.body || document.documentElement).appendChild(toastStack);
+    toastStack = mk('div', 'bp-toast-stack', { 'aria-label': 'Notificări' });
+    (D.body || D.documentElement).append(toastStack);
     return toastStack;
   }
 
-  // Afișează o notificare temporară (text simplu).
   function showToast(message, type = 'info', duration = 4000, onDismiss) {
-    const normalizedType = type === 'error' ? 'danger' : type;
-    const validType = ['success', 'danger', 'warning', 'info'].includes(normalizedType) ? normalizedType : 'info';
-    const content = String(message ?? '').trim();
+    const norm = type === 'error' ? 'danger' : type;
+    const valid = ['success', 'danger', 'warning', 'info'].includes(norm) ? norm : 'info';
+    const content = str(message);
     if (!content) return null;
+    const icons = { success: 'bp-icon--circle-check', danger: 'bp-icon--circle-x', warning: 'bp-icon--triangle-alert', info: 'bp-icon--info' };
+    const toast = mk('div', `bp-toast bp-toast--${valid}`, { role: valid === 'danger' ? 'alert' : 'status', 'aria-live': valid === 'danger' ? 'assertive' : 'polite', 'aria-atomic': 'true' });
+    const close = mk('button', 'bp-toast__close', { type: 'button', 'aria-label': 'Închide notificarea' });
+    close.append(bpIcon('bp-icon--x'));
+    toast.append(bpIcon(icons[valid]), mk('span', 'bp-toast__message', null, content), close);
 
-    const icons = {
-      success: 'bp-icon--circle-check',
-      danger: 'bp-icon--circle-x',
-      warning: 'bp-icon--triangle-alert',
-      info: 'bp-icon--info'
-    };
-    const toast = document.createElement('div');
-    toast.className = `bp-toast bp-toast--${validType}`;
-    toast.setAttribute('role', validType === 'danger' ? 'alert' : 'status');
-    toast.setAttribute('aria-live', validType === 'danger' ? 'assertive' : 'polite');
-    toast.setAttribute('aria-atomic', 'true');
-
-    const icon = bpIcon(icons[validType]);
-    const text = textElement('span', 'bp-toast__message', content);
-    const close = document.createElement('button');
-    close.type = 'button';
-    close.className = 'bp-toast__close';
-    close.setAttribute('aria-label', 'Închide notificarea');
-    close.appendChild(bpIcon('bp-icon--x'));
-    toast.append(icon, text, close);
-
-    let dismissed = false;
-    let timer = null;
+    let dismissed = false, timer = null;
     const dismiss = () => {
       if (dismissed) return;
       dismissed = true;
-      if (timer) window.clearTimeout(timer);
+      if (timer) clearTimeout(timer);
       toast.classList.remove('is-visible');
       toast.classList.add('is-leaving');
-      window.setTimeout(() => toast.remove(), 240);
+      setTimeout(() => toast.remove(), 240);
       if (typeof onDismiss === 'function') onDismiss();
-      window.dispatchEvent(new CustomEvent('bp:toastdismiss', { detail: { element: toast, type: validType } }));
+      dispatchEvent(new CustomEvent('bp:toastdismiss', { detail: { element: toast, type: valid } }));
     };
 
-    close.addEventListener('click', dismiss);
-    getToastStack().appendChild(toast);
-    window.requestAnimationFrame(() => toast.classList.add('is-visible'));
-    if (Number(duration) > 0) timer = window.setTimeout(dismiss, Number(duration));
-    window.dispatchEvent(new CustomEvent('bp:toast', { detail: { element: toast, dismiss, type: validType } }));
+    on(close, 'click', dismiss);
+    getToastStack().append(toast);
+    requestAnimationFrame(() => toast.classList.add('is-visible'));
+    if (Number(duration) > 0) timer = setTimeout(dismiss, Number(duration));
+    dispatchEvent(new CustomEvent('bp:toast', { detail: { element: toast, dismiss, type: valid } }));
     return { element: toast, dismiss };
   }
 
-  enhanceFilterPanels();
-
   window.BPToast = showToast;
 
-  document.querySelectorAll('[data-bp-toast]').forEach((el) => {
+  $$(D, '[data-bp-toast]').forEach((el) => {
     const type = el.dataset.bpToast || 'info';
     showToast(el.textContent, type, type === 'success' || type === 'info' ? 4000 : 9000);
     el.remove();
@@ -92,227 +70,127 @@
     toast: showToast
   };
   // OTP 6 cifre peste un singur <input> (data-bp-otp="plain|recovery").
-  function initOtpInputs(root = document) {
+  function initOtpInputs(root = D) {
     const LEN = 6;
-    const inputs = [];
-    if (root instanceof Element && root.matches('input[data-bp-otp]:not([data-bp-otp-ready])')) {
-      inputs.push(root);
-    }
-    root.querySelectorAll?.('input[data-bp-otp]:not([data-bp-otp-ready])').forEach((el) => inputs.push(el));
-    inputs.forEach((plain) => {
-      const form = plain.form;
-      const field = plain.closest('.bp-field');
+    each(root, 'input[data-bp-otp]:not([data-bp-otp-ready])', (plain) => {
+      const form = plain.form, field = plain.closest('.bp-field');
       if (!form || !field) return;
       plain.dataset.bpOtpReady = '1';
-      const allowRecovery = plain.dataset.bpOtp === 'recovery';
-      const label = field.querySelector('label');
-      const otpLabel = plain.dataset.bpOtpLabel || label?.textContent?.trim() || ('Cod de ' + LEN + ' cifre');
-      const origAttrs = {
-        maxlength: plain.getAttribute('maxlength'),
-        inputmode: plain.getAttribute('inputmode'),
-        autocomplete: plain.getAttribute('autocomplete'),
-        pattern: plain.getAttribute('pattern'),
-        ariaLabel: plain.getAttribute('aria-label')
-      };
-
-      const wrap = document.createElement('div');
-      wrap.className = 'bp-otp';
-      const slots = [];
-      for (let i = 0; i < LEN; i += 1) {
-        const slot = document.createElement('span');
-        slot.className = 'bp-otp__digit';
-        slot.setAttribute('aria-hidden', 'true');
-        wrap.appendChild(slot);
-        slots.push(slot);
-      }
-
-      const restoreAttr = (name, val) => {
-        if (val === null) plain.removeAttribute(name);
-        else plain.setAttribute(name, val);
-      };
+      const allowRecovery = plain.dataset.bpOtp === 'recovery', label = $(field, 'label');
+      const otpLabel = plain.dataset.bpOtpLabel || str(label?.textContent) || (`Cod de ${LEN} cifre`);
+      const origAttrs = ['maxlength', 'inputmode', 'autocomplete', 'pattern', 'aria-label'].map((k) => [k, ga(plain, k)]);
+      const wrap = mk('div', 'bp-otp');
+      const slots = Array.from({ length: LEN }, () => { const s = mk('span', 'bp-otp__digit', { 'aria-hidden': 'true' }); wrap.append(s); return s; });
 
       const renderSlots = () => {
         if (wrap.hidden) return;
-        const val = plain.value;
-        const focused = document.activeElement === plain;
-        let selStart = typeof plain.selectionStart === 'number' ? plain.selectionStart : val.length;
-        let selEnd = typeof plain.selectionEnd === 'number' ? plain.selectionEnd : selStart;
-        if (selStart > LEN - 1) selStart = LEN - 1;
-        slots.forEach((slot, i) => {
-          slot.textContent = val[i] || '';
-          const active = focused && (selEnd > selStart ? (i >= selStart && i < selEnd) : i === selStart);
-          slot.classList.toggle('is-active', active);
-        });
+        const val = plain.value, focused = D.activeElement === plain;
+        const ss = Math.min(LEN - 1, typeof plain.selectionStart === 'number' ? plain.selectionStart : val.length);
+        const se = typeof plain.selectionEnd === 'number' ? plain.selectionEnd : ss;
+        slots.forEach((s, i) => { s.textContent = val[i] || ''; s.classList.toggle('is-active', focused && (se > ss ? i >= ss && i < se : i === ss)); });
       };
 
-      const setOtpMode = (enabled) => {
-        if (enabled) {
-          wrap.hidden = false;
+      const setOtpMode = (onMode) => {
+        wrap.hidden = !onMode;
+        if (label) label.hidden = onMode;
+        if (onMode) {
           wrap.prepend(plain);
-          if (label) label.hidden = true;
-          plain.type = 'text';
-          plain.inputMode = 'numeric';
-          plain.autocomplete = 'one-time-code';
+          Object.assign(plain, { type: 'text', inputMode: 'numeric', autocomplete: 'one-time-code' });
           plain.removeAttribute('maxlength');
-          plain.setAttribute('pattern', '\\d{' + LEN + '}');
-          plain.setAttribute('autocorrect', 'off');
-          plain.setAttribute('autocapitalize', 'none');
-          plain.setAttribute('spellcheck', 'false');
-          plain.setAttribute('enterkeyhint', 'done');
-          plain.setAttribute('aria-label', otpLabel);
-          plain.required = true;
+          attr(plain, { pattern: `\\d{${LEN}}`, autocorrect: 'off', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'done', 'aria-label': otpLabel });
         } else {
-          wrap.hidden = true;
           wrap.after(plain);
-          if (label) label.hidden = false;
-          restoreAttr('maxlength', origAttrs.maxlength);
-          restoreAttr('inputmode', origAttrs.inputmode);
-          restoreAttr('autocomplete', origAttrs.autocomplete);
-          restoreAttr('pattern', origAttrs.pattern);
-          restoreAttr('aria-label', origAttrs.ariaLabel);
-          plain.required = true;
+          origAttrs.forEach(([k, v]) => v === null ? plain.removeAttribute(k) : sa(plain, k, v));
         }
+        plain.required = true;
         renderSlots();
       };
 
-      plain.parentNode.insertBefore(wrap, plain);
+      plain.before(wrap);
       setOtpMode(true);
 
-      // Un cod se trimite o singură dată: auto-trimiterea la a 6-a cifră + Enter/autofill ar produce a doua cerere, fără sesiune.
       let sent = false;
-      window.addEventListener('pageshow', () => { sent = false; });
+      on(window, 'pageshow', () => { sent = false; });
 
       const applyDigits = (raw) => {
-        const digits = String(raw || '').replace(/\D/g, '').slice(0, LEN);
-        if (plain.value !== digits) {
-          plain.value = digits;
-          try { plain.setSelectionRange(digits.length, digits.length); } catch (_) { /* ignore */ }
-        }
+        const d = String(raw || '').replace(/\D/g, '').slice(0, LEN);
+        if (plain.value !== d) { plain.value = d; try { plain.setSelectionRange(d.length, d.length); } catch (_) {} }
         renderSlots();
-        if (digits.length === LEN && !sent) form.requestSubmit();
+        if (d.length === LEN && !sent) form.requestSubmit();
       };
 
-      plain.addEventListener('input', () => {
-        if (!wrap.hidden) applyDigits(plain.value);
-      });
-      plain.addEventListener('paste', (event) => {
+      on(plain, 'input', () => { if (!wrap.hidden) applyDigits(plain.value); });
+      on(plain, 'paste', (e) => {
         if (wrap.hidden) return;
-        const text = (event.clipboardData || window.clipboardData)?.getData('text') || '';
-        const digits = text.replace(/\D/g, '').slice(0, LEN);
-        if (!digits) return;
-        event.preventDefault();
-        plain.value = digits;
-        try { plain.setSelectionRange(digits.length, digits.length); } catch (_) { /* ignore */ }
-        renderSlots();
-        if (digits.length === LEN && !sent) form.requestSubmit();
+        const d = ((e.clipboardData || window.clipboardData)?.getData('text') || '').replace(/\D/g, '').slice(0, LEN);
+        if (!d) return;
+        e.preventDefault();
+        applyDigits(d);
       });
-      plain.addEventListener('focus', () => {
-        if (!wrap.hidden && plain.selectionStart === plain.selectionEnd) {
-          const end = plain.value.length;
-          try { plain.setSelectionRange(end, end); } catch (_) { /* ignore */ }
-        }
+      on(plain, 'focus', () => {
+        if (!wrap.hidden && plain.selectionStart === plain.selectionEnd) { const n = plain.value.length; try { plain.setSelectionRange(n, n); } catch (_) {} }
         renderSlots();
       });
-      ['blur', 'keyup', 'click', 'select'].forEach((evt) => {
-        plain.addEventListener(evt, renderSlots);
-      });
+      ['blur', 'keyup', 'click', 'select'].forEach((ev) => on(plain, ev, renderSlots));
 
-      form.addEventListener('submit', (event) => {
-        if (sent) { event.preventDefault(); return; }
+      on(form, 'submit', (e) => {
+        if (sent) return e.preventDefault();
         if (!wrap.hidden) {
-          const digits = plain.value.replace(/\D/g, '').slice(0, LEN);
-          if (plain.value !== digits) plain.value = digits;
+          const d = plain.value.replace(/\D/g, '').slice(0, LEN);
+          if (plain.value !== d) plain.value = d;
           renderSlots();
-          if (digits.length !== LEN) { event.preventDefault(); plain.focus(); return; }
+          if (d.length !== LEN) { e.preventDefault(); return plain.focus(); }
         }
         sent = true;
       });
 
       if (allowRecovery) {
-        const toggle = document.createElement('button');
-        toggle.type = 'button';
-        toggle.className = 'bp-button bp-button--ghost bp-button--sm bp-otp__switch';
         const labels = [plain.dataset.bpOtpRecoveryLabel || 'Folosește un cod de recuperare', plain.dataset.bpOtpCodeLabel || 'Folosește codul din aplicație'];
-        toggle.textContent = labels[0];
-        toggle.addEventListener('click', () => {
-          const toOtp = wrap.hidden;
-          plain.value = '';
-          setOtpMode(toOtp);
-          toggle.textContent = labels[toOtp ? 0 : 1];
-          plain.focus();
-        });
-        field.appendChild(toggle);
+        const toggle = mk('button', 'bp-button bp-button--ghost bp-button--sm bp-otp__switch', { type: 'button' }, labels[0]);
+        on(toggle, 'click', () => { const to = wrap.hidden; plain.value = ''; setOtpMode(to); toggle.textContent = labels[to ? 0 : 1]; plain.focus(); });
+        field.append(toggle);
       }
 
       plain.focus();
       renderSlots();
     });
   }
-  initOtpInputs();
 
   // Dezactivează butoanele din .bp-input-action cât timp câmpul e gol (cu excepția data-bp-keep-enabled).
   const nativeInputValueDesc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
 
-  function syncInputActionWrap(wrap) {
-    if (!wrap) return;
-    const input = wrap.querySelector('.bp-input');
-    if (!input) return;
-    const empty = input.value === '';
-    wrap.querySelectorAll('.bp-input-action__button:not([data-bp-keep-enabled])').forEach((button) => {
-      if (empty && !button.disabled) {
-        button.disabled = true;
-        button.dataset.bpEmptyDisabled = '1';
-      } else if (!empty && button.dataset.bpEmptyDisabled) {
-        button.disabled = false;
-        delete button.dataset.bpEmptyDisabled;
-      }
+  function syncInputActionWrap(w) {
+    const inp = $(w, '.bp-input');
+    if (!inp) return;
+    const empty = inp.value === '';
+    $$(w, '.bp-input-action__button:not([data-bp-keep-enabled])').forEach((b) => {
+      if (empty && !b.disabled) { b.disabled = true; b.dataset.bpEmptyDisabled = '1'; }
+      else if (!empty && b.dataset.bpEmptyDisabled) { b.disabled = false; delete b.dataset.bpEmptyDisabled; }
     });
   }
 
-  function enhanceInputActionWrap(wrap) {
-    if (!wrap?.classList?.contains('bp-input-action')) return;
-    const input = wrap.querySelector('.bp-input');
-    if (input instanceof HTMLInputElement && !input._bpValueHooked && nativeInputValueDesc?.set) {
-      input._bpValueHooked = true;
-      Object.defineProperty(input, 'value', {
-        configurable: true,
-        get() { return nativeInputValueDesc.get.call(this); },
-        set(next) {
-          nativeInputValueDesc.set.call(this, next);
-          syncInputActionWrap(wrap);
-        },
-      });
+  function enhanceInputActionWrap(w) {
+    if (!w?.classList?.contains('bp-input-action')) return;
+    const inp = $(w, '.bp-input');
+    if (inp instanceof HTMLInputElement && !inp._bpValueHooked && nativeInputValueDesc?.set) {
+      inp._bpValueHooked = true;
+      Object.defineProperty(inp, 'value', { configurable: true, get() { return nativeInputValueDesc.get.call(this); }, set(v) { nativeInputValueDesc.set.call(this, v); syncInputActionWrap(w); } });
     }
-    syncInputActionWrap(wrap);
+    syncInputActionWrap(w);
   }
 
-  function enhanceInputActions(root = document) {
-    if (root.matches?.('.bp-input-action')) enhanceInputActionWrap(root);
-    root.querySelectorAll?.('.bp-input-action').forEach(enhanceInputActionWrap);
-  }
+  function enhanceInputActions(r = D) { each(r, '.bp-input-action', enhanceInputActionWrap); }
 
-  const syncInputActionButtons = (root = document) => {
-    if (root.matches?.('.bp-input-action')) syncInputActionWrap(root);
-    root.querySelectorAll?.('.bp-input-action').forEach(syncInputActionWrap);
-  };
-
-  document.addEventListener('input', (event) => {
-    const wrap = event.target instanceof Element ? event.target.closest('.bp-input-action') : null;
-    if (wrap) syncInputActionWrap(wrap);
+  ['input', 'change'].forEach((ev) => on(D, ev, (e) => {
+    const w = e.target instanceof Element ? e.target.closest('.bp-input-action') : null;
+    if (w) syncInputActionWrap(w);
+  }));
+  on(D, 'reset', (e) => {
+    const f = e.target instanceof Element ? e.target : null;
+    if (f) requestAnimationFrame(() => { $$(f, 'select.bp-select').forEach(syncSelectControl); each(f, '.bp-input-action', syncInputActionWrap); });
   });
-  document.addEventListener('change', (event) => {
-    const wrap = event.target instanceof Element ? event.target.closest('.bp-input-action') : null;
-    if (wrap) syncInputActionWrap(wrap);
-  });
-  document.addEventListener('reset', (event) => {
-    const form = event.target instanceof Element ? event.target : null;
-    if (!form) return;
-    window.requestAnimationFrame(() => {
-      form.querySelectorAll('select.bp-select').forEach(syncSelectControl);
-      syncInputActionButtons(form);
-    });
-  });
-  enhanceInputActions();
+  nodeEnhancers.forEach((fn) => fn());
+  syncThemeToggles();
 
   // Telemetrie opțională către <html data-bp-client-events>.
   (function () {
@@ -453,192 +331,80 @@
   })();
 
   // Afișează bula în afara containerelor care decupează conținutul, cum sunt tabelele cu scroll.
-  (function () {
-    const margin = 8;
-    const selector = '.bp-tooltip:has(> .bp-tooltip__bubble), :is(.bp-tooltip, .bp-smart-tip, .bp-info-tip, .bp-tooltip--field)[data-tooltip]';
-    let anchor = null, hovered = null, focused = null, bubble = null;
-    let dismissed = false, anchorVisible = true;
-    let leaveTimer = 0, frame = 0;
-
-    const find = (element) => element instanceof Element ? element.closest(selector) : null;
-    const inBubble = (element) => element instanceof Node && bubble?.contains(element);
+  (() => {
+    const M = 8, sel = '.bp-tooltip:has(>.bp-tooltip__bubble),:is(.bp-tooltip,.bp-smart-tip,.bp-info-tip,.bp-tooltip--field)[data-tooltip]';
     const native = typeof HTMLElement.prototype.showPopover === 'function';
-
-    const hide = () => {
-      if (!bubble || bubble.hidden) return;
-      if (native) bubble.hidePopover();
-      bubble.hidden = true;
-    };
-
-    const position = () => {
-      if (!anchor?.isConnected || !anchorVisible || dismissed) { hide(); return; }
-      const trigger = anchor.getBoundingClientRect();
-      const width = document.documentElement.clientWidth;
-      const height = document.documentElement.clientHeight;
-      if (!trigger.width || trigger.bottom <= 0 || trigger.top >= height || trigger.right <= 0 || trigger.left >= width) {
-        hide();
-        return;
-      }
+    let anchor = null, hovered = null, focused = null, bubble = null, dismissed = false, visible = true, leaveT = 0, frame = 0;
+    const find = (e) => e instanceof Element ? e.closest(sel) : null;
+    const inBub = (e) => e instanceof Node && bubble?.contains(e);
+    const hide = () => { if (!bubble || bubble.hidden) return; if (native) bubble.hidePopover(); bubble.hidden = true; };
+    const pos = () => {
+      if (!anchor?.isConnected || !visible || dismissed) return hide();
+      const t = anchor.getBoundingClientRect(), W = D.documentElement.clientWidth, H = D.documentElement.clientHeight;
+      if (!t.width || t.bottom <= 0 || t.top >= H || t.right <= 0 || t.left >= W) return hide();
       bubble.hidden = false;
       if (native && !bubble.matches(':popover-open')) bubble.showPopover();
-      const { width: w, height: h } = bubble.getBoundingClientRect();
-      const above = trigger.top - margin - h;
-      const below = trigger.bottom + margin;
-      const preferBelow = anchor.matches('.bp-tooltip--bottom, .bp-smart-tip--bottom, .bp-tooltip--field, .bp-info-tip');
-      const fitsAbove = above >= margin;
-      const fitsBelow = below + h <= height - margin;
-      const useBelow = fitsBelow && (preferBelow || !fitsAbove)
-        || !fitsAbove && !fitsBelow && height - trigger.bottom > trigger.top;
-      const x = anchor.matches('.bp-tooltip--end, .bp-smart-tip--end') ? trigger.right - w
-        : anchor.querySelector(':scope > .bp-tooltip__bubble') ? (trigger.left + trigger.right - w) / 2 : trigger.left;
-      const clamp = (value, size, available) => Math.round(Math.max(margin, Math.min(value, available - size - margin)));
-      bubble.style.setProperty('--bp-tip-left', clamp(x, w, width) + 'px');
-      bubble.style.setProperty('--bp-tip-top', clamp(useBelow ? below : above, h, height) + 'px');
+      const { width: w, height: h } = bubble.getBoundingClientRect(), above = t.top - M - h, below = t.bottom + M;
+      const fA = above >= M, fB = below + h <= H - M, belowOk = fB && (anchor.matches('.bp-tooltip--bottom,.bp-smart-tip--bottom,.bp-tooltip--field,.bp-info-tip') || !fA) || (!fA && !fB && H - t.bottom > t.top);
+      const x = anchor.matches('.bp-tooltip--end,.bp-smart-tip--end') ? t.right - w : $(anchor, ':scope>.bp-tooltip__bubble') ? (t.left + t.right - w) / 2 : t.left;
+      const cl = (v, s, a) => rd(Math.max(M, Math.min(v, a - s - M)));
+      bubble.style.setProperty('--bp-tip-left', `${cl(x, w, W)}px`);
+      bubble.style.setProperty('--bp-tip-top', `${cl(belowOk ? below : above, h, H)}px`);
     };
-
-    const observer = new IntersectionObserver((entries) => {
-      const entry = entries.find(item => item.target === anchor);
-      if (!entry) return;
-      anchorVisible = entry.isIntersecting;
-      position();
-    });
-
-    // Sursa accesibilă rămâne lângă control; portalul vizual urmărește schimbările ei.
-    const refreshContent = () => {
+    const io = new IntersectionObserver((es) => { const e = es.find((x) => x.target === anchor); if (e) { visible = e.isIntersecting; pos(); } });
+    const refresh = () => {
       if (!anchor || !bubble || dismissed) return;
-      const inline = anchor.querySelector(':scope > .bp-tooltip__bubble');
-      if (inline) {
-        const copy = inline.cloneNode(true);
-        copy.querySelectorAll('[id]').forEach(child => child.removeAttribute('id'));
-        bubble.replaceChildren(...copy.childNodes);
-      } else {
-        bubble.textContent = anchor.getAttribute('data-tooltip') || '';
-      }
-      position();
+      const inl = $(anchor, ':scope>.bp-tooltip__bubble');
+      if (inl) { const c = inl.cloneNode(true); $$(c, '[id]').forEach((x) => x.removeAttribute('id')); bubble.replaceChildren(...c.childNodes); }
+      else bubble.textContent = ga(anchor, 'data-tooltip') || '';
+      pos();
     };
-    const contentObserver = new MutationObserver(refreshContent);
-
+    const mo = new MutationObserver(refresh);
     const sync = () => {
       const next = hovered || focused;
       if (next === anchor) return;
-      contentObserver.disconnect();
-      if (anchor) {
-        observer.unobserve(anchor);
-        anchor.removeAttribute('data-bp-tooltip-managed');
-      }
+      mo.disconnect();
+      if (anchor) { io.unobserve(anchor); anchor.removeAttribute('data-bp-tooltip-managed'); }
       hide();
-      anchor = next;
-      dismissed = false;
-      anchorVisible = true;
+      anchor = next; dismissed = false; visible = true;
       if (!anchor) return;
-
-      const inline = anchor.querySelector(':scope > .bp-tooltip__bubble');
-      const text = anchor.getAttribute('data-tooltip');
-      if (!inline && !text?.trim()) return;
-      if (!bubble) {
-        bubble = document.createElement('div');
-        bubble.className = 'bp-tooltip--floating';
-        bubble.setAttribute('data-bp-tooltip-portal', '');
-        bubble.setAttribute('aria-hidden', 'true');
-        if (native) bubble.setAttribute('popover', 'manual');
-        bubble.hidden = true;
-      }
-      const host = (native && anchor.closest('dialog[open]')) || document.body;
+      const inl = $(anchor, ':scope>.bp-tooltip__bubble'), txt = ga(anchor, 'data-tooltip');
+      if (!inl && !txt?.trim()) return;
+      if (!bubble) { bubble = mk('div', 'bp-tooltip--floating', { 'data-bp-tooltip-portal': '', 'aria-hidden': 'true', ...(native ? { popover: 'manual' } : {}) }); bubble.hidden = true; }
+      const host = (native && anchor.closest('dialog[open]')) || D.body;
       if (bubble.parentElement !== host) host.append(bubble);
-      anchor.setAttribute('data-bp-tooltip-managed', '');
-      contentObserver.observe(anchor, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['data-tooltip', 'hidden'] });
-      observer.observe(anchor);
-      refreshContent();
+      sa(anchor, 'data-bp-tooltip-managed', '');
+      mo.observe(anchor, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['data-tooltip', 'hidden'] });
+      io.observe(anchor);
+      refresh();
     };
-
-    document.addEventListener('pointerover', (event) => {
-      if (event.pointerType === 'touch') return;
-      if (inBubble(event.target)) {
-        clearTimeout(leaveTimer);
-        hovered = anchor;
-        return;
-      }
-      const tip = find(event.target);
-      if (!tip) return;
-      clearTimeout(leaveTimer);
-      hovered = tip;
-      sync();
-    });
-    document.addEventListener('pointerout', (event) => {
-      if (event.pointerType === 'touch' || !hovered || hovered.contains(event.relatedTarget) || inBubble(event.relatedTarget)) return;
-      clearTimeout(leaveTimer);
-      leaveTimer = window.setTimeout(() => { hovered = null; sync(); }, 150);
-    });
-    document.addEventListener('focusin', (event) => {
-      focused = event.target.matches?.(':focus-visible') ? find(event.target) : null;
-      if (focused) hovered = null;
-      sync();
-    });
-    document.addEventListener('focusout', (event) => {
-      if (focused?.contains(event.relatedTarget)) return;
-      focused = null;
-      sync();
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || !bubble || bubble.hidden) return;
-      dismissed = true;
-      hide();
-    });
-    const schedulePosition = () => {
-      if (!anchor?.hasAttribute('data-bp-tooltip-managed') || frame) return;
-      frame = window.requestAnimationFrame(() => { frame = 0; position(); });
-    };
-    document.addEventListener('scroll', schedulePosition, { capture: true, passive: true });
-    window.addEventListener('resize', schedulePosition, { passive: true });
+    on(D, 'pointerover', (e) => { if (e.pointerType === 'touch') return; if (inBub(e.target)) { clearTimeout(leaveT); hovered = anchor; return; } const tip = find(e.target); if (tip) { clearTimeout(leaveT); hovered = tip; sync(); } });
+    on(D, 'pointerout', (e) => { if (e.pointerType === 'touch' || !hovered || hovered.contains(e.relatedTarget) || inBub(e.relatedTarget)) return; clearTimeout(leaveT); leaveT = setTimeout(() => { hovered = null; sync(); }, 150); });
+    on(D, 'focusin', (e) => { focused = e.target.matches?.(':focus-visible') ? find(e.target) : null; if (focused) hovered = null; sync(); });
+    on(D, 'focusout', (e) => { if (!focused?.contains(e.relatedTarget)) { focused = null; sync(); } });
+    on(D, 'keydown', (e) => { if (e.key === 'Escape' && bubble && !bubble.hidden) { dismissed = true; hide(); } });
+    const sched = () => { if (anchor?.hasAttribute('data-bp-tooltip-managed') && !frame) frame = requestAnimationFrame(() => { frame = 0; pos(); }); };
+    on(D, 'scroll', sched, { capture: true, passive: true });
+    on(window, 'resize', sched, { passive: true });
   })();
 
   function installPwaRefresh() {
-    if (!document.querySelector('link[rel="manifest"]')) return;
-    if (!window.matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches && navigator.standalone !== true) return;
-
-    const romanian = document.documentElement.lang.toLowerCase().startsWith('ro');
-    const label = romanian ? 'Reîmprospătează pagina' : 'Refresh page';
-    const editedForms = new WeakSet();
-    for (const type of ['input', 'change']) {
-      document.addEventListener(type, (event) => {
-        // Custom controls dispatch input and change themselves during the user's activation.
-        if (event.target.form && (event.isTrusted || navigator.userActivation?.isActive)) {
-          editedForms.add(event.target.form);
-        }
-      }, true);
-    }
-    for (const type of ['reset', 'submit']) {
-      window.addEventListener(type, (event) => {
-        if (!event.defaultPrevented) editedForms.delete(event.target);
-      });
-    }
-
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'bp-icon-button bp-overflow__trigger';
-    button.setAttribute('aria-label', label);
-    button.title = label;
-    button.append(bpIcon('bp-icon--refresh-cw'));
-    button.addEventListener('click', async () => {
-      if (Array.from(document.forms).some(form => editedForms.has(form) && form.getClientRects().length > 0)) {
-        const confirmed = await confirmDialog({
-          message: romanian ? 'Modificările nesalvate se vor pierde.' : 'Unsaved changes will be lost.',
-          confirmLabel: label,
-          cancelLabel: romanian ? 'Anulează' : 'Cancel',
-          danger: true,
-        });
-        if (!confirmed) return;
-      }
-      window.dispatchEvent(new Event('bp:page-refresh'));
-      window.location.reload();
+    if (!$(D, 'link[rel="manifest"]') || (!matchMedia('(display-mode: standalone),(display-mode: minimal-ui)').matches && navigator.standalone !== true)) return;
+    const ro = D.documentElement.lang.toLowerCase().startsWith('ro'), label = ro ? 'Reîmprospătează pagina' : 'Refresh page', edited = new WeakSet();
+    ['input', 'change'].forEach((t) => on(D, t, (e) => { if (e.target.form && (e.isTrusted || navigator.userActivation?.isActive)) edited.add(e.target.form); }, true));
+    ['reset', 'submit'].forEach((t) => on(window, t, (e) => { if (!e.defaultPrevented) edited.delete(e.target); }));
+    const btn = mk('button', 'bp-icon-button bp-overflow__trigger', { type: 'button', 'aria-label': label, title: label });
+    btn.append(bpIcon('bp-icon--refresh-cw'));
+    on(btn, 'click', async () => {
+      if ([...D.forms].some((f) => edited.has(f) && f.getClientRects().length) && !(await confirmDialog({ message: ro ? 'Modificările nesalvate se vor pierde.' : 'Unsaved changes will be lost.', confirmLabel: label, cancelLabel: ro ? 'Anulează' : 'Cancel', danger: true }))) return;
+      dispatchEvent(new Event('bp:page-refresh'));
+      location.reload();
     });
-
-    const control = document.createElement('div');
-    control.className = 'bp-pwa-refresh';
-    control.append(button);
-    document.body.append(control);
+    const c = mk('div', 'bp-pwa-refresh');
+    c.append(btn);
+    D.body.append(c);
   }
-  if (document.body) installPwaRefresh();
-  else document.addEventListener('DOMContentLoaded', installPwaRefresh, { once: true });
+  if (D.body) installPwaRefresh();
+  else on(D, 'DOMContentLoaded', installPwaRefresh, { once: true });
 
-  window.dispatchEvent(new CustomEvent('bp:ready', { detail: { version: document.documentElement.dataset.bpVersion || '' } }));
+  dispatchEvent(new CustomEvent('bp:ready', { detail: { version: D.documentElement.dataset.bpVersion || '' } }));

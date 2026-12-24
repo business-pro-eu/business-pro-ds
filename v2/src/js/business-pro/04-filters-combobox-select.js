@@ -1,432 +1,267 @@
-  function menuForFilterTrigger(trigger) {
-    const selector = trigger?.dataset?.bpMenuToggle || '';
-    if (selector) return document.querySelector(selector);
-    const controls = trigger?.getAttribute?.('aria-controls') || '';
-    return controls ? document.getElementById(controls) : null;
+  function menuForFilterTrigger(t) {
+    const s = t?.dataset?.bpMenuToggle || '', ac = ga(t, 'aria-controls');
+    return s ? $(D, s) : (ac ? D.getElementById(ac) : null);
   }
 
-  function filterMenuItems(menu) {
-    if (!menu) return [];
-    const items = [
-      ...menu.querySelectorAll('.bp-dropdown-list > button, .bp-dropdown-list > a, .bp-filter-dropdown__list > button, .bp-filter-dropdown__list > a, :scope > .bp-overflow__item, :scope > button, :scope > a')
-    ].filter((item) => !item.closest('.bp-dropdown-search, .bp-filter-dropdown__search'));
-    return [...new Set(items)];
+  function filterMenuItems(m) {
+    if (!m) return [];
+    return [...new Set($$(m, '.bp-dropdown-list>button,.bp-dropdown-list>a,.bp-filter-dropdown__list>button,.bp-filter-dropdown__list>a,:scope>.bp-overflow__item,:scope>button,:scope>a').filter((i) => !i.closest(FILTER_SEARCH_SEL)))];
   }
 
-  // Un filtru cu o singură opțiune reală (pe lângă „Toate") se ascunde; rămâne vizibil dacă are valoare aplicată (is-active) sau data-bp-keep-visible.
+  function hiItem(list, idx) {
+    list.forEach((e) => e.classList.remove('is-highlighted'));
+    if (!list.length) return;
+    const el = list[((idx % list.length) + list.length) % list.length];
+    el.classList.add('is-highlighted');
+    el.scrollIntoView({ block: 'nearest' });
+  }
+
+  function bindCombo(inp, m, getItems, open, pick, close) {
+    on(inp, 'keydown', (e) => {
+      const k = e.key;
+      if (k === 'ArrowDown' || k === 'ArrowUp') {
+        e.preventDefault();
+        if (m.hidden) open();
+        const list = getItems().filter((x) => !x.hidden && !x.disabled);
+        const cur = list.findIndex((x) => x.classList.contains('is-highlighted'));
+        hiItem(list, cur < 0 ? (k === 'ArrowDown' ? 0 : list.length - 1) : cur + (k === 'ArrowDown' ? 1 : -1));
+      } else if (k === 'Enter' && !m.hidden) {
+        const list = getItems().filter((x) => !x.hidden && !x.disabled);
+        const t = list.find((x) => x.classList.contains('is-highlighted')) || list[0];
+        if (t) { e.preventDefault(); pick(t); }
+      } else if (k === 'Escape' && !m.hidden) {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      }
+    });
+    on(m, 'pointerdown', (e) => { if (e.target.closest('button,a')) e.preventDefault(); });
+  }
+
+  function mkComboInput(cls, exp = 'false') {
+    return mk('input', cls, { type: 'text', role: 'combobox', 'aria-expanded': exp, 'aria-haspopup': 'listbox', 'aria-autocomplete': 'list', autocomplete: 'off', spellcheck: 'false' });
+  }
+
+  function mkOpt(cls, val, text, sel, dis) {
+    const o = mk('button', cls, { type: 'button', role: 'option', 'aria-selected': String(!!sel) }, text);
+    o.dataset.value = val;
+    if (dis) o.disabled = true;
+    return o;
+  }
+
+  function sortFold(items, q, fn) {
+    if (!q) return items;
+    const a = [], b = [];
+    items.forEach((x) => { const t = bpFold(fn(x)); if (t.startsWith(q)) a.push(x); else if (t.includes(q)) b.push(x); });
+    return [...a, ...b];
+  }
+
   const FILTER_ALL_LABEL = /^\s*(toate|toți|toti|tot|all|any|oricare)\b/i;
 
-  function filterItemIsAll(item) {
-    return item.hasAttribute('data-bp-filter-all')
-      || [...item.attributes].some((attr) => /^(data-.*)?value$/.test(attr.name) && (attr.value === 'all' || attr.value === ''))
-      || FILTER_ALL_LABEL.test(item.textContent || '');
-  }
-
   function syncSingleOptionFilter(node) {
-    const dropdown = node?.closest?.('.bp-filter-dropdown');
-    if (!dropdown?.closest('.bp-data-toolbar, [data-bp-mobile-filter-source], .bp-toolbar-row, [data-bp-filter-region]') || dropdown.hasAttribute('data-bp-keep-visible')) return;
-    const trigger = dropdown.querySelector('button[aria-controls], button[data-bp-menu-toggle]');
-    const items = filterMenuItems(menuForFilterTrigger(trigger) || dropdown.querySelector('.bp-filter-dropdown__menu'));
-    const ours = dropdown.hasAttribute('data-bp-single-option');
-    if (dropdown.hidden && !ours) return;
-    const real = items.filter((item) => !filterItemIsAll(item)).length;
-    const hide = items.length > 0 && real < items.length && real <= 1
-      && !trigger?.classList.contains('is-active') && trigger?.getAttribute('aria-expanded') !== 'true';
-    if (hide !== ours) {
-      dropdown.hidden = hide;
-      dropdown.toggleAttribute('data-bp-single-option', hide);
+    const d = node?.closest?.('.bp-filter-dropdown');
+    if (!d?.closest('.bp-data-toolbar,[data-bp-mobile-filter-source],.bp-toolbar-row,[data-bp-filter-region]') || d.hasAttribute('data-bp-keep-visible')) return;
+    const t = $(d, 'button[aria-controls],button[data-bp-menu-toggle]');
+    const items = filterMenuItems(menuForFilterTrigger(t) || $(d, '.bp-filter-dropdown__menu'));
+    const ours = d.hasAttribute('data-bp-single-option');
+    if (d.hidden && !ours) return;
+    const isAll = (i) => i.hasAttribute('data-bp-filter-all') || [...i.attributes].some((a) => /^(data-.*)?value$/.test(a.name) && (a.value === 'all' || a.value === '')) || FILTER_ALL_LABEL.test(i.textContent || '');
+    const real = items.filter((i) => !isAll(i)).length;
+    const hide = items.length > 0 && real < items.length && real <= 1 && !t?.classList.contains('is-active') && ga(t, 'aria-expanded') !== 'true';
+    if (hide !== ours) { d.hidden = hide; d.toggleAttribute('data-bp-single-option', hide); }
+  }
+
+  function syncSingleOptionFilters(r = D) {
+    syncSingleOptionFilter(r);
+    each(r, '.bp-filter-dropdown', syncSingleOptionFilter);
+  }
+
+  const filterDropFor = (m) => m?.closest?.('.bp-filter-dropdown') || m?._bpHome?.parent?.closest?.('.bp-filter-dropdown') || null;
+
+  function resetFilterList(m) {
+    filterMenuItems(m).forEach((i) => { i.hidden = false; i.classList.remove('is-highlighted'); });
+    $(m, '[data-bp-filter-empty]')?.remove();
+  }
+
+  function syncFilterDropdownCombo(m, open) {
+    const d = filterDropFor(m), combo = $(d, ':scope>.bp-filter-dropdown__combo'), trig = $(d, ':scope>.bp-filter-trigger');
+    if (!combo || !trig) return;
+    const inp = $(combo, '.bp-filter-dropdown__input');
+    if (open && combo.hidden) {
+      combo.style.minWidth = `${Math.max(rd(trig.getBoundingClientRect().width), 160)}px`;
+      inp.placeholder = trig.textContent.trim();
+      inp.value = '';
+      trig.hidden = true;
+      combo.hidden = false;
+      resetFilterList(m);
+      inp.focus({ preventScroll: true });
+    } else if (!open && !combo.hidden) {
+      combo.hidden = true;
+      trig.hidden = false;
+      inp.value = '';
+      resetFilterList(m);
     }
   }
 
-  function syncSingleOptionFilters(root = document) {
-    syncSingleOptionFilter(root);
-    root.querySelectorAll?.('.bp-filter-dropdown').forEach(syncSingleOptionFilter);
-  }
-
-  // More options than this and the menu gets a search box; up to ten rows show at once (scrollbar beyond that).
-  const FILTER_MENU_SEARCH_MIN = 20;
-
-  function ensureFilterMenuSearch(menu) {
-    if (!menu) return;
-    // Filter menus are lookup lists, not action menus: they keep their search even though the legacy markup also tags them as --actions.
-    if ((menu.matches?.('.bp-overflow__menu--actions') && !menu.matches('.bp-filter-dropdown__menu')) || menu.dataset.bpNoSearch === '1') {
-      menu.querySelector('.bp-dropdown-search, .bp-filter-dropdown__search')?.remove();
-      menu.dataset.bpFilterSearchEnhanced = '0';
-      return;
-    }
-    if (menu.dataset.bpFilterSearchEnhanced === '1' && menu.querySelector('.bp-dropdown-search, .bp-filter-dropdown__search')) return;
-    const existingSearch = menu.querySelector('.bp-dropdown-search input, .bp-filter-dropdown__search input');
-    const items = filterMenuItems(menu);
-    if (existingSearch || items.length <= FILTER_MENU_SEARCH_MIN) {
-      menu.dataset.bpFilterSearchEnhanced = existingSearch ? '1' : '0';
-      return;
-    }
-
-    const searchWrap = document.createElement('div');
-    searchWrap.className = 'bp-dropdown-search';
-    const searchInput = document.createElement('input');
-    searchInput.className = 'bp-input';
-    searchInput.type = 'search';
-    searchInput.dataset.bpFilterMenuSearch = '';
-    searchInput.placeholder = 'Caută...';
-    searchInput.autocomplete = 'off';
-    searchWrap.appendChild(searchInput);
-    menu.prepend(searchWrap);
-    menu.dataset.bpFilterSearchEnhanced = '1';
-  }
-
-  function syncFilterMenuSearchVisibility(menu) {
-    if (!menu?.classList?.contains('bp-filter-menu')) return;
-    const searchWrap = menu.querySelector('.bp-dropdown-search, .bp-filter-dropdown__search');
-    const scrollArea = menu.querySelector('.bp-dropdown-list, .bp-filter-dropdown__list') || menu;
-    if (!searchWrap || !scrollArea) {
-      // No search box (short list): the list can still scroll, and the scroll class keeps the gap next to the scrollbar.
-      menu.classList.remove('bp-filter-menu--search-visible');
-      menu.classList.toggle('bp-filter-menu--scrollable', !!scrollArea && scrollArea.scrollHeight > scrollArea.clientHeight);
-      return;
-    }
-
-    // By count: a long list (more than FILTER_MENU_SEARCH_MIN options) is slow to scan by scrolling.
-    menu.classList.remove('bp-filter-menu--search-visible', 'bp-filter-menu--scrollable');
-    const visibleHeight = scrollArea.clientHeight;
-    const needsScroll = scrollArea.scrollHeight > visibleHeight;
-    // Once the user typed a query the list shrinks by design; the box must stay so the query can be edited or cleared.
-    const typed = !!searchWrap.querySelector('input')?.value;
-    const needsSearch = typed || filterMenuItems(menu).length > FILTER_MENU_SEARCH_MIN;
-    menu.classList.toggle('bp-filter-menu--search-visible', needsSearch);
-    menu.classList.toggle('bp-filter-menu--scrollable', needsScroll);
-  }
-
-  function enhanceFilterMenu(menu) {
-    if (!menu?.matches?.('.bp-filter-dropdown__menu, [data-bp-floating-menu], .bp-overflow__menu')) return;
-    // Long grouped menus (compact) are plain action menus: no filter search, and no 416px cap.
-    if (menu.matches('.bp-overflow__menu--compact, .bp-filter-panel, .bp-nav-grid')) return;
-    menu.classList.add('bp-filter-menu');
-    ensureFilterMenuSearch(menu);
-    syncFilterMenuSearchVisibility(menu);
-  }
-
-  function enhanceFilterDropdowns(root = document) {
-    const candidates = [];
-    if (root.matches?.('.bp-data-toolbar button, [data-bp-mobile-filter-source] button, .bp-toolbar-row button, [data-bp-filter-region] button')) {
-      candidates.push(root);
-    }
-    root.querySelectorAll?.('.bp-data-toolbar button, [data-bp-mobile-filter-source] button, .bp-toolbar-row button, [data-bp-filter-region] button').forEach((button) => candidates.push(button));
-
-    candidates.forEach((trigger) => {
-      if (trigger.matches('.bp-mobile-filter-trigger, .bp-icon-button, [data-bp-dialog-open], [data-bp-theme-toggle]')) return;
-      const menu = menuForFilterTrigger(trigger);
-      if (!menu) {
-        if (trigger.hasAttribute('aria-pressed')) {
-          trigger.classList.add('bp-button', 'bp-button--sm', 'bp-filter-trigger');
-        }
-        return;
-      }
-      trigger.classList.add('bp-button', 'bp-button--sm', 'bp-filter-trigger');
-      enhanceFilterMenu(menu);
+  function attachFilterDropdownCombo(d, trig, m) {
+    if (!$(trig, '.bp-filter-trigger__chevron')) trig.append(bpIcon('bp-icon--chevron-down', 'bp-filter-trigger__chevron'));
+    if ($(d, ':scope>.bp-filter-dropdown__combo') || m.dataset.bpNoSearch === '1' || $(m, FILTER_SEARCH_SEL)) return;
+    const combo = mk('span', 'bp-filter-dropdown__combo'), inp = mkComboInput('bp-filter-dropdown__input', 'true'), chev = bpIcon('bp-icon--chevron-down', 'bp-filter-trigger__chevron');
+    combo.hidden = true;
+    combo.append(bpIcon('bp-icon--search'), inp, chev);
+    trig.after(combo);
+    const close = () => { m.classList.remove('is-open'); m.hidden = true; sa(trig, 'aria-expanded', 'false'); syncFilterDropdownCombo(m, false); trig.focus(); };
+    on(combo, 'click', (e) => e.stopPropagation());
+    on(chev, 'pointerdown', (e) => { e.preventDefault(); close(); });
+    on(inp, 'input', () => {
+      const q = bpFold(inp.value.trim()), items = filterMenuItems(m);
+      const vis = items.filter((i) => { const ok = !q || bpFold(i.textContent || '').includes(q); i.hidden = !ok; return ok; });
+      const wrap = $(m, '.bp-filter-dropdown__list,.bp-dropdown-list') || m, emp = $(wrap, '[data-bp-filter-empty]');
+      if (!vis.length) { if (!emp) wrap.append(mk('span', 'bp-combobox__empty', { 'data-bp-filter-empty': '' }, 'Niciun rezultat.')); }
+      else emp?.remove();
+      if (q && vis.length) hiItem(vis, 0);
+      else items.forEach((i) => i.classList.remove('is-highlighted'));
+      positionDropdownInViewport(m, combo);
     });
-
-    syncSingleOptionFilters(root);
-
-    const menu = root.matches?.('.bp-filter-menu, .bp-filter-dropdown__menu, [data-bp-floating-menu], .bp-overflow__menu') ? root : root.closest?.('.bp-filter-menu');
-    if (menu?.classList?.contains('bp-filter-menu')) {
-      delete menu.dataset.bpFilterSearchEnhanced;
-      ensureFilterMenuSearch(menu);
-      syncFilterMenuSearchVisibility(menu);
-    }
+    bindCombo(inp, m, () => filterMenuItems(m), () => {}, (el) => el.click(), close);
   }
 
-  // Optiunile din datalist: { value, label }. `label` (atributul label al <option>) e un text auxiliar de cautare, de ex. CUI-ul unui partener.
-  function comboboxItems(input) {
-    const listId = input?.dataset.bpComboboxList || '';
-    const list = listId ? document.getElementById(listId) : null;
-    if (!list) return [];
-    const seen = new Set();
-    return [...list.options]
-      .map((option) => ({ value: String(option.value || option.textContent || '').trim(), label: String(option.label && option.label !== option.value ? option.label : '').trim() }))
-      .filter((item) => item.value && !seen.has(item.value) && seen.add(item.value));
+  function syncFilterMenuSearchVisibility(m) {
+    if (!m?.classList?.contains('bp-filter-menu')) return;
+    const sw = $(m, FILTER_SEARCH_SEL), sc = $(m, '.bp-dropdown-list,.bp-filter-dropdown__list') || m;
+    m.classList.toggle('bp-filter-menu--search-visible', !!sw && (!!$(sw, 'input')?.value || filterMenuItems(m).length > 20));
+    m.classList.toggle('bp-filter-menu--scrollable', !!sc && sc.scrollHeight > sc.clientHeight);
   }
 
-  function renderCombobox(input) {
-    const control = input?.closest('.bp-combobox');
-    const menu = control?.querySelector('.bp-combobox__menu');
-    if (!menu) return;
-    const raw = String(input.value || '').trim();
-    const query = bpFold(raw);
-    const digits = raw.replace(/\D/g, '');
-    const items = comboboxItems(input).filter((item) => !query
-      || bpFold(item.value).includes(query)
-      || bpFold(item.label).includes(query)
-      || (digits.length >= 3 && item.label.replace(/\D/g, '').includes(digits)));
-    const nodes = items.map((item) => {
-      const option = document.createElement('button');
-      option.type = 'button';
-      option.className = 'bp-combobox__option';
-      option.dataset.value = item.value;
-      option.setAttribute('role', 'option');
-      option.setAttribute('aria-selected', String(item.value === input.value));
-      option.textContent = item.label ? `${item.value} \u00b7 ${item.label}` : item.value;
-      return option;
+  function enhanceFilterMenu(m) {
+    if (!m?.matches?.('.bp-filter-dropdown__menu,[data-bp-floating-menu],.bp-overflow__menu') || m.matches('.bp-overflow__menu--compact,.bp-filter-panel,.bp-nav-grid')) return;
+    m.classList.add('bp-filter-menu');
+    syncFilterMenuSearchVisibility(m);
+  }
+
+  function enhanceFilterDropdowns(r = D) {
+    each(r, '.bp-data-toolbar button,[data-bp-mobile-filter-source] button,.bp-toolbar-row button,[data-bp-filter-region] button', (trig) => {
+      if (trig.matches('.bp-mobile-filter-trigger,.bp-icon-button,[data-bp-dialog-open],[data-bp-theme-toggle]')) return;
+      const m = menuForFilterTrigger(trig);
+      if (!m) { if (trig.hasAttribute('aria-pressed')) trig.classList.add('bp-button', 'bp-button--sm', 'bp-filter-trigger'); return; }
+      trig.classList.add('bp-button', 'bp-button--sm', 'bp-filter-trigger');
+      const d = trig.closest('.bp-filter-dropdown');
+      if (d && m.matches('.bp-filter-dropdown__menu')) attachFilterDropdownCombo(d, trig, m);
+      enhanceFilterMenu(m);
     });
-    if (!nodes.length) {
-      nodes.push(textElement('span', 'bp-combobox__empty', 'Nu există opțiuni. Poți introduce o valoare nouă.'));
-    }
-    // data-bp-combobox-create="Text": optiune de adaugare; la click se emite `bp-combobox-create` pe camp, cu valoarea scrisa.
-    const createLabel = input.dataset.bpComboboxCreate;
-    if (createLabel) {
-      const create = document.createElement('button');
-      create.type = 'button';
-      create.className = 'bp-combobox__option';
-      create.dataset.action = 'create';
-      create.setAttribute('role', 'option');
-      create.textContent = createLabel;
-      nodes.push(create);
-    }
-    menu.replaceChildren(...nodes);
+    syncSingleOptionFilters(r);
+    const m = r.matches?.('.bp-filter-menu,.bp-filter-dropdown__menu,[data-bp-floating-menu],.bp-overflow__menu') ? r : r.closest?.('.bp-filter-menu');
+    if (m?.classList?.contains('bp-filter-menu')) enhanceFilterMenu(m);
   }
 
-  function enhanceCombobox(input) {
-    if (!input?.matches?.('input.bp-input[list]') || input.parentElement?.classList.contains('bp-combobox')) {
-      return;
-    }
-    const listId = input.getAttribute('list');
+  function renderCombobox(inp) {
+    const m = $(inp?.closest('.bp-combobox'), '.bp-combobox__menu'), list = inp?.dataset.bpComboboxList ? D.getElementById(inp.dataset.bpComboboxList) : null;
+    if (!m) return;
+    const seen = new Set(), raw = str(inp.value), q = bpFold(raw), dig = raw.replace(/\D/g, '');
+    const all = list ? [...list.options].map((o) => ({ value: str(o.value || o.textContent), label: str(o.label && o.label !== o.value ? o.label : '') })).filter((x) => x.value && !seen.has(x.value) && seen.add(x.value)) : [];
+    const items = sortFold(all, q, (x) => `${x.value} ${x.label}${dig.length >= 3 ? ` ${x.label.replace(/\D/g, '')}` : ''}`);
+    const nodes = items.map((x) => mkOpt('bp-combobox__option', x.value, x.label ? `${x.value} \u00b7 ${x.label}` : x.value, x.value === inp.value));
+    if (!nodes.length) nodes.push(mk('span', 'bp-combobox__empty', null, 'Nu există opțiuni. Poți introduce o valoare nouă.'));
+    if (inp.dataset.bpComboboxCreate) { const c = mk('button', 'bp-combobox__option', { type: 'button', role: 'option' }, inp.dataset.bpComboboxCreate); c.dataset.action = 'create'; nodes.push(c); }
+    m.replaceChildren(...nodes);
+    if (q && items.length) hiItem($$(m, '.bp-combobox__option'), 0);
+  }
+
+  function enhanceCombobox(inp) {
+    if (!inp?.matches?.('input.bp-input[list]') || inp.parentElement?.classList.contains('bp-combobox')) return;
+    const listId = ga(inp, 'list');
     if (!listId) return;
-    input.dataset.bpComboboxList = listId;
-    input.removeAttribute('list');
-    input.setAttribute('role', 'combobox');
-    input.setAttribute('aria-autocomplete', 'list');
-    input.setAttribute('aria-expanded', 'false');
-
-    const wrapper = document.createElement('span');
-    wrapper.className = 'bp-combobox';
-    input.parentNode.insertBefore(wrapper, input);
-    wrapper.appendChild(input);
-
-    const toggle = document.createElement('button');
-    toggle.type = 'button';
-    toggle.className = 'bp-icon-button bp-combobox__toggle';
-    toggle.setAttribute('aria-label', 'Afișează opțiunile');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.appendChild(bpIcon('bp-icon--list'));
-    wrapper.appendChild(toggle);
-
-    const menu = document.createElement('div');
-    menu.className = 'bp-combobox__menu';
-    menu.setAttribute('role', 'listbox');
-    menu.hidden = true;
-    wrapper.appendChild(menu);
-
-    const open = () => {
-      closeAllDropdowns(wrapper);
-      renderCombobox(input);
-      menu.hidden = false;
-      toggle.setAttribute('aria-expanded', 'true');
-      input.setAttribute('aria-expanded', 'true');
-      requestAnimationFrame(() => positionDropdownInViewport(menu, toggle));
-    };
-    const close = () => {
-      menu.hidden = true;
-      toggle.setAttribute('aria-expanded', 'false');
-      input.setAttribute('aria-expanded', 'false');
-    };
-
-    toggle.addEventListener('click', () => {
-      if (menu.hidden) open();
-      else close();
-      input.focus();
-    });
-    input.addEventListener('focus', open);
-    input.addEventListener('input', open);
-    input.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowDown') {
-        event.preventDefault();
-        open();
-        menu.querySelector('.bp-combobox__option')?.focus();
-      } else if (event.key === 'Escape') {
-        close();
-      }
-    });
-    menu.addEventListener('click', (event) => {
-      const option = event.target.closest('.bp-combobox__option');
-      if (!option) return;
-      if (option.dataset.action === 'create') {
-        close();
-        input.dispatchEvent(new CustomEvent('bp-combobox-create', { bubbles: true, detail: { query: String(input.value || '').trim() } }));
-        return;
-      }
-      input.value = option.dataset.value;
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-      input.dispatchEvent(new Event('change', { bubbles: true }));
+    inp.dataset.bpComboboxList = listId;
+    inp.removeAttribute('list');
+    attr(inp, { role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false' });
+    const wrap = mk('span', 'bp-combobox'), tog = mk('button', 'bp-icon-button bp-combobox__toggle', { type: 'button', tabindex: '-1', 'aria-label': 'Afișează opțiunile', 'aria-expanded': 'false' }), m = mk('div', 'bp-combobox__menu', { role: 'listbox' });
+    tog.append(bpIcon('bp-icon--chevron-down'));
+    m.hidden = true;
+    inp.before(wrap);
+    wrap.append(inp, tog, m);
+    const setExp = (v) => { sa(tog, 'aria-expanded', v); sa(inp, 'aria-expanded', v); };
+    const open = () => { closeAllDropdowns(wrap); renderCombobox(inp); m.hidden = false; setExp('true'); requestAnimationFrame(() => positionDropdownInViewport(m, inp)); };
+    const close = () => { m.hidden = true; setExp('false'); };
+    const pick = (o) => {
+      if (o.dataset.action === 'create') { close(); inp.dispatchEvent(new CustomEvent('bp-combobox-create', { bubbles: true, detail: { query: str(inp.value) } })); return; }
+      inp.value = o.dataset.value;
+      emit(inp);
       close();
-      input.focus();
-    });
-    menu.addEventListener('keydown', (event) => {
-      const options = [...menu.querySelectorAll('.bp-combobox__option')];
-      const index = options.indexOf(document.activeElement);
-      if (event.key === 'ArrowDown') {
-        event.preventDefault();
-        options[(index + 1) % options.length]?.focus();
-      } else if (event.key === 'ArrowUp') {
-        event.preventDefault();
-        options[(index - 1 + options.length) % options.length]?.focus();
-      } else if (event.key === 'Escape') {
-        close();
-        input.focus();
-      }
-    });
+    };
+    on(tog, 'pointerdown', (e) => { e.preventDefault(); if (m.hidden) { inp.focus(); open(); } else close(); });
+    on(inp, 'focus', open);
+    on(inp, 'click', () => { if (m.hidden) open(); });
+    on(inp, 'input', open);
+    on(inp, 'blur', close);
+    bindCombo(inp, m, () => $$(m, '.bp-combobox__option'), open, pick, close);
+    on(m, 'click', (e) => { const o = e.target.closest('.bp-combobox__option'); if (o) pick(o); });
   }
 
-  function syncSelectControl(select) {
-    const control = select?.closest('.bp-select-control');
-    if (!control) return;
-    const menu = selectMenuFor(control);
-    const sourceOptions = [...select.options];
-    const renderedOptions = [...(menu?.querySelectorAll('.bp-select-control__option') || [])];
-    const optionsChanged = sourceOptions.length !== renderedOptions.length
-      || sourceOptions.some((option, index) => (
-        renderedOptions[index]?.dataset.value !== option.value
-        || renderedOptions[index]?.textContent !== option.textContent
-        || renderedOptions[index]?.disabled !== option.disabled
-    ));
-    if (menu && optionsChanged) {
-      menu.replaceChildren();
-      sourceOptions.forEach((sourceOption) => {
-        const option = document.createElement('button');
-        option.type = 'button';
-        option.className = 'bp-select-control__option';
-        option.dataset.value = sourceOption.value;
-        option.setAttribute('role', 'option');
-        option.disabled = sourceOption.disabled;
-        option.textContent = sourceOption.textContent;
-        menu.appendChild(option);
-      });
-    }
-    const selectedOption = select.options[select.selectedIndex];
-    const trigger = control.querySelector('.bp-select-control__trigger');
-    if (trigger) {
-      trigger.querySelector('.bp-select-control__value').textContent = selectedOption?.textContent || '';
-      trigger.disabled = select.disabled;
-    }
-    const sizer = control.querySelector('.bp-select-control__sizer');
-    if (sizer) {
-      sizer.textContent = sourceOptions.reduce((longest, option) => (
-        option.textContent.length > longest.length ? option.textContent : longest
-      ), '');
-    }
-    control.querySelectorAll('.bp-select-control__option').forEach((option) => {
-      option.setAttribute('aria-selected', String(option.dataset.value === String(select.value)));
-    });
+  function renderSelectOptions(c, sel, qt) {
+    const m = selectMenuFor(c);
+    if (!m) return;
+    const cur = sel.options[sel.selectedIndex]?.textContent || '', q = (qt == null || qt === cur) ? '' : bpFold(qt.trim());
+    const nodes = sortFold([...sel.options], q, (o) => o.textContent || '').map((o) => mkOpt('bp-select-control__option', o.value, o.textContent, o.value === String(sel.value), o.disabled));
+    if (!nodes.length) nodes.push(mk('span', 'bp-combobox__empty', null, 'Niciun rezultat.'));
+    m.replaceChildren(...nodes);
+    const vis = $$(m, '.bp-select-control__option').filter((x) => !x.disabled);
+    const idx = q ? 0 : vis.findIndex((o) => ga(o, 'aria-selected') === 'true');
+    if (idx >= 0) hiItem(vis, idx);
   }
 
-  function enhanceSelect(select) {
-    if (!select?.classList?.contains('bp-select') || select.parentElement?.classList.contains('bp-select-control')) {
-      return;
+  function syncSelectControl(sel) {
+    const c = sel?.closest('.bp-select-control');
+    if (!c) return;
+    const m = selectMenuFor(c), trig = $(c, '.bp-select-control__trigger'), sizer = $(c, '.bp-select-control__sizer');
+    if (trig) {
+      if (D.activeElement !== trig || m?.hidden) trig.value = sel.options[sel.selectedIndex]?.textContent || '';
+      trig.disabled = sel.disabled;
+      const ph = ga(sel, 'placeholder');
+      if (ph) trig.placeholder = ph;
     }
-    const wrapper = document.createElement('span');
-    wrapper.className = 'bp-select-control';
-    if (select.classList.contains('bp-data-toolbar__control')) {
-      wrapper.classList.add('bp-data-toolbar__control');
-    }
-    if (select.classList.contains('bp-select--content')) {
-      wrapper.classList.add('bp-select-control--content');
-    }
-    select.parentNode.insertBefore(wrapper, select);
-    wrapper.appendChild(select);
-    select.classList.add('bp-sr-only');
-
-    const trigger = document.createElement('button');
-    trigger.type = 'button';
-    trigger.className = 'bp-select-control__trigger';
-    trigger.setAttribute('aria-expanded', 'false');
-    trigger.setAttribute('aria-haspopup', 'listbox');
-    trigger.appendChild(textElement('span', 'bp-select-control__value'));
-    wrapper.appendChild(trigger);
-
-    if (select.classList.contains('bp-select--content')) {
-      const sizer = document.createElement('span');
-      sizer.className = 'bp-select-control__sizer';
-      sizer.setAttribute('aria-hidden', 'true');
-      wrapper.appendChild(sizer);
-    }
-
-    const menu = document.createElement('div');
-    menu.className = 'bp-select-control__menu';
-    menu.setAttribute('role', 'listbox');
-    menu.hidden = true;
-    wrapper.appendChild(menu);
-    wrapper._bpSelectMenu = menu;
-
-    trigger.addEventListener('click', () => {
-      syncSelectControl(select);
-      const shouldOpen = menu.hidden;
-      closeSelectControls(shouldOpen ? wrapper : null);
-      if (shouldOpen) openSelectControl(wrapper);
-      else closeSelectControl(wrapper);
-    });
-
-    trigger.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        trigger.click();
-      }
-    });
-
-    menu.addEventListener('click', (event) => {
-      const option = event.target.closest('.bp-select-control__option');
-      if (!option || option.disabled) return;
-      select.value = option.dataset.value;
-      select.dispatchEvent(new Event('input', { bubbles: true }));
-      select.dispatchEvent(new Event('change', { bubbles: true }));
-      syncSelectControl(select);
-      closeSelectControls();
-      trigger.focus();
-    });
-
-    menu.addEventListener('keydown', (event) => {
-      const options = [...menu.querySelectorAll('.bp-select-control__option:not(:disabled)')];
-      const currentIndex = options.indexOf(document.activeElement);
-      if (event.key === 'ArrowDown') {
-        event.preventDefault();
-        options[(currentIndex + 1) % options.length]?.focus();
-      } else if (event.key === 'ArrowUp') {
-        event.preventDefault();
-        options[(currentIndex - 1 + options.length) % options.length]?.focus();
-      } else if (event.key === 'Escape') {
-        event.preventDefault();
-        closeSelectControls();
-        trigger.focus();
-      }
-    });
-
-    select.addEventListener('change', () => syncSelectControl(select));
-    syncSelectControl(select);
+    if (sizer) sizer.textContent = [...sel.options].reduce((a, o) => (o.textContent.length > a.length ? o.textContent : a), '');
+    if (m?.hidden) renderSelectOptions(c, sel, null);
   }
 
-  // A click on a field's label reaches the visually hidden native select, and the browser then opens its own list beside ours.
-  // The focus goes to our trigger instead; buttons, links and fields that sit inside the label keep their own click.
-  document.addEventListener('click', (event) => {
-    const target = event.target instanceof Element ? event.target : null;
-    const label = target?.closest('label');
-    const select = label?.control;
-    const trigger = select?.matches('select.bp-select') ? select.closest('.bp-select-control')?.querySelector('.bp-select-control__trigger') : null;
-    if (!trigger || target.closest('button, a[href], input, textarea, select')) return;
-    event.preventDefault();
-    // An element of the label that takes the focus itself (an info tip) keeps it.
-    const focusable = target.closest('[tabindex]');
-    if (!focusable || !label.contains(focusable)) trigger.focus();
+  function enhanceSelect(sel) {
+    if (!sel?.classList?.contains('bp-select') || sel.parentElement?.classList.contains('bp-select-control')) return;
+    const wrap = mk('span', `bp-select-control${sel.classList.contains('bp-data-toolbar__control') ? ' bp-data-toolbar__control' : ''}${sel.classList.contains('bp-select--content') ? ' bp-select-control--content' : ''}`);
+    const trig = mkComboInput('bp-input bp-select-control__trigger'), ico = bpIcon('bp-icon--chevron-down', 'bp-select-control__icon'), m = mk('div', 'bp-select-control__menu', { role: 'listbox' });
+    m.hidden = true;
+    sel.before(wrap);
+    sel.classList.add('bp-sr-only');
+    attr(sel, { tabindex: '-1', 'aria-hidden': 'true' });
+    wrap.append(sel, trig, ico);
+    if (sel.classList.contains('bp-select--content')) wrap.append(mk('span', 'bp-select-control__sizer', { 'aria-hidden': 'true' }));
+    wrap.append(m);
+    wrap._bpSelectMenu = m;
+    const commit = (val) => { if (String(sel.value) !== String(val)) { sel.value = val; emit(sel); } trig.value = sel.options[sel.selectedIndex]?.textContent || ''; closeSelectControl(wrap); };
+    const open = (qt = null) => { renderSelectOptions(wrap, sel, qt); openSelectControl(wrap); };
+    let justFocused = false;
+    on(trig, 'focus', () => { justFocused = true; syncSelectControl(sel); trig.select(); open(null); });
+    on(trig, 'mouseup', (e) => { if (justFocused) { e.preventDefault(); justFocused = false; } });
+    on(trig, 'click', () => { if (m.hidden) { trig.select(); open(null); } });
+    on(ico, 'pointerdown', (e) => { e.preventDefault(); if (!trig.disabled) { if (m.hidden) trig.focus(); else closeSelectControl(wrap); } });
+    on(trig, 'input', () => { renderSelectOptions(wrap, sel, trig.value); if (m.hidden) openSelectControl(wrap); else positionSelectMenu(wrap); });
+    on(trig, 'blur', () => {
+      const q = bpFold(trig.value.trim()), exact = q ? [...sel.options].find((o) => !o.disabled && bpFold(o.textContent.trim()) === q) : null;
+      if (exact && String(exact.value) !== String(sel.value)) commit(exact.value);
+      else closeSelectControl(wrap);
+    });
+    bindCombo(trig, m, () => $$(m, '.bp-select-control__option'), () => open(null), (o) => commit(o.dataset.value), () => closeSelectControl(wrap));
+    on(m, 'click', (e) => { const o = e.target.closest('.bp-select-control__option'); if (o && !o.disabled) commit(o.dataset.value); });
+    on(sel, 'change', () => syncSelectControl(sel));
+    syncSelectControl(sel);
+  }
+
+  on(D, 'click', (e) => {
+    const t = e.target instanceof Element ? e.target : null, lbl = t?.closest('label'), sel = lbl?.control;
+    const trig = sel?.matches('select.bp-select') ? $(sel.closest('.bp-select-control'), '.bp-select-control__trigger') : null;
+    if (!trig || t.closest('button,a[href],input,textarea,select')) return;
+    e.preventDefault();
+    const f = t.closest('[tabindex]');
+    if (!f || !lbl.contains(f)) trig.focus();
   }, true);
 
-  function enhanceSelects(root = document) {
-    if (root.matches?.('select.bp-select')) {
-      enhanceSelect(root);
-    }
-    root.querySelectorAll?.('select.bp-select').forEach(enhanceSelect);
-  }
-
-  function enhanceComboboxes(root = document) {
-    if (root.matches?.('input.bp-input[list]')) {
-      enhanceCombobox(root);
-    }
-    root.querySelectorAll?.('input.bp-input[list]').forEach(enhanceCombobox);
-  }
-
+  const enhanceSelects = (r = D) => each(r, 'select.bp-select', enhanceSelect);
+  const enhanceComboboxes = (r = D) => each(r, 'input.bp-input[list]', enhanceCombobox);

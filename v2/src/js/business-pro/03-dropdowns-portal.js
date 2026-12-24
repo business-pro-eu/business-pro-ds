@@ -1,220 +1,153 @@
-  function closeSelectControls(except = null) {
-    document.querySelectorAll('.bp-select-control').forEach((control) => {
-      if (control === except) return;
-      closeSelectControl(control);
-    });
-  }
+  function closeSelectControls(except = null) { $$(D, '.bp-select-control').forEach((c) => { if (c !== except) closeSelectControl(c); }); }
 
   function closeComboboxes(except = null) {
-    document.querySelectorAll('.bp-combobox').forEach((control) => {
-      if (control === except) return;
-      control.querySelector('.bp-combobox__menu')?.setAttribute('hidden', '');
-      control.querySelector('.bp-combobox__toggle')?.setAttribute('aria-expanded', 'false');
+    $$(D, '.bp-combobox').forEach((c) => {
+      if (c === except) return;
+      sa($(c, '.bp-combobox__menu'), 'hidden', '');
+      sa($(c, '.bp-combobox__toggle'), 'aria-expanded', 'false');
+      sa($(c, 'input'), 'aria-expanded', 'false');
     });
   }
 
   function closeLegacyDropdowns(except = null) {
-    document.querySelectorAll('.bp-filter-dropdown__menu.is-open, .bp-menu-toggle-state.is-open').forEach((menu) => {
-      if (menu === except || menu.contains(except)) return;
-      menu.classList.remove('is-open');
-      menu.hidden = true;
-      document.querySelectorAll(`[data-bp-menu-toggle="#${menu.id}"], [aria-controls="${menu.id}"]`).forEach((toggle) => {
-        toggle.setAttribute('aria-expanded', 'false');
-      });
+    $$(D, '.bp-filter-dropdown__menu.is-open,.bp-menu-toggle-state.is-open').forEach((m) => {
+      if (m === except || m.contains(except)) return;
+      m.classList.remove('is-open');
+      m.hidden = true;
+      $$(D, `[data-bp-menu-toggle="#${m.id}"],[aria-controls="${m.id}"]`).forEach((t) => sa(t, 'aria-expanded', 'false'));
+      syncFilterDropdownCombo(m, false);
     });
-    document.querySelectorAll('.bp-nav-dropdown.is-open').forEach((root) => {
-      const menu = root.querySelector('.nav-dropdown-menu');
-      if (root === except || menu === except || root.contains(except)) return;
-      root.classList.remove('is-open');
-      root.querySelector('[aria-expanded="true"]')?.setAttribute('aria-expanded', 'false');
+    $$(D, '.bp-nav-dropdown.is-open').forEach((r) => {
+      const m = $(r, '.nav-dropdown-menu');
+      if (r === except || m === except || r.contains(except)) return;
+      r.classList.remove('is-open');
+      sa($(r, '[aria-expanded="true"]'), 'aria-expanded', 'false');
     });
   }
 
   function closeAllDropdowns(except = null) {
     closeSelectControls(except?.closest?.('.bp-select-control') || null);
     closeComboboxes(except?.closest?.('.bp-combobox') || null);
-    // A filter dropdown opened inside the filter panel must not close the panel it belongs to.
     closeFloatingMenus(except?.matches?.('[data-bp-floating-menu]') ? except : (except ? visibleDropdownTrigger(except)?.closest?.('.bp-filter-panel') || null : null));
     closeLegacyDropdowns(except);
   }
 
-  function eventTargetInsideSelect(event) {
-    const target = event?.target;
-    return !!target?.closest?.('.bp-select-control, .bp-select-control__menu--portal');
-  }
+  const eventTargetInsideSelect = (e) => !!e?.target?.closest?.('.bp-select-control,.bp-select-control__menu--portal');
 
-  function visibleDropdownTrigger(menu) {
-    if (!menu) return null;
-    if (menu.id) {
-      const attrId = menu.id.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-      const matches = [...document.querySelectorAll(`[data-bp-menu-toggle="#${attrId}"], [aria-controls="${attrId}"]`)];
-      // A table row and its responsive card both carry the trigger: anchor to the one on screen.
-      const explicit = matches.find((el) => el.getClientRects().length) || matches[0];
-      if (explicit) return explicit;
+  function visibleDropdownTrigger(m) {
+    if (!m) return null;
+    const d = filterDropFor(m), combo = $(d, ':scope>.bp-filter-dropdown__combo:not([hidden])');
+    if (combo) return combo;
+    if (m.id) {
+      const id = m.id.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+      const ms = $$(D, `[data-bp-menu-toggle="#${id}"],[aria-controls="${id}"]`);
+      const ex = ms.find((e) => e.getClientRects().length) || ms[0];
+      if (ex) return ex;
     }
-    return menu.closest('.bp-overflow, .bp-filter-dropdown, .nav-dropdown, .bp-select-control, .bp-combobox')?.querySelector('button, [role="button"], .nav-link, a, input') || menu.parentElement;
+    return $(m.closest('.bp-overflow,.bp-filter-dropdown,.nav-dropdown,.bp-select-control,.bp-combobox'), 'button,[role="button"],.nav-link,a,input') || m.parentElement;
   }
 
   // Menus opened inside the mobile filter sheet are moved to <body> while open: the sheet clips its content
   // (overflow + rounded corners), which would cut the menu. They go back to their place when closed.
-  const PORTAL_RESET_PROPERTIES = ['left', 'top', 'right', 'bottom', 'maxHeight', 'maxWidth', 'overflowY'];
+  const PORTAL_RESET_PROPERTIES = ['left', 'top', 'right', 'bottom', 'minWidth', 'maxHeight', 'maxWidth', 'overflowY'];
+  const clearMenuPos = (m) => PORTAL_RESET_PROPERTIES.forEach((p) => m.style.removeProperty(p));
 
-  function portalMenu(menu, trigger = null) {
-    if (menu._bpHome) return;
-    let target = null;
-    if (menu.parentElement?.closest?.('.bp-filter-panel')) {
-      target = document.body;
-    } else if (
-      menu.closest?.('.bp-table-shell--responsive') && !menu.getClientRects().length
-      && trigger?.isConnected && trigger.getClientRects().length
-    ) {
-      // The menu lives in a table that is hidden on small screens (shown as cards): open it inside the
-      // visible card, next to the trigger, so it stays within the same click handlers.
-      target = trigger.closest('.bp-overflow') || trigger.parentElement;
-    }
+  function portalMenu(m, trig = null) {
+    if (m._bpHome) return;
+    const target = m.parentElement?.closest?.('.bp-filter-panel')
+      ? D.body
+      : (m.closest?.('.bp-table-shell--responsive') && !m.getClientRects().length && trig?.isConnected && trig.getClientRects().length)
+        ? (trig.closest('.bp-overflow') || trig.parentElement) : null;
     if (!target) return;
-    const table = menu.closest('table[data-bp-responsive-cards]');
-    menu._bpHome = { parent: menu.parentNode, next: menu.nextSibling, table };
-    menu.classList.add('bp-menu-portal');
-    target.appendChild(menu);
+    const table = m.closest('table[data-bp-responsive-cards]');
+    m._bpHome = { parent: m.parentNode, next: m.nextSibling, table };
+    m.classList.add('bp-menu-portal');
+    target.append(m);
     discardTableMutations(table);
   }
 
-  // Moving a menu in or out of a card-enabled table is not a data change: drop the queued mutation so the
-  // cards are not rebuilt (which would destroy the card the menu was just opened in).
-  function discardTableMutations(table) {
-    if (table && typeof responsiveTableObservers !== 'undefined') responsiveTableObservers.get(table)?.takeRecords();
+  function discardTableMutations(t) {
+    if (t && typeof responsiveTableObservers !== 'undefined') responsiveTableObservers.get(t)?.takeRecords();
   }
 
-  function unportalMenu(menu) {
-    const home = menu._bpHome;
-    if (!home) return;
-    delete menu._bpHome;
-    menu.classList.remove('bp-menu-portal');
-    PORTAL_RESET_PROPERTIES.forEach((property) => menu.style.removeProperty(property));
-    home.parent.insertBefore(menu, home.next && home.next.parentNode === home.parent ? home.next : null);
-    discardTableMutations(home.table);
+  function unportalMenu(m) {
+    const h = m._bpHome;
+    if (!h) return;
+    delete m._bpHome;
+    m.classList.remove('bp-menu-portal');
+    clearMenuPos(m);
+    h.parent.insertBefore(m, h.next?.parentNode === h.parent ? h.next : null);
+    discardTableMutations(h.table);
   }
 
-  function unportalAllMenus() {
-    document.querySelectorAll('.bp-menu-portal').forEach(unportalMenu);
-  }
+  function positionDropdownInViewport(m, trig = visibleDropdownTrigger(m)) {
+    if (!m || !trig || !m.isConnected) return;
+    portalMenu(m, trig);
+    const cs = getComputedStyle(m);
+    if (m.hidden || cs.display === 'none' || cs.visibility === 'hidden') return;
+    syncFilterMenuSearchVisibility(m);
 
-  function positionDropdownInViewport(menu, trigger = visibleDropdownTrigger(menu)) {
-    if (!menu || !trigger || !menu.isConnected) return;
-    portalMenu(menu, trigger);
-    const isHidden = menu.hidden || getComputedStyle(menu).display === 'none' || getComputedStyle(menu).visibility === 'hidden';
-    if (isHidden) return;
-    syncFilterMenuSearchVisibility(menu);
+    const { vw, vh, fs, g } = vpMetrics(), gap = 6;
+    const fixed = m.hasAttribute('data-bp-floating-menu') || cs.position === 'fixed';
+    const pr = fixed ? { left: 0, top: 0, bottom: vh } : (m.offsetParent || m.parentElement || D.body).getBoundingClientRect();
+    const tr = trig.getBoundingClientRect();
+    const isFM = m.classList.contains('bp-filter-menu'), maxW = Math.min(vw - g * 2, isFM ? 400 : vw - g * 2);
 
-    const viewportWidth = window.visualViewport?.width || window.innerWidth;
-    const viewportHeight = window.visualViewport?.height || window.innerHeight;
-    const rootStyles = getComputedStyle(document.documentElement);
-    const rootFontSize = parseFloat(rootStyles.fontSize) || 16;
-    const cssGutter = Number.parseFloat(rootStyles.getPropertyValue('--bp-page-gutter'));
-    const gutter = Number.isFinite(cssGutter) && cssGutter > 0 ? cssGutter : 8;
-    const gap = 6;
-    const menuComputedStyle = getComputedStyle(menu);
-    const isFixed = menu.hasAttribute('data-bp-floating-menu') || menuComputedStyle.position === 'fixed';
-    const offsetParent = isFixed ? null : (menu.offsetParent || menu.parentElement || document.body);
-    const parentRect = isFixed ? { left: 0, top: 0, bottom: viewportHeight } : offsetParent.getBoundingClientRect();
-    const triggerRect = trigger.getBoundingClientRect();
-    const isFilterMenu = menu.classList.contains('bp-filter-menu');
-    const maxMenuWidth = Math.min(viewportWidth - gutter * 2, isFilterMenu ? 400 : viewportWidth - gutter * 2);
+    clearMenuPos(m);
+    if (m.hasAttribute('data-bp-menu-match-trigger')) { m.style.width = `${rd(tr.width)}px`; m.style.minWidth = '0'; }
+    else if (trig.classList.contains('bp-filter-dropdown__combo')) m.style.minWidth = `${rd(tr.width)}px`;
+    const rect = m.getBoundingClientRect(), mw = Math.min(rect.width || m.offsetWidth || 260, maxW);
+    const start = m.dataset.bpMenuAlign === 'start' || m.matches('.bp-overflow__menu--start,.bp-filter-dropdown__menu,.bp-filter-menu')
+      || (m.classList.contains('bp-overflow__menu--actions') && m.dataset.bpMenuAlign !== 'end' && (tr.left + tr.width / 2) < vw / 2);
+    const left = Math.min(Math.max(g, start ? tr.left : tr.right - mw), Math.max(g, vw - mw - g));
+    const below = Math.max(0, vh - tr.bottom - gap - g), above = Math.max(0, tr.top - gap - g), upPref = !!trig.closest?.('.bp-data-toolbar--bottom');
+    const openUp = isFM ? (upPref ? above >= rect.height : rect.height > below && above >= rect.height) : upPref ? above > 0 && (above >= rect.height || above > below) : rect.height > below && above > below;
+    const pinFM = isFM && rect.height > 0 && !openUp && rect.height > below;
+    const maxH = Math.max(96, Math.min(isFM ? Infinity : openUp ? above : below, vh - g * 2));
 
-    ['right', 'left', 'top', 'bottom', 'maxHeight', 'overflowY'].forEach((property) => {
-      menu.style.removeProperty(property);
-    });
-    menu.style.removeProperty('maxWidth');
-
-    // A menu marked data-bp-menu-match-trigger is exactly as wide as its trigger (the language selector).
-    if (menu.hasAttribute('data-bp-menu-match-trigger')) {
-      menu.style.width = `${Math.round(triggerRect.width)}px`;
-      menu.style.minWidth = '0';
-    }
-    let rect = menu.getBoundingClientRect();
-    const menuWidth = Math.min(rect.width || menu.offsetWidth || 260, maxMenuWidth);
-    const alignStart = menu.dataset.bpMenuAlign === 'start'
-      || menu.classList.contains('bp-overflow__menu--start')
-      || menu.classList.contains('bp-filter-dropdown__menu')
-      || menu.classList.contains('bp-filter-menu')
-      || (menu.classList.contains('bp-overflow__menu--actions')
-        && menu.dataset.bpMenuAlign !== 'end'
-        && (triggerRect.left + (triggerRect.width / 2)) < (viewportWidth / 2));
-    const idealLeft = alignStart ? triggerRect.left : triggerRect.right - menuWidth;
-    const leftInViewport = Math.min(
-      Math.max(gutter, idealLeft),
-      Math.max(gutter, viewportWidth - menuWidth - gutter)
-    );
-    const below = Math.max(0, viewportHeight - triggerRect.bottom - gap - gutter);
-    const above = Math.max(0, triggerRect.top - gap - gutter);
-    // Under a list (the bottom toolbar) a menu opens upward whenever there is room above; elsewhere only when it does not fit below.
-    const preferUp = !!trigger.closest?.('.bp-data-toolbar--bottom');
-    const openUp = isFilterMenu
-      ? (preferUp ? above >= rect.height : rect.height > below && above >= rect.height)
-      : preferUp ? above > 0 && (above >= rect.height || above > below) : rect.height > below && above > below;
-    const pinFilterMenu = isFilterMenu && rect.height > 0 && !openUp && rect.height > below;
-    const maxHeight = Math.max(96, Math.min(isFilterMenu ? Infinity : openUp ? above : below, viewportHeight - gutter * 2));
-
-    Object.assign(menu.style, {
-      left: `${Math.round(leftInViewport - parentRect.left)}px`,
-      right: 'auto',
-      top: pinFilterMenu ? `${Math.round(Math.max(gutter, viewportHeight - gutter - rect.height) - parentRect.top)}px` : openUp ? 'auto' : `${Math.round(triggerRect.bottom + gap - parentRect.top)}px`,
-      bottom: openUp ? `${Math.round(parentRect.bottom - triggerRect.top + gap)}px` : 'auto',
-      maxHeight: `${Math.round(maxHeight)}px`,
-      maxWidth: `${Math.round(maxMenuWidth)}px`,
-      overflowY: isFilterMenu ? 'hidden' : 'auto',
+    Object.assign(m.style, {
+      left: `${rd(left - pr.left)}px`, right: 'auto',
+      top: pinFM ? `${rd(Math.max(g, vh - g - rect.height) - pr.top)}px` : openUp ? 'auto' : `${rd(tr.bottom + gap - pr.top)}px`,
+      bottom: openUp ? `${rd(pr.bottom - tr.top + gap)}px` : 'auto',
+      maxHeight: `${rd(maxH)}px`, maxWidth: `${rd(maxW)}px`, overflowY: isFM ? 'hidden' : 'auto',
     });
 
-    // The navigation and filter panels span the content area (the header card, respectively the toolbar card), 16px under the trigger.
-    if (menu.matches('.bp-nav-grid, .bp-filter-panel')) {
-      const host = menu.matches('.bp-nav-grid') ? trigger.closest('.bp-app-header__inner') : trigger.closest('.bp-data-toolbar');
+    const isNav = m.matches('.bp-nav-grid'), isFP = m.matches('.bp-filter-panel');
+    if (isNav || isFP) {
+      const host = trig.closest(isNav ? '.bp-app-header__inner' : '.bp-data-toolbar');
       if (host) {
-        const hostRect = host.getBoundingClientRect();
-        const panelTop = Math.round(triggerRect.bottom + 16);
-        let panelWidth = hostRect.width;
-        if (menu.matches('.bp-nav-grid')) {
-          // One section: its title is redundant. The panel is two columns wide (23.5rem, a phone screen minus 8px on each side), against the right edge, so a button is as wide on desktop as on mobile.
-          const sections = Array.from(menu.querySelectorAll('.bp-nav-grid__section')).filter((section) => !section.hidden);
-          menu.classList.toggle('bp-nav-grid--single', sections.length <= 1);
-          if (viewportWidth >= 768) requestAnimationFrame(() => menu.querySelector('[data-bp-nav-search]')?.focus({ preventScroll: true }));
-          if (!menu.matches('.bp-nav-grid--switcher')) {
-            panelWidth = Math.min(viewportWidth - 16, 23.5 * rootFontSize);
-          } else if (viewportWidth >= 768) {
-            panelWidth = Math.min(hostRect.width, Math.max(340, Math.round(22 * rootFontSize)));
-          }
+        const hr = host.getBoundingClientRect(), top = rd(tr.bottom + 16);
+        let pw = hr.width;
+        if (isNav) {
+          m.classList.toggle('bp-nav-grid--single', $$(m, '.bp-nav-grid__section').filter((s) => !s.hidden).length <= 1);
+          if (vw >= 768) requestAnimationFrame(() => $(m, '[data-bp-nav-search]')?.focus({ preventScroll: true }));
+          pw = !m.matches('.bp-nav-grid--switcher') ? Math.min(vw - 16, 23.5 * fs) : vw >= 768 ? Math.min(hr.width, Math.max(340, rd(22 * fs))) : pw;
         }
-        if (menu.matches('.bp-filter-panel') && viewportWidth >= 768) {
-          // Only as wide as its filters need (never wider than the toolbar), against the left edge.
-          const sources = Array.from(menu.querySelectorAll('[data-bp-mobile-filter-source]'));
-          const columns = Math.max(1, ...sources.map((source) => Array.from(source.children).filter((child) => !child.hidden).length));
-          const gap = parseFloat(sources[0] ? getComputedStyle(sources[0]).columnGap : '8') || 8;
-          const chrome = parseFloat(menuComputedStyle.paddingLeft) + parseFloat(menuComputedStyle.paddingRight) + parseFloat(menuComputedStyle.borderLeftWidth) + parseFloat(menuComputedStyle.borderRightWidth);
-          const maxColumns = Math.max(1, Math.floor((hostRect.width - chrome + gap) / (12 * rootFontSize + gap)));
-          const balanced = Math.ceil(columns / Math.ceil(columns / maxColumns));
-          panelWidth = Math.min(hostRect.width, Math.ceil(chrome + balanced * 12 * rootFontSize + (balanced - 1) * gap) + 1);
+        if (isFP && vw >= 768) {
+          const srcs = $$(m, '[data-bp-mobile-filter-source]');
+          const cols = Math.max(1, ...srcs.map((s) => [...s.children].filter((c) => !c.hidden).length));
+          const cg = parseFloat(srcs[0] ? getComputedStyle(srcs[0]).columnGap : '8') || 8;
+          const chr = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth'].reduce((a, k) => a + parseFloat(cs[k]), 0);
+          const maxC = Math.max(1, Math.floor((hr.width - chr + cg) / (12 * fs + cg)));
+          const bal = Math.ceil(cols / Math.ceil(cols / maxC));
+          pw = Math.min(hr.width, Math.ceil(chr + bal * 12 * fs + (bal - 1) * cg) + 1);
         }
-        // The filter panel under a list opens upward, 16px above its button.
-        const panelUp = preferUp && menu.matches('.bp-filter-panel');
-        menu.classList.toggle('is-opening-up', panelUp);
-        Object.assign(menu.style, {
-          left: `${Math.round(menu.matches('.bp-nav-grid') ? Math.max(8, Math.min(hostRect.right - panelWidth, viewportWidth - 8 - panelWidth)) : hostRect.left)}px`,
-          right: 'auto',
-          width: `${Math.round(panelWidth)}px`,
-          maxWidth: `${Math.round(panelWidth)}px`,
-          top: panelUp ? 'auto' : `${panelTop}px`,
-          bottom: panelUp ? `${Math.round(viewportHeight - triggerRect.top + 16)}px` : 'auto',
-          maxHeight: panelUp
-            ? `${Math.max(96, Math.round(triggerRect.top - 16 - gutter))}px`
-            : `${Math.max(96, Math.round(viewportHeight - panelTop - gutter))}px`,
+        const pUp = upPref && isFP;
+        m.classList.toggle('is-opening-up', pUp);
+        Object.assign(m.style, {
+          left: `${rd(isNav ? Math.max(8, Math.min(hr.right - pw, vw - 8 - pw)) : hr.left)}px`, right: 'auto',
+          width: `${rd(pw)}px`, maxWidth: `${rd(pw)}px`,
+          top: pUp ? 'auto' : `${top}px`, bottom: pUp ? `${rd(vh - tr.top + 16)}px` : 'auto',
+          maxHeight: `${Math.max(96, rd(pUp ? tr.top - 16 - g : vh - top - g))}px`,
         });
       }
     }
   }
 
   function positionOpenDropdowns() {
-    document.querySelectorAll('[data-bp-floating-menu]:not([hidden]), .bp-filter-dropdown__menu.is-open, .bp-menu-toggle-state.is-open, .bp-nav-dropdown.is-open > .bp-nav-dropdown__menu').forEach((menu) => {
-      positionDropdownInViewport(menu);
+    $$(D, OPEN_MENU_SEL).forEach((m) => {
+      syncFilterDropdownCombo(m, true);
+      positionDropdownInViewport(m);
     });
   }
 

@@ -199,6 +199,7 @@
 .bp-root--inner-titles .bp-record-card .bp-table-cell__title,
 .bp-root--inner-titles .bp-list-card__title { color: var(--bp-color-text-strong); font-size: var(--bp-font-size-sm); font-weight: 750; line-height: 1.5; }
 .bp-input-unit { display: flex; height: 2.25rem; flex-shrink: 0; align-items: center; overflow: hidden; background: var(--bp-field-bg); border: 1px solid var(--bp-field-border); border-radius: var(--bp-input-radius, var(--bp-radius-lg)); }
+.bp-input-unit:focus-within { background: var(--bp-field-bg-focus); border-color: var(--bp-field-border-focus); }
 .bp-input-unit__input { width: 5.5rem; height: 100%; min-height: unset; padding: 0 var(--bp-space-2); color: var(--bp-color-text); background: transparent; border: 0; border-radius: 0; box-shadow: none; font-variant-numeric: tabular-nums; text-align: right; outline: 0; }
 .bp-input-unit__input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
 .bp-input-unit__input[type="number"]::-webkit-outer-spin-button,

@@ -318,7 +318,7 @@
   }
 
   .bp-overflow:has(> .bp-overflow__trigger[hidden]),
-  .bp-filter-dropdown:has(> .bp-filter-trigger[hidden]) {
+  .bp-filter-dropdown:has(> .bp-filter-trigger[hidden]):not(:has(> .bp-filter-dropdown__combo:not([hidden]))) {
     display: none !important;
   }
 

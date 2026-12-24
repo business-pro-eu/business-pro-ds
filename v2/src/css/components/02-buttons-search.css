@@ -33,16 +33,11 @@
   .bp-icon-button:focus-visible,
   .bp-mobile-nav__item:focus-visible {
     outline: 2px solid var(--bp-color-focus);
-    outline-offset: 2px;
+    outline-offset: -1px;
   }
 
-  .bp-input:focus-visible,
-  .bp-select:focus-visible,
-  .bp-textarea:focus-visible {
-    outline: 2px solid var(--bp-color-focus);
-    outline-offset: 2px;
-    border-color: transparent;
-    box-shadow: none;
+  .bp-button:not(.bp-button--secondary, .bp-button--ghost, .bp-button--danger, .bp-filter-trigger):focus-visible {
+    filter: brightness(1.08);
   }
 
   .bp-button--secondary {
@@ -105,15 +100,22 @@
   .bp-filter-trigger:not(:is(.is-active, [aria-pressed="true"])) {
     color: var(--bp-color-text-strong);
     background: var(--bp-button-bg);
-    border-color: var(--bp-button-border);
+    border-color: var(--bp-field-border);
     box-shadow: none;
   }
 
-  .bp-filter-trigger:not(:is(.is-active, [aria-pressed="true"])):hover,
-  .bp-filter-trigger:not(:is(.is-active, [aria-pressed="true"])):focus-visible {
+  .bp-filter-trigger:not(:is(.is-active, [aria-pressed="true"])):hover {
     color: var(--bp-color-text-strong);
     background: var(--bp-button-bg-hover);
     border-color: var(--bp-color-border);
+    filter: none;
+  }
+
+  .bp-filter-trigger:not(:is(.is-active, [aria-pressed="true"])):focus-visible {
+    color: var(--bp-color-text-strong);
+    background: var(--bp-button-bg-hover);
+    border-color: var(--bp-color-focus);
+    outline: none;
     filter: none;
   }
 
@@ -129,7 +131,7 @@
     border-color: var(--bp-filter-bg-selected-hover);
   }
 
-  .bp-filter-trigger > :where(span, strong):last-child {
+  .bp-filter-trigger > :where(span, strong):is(:last-child, :has(+ .bp-filter-trigger__chevron)) {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -468,7 +470,7 @@
     flex: 0 1 18.75rem;
     color: var(--bp-color-text);
     background: var(--bp-fill-tertiary);
-    border-color: transparent;
+    border-color: var(--bp-field-border);
     border-radius: var(--bp-radius-full);
   }
 
@@ -480,10 +482,7 @@
     color: var(--bp-color-text);
     background: var(--bp-search-bg-focus);
     border-color: var(--bp-search-border-focus);
-  }
-
-  .bp-search-box--toolbar:focus-within {
-    box-shadow: var(--bp-shadow-focus);
+    box-shadow: none;
   }
 
   .bp-search-box--toolbar:is(:hover, :focus-within, .has-value) :is(input, .bp-search-box__clear) {
@@ -563,7 +562,7 @@
 
   .bp-segmented-control__item:focus-visible {
     outline: 2px solid var(--bp-color-focus);
-    outline-offset: 2px;
+    outline-offset: -1px;
   }
 
   /* Linkurile de navigație pot fi și butoane (dropdown-uri, acțiuni JS). */

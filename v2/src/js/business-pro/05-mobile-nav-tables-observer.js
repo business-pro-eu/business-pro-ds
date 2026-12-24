@@ -1,42 +1,28 @@
   function enhanceMobileNav(nav) {
     if (!nav?.classList?.contains('bp-mobile-nav')) return;
-    let track = nav.querySelector(':scope > .bp-mobile-nav__track');
+    let track = $(nav, ':scope > .bp-mobile-nav__track');
     if (!track) {
-      const items = [...nav.children].filter((child) => child.classList.contains('bp-mobile-nav__item'));
+      const items = [...nav.children].filter((c) => c.classList.contains('bp-mobile-nav__item'));
       if (!items.length) return;
-
-      track = document.createElement('div');
-      track.className = 'bp-mobile-nav__track';
-      items.forEach((item) => track.appendChild(item));
-
+      track = mk('div', 'bp-mobile-nav__track');
+      track.append(...items);
       nav.replaceChildren(track);
       nav.classList.add('bp-mobile-nav--enhanced');
     }
-
-    const visibleItems = [...track.querySelectorAll('.bp-mobile-nav__item')]
-      .filter((item) => !item.hidden && item.getAttribute('aria-hidden') !== 'true' && getComputedStyle(item).display !== 'none');
-    const itemCount = visibleItems.length;
-    const visibleCount = Math.max(1, Math.min(5, itemCount));
-    const isFiveItemNav = nav.classList.contains('bp-mobile-nav--5');
-    const reservedCount = isFiveItemNav ? 5 : visibleCount;
-    const isFullWidth = isFiveItemNav || itemCount > 5;
-    const itemWidthRem = 4.25;
-    const gapTerms = Array.from({ length: Math.max(0, reservedCount - 1) }, () => 'var(--bp-mobile-nav-gap)').join(' + ');
-    const trackWidth = isFullWidth ? '100%' : `calc(${(reservedCount * itemWidthRem).toFixed(2)}rem${gapTerms ? ` + ${gapTerms}` : ''})`;
-    nav.style.setProperty('--bp-mobile-nav-visible', String(visibleCount));
-    nav.style.setProperty('--bp-mobile-nav-track-width', trackWidth);
-    nav.style.setProperty('--bp-mobile-nav-shell-width', isFullWidth ? '100%' : `calc(${trackWidth.replace(/^calc\((.*)\)$/, '$1')} + (var(--bp-space-1) * 2))`);
-    nav.classList.toggle('bp-mobile-nav--scrollable', itemCount > 5);
-    requestAnimationFrame(() => {
-      visibleItems.find((item) => item.getAttribute('aria-current') === 'page')?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
-    });
+    const vis = $$(track, '.bp-mobile-nav__item').filter((i) => !i.hidden && ga(i, 'aria-hidden') !== 'true' && getComputedStyle(i).display !== 'none');
+    const n = vis.length, vc = Math.max(1, Math.min(5, n)), full = nav.classList.contains('bp-mobile-nav--5') || n > 5, rc = nav.classList.contains('bp-mobile-nav--5') ? 5 : vc;
+    const tw = full ? '100%' : `calc(${(rc * 4.25).toFixed(2)}rem + ${Math.max(0, rc - 1)} * var(--bp-mobile-nav-gap))`;
+    nav.style.setProperty('--bp-mobile-nav-visible', String(vc));
+    nav.style.setProperty('--bp-mobile-nav-track-width', tw);
+    nav.style.setProperty('--bp-mobile-nav-shell-width', full ? '100%' : `calc(${tw.slice(5, -1)} + (var(--bp-space-1) * 2))`);
+    nav.classList.toggle('bp-mobile-nav--scrollable', n > 5);
+    requestAnimationFrame(() => vis.find((i) => ga(i, 'aria-current') === 'page')?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' }));
   }
 
-  function enhanceMobileNavs(root = document) {
+  function enhanceMobileNavs(root = D) {
     const closestNav = root.closest?.('.bp-mobile-nav');
     if (closestNav) enhanceMobileNav(closestNav);
-    if (root.matches?.('.bp-mobile-nav')) enhanceMobileNav(root);
-    root.querySelectorAll?.('.bp-mobile-nav').forEach(enhanceMobileNav);
+    each(root, '.bp-mobile-nav', enhanceMobileNav);
   }
 
   const tableCardInteractiveSelector = 'a, button, input, select, textarea, [tabindex], [role="button"], .bp-interactive-text';
@@ -55,51 +41,36 @@
     return !element.querySelector('button, input, select, textarea, img, video, canvas, svg, .bp-icon, [class*="fa-"]');
   }
 
-  function pruneEmptyRecordCardFields(root = document) {
-    const lists = [];
-    if (root.matches?.('.bp-record-card__details, .bp-data-card__meta')) lists.push(root);
-    root.querySelectorAll?.('.bp-record-card__details, .bp-data-card__meta').forEach((list) => lists.push(list));
-    lists.forEach((list) => {
-      [...list.querySelectorAll(':scope > dt')].forEach((label) => {
-        const value = label.nextElementSibling;
-        if (!value?.matches('dd') || !isEmptyCardValue(value)) return;
-        label.remove();
-        value.remove();
-      });
-      if (!list.querySelector(':scope > dt')) list.remove();
+  function pruneEmptyRecordCardFields(r = D) {
+    each(r, '.bp-record-card__details,.bp-data-card__meta', (list) => {
+      $$(list, ':scope>dt').forEach((l) => { const v = l.nextElementSibling; if (v?.matches('dd') && isEmptyCardValue(v)) { l.remove(); v.remove(); } });
+      if (!$(list, ':scope>dt')) list.remove();
     });
   }
 
-  function cloneTableCardCell(cell, cellIndex) {
-    const wrapper = document.createElement('span');
-    wrapper.className = 'bp-table-card-value';
-    wrapper.dataset.bpProxyCell = String(cellIndex);
-    [...cell.childNodes].forEach((node) => wrapper.appendChild(node.cloneNode(true)));
-    wrapper.querySelectorAll('.bp-select-control').forEach((control) => {
-      const select = control.querySelector(':scope > select');
-      if (!select) return;
-      select.classList.remove('bp-sr-only');
-      control.replaceWith(select);
+  function cloneTableCardCell(cell, idx) {
+    const w = mk('span', 'bp-table-card-value', { 'data-bp-proxy-cell': String(idx) });
+    [...cell.childNodes].forEach((n) => w.append(n.cloneNode(true)));
+    $$(w, '.bp-select-control').forEach((c) => {
+      const s = $(c, ':scope>select');
+      if (!s) return;
+      s.classList.remove('bp-sr-only');
+      s.removeAttribute('tabindex');
+      s.removeAttribute('aria-hidden');
+      c.replaceWith(s);
     });
-    wrapper.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
-    wrapper.querySelectorAll('[for]').forEach((node) => node.removeAttribute('for'));
-    wrapper.querySelectorAll(tableCardInteractiveSelector).forEach((node, index) => {
-      node.dataset.bpProxyInteractive = String(index);
-    });
-    return wrapper;
+    $$(w, '[id]').forEach((n) => n.removeAttribute('id'));
+    $$(w, '[for]').forEach((n) => n.removeAttribute('for'));
+    $$(w, tableCardInteractiveSelector).forEach((n, i) => { n.dataset.bpProxyInteractive = String(i); });
+    return w;
   }
 
   function normalizeRecordCardField(label) {
-    const normalized = String(label || '')
-      .trim()
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/\s+/g, ' ');
-    if (['phone', 'telefon', 'tel'].includes(normalized)) return 'phone';
-    if (['email', 'e-mail', 'mail'].includes(normalized)) return 'email';
-    if (['website', 'site', 'web'].includes(normalized)) return 'website';
-    return normalized.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    const n = bpFold(label).trim().replace(/\s+/g, ' ');
+    if (['phone', 'telefon', 'tel'].includes(n)) return 'phone';
+    if (['email', 'e-mail', 'mail'].includes(n)) return 'email';
+    if (['website', 'site', 'web'].includes(n)) return 'website';
+    return n.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   }
 
   function renderResponsiveTableCards(table) {
@@ -107,125 +78,73 @@
     if (!shell) return;
     let cards = shell.nextElementSibling;
     if (!cards?.matches?.(`[data-bp-cards-for="${table.id}"]`)) {
-      cards = document.createElement('div');
-      cards.className = 'bp-data-cards bp-data-cards--grid';
-      cards.dataset.bpCardsFor = table.id;
+      cards = mk('div', 'bp-data-cards bp-data-cards--grid', { 'data-bp-cards-for': table.id });
       shell.after(cards);
     }
-
-    const headers = [...table.querySelectorAll('thead th')];
-    const rows = [...table.querySelectorAll('tbody tr')];
+    const headers = $$(table, 'thead th'), rows = $$(table, 'tbody tr');
     if (!rows.length || (rows.length === 1 && rows[0].cells.length === 1 && rows[0].cells[0].hasAttribute('colspan'))) {
-      const message = rows[0]?.textContent?.trim() || 'Nu există înregistrări.';
-      const empty = document.createElement('div');
-      empty.className = 'bp-empty bp-empty--compact';
-      empty.appendChild(textElement('span', '', message));
-      cards.replaceChildren(empty);
-      return;
+      const empty = mk('div', 'bp-empty bp-empty--compact');
+      empty.append(mk('span', '', null, str(rows[0]?.textContent) || 'Nu există înregistrări.'));
+      return cards.replaceChildren(empty);
     }
+    const ds = table.dataset;
+    const titleIdx = Math.max(0, Number(ds.bpCardsTitleColumn || 0));
+    const subIdx = ds.bpCardsSubtitleColumn === undefined ? -1 : Number(ds.bpCardsSubtitleColumn);
+    const hdrField = normalizeRecordCardField(ds.bpCardsHeaderField || '');
+    const hdrIdx = hdrField ? headers.findIndex((h) => normalizeRecordCardField(h.textContent || '') === hdrField) : Number(ds.bpCardsHeaderColumn ?? -1);
+    const chipIdxs = String(ds.bpCardsChipColumns || '').split(',').map((v) => v.trim()).filter(Boolean).map(Number).filter((v) => Number.isInteger(v) && v >= 0);
+    let actIdx = Number(ds.bpCardsActionColumn ?? -1);
+    if (actIdx < 0) actIdx = headers.findIndex((h) => /acțiuni|actiuni/i.test(h.textContent || ''));
 
-    const titleIndex = Math.max(0, Number(table.dataset.bpCardsTitleColumn || 0));
-    const subtitleIndex = table.dataset.bpCardsSubtitleColumn === undefined ? -1 : Number(table.dataset.bpCardsSubtitleColumn);
-    const headerField = normalizeRecordCardField(table.dataset.bpCardsHeaderField || '');
-    const configuredHeaderIndex = Number(table.dataset.bpCardsHeaderColumn ?? -1);
-    const headerIndex = headerField
-      ? headers.findIndex((header) => normalizeRecordCardField(header.textContent || '') === headerField)
-      : configuredHeaderIndex;
-    const chipIndexes = String(table.dataset.bpCardsChipColumns || '').split(',')
-      .map((value) => value.trim()).filter(Boolean).map(Number).filter((value) => Number.isInteger(value) && value >= 0);
-    let actionIndex = Number(table.dataset.bpCardsActionColumn ?? -1);
-    if (actionIndex < 0) {
-      actionIndex = headers.findIndex((header) => /acțiuni|actiuni/i.test(header.textContent || ''));
-    }
-
-    cards.replaceChildren(...rows.map((row, rowIndex) => {
-      const cells = [...row.cells];
-      const article = document.createElement('article');
-      article.className = 'bp-record-card';
-      article.dataset.bpTableRow = String(rowIndex);
-
-      const header = document.createElement('header');
-      header.className = 'bp-record-card__header';
-      const titleGroup = document.createElement('div');
-      titleGroup.className = 'bp-record-card__title-group';
-      const title = document.createElement('span');
-      title.className = 'bp-record-card__title';
-      if (cells[titleIndex]) title.appendChild(cloneTableCardCell(cells[titleIndex], titleIndex));
-      titleGroup.appendChild(title);
-      if (subtitleIndex >= 0 && cells[subtitleIndex]) {
-        const subtitle = document.createElement('span');
-        subtitle.className = 'bp-record-card__subtitle';
-        subtitle.appendChild(cloneTableCardCell(cells[subtitleIndex], subtitleIndex));
-        titleGroup.appendChild(subtitle);
+    cards.replaceChildren(...rows.map((row, ri) => {
+      const cells = [...row.cells], art = mk('article', 'bp-record-card', { 'data-bp-table-row': String(ri) });
+      const hdr = mk('header', 'bp-record-card__header'), tg = mk('div', 'bp-record-card__title-group'), ttl = mk('span', 'bp-record-card__title');
+      if (cells[titleIdx]) ttl.append(cloneTableCardCell(cells[titleIdx], titleIdx));
+      tg.append(ttl);
+      if (subIdx >= 0 && cells[subIdx]) { const s = mk('span', 'bp-record-card__subtitle'); s.append(cloneTableCardCell(cells[subIdx], subIdx)); tg.append(s); }
+      hdr.append(tg);
+      if (hdrIdx >= 0 && cells[hdrIdx] && !isEmptyCardValue(cells[hdrIdx])) {
+        const hm = mk('div', 'bp-record-card__header-meta', hdrField ? { 'data-bp-card-field': hdrField } : null);
+        hm.append(cloneTableCardCell(cells[hdrIdx], hdrIdx));
+        hdr.append(hm);
       }
-      header.appendChild(titleGroup);
-      if (headerIndex >= 0 && cells[headerIndex] && !isEmptyCardValue(cells[headerIndex])) {
-        const headerMeta = document.createElement('div');
-        headerMeta.className = 'bp-record-card__header-meta';
-        if (headerField) headerMeta.dataset.bpCardField = headerField;
-        headerMeta.appendChild(cloneTableCardCell(cells[headerIndex], headerIndex));
-        header.appendChild(headerMeta);
-      }
-      article.appendChild(header);
+      art.append(hdr);
 
-      const details = document.createElement('dl');
-      details.className = 'bp-record-card__details';
-      cells.forEach((cell, cellIndex) => {
-        if (cellIndex === titleIndex || cellIndex === subtitleIndex || cellIndex === headerIndex || cellIndex === actionIndex || chipIndexes.includes(cellIndex)) return;
-        const label = String(headers[cellIndex]?.textContent || '').trim();
-        if (!label) return;
-        const fieldKey = normalizeRecordCardField(label);
-        const dt = document.createElement('dt');
-        dt.textContent = label;
-        const dd = document.createElement('dd');
-        if (fieldKey) {
-          dt.dataset.bpCardField = fieldKey;
-          dd.dataset.bpCardField = fieldKey;
-        }
-        dd.appendChild(cloneTableCardCell(cell, cellIndex));
-        if (isEmptyCardValue(dd)) return;
-        details.append(dt, dd);
+      const det = mk('dl', 'bp-record-card__details');
+      cells.forEach((cell, ci) => {
+        if (ci === titleIdx || ci === subIdx || ci === hdrIdx || ci === actIdx || chipIdxs.includes(ci)) return;
+        const lbl = str(headers[ci]?.textContent);
+        if (!lbl) return;
+        const fk = normalizeRecordCardField(lbl), a = fk ? { 'data-bp-card-field': fk } : null, dd = mk('dd', '', a);
+        dd.append(cloneTableCardCell(cell, ci));
+        if (!isEmptyCardValue(dd)) det.append(mk('dt', '', a, lbl), dd);
       });
-      if (details.children.length) article.appendChild(details);
+      if (det.children.length) art.append(det);
 
-      // Short badge columns share one row of equal slots under a titled separator; an empty value keeps its slot with a dash.
-      const chipCells = chipIndexes.filter((index) => cells[index]);
-      if (chipCells.length) {
-        const section = document.createElement('section');
-        section.className = 'bp-record-card__chips-section';
-        const chipsTitle = String(table.dataset.bpCardsChipsTitle || '').trim();
-        if (chipsTitle) section.appendChild(textElement('p', 'bp-record-card__chips-title', chipsTitle));
-        const chips = document.createElement('div');
-        chips.className = 'bp-record-card__chips';
-        chipCells.forEach((index) => {
-          const chip = document.createElement('span');
-          chip.className = 'bp-record-card__chip';
-          const label = String(headers[index]?.textContent || '').trim();
-          const fieldKey = normalizeRecordCardField(label);
-          if (fieldKey) chip.dataset.bpCardField = fieldKey;
-          const value = document.createElement('span');
-          value.className = 'bp-record-card__chip-value';
-          if (isEmptyCardValue(cells[index])) {
-            chip.classList.add('is-empty');
-            value.textContent = '—';
-          } else {
-            value.appendChild(cloneTableCardCell(cells[index], index));
-          }
-          chip.appendChild(value);
-          if (label) chip.appendChild(textElement('span', 'bp-record-card__chip-label', label));
-          chips.appendChild(chip);
+      const cCells = chipIdxs.filter((i) => cells[i]);
+      if (cCells.length) {
+        const sec = mk('section', 'bp-record-card__chips-section'), ct = str(ds.bpCardsChipsTitle);
+        if (ct) sec.append(mk('p', 'bp-record-card__chips-title', null, ct));
+        const chips = mk('div', 'bp-record-card__chips');
+        cCells.forEach((i) => {
+          const lbl = str(headers[i]?.textContent), fk = normalizeRecordCardField(lbl);
+          const chip = mk('span', 'bp-record-card__chip', fk ? { 'data-bp-card-field': fk } : null), val = mk('span', 'bp-record-card__chip-value');
+          if (isEmptyCardValue(cells[i])) { chip.classList.add('is-empty'); val.textContent = '—'; }
+          else val.append(cloneTableCardCell(cells[i], i));
+          chip.append(val);
+          if (lbl) chip.append(mk('span', 'bp-record-card__chip-label', null, lbl));
+          chips.append(chip);
         });
-        section.appendChild(chips);
-        article.appendChild(section);
+        sec.append(chips);
+        art.append(sec);
       }
 
-      if (actionIndex >= 0 && (cells[actionIndex]?.textContent?.trim() || cells[actionIndex]?.querySelector(tableCardInteractiveSelector))) {
-        const footer = document.createElement('footer');
-        footer.className = 'bp-record-card__footer';
-        footer.appendChild(cloneTableCardCell(cells[actionIndex], actionIndex));
-        article.appendChild(footer);
+      if (actIdx >= 0 && (str(cells[actIdx]?.textContent) || $(cells[actIdx], tableCardInteractiveSelector))) {
+        const ftr = mk('footer', 'bp-record-card__footer');
+        ftr.append(cloneTableCardCell(cells[actIdx], actIdx));
+        art.append(ftr);
       }
-      return article;
+      return art;
     }));
   }
 
@@ -248,133 +167,73 @@
     responsiveTableFrames.set(table, frameId);
   }
 
-  mobileCardsMedia?.addEventListener?.('change', (event) => {
-    if (!event.matches) return;
-    document.querySelectorAll('table[data-bp-responsive-cards][data-bp-cards-dirty="1"]').forEach((table) => {
-      delete table.dataset.bpCardsDirty;
-      renderResponsiveTableCards(table);
-    });
+  mobileCardsMedia?.addEventListener?.('change', (e) => {
+    if (!e.matches) return;
+    $$(D, 'table[data-bp-responsive-cards][data-bp-cards-dirty="1"]').forEach((t) => { delete t.dataset.bpCardsDirty; renderResponsiveTableCards(t); });
   });
 
-  function enhanceResponsiveTable(table) {
-    if (!table?.matches?.('table[data-bp-responsive-cards]')) return;
-    let shell = table.closest('.bp-table-shell');
-    if (!shell && table.parentElement) {
-      shell = table.parentElement;
-      shell.classList.add('bp-table-shell');
-    }
+  function enhanceResponsiveTable(t) {
+    if (!t?.matches?.('table[data-bp-responsive-cards]')) return;
+    let shell = t.closest('.bp-table-shell');
+    if (!shell && t.parentElement) { shell = t.parentElement; shell.classList.add('bp-table-shell'); }
     if (!shell) return;
-    if (!table.id) table.id = `bp-table-${Math.random().toString(36).slice(2)}`;
-    table.dataset.bpCardsEnhanced = 'true';
+    if (!t.id) t.id = `bp-table-${Math.random().toString(36).slice(2)}`;
+    t.dataset.bpCardsEnhanced = 'true';
     shell.classList.add('bp-table-shell--responsive');
-    if (!mobileCardsMedia || mobileCardsMedia.matches) {
-      delete table.dataset.bpCardsDirty;
-      renderResponsiveTableCards(table);
-    } else {
-      table.dataset.bpCardsDirty = '1';
-    }
-    if (!responsiveTableObservers.has(table)) {
-      const observer = new MutationObserver(() => scheduleResponsiveTableCards(table));
-      // Observe the table rather than its initial tbody. Applications may replace the
-      // entire tbody while changing views, filters or pagination.
-      observer.observe(table, { childList: true, subtree: true, characterData: true });
-      responsiveTableObservers.set(table, observer);
+    if (!mobileCardsMedia || mobileCardsMedia.matches) { delete t.dataset.bpCardsDirty; renderResponsiveTableCards(t); }
+    else t.dataset.bpCardsDirty = '1';
+    if (!responsiveTableObservers.has(t)) {
+      const o = new MutationObserver(() => scheduleResponsiveTableCards(t));
+      o.observe(t, { childList: true, subtree: true, characterData: true });
+      responsiveTableObservers.set(t, o);
     }
   }
 
-  function enhanceResponsiveTables(root = document) {
-    if (root.matches?.('table[data-bp-responsive-cards]')) enhanceResponsiveTable(root);
-    root.querySelectorAll?.('table[data-bp-responsive-cards]').forEach(enhanceResponsiveTable);
+  function enhanceResponsiveTables(root = D) {
+    each(root, 'table[data-bp-responsive-cards]', enhanceResponsiveTable);
   }
 
-  enhanceSelects();
-  enhanceComboboxes();
-  enhanceMobileNavs();
-  enhanceResponsiveTables();
-  enhanceFilterDropdowns();
-  pruneEmptyRecordCardFields();
-  syncThemeToggles();
-
-  // Procesare în batch (rAF) a mutațiilor DOM pentru a evita scanări repetate la inserări în buclă.
-  const pendingAddedNodes = new Set();
-  const pendingDetails = new Set();
+  const nodeEnhancers = [enhanceSelects, enhanceComboboxes, enhanceMobileNavs, enhanceResponsiveTables, enhanceFilterDropdowns, enhanceFilterPanels, enhanceInputActions, initOtpInputs, pruneEmptyRecordCardFields, syncThemeLogos];
+  const pendingAddedNodes = new Set(), pendingDetails = new Set();
   let domMutationFrame = 0;
 
   function flushDomMutations() {
     domMutationFrame = 0;
-    pendingDetails.forEach((details) => {
-      if (details.isConnected) pruneEmptyRecordCardFields(details);
-    });
+    pendingDetails.forEach((d) => { if (d.isConnected) pruneEmptyRecordCardFields(d); });
     pendingDetails.clear();
-    pendingAddedNodes.forEach((node) => {
-      if (!node.isConnected) return;
-      enhanceSelects(node);
-      enhanceComboboxes(node);
-      enhanceMobileNavs(node);
-      enhanceResponsiveTables(node);
-      enhanceFilterDropdowns(node);
-      enhanceFilterPanels(node);
-      enhanceInputActions(node);
-      initOtpInputs(node);
-      pruneEmptyRecordCardFields(node);
-      syncThemeLogos(node);
-    });
+    pendingAddedNodes.forEach((node) => { if (node.isConnected) nodeEnhancers.forEach((fn) => fn(node)); });
     pendingAddedNodes.clear();
   }
 
-  new MutationObserver((mutations) => {
-    let hasWork = false;
-    for (const mutation of mutations) {
-      const mutationElement = mutation.target.nodeType === Node.ELEMENT_NODE
-        ? mutation.target
-        : mutation.target.parentElement;
-      const changedDropdown = mutation.type === 'childList' ? mutationElement?.closest?.('.bp-filter-dropdown') : null;
-      if (changedDropdown) {
-        pendingAddedNodes.add(changedDropdown);
-        hasWork = true;
-      }
-      const changedDetails = mutationElement?.closest?.('.bp-record-card__details, .bp-data-card__meta');
-      if (changedDetails) {
-        pendingDetails.add(changedDetails);
-        hasWork = true;
-      }
-      for (const node of mutation.addedNodes) {
-        if (node.nodeType === Node.ELEMENT_NODE) {
-          pendingAddedNodes.add(node);
-          hasWork = true;
-        }
-      }
+  new MutationObserver((ms) => {
+    let work = false;
+    for (const m of ms) {
+      const el = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+      const dd = m.type === 'childList' ? el?.closest?.('.bp-filter-dropdown') : null;
+      if (dd) { pendingAddedNodes.add(dd); work = true; }
+      const det = el?.closest?.('.bp-record-card__details,.bp-data-card__meta');
+      if (det) { pendingDetails.add(det); work = true; }
+      for (const n of m.addedNodes) if (n.nodeType === 1) { pendingAddedNodes.add(n); work = true; }
     }
-    if (hasWork && !domMutationFrame) {
-      domMutationFrame = requestAnimationFrame(flushDomMutations);
-    }
-  }).observe(document.body || document.documentElement, { childList: true, subtree: true, characterData: true });
+    if (work && !domMutationFrame) domMutationFrame = requestAnimationFrame(flushDomMutations);
+  }).observe(D.body || D.documentElement, { childList: true, subtree: true, characterData: true });
 
   let dropdownPositionFrame = 0;
-  const scheduleOpenDropdownSync = (menu) => {
+  const scheduleOpenDropdownSync = (m) => {
     cancelAnimationFrame(dropdownPositionFrame);
-    dropdownPositionFrame = requestAnimationFrame(() => {
-      if (menu) closeAllDropdowns(menu);
-      positionOpenDropdowns();
-    });
+    dropdownPositionFrame = requestAnimationFrame(() => { if (m) closeAllDropdowns(m); positionOpenDropdowns(); });
   };
 
-  new MutationObserver((mutations) => {
-    for (const mutation of mutations) {
-      const target = mutation.target;
-      if (!(target instanceof Element)) continue;
-      if (target._bpHome && (target.hidden || !target.classList.contains('is-open'))) {
-        unportalMenu(target);
-        continue;
-      }
-      const panelOfFilter = mutation.attributeName === 'hidden' && target.matches('[data-bp-mobile-filter-source] > *') ? target.closest('.bp-filter-panel.is-open') : null;
-      const openedMenu = panelOfFilter
-        || (target.matches('[data-bp-floating-menu]:not([hidden]), .bp-filter-dropdown__menu.is-open, .bp-menu-toggle-state.is-open')
-          ? target
-          : target.matches('.bp-nav-dropdown.is-open')
-            ? target.querySelector('.nav-dropdown-menu')
-            : null);
-      if (openedMenu) scheduleOpenDropdownSync(openedMenu);
+  new MutationObserver((ms) => {
+    for (const m of ms) {
+      const t = m.target;
+      if (!(t instanceof Element)) continue;
+      const closed = t.hidden || !t.classList.contains('is-open');
+      if (closed && t.matches('.bp-filter-dropdown__menu')) syncFilterDropdownCombo(t, false);
+      if (t._bpHome && closed) { unportalMenu(t); continue; }
+      const pf = m.attributeName === 'hidden' && t.matches('[data-bp-mobile-filter-source]>*') ? t.closest('.bp-filter-panel.is-open') : null;
+      const om = pf || (t.matches('[data-bp-floating-menu]:not([hidden]),.bp-filter-dropdown__menu.is-open,.bp-menu-toggle-state.is-open') ? t : t.matches('.bp-nav-dropdown.is-open') ? $(t, '.nav-dropdown-menu') : null);
+      if (om) scheduleOpenDropdownSync(om);
     }
-  }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+  }).observe(D.documentElement, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
 

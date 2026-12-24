@@ -393,9 +393,9 @@
     border-color: var(--bp-color-brand-500);
   }
 
-  .bp-choice-card--media:focus-within {
-    outline: 2px solid var(--bp-color-focus);
-    outline-offset: 2px;
+  .bp-choice-card--media:has(:focus-visible) {
+    border-color: var(--bp-color-focus);
+    outline: none;
   }
 
   .bp-choice-card__image {
