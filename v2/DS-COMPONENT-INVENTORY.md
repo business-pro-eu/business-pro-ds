@@ -211,6 +211,7 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-dashboard-section__title`
 - `bp-dashboard__grid`
 - `bp-dashboard__grid--2`
+- `bp-dashboard__grid--primary`
 - `bp-kpi`
 - `bp-kpi--centered`
 - `bp-kpi--success`
@@ -792,7 +793,7 @@ Adăugate când Pușculița, Domain Tools și CRM au renunțat la CSS-ul local. 
 | `bp-checklist-grid` | `bp-checklist-grid--3`, `bp-checklist-grid--4` | Liste de carduri din profiluri: 1 / 2 / 3-4 coloane după lățime |
 | `bp-feature-grid` | `bp-feature-grid`, `bp-feature-grid--2` | Grilă de facilități și dotări pe 4 coloane (implicit) sau 2 coloane fixe (`--2`) |
 | `bp-dashboard-grid` | `bp-dashboard-grid--3`, `bp-dashboard-grid--start` | Grilă pe 2 coloane cu carduri la înălțimea lor |
-| `bp-dashboard__grid` | `bp-dashboard__grid--start` | Cardurile din grilă își păstrează înălțimea proprie (nu se întind) |
+| `bp-dashboard__grid` | `bp-dashboard__grid--start`, `bp-dashboard__grid--primary` | Cardurile din grilă își păstrează înălțimea proprie (`--start`) sau se împart asimetric `1.55fr / 1fr` pe desktop (`--primary`) |
 | `bp-list-stack` | `bp-list-stack--limited`, `bp-list-stack--rows` | Pattern extras din platformă (vezi advanced.css) |
 | `bp-login-card` | `bp-login-card--lg-logo` | Pattern extras din platformă (vezi advanced.css) |
 | `bp-login-page` | `bp-login-page--footer` | Pattern extras din platformă (vezi advanced.css) |
