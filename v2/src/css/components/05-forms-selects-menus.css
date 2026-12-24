@@ -545,8 +545,8 @@
   .bp-select:focus,
   .bp-textarea:focus {
     background: var(--bp-field-bg-focus);
-    border-color: var(--bp-field-border-focus);
-    box-shadow: var(--bp-shadow-focus);
+    border-color: var(--bp-color-border-strong);
+    box-shadow: none;
   }
 
   .bp-input[aria-invalid="true"],

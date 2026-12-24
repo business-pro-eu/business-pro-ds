@@ -956,7 +956,7 @@ Primitive complete pentru structura mobile-first cu Sidebar Liquid Glass pe desk
 
 - `bp-shell`, `bp-shell__main`, `bp-shell__content`: layout responsive cu sidebar lateral flotant `260px` pe desktop și canvas fluid pe mobil cu spațiu sigur jos.
 - `bp-sidebar`, `bp-sidebar__brand`, `bp-sidebar__brand-copy`, `bp-sidebar__brand-title`, `bp-sidebar__brand-sub`, `bp-sidebar__group`, `bp-sidebar__label`, `bp-sidebar__nav`, `bp-sidebar__item`, `bp-sidebar__footer`, `bp-sidebar__search`, `bp-sidebar__kbd`: sidebar flotant Liquid Glass sticky pe desktop.
-- `bp-chrome-bar`, `bp-chrome-bar__inner`, `bp-chrome-bar__brand`, `bp-chrome-bar__tools`, `bp-chrome-pill`, `bp-chrome-pill__btn`: bară de navigație superioară cu scroll edge veil și pilule flotante Liquid Glass.
+- `bp-chrome-bar`, `bp-chrome-bar__inner`, `bp-chrome-bar__brand`, `bp-chrome-bar__tools`, `bp-chrome-pill`, `bp-chrome-pill__btn`, `bp-chrome-pill__btn--desktop-only`: bară de navigație superioară cu scroll edge veil și pilule flotante Liquid Glass.
 - `bp-bottom-chrome`, `bp-tabbar`, `bp-tabbar__item`, `bp-tabbar__label`: bară mobilă flotantă Liquid Glass (`62px`) împerecheată cu `bp-search-orb` (`62×62px`).
 - `bp-large-header`, `bp-large-title`, `bp-large-subtitle`, `bp-section-group`, `bp-section-group__head`, `bp-section-group__title`: titlu mare tipografic și antete proeminente deasupra cardurilor opace.
 - `bp-inset-list`, `bp-inset-list__mobile`: listă grupată continuă (`r=26px`) cu separatoare hairline inset de `1px`.

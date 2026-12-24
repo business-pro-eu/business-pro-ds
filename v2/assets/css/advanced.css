@@ -913,8 +913,8 @@ select.bp-native-select[hidden],
 .bp-badge--sm { min-height: 1.35rem; padding-inline: var(--bp-space-1); font-size: .65rem; }
 
 /* Buton secundar: umplut neutru, între primary și ghost. */
-.bp-button--secondary { color: var(--bp-color-text-strong); background: var(--bp-color-surface); border: 1px solid var(--bp-color-border-strong); }
-.bp-button--secondary:hover { color: var(--bp-button-primary-text-hover, var(--bp-button-primary-text)); background: var(--bp-button-primary-bg-hover); border-color: var(--bp-button-primary-bg-hover); }
+.bp-button--secondary { color: var(--bp-color-text-strong); background: var(--bp-button-bg); border: 1px solid var(--bp-button-border); }
+.bp-button--secondary:hover { color: var(--bp-color-text-strong); background: var(--bp-button-bg-hover); border-color: var(--bp-color-border); filter: none; }
 /* Buton doar cu pictogramă bazat pe bp-button (păstrează tematica și stilul butonului părinte). */
 .bp-button--icon-only {
   width: var(--bp-control-height-md);
@@ -1931,6 +1931,18 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   color: var(--bp-color-text-strong);
   background: var(--bp-filter-bg-hover, var(--bp-button-bg-hover));
   border-color: color-mix(in srgb, var(--bp-button-border) 72%, var(--bp-color-text-strong));
+}
+.bp-chrome-pill :is(.bp-button, .bp-button--secondary, .bp-icon-button, .bp-filter-trigger) {
+  color: var(--bp-color-text-strong);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.bp-chrome-pill :is(.bp-button, .bp-button--secondary, .bp-icon-button, .bp-filter-trigger):is(:hover, :focus-visible) {
+  color: var(--bp-color-text-strong);
+  background: var(--bp-fill-quaternary);
+  border-color: transparent;
+  filter: none;
 }
 /* An unread dot sits on the corner of the button instead of beside the icon. */
 .bp-icon-button:has(> .bp-status-dot) { position: relative; }

@@ -463,10 +463,13 @@
   }
 
   .bp-empty__icon {
-    display: grid;
+    display: inline-flex;
     width: 3.5rem;
+    min-width: 3.5rem;
     height: 3.5rem;
-    place-items: center;
+    padding: 0.9rem;
+    align-items: center;
+    justify-content: center;
     color: var(--bp-color-brand-text);
     background: var(--bp-kpi-brand-bg);
     border-radius: var(--bp-radius-full);

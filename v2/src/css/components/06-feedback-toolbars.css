@@ -192,6 +192,10 @@
     --bp-cluster-gap: var(--bp-space-2);
   }
 
+  .bp-data-toolbar > .bp-cluster:empty {
+    display: none;
+  }
+
   .bp-data-toolbar--glass {
     padding: var(--bp-space-3);
     background: var(--bp-card-bg);

@@ -371,6 +371,6 @@
 .bp-badge--sm { min-height: 1.35rem; padding-inline: var(--bp-space-1); font-size: .65rem; }
 
 /* Buton secundar: umplut neutru, între primary și ghost. */
-.bp-button--secondary { color: var(--bp-color-text-strong); background: var(--bp-color-surface); border: 1px solid var(--bp-color-border-strong); }
-.bp-button--secondary:hover { color: var(--bp-button-primary-text-hover, var(--bp-button-primary-text)); background: var(--bp-button-primary-bg-hover); border-color: var(--bp-button-primary-bg-hover); }
+.bp-button--secondary { color: var(--bp-color-text-strong); background: var(--bp-button-bg); border: 1px solid var(--bp-button-border); }
+.bp-button--secondary:hover { color: var(--bp-color-text-strong); background: var(--bp-button-bg-hover); border-color: var(--bp-color-border); filter: none; }
 

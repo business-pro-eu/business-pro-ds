@@ -41,8 +41,8 @@
   .bp-textarea:focus-visible {
     outline: 2px solid var(--bp-color-focus);
     outline-offset: 2px;
-    border-color: var(--bp-field-border-focus);
-    box-shadow: var(--bp-shadow-focus);
+    border-color: transparent;
+    box-shadow: none;
   }
 
   .bp-button--secondary {

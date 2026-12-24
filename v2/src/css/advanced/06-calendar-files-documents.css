@@ -389,6 +389,18 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   background: var(--bp-filter-bg-hover, var(--bp-button-bg-hover));
   border-color: color-mix(in srgb, var(--bp-button-border) 72%, var(--bp-color-text-strong));
 }
+.bp-chrome-pill :is(.bp-button, .bp-button--secondary, .bp-icon-button, .bp-filter-trigger) {
+  color: var(--bp-color-text-strong);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.bp-chrome-pill :is(.bp-button, .bp-button--secondary, .bp-icon-button, .bp-filter-trigger):is(:hover, :focus-visible) {
+  color: var(--bp-color-text-strong);
+  background: var(--bp-fill-quaternary);
+  border-color: transparent;
+  filter: none;
+}
 /* An unread dot sits on the corner of the button instead of beside the icon. */
 .bp-icon-button:has(> .bp-status-dot) { position: relative; }
 .bp-icon-button > .bp-status-dot { position: absolute; top: 0.125rem; right: 0.125rem; outline: 2px solid var(--bp-color-bg); }

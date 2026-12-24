@@ -166,6 +166,16 @@
       flex-wrap: nowrap;
     }
 
+    .bp-data-toolbar > [data-bp-mobile-filter-source] {
+      display: none;
+    }
+
+    .bp-data-toolbar .bp-search-box--toolbar {
+      margin-left: 0;
+      min-width: 0;
+      flex: 1 1 11rem;
+    }
+
     .bp-data-toolbar .bp-mobile-filter-trigger {
       flex: 0 0 auto;
     }
@@ -231,7 +241,13 @@
     }
 
     .bp-chart--responsive-period {
-      grid-template-columns: repeat(6, minmax(2.5rem, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--bp-space-1);
+    }
+
+    .bp-chart--responsive-period .bp-chart__label {
+      font-size: 0.625rem;
+      letter-spacing: -0.02em;
     }
 
     .bp-chart--responsive-period .bp-chart__group--extended {
