@@ -1,10 +1,6 @@
-/* Attendance calendar (Prezență tab): the card, a Mon–Fri grid and per-day colours built from
-   the DS status tokens (hex fallbacks keep it readable if a stop is missing). */
 .bp-day-cal { margin-bottom: var(--bp-space-4); grid-template-columns: minmax(0, 1fr); }
 .bp-day-cal__toolbar { display: flex; align-items: center; gap: var(--bp-space-2) var(--bp-space-3); flex-wrap: wrap; margin-bottom: var(--bp-space-3); }
 .bp-day-cal__spacer { flex: 1 1 0; }
-/* DS governance exception: .bp-filter-dropdown__menu has no closed state of its own (same note
-   as the school-year filter), so it is hidden until .is-open; long lists scroll. */
 .bp-day-cal__drop .bp-filter-trigger { justify-content: center; text-align: center; }
 .bp-day-cal__drop .bp-filter-dropdown__menu { display: none; left: 0; right: auto; min-width: 14rem; max-height: 16rem; overflow-y: auto; }
 .bp-day-cal__drop .bp-filter-dropdown__menu.is-open { display: grid; }
@@ -20,14 +16,11 @@
 .bp-day-cal__cell .bp-icon { font-size: 1rem; }
 /* present / absent mark: top-right corner */
 .bp-day-cal__cell--present > .bp-icon, .bp-day-cal__cell--absent > .bp-icon { position: absolute; top: var(--bp-space-3); right: var(--bp-space-3); }
-/* The day number is bold and sits on the same vertical axis as the icon below it: both get a
-   1rem-wide box with centred content (a two-digit day just spills a little to each side). */
 .bp-day-cal__num { font-size: 1rem; font-weight: 700; line-height: 1; width: 1rem; text-align: center; white-space: nowrap; overflow: visible; }
 .bp-day-cal__tag > .bp-icon { width: 1rem; text-align: center; flex: none; }
 .bp-day-cal__tag { display: inline-flex; align-items: center; gap: 0.25rem; padding-inline: 0; color: inherit; background: transparent; }
 button.bp-day-cal__cell { cursor: pointer; width: 100%; }
 button.bp-day-cal__cell:hover { border-color: var(--bp-color-text-muted); }
-/* Zi fără date (în afara perioadei sau în viitor): cardul și bordura rămân normale, se estompează doar numărul și contorul; activitățile programate își păstrează culorile. */
 .bp-day-cal__cell--off > :not(.bp-day-cal__acts) { opacity: 0.4; }
 .bp-day-cal__cell--today { outline: 2px solid var(--bp-calendar-today-border); outline-offset: -2px; }
 .bp-day-cal__cell--present, .bp-day-cal__swatch--present { background: var(--bp-color-success-100); border-color: var(--bp-color-success-600); color: var(--bp-color-success-700); }
@@ -389,17 +382,23 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   background: var(--bp-filter-bg-hover, var(--bp-button-bg-hover));
   border-color: color-mix(in srgb, var(--bp-button-border) 72%, var(--bp-color-text-strong));
 }
-.bp-chrome-pill :is(.bp-button, .bp-button--secondary, .bp-icon-button, .bp-filter-trigger) {
+.bp-chrome-pill :is(.bp-button, .bp-button--secondary, .bp-icon-button, .bp-filter-trigger, .bp-chrome-pill__btn) {
   color: var(--bp-color-text-strong);
   background: transparent;
   border-color: transparent;
   box-shadow: none;
 }
-.bp-chrome-pill :is(.bp-button, .bp-button--secondary, .bp-icon-button, .bp-filter-trigger):is(:hover, :focus-visible) {
+.bp-chrome-pill :is(.bp-button, .bp-button--secondary, .bp-icon-button, .bp-filter-trigger, .bp-chrome-pill__btn):is(:hover, :focus-visible) {
   color: var(--bp-color-text-strong);
   background: var(--bp-fill-quaternary);
   border-color: transparent;
   filter: none;
+}
+.bp-chrome-pill .bp-chrome-pill__btn[aria-expanded="true"] {
+  background: var(--bp-fill-secondary);
+}
+.bp-chrome-pill .bp-chrome-pill__btn[aria-expanded="true"]:is(:hover, :focus-visible) {
+  background: var(--bp-fill-primary);
 }
 /* An unread dot sits on the corner of the button instead of beside the icon. */
 .bp-icon-button:has(> .bp-status-dot) { position: relative; }
