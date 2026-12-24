@@ -395,11 +395,11 @@
     min-height: 1.75rem;
   }
 
-  :where(.bp-icon-button--primary, .bp-icon-button--danger, .bp-icon-button--success, .bp-icon-button--info, .bp-icon-button--warning) {
+  .bp-icon-button:is(.bp-icon-button--primary, .bp-icon-button--danger, .bp-icon-button--success, .bp-icon-button--info, .bp-icon-button--warning) {
     color: var(--bp-ib-fg);
     background: color-mix(in oklab, var(--bp-ib-fg) 16%, transparent);
   }
-  :where(.bp-icon-button--primary, .bp-icon-button--danger, .bp-icon-button--success, .bp-icon-button--info, .bp-icon-button--warning):is(:hover, :focus-visible) {
+  .bp-icon-button:is(.bp-icon-button--primary, .bp-icon-button--danger, .bp-icon-button--success, .bp-icon-button--info, .bp-icon-button--warning):is(:hover, :focus-visible) {
     color: var(--bp-ib-hover-fg, var(--bp-color-on-dark));
     background: var(--bp-ib-fg);
   }
