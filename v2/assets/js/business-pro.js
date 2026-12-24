@@ -1326,6 +1326,18 @@
     });
   }
 
+  function closeNavDocks(except = null, focus = false) {
+    document.querySelectorAll('[data-bp-nav-dock].is-open').forEach((d) => {
+      if (d === except) return;
+      d.classList.remove('is-open');
+      const t = d.querySelector('.bp-nav-dock__toggle');
+      t?.setAttribute('aria-expanded', 'false');
+      const p = d.querySelector('.bp-nav-dock__panel');
+      if (p) p.hidden = true;
+      if (focus) t?.focus();
+    });
+  }
+
   // Handle menu triggers before application-level click handlers can stop
   // propagation. This keeps the shared overflow component reliable in legacy
   // applications that still own document or toolbar click listeners.
@@ -1350,6 +1362,7 @@
     event.stopPropagation();
     const willOpen = menu.hidden;
     closeAllDropdowns(willOpen ? menu : null);
+    if (willOpen) closeNavDocks();
     menu.hidden = !willOpen;
     menu.classList.toggle('is-open', willOpen);
     floatingToggle.setAttribute('aria-expanded', String(willOpen));
@@ -1425,6 +1438,20 @@
       return;
     }
 
+    const dockToggle = event.target.closest('[data-bp-nav-dock] .bp-nav-dock__toggle');
+    if (dockToggle) {
+      const dock = dockToggle.closest('[data-bp-nav-dock]');
+      const open = !dock.classList.contains('is-open');
+      if (open) { closeFloatingMenus(); closeSelectControls(); closeComboboxes(); closeLegacyDropdowns(); }
+      closeNavDocks(open ? dock : null);
+      dock.classList.toggle('is-open', open);
+      dockToggle.setAttribute('aria-expanded', String(open));
+      const p = dock.querySelector('.bp-nav-dock__panel');
+      if (p) p.hidden = !open;
+      return;
+    }
+    if (event.target.closest('[data-bp-nav-dock].is-open :is(.bp-sidebar__item, .bp-sidebar__search, .bp-nav-dock__brand)')) closeNavDocks();
+
     const dialogClose = event.target.closest('[data-bp-dialog-close]');
     if (dialogClose) {
       closeDialog(dialogClose.closest('.bp-modal-backdrop'));
@@ -1442,6 +1469,7 @@
     if (!eventTargetInsideSelect(event)) closeSelectControls();
     const inFilterPortal = event.target.closest('.bp-menu-portal')?._bpHome?.parent?.closest?.('.bp-filter-panel');
     if (!event.target.closest('[data-bp-floating-root]') && !inFilterPortal) closeFloatingMenus();
+    if (!event.target.closest('[data-bp-nav-dock]')) closeNavDocks();
     if (!event.target.closest('.bp-filter-dropdown, .nav-dropdown, .bp-menu-portal')) closeLegacyDropdowns();
   });
 
@@ -1505,7 +1533,10 @@
       closeComboboxes();
       closeLegacyDropdowns();
       if (activeDialog) closeDialog();
-      else closeFloatingMenus();
+      else {
+        closeFloatingMenus();
+        if (document.querySelector('[data-bp-nav-dock].is-open')) closeNavDocks(null, true);
+      }
       return;
     }
 
@@ -1522,7 +1553,7 @@
       first.focus();
     }
   });
-  /* ── Toast notifications ─────────────────────────────────────────── */
+  /* Toast notifications */
 
   let toastStack = null;
 
@@ -1535,14 +1566,7 @@
     return toastStack;
   }
 
-  /**
-   * Afișează o notificare temporară.
-   * @param {string} message Mesaj text simplu; nu este interpretat ca HTML.
-   * @param {'success'|'danger'|'error'|'warning'|'info'} type Tip semantic.
-   * @param {number} duration Milisecunde până la închidere; 0 păstrează mesajul deschis.
-   * @param {Function} onDismiss Callback apelat o singură dată la închidere.
-   * @returns {{ element: HTMLElement, dismiss: Function } | null}
-   */
+  // Afișează o notificare temporară (text simplu).
   function showToast(message, type = 'info', duration = 4000, onDismiss) {
     const normalizedType = type === 'error' ? 'danger' : type;
     const validType = ['success', 'danger', 'warning', 'info'].includes(normalizedType) ? normalizedType : 'info';
@@ -1593,10 +1617,8 @@
 
   enhanceFilterPanels();
 
-  // API global simplu pentru aplicațiile care încarcă DS-ul ca script clasic.
   window.BPToast = showToast;
 
-  // data-bp-toast="success|danger|warning|info" on a server-rendered alert: shown as a toast instead (the alert stays visible without JavaScript).
   document.querySelectorAll('[data-bp-toast]').forEach((el) => {
     const type = el.dataset.bpToast || 'info';
     showToast(el.textContent, type, type === 'success' || type === 'info' ? 4000 : 9000);
@@ -1624,9 +1646,7 @@
     pruneEmptyRecordCardFields,
     toast: showToast
   };
-  // Cod de 6 cifre în 6 celule vizuale peste un singur <input> real: input[data-bp-otp="plain"] (doar cod) sau "recovery" (cod sau cod de recuperare, cu comutator).
-  // Un singur <input autocomplete="one-time-code"> permite completarea automată atomică (Safari Mail/SMS, manageri de parole) fără sărituri de focus.
-  // Fără JS rămâne câmpul simplu. Etichete (opțional): data-bp-otp-label, data-bp-otp-recovery-label, data-bp-otp-code-label.
+  // OTP 6 cifre peste un singur <input> (data-bp-otp="plain|recovery").
   function initOtpInputs(root = document) {
     const LEN = 6;
     const inputs = [];
@@ -1785,9 +1805,7 @@
   }
   initOtpInputs();
 
-  // Butoanele din câmp (arată parola, copiază) rămân dezactivate cât timp câmpul este gol. Cele care completează câmpul
-  // (ex: generare parolă) se marchează cu data-bp-keep-enabled. Pentru valori setate din JS fără eveniment, interceptăm
-  // setter-ul nativ `value` pe fiecare câmp din `.bp-input-action` (reactiv, fără polling cu setInterval).
+  // Dezactivează butoanele din .bp-input-action cât timp câmpul e gol (cu excepția data-bp-keep-enabled).
   const nativeInputValueDesc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
 
   function syncInputActionWrap(wrap) {
@@ -1851,8 +1869,7 @@
   });
   enhanceInputActions();
 
-  // Telemetrie de diagnostic: erori JavaScript, încărcări lente, depășire orizontală, încălcări CSP și Web Vitals, trimise către endpointul din <html data-bp-client-events="…">.
-  // Fără atribut nu colectăm nimic. Max. 20 evenimente/pagină, inclusiv cel mult 5 observații de ecran și 5 încălcări CSP.
+  // Telemetrie opțională către <html data-bp-client-events>.
   (function () {
     const endpoint = document.documentElement.getAttribute('data-bp-client-events');
     if (!endpoint) { return; }

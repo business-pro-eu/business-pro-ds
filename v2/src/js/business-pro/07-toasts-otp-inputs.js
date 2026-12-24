@@ -1,4 +1,4 @@
-  /* ── Toast notifications ─────────────────────────────────────────── */
+  /* Toast notifications */
 
   let toastStack = null;
 
@@ -11,14 +11,7 @@
     return toastStack;
   }
 
-  /**
-   * Afișează o notificare temporară.
-   * @param {string} message Mesaj text simplu; nu este interpretat ca HTML.
-   * @param {'success'|'danger'|'error'|'warning'|'info'} type Tip semantic.
-   * @param {number} duration Milisecunde până la închidere; 0 păstrează mesajul deschis.
-   * @param {Function} onDismiss Callback apelat o singură dată la închidere.
-   * @returns {{ element: HTMLElement, dismiss: Function } | null}
-   */
+  // Afișează o notificare temporară (text simplu).
   function showToast(message, type = 'info', duration = 4000, onDismiss) {
     const normalizedType = type === 'error' ? 'danger' : type;
     const validType = ['success', 'danger', 'warning', 'info'].includes(normalizedType) ? normalizedType : 'info';
@@ -69,10 +62,8 @@
 
   enhanceFilterPanels();
 
-  // API global simplu pentru aplicațiile care încarcă DS-ul ca script clasic.
   window.BPToast = showToast;
 
-  // data-bp-toast="success|danger|warning|info" on a server-rendered alert: shown as a toast instead (the alert stays visible without JavaScript).
   document.querySelectorAll('[data-bp-toast]').forEach((el) => {
     const type = el.dataset.bpToast || 'info';
     showToast(el.textContent, type, type === 'success' || type === 'info' ? 4000 : 9000);
@@ -100,9 +91,7 @@
     pruneEmptyRecordCardFields,
     toast: showToast
   };
-  // Cod de 6 cifre în 6 celule vizuale peste un singur <input> real: input[data-bp-otp="plain"] (doar cod) sau "recovery" (cod sau cod de recuperare, cu comutator).
-  // Un singur <input autocomplete="one-time-code"> permite completarea automată atomică (Safari Mail/SMS, manageri de parole) fără sărituri de focus.
-  // Fără JS rămâne câmpul simplu. Etichete (opțional): data-bp-otp-label, data-bp-otp-recovery-label, data-bp-otp-code-label.
+  // OTP 6 cifre peste un singur <input> (data-bp-otp="plain|recovery").
   function initOtpInputs(root = document) {
     const LEN = 6;
     const inputs = [];
@@ -261,9 +250,7 @@
   }
   initOtpInputs();
 
-  // Butoanele din câmp (arată parola, copiază) rămân dezactivate cât timp câmpul este gol. Cele care completează câmpul
-  // (ex: generare parolă) se marchează cu data-bp-keep-enabled. Pentru valori setate din JS fără eveniment, interceptăm
-  // setter-ul nativ `value` pe fiecare câmp din `.bp-input-action` (reactiv, fără polling cu setInterval).
+  // Dezactivează butoanele din .bp-input-action cât timp câmpul e gol (cu excepția data-bp-keep-enabled).
   const nativeInputValueDesc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
 
   function syncInputActionWrap(wrap) {
@@ -327,8 +314,7 @@
   });
   enhanceInputActions();
 
-  // Telemetrie de diagnostic: erori JavaScript, încărcări lente, depășire orizontală, încălcări CSP și Web Vitals, trimise către endpointul din <html data-bp-client-events="…">.
-  // Fără atribut nu colectăm nimic. Max. 20 evenimente/pagină, inclusiv cel mult 5 observații de ecran și 5 încălcări CSP.
+  // Telemetrie opțională către <html data-bp-client-events>.
   (function () {
     const endpoint = document.documentElement.getAttribute('data-bp-client-events');
     if (!endpoint) { return; }

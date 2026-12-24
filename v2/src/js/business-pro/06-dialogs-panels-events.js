@@ -125,6 +125,18 @@
     });
   }
 
+  function closeNavDocks(except = null, focus = false) {
+    document.querySelectorAll('[data-bp-nav-dock].is-open').forEach((d) => {
+      if (d === except) return;
+      d.classList.remove('is-open');
+      const t = d.querySelector('.bp-nav-dock__toggle');
+      t?.setAttribute('aria-expanded', 'false');
+      const p = d.querySelector('.bp-nav-dock__panel');
+      if (p) p.hidden = true;
+      if (focus) t?.focus();
+    });
+  }
+
   // Handle menu triggers before application-level click handlers can stop
   // propagation. This keeps the shared overflow component reliable in legacy
   // applications that still own document or toolbar click listeners.
@@ -149,6 +161,7 @@
     event.stopPropagation();
     const willOpen = menu.hidden;
     closeAllDropdowns(willOpen ? menu : null);
+    if (willOpen) closeNavDocks();
     menu.hidden = !willOpen;
     menu.classList.toggle('is-open', willOpen);
     floatingToggle.setAttribute('aria-expanded', String(willOpen));
@@ -224,6 +237,20 @@
       return;
     }
 
+    const dockToggle = event.target.closest('[data-bp-nav-dock] .bp-nav-dock__toggle');
+    if (dockToggle) {
+      const dock = dockToggle.closest('[data-bp-nav-dock]');
+      const open = !dock.classList.contains('is-open');
+      if (open) { closeFloatingMenus(); closeSelectControls(); closeComboboxes(); closeLegacyDropdowns(); }
+      closeNavDocks(open ? dock : null);
+      dock.classList.toggle('is-open', open);
+      dockToggle.setAttribute('aria-expanded', String(open));
+      const p = dock.querySelector('.bp-nav-dock__panel');
+      if (p) p.hidden = !open;
+      return;
+    }
+    if (event.target.closest('[data-bp-nav-dock].is-open :is(.bp-sidebar__item, .bp-sidebar__search, .bp-nav-dock__brand)')) closeNavDocks();
+
     const dialogClose = event.target.closest('[data-bp-dialog-close]');
     if (dialogClose) {
       closeDialog(dialogClose.closest('.bp-modal-backdrop'));
@@ -241,6 +268,7 @@
     if (!eventTargetInsideSelect(event)) closeSelectControls();
     const inFilterPortal = event.target.closest('.bp-menu-portal')?._bpHome?.parent?.closest?.('.bp-filter-panel');
     if (!event.target.closest('[data-bp-floating-root]') && !inFilterPortal) closeFloatingMenus();
+    if (!event.target.closest('[data-bp-nav-dock]')) closeNavDocks();
     if (!event.target.closest('.bp-filter-dropdown, .nav-dropdown, .bp-menu-portal')) closeLegacyDropdowns();
   });
 
@@ -304,7 +332,10 @@
       closeComboboxes();
       closeLegacyDropdowns();
       if (activeDialog) closeDialog();
-      else closeFloatingMenus();
+      else {
+        closeFloatingMenus();
+        if (document.querySelector('[data-bp-nav-dock].is-open')) closeNavDocks(null, true);
+      }
       return;
     }
 
