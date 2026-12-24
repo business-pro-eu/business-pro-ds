@@ -797,7 +797,7 @@
   }
 
   .bp-icon-button {
-    --bp-icon-button-color: var(--bp-button-primary-bg);
+    --bp-icon-button-color: var(--bp-fill-tertiary);
     display: inline-grid;
     width: var(--bp-icon-button-size);
     height: var(--bp-icon-button-size);
@@ -805,9 +805,9 @@
     min-height: var(--bp-icon-button-size);
     padding: 0;
     place-items: center;
-    color: var(--bp-icon-button-icon);
+    color: var(--bp-color-text-strong);
     background: var(--bp-icon-button-color);
-    border: 1px solid var(--bp-icon-button-color);
+    border: 1px solid transparent;
     border-radius: var(--bp-radius-full);
     box-shadow: none;
     font-size: var(--bp-font-size-xs);
@@ -817,9 +817,9 @@
 
   .bp-icon-button:hover,
   .bp-icon-button:focus-visible {
-    color: var(--bp-icon-button-icon);
-    background: var(--bp-button-primary-bg-hover);
-    border-color: var(--bp-button-primary-bg-hover);
+    color: var(--bp-color-text-strong);
+    background: var(--bp-fill-primary);
+    border-color: transparent;
   }
 
   .bp-button .bp-icon,
@@ -838,45 +838,25 @@
     min-height: 1.75rem;
   }
 
-  .bp-icon-button--danger { --bp-icon-button-color: var(--bp-color-danger-600); }
-  .bp-icon-button--success { --bp-icon-button-color: var(--bp-color-success-600); }
-  .bp-icon-button--info { --bp-icon-button-color: var(--bp-color-info-600); }
-  .bp-icon-button--warning { --bp-icon-button-color: var(--bp-color-warning-600); }
-  .bp-icon-button--neutral { --bp-icon-button-color: var(--bp-gray); }
-
-  /* Cromul antetului, paginării și meniurilor rămâne neutru (gri) când butonul nu are culoare proprie. */
-  :where(.bp-app-header, .bp-header-tools, .bp-pagination, .bp-pagination--inline, .bp-overflow, .bp-mobile-group-menu) .bp-icon-button:not(.bp-icon-button--danger, .bp-icon-button--success, .bp-icon-button--info, .bp-icon-button--warning, .bp-icon-button--neutral) {
-    color: var(--bp-color-text-strong);
-    background: var(--bp-button-bg);
-    border-color: transparent;
+  :where(.bp-icon-button--primary, .bp-icon-button--danger, .bp-icon-button--success, .bp-icon-button--info, .bp-icon-button--warning) {
+    color: var(--bp-ib-fg);
+    background: color-mix(in oklab, var(--bp-ib-fg) 16%, transparent);
   }
-
-  :where(.bp-app-header, .bp-header-tools, .bp-pagination, .bp-pagination--inline, .bp-overflow, .bp-mobile-group-menu) .bp-icon-button:not(.bp-icon-button--danger, .bp-icon-button--success, .bp-icon-button--info, .bp-icon-button--warning, .bp-icon-button--neutral):hover {
-    color: var(--bp-color-text-strong);
-    background: var(--bp-button-bg-hover);
-    border-color: transparent;
+  :where(.bp-icon-button--primary, .bp-icon-button--danger, .bp-icon-button--success, .bp-icon-button--info, .bp-icon-button--warning):is(:hover, :focus-visible) {
+    color: var(--bp-ib-hover-fg, var(--bp-color-on-dark));
+    background: var(--bp-ib-fg);
   }
+  .bp-icon-button--primary { --bp-ib-fg: var(--bp-color-brand-500); --bp-ib-hover-fg: var(--bp-icon-button-icon); }
+  .bp-icon-button--danger { --bp-ib-fg: var(--bp-color-danger-600); --bp-ib-hover-fg: var(--bp-color-on-danger); }
+  .bp-icon-button--success { --bp-ib-fg: var(--bp-color-success-600); }
+  .bp-icon-button--info { --bp-ib-fg: var(--bp-color-info-600); }
+  .bp-icon-button--warning { --bp-ib-fg: var(--bp-color-warning-600); --bp-ib-hover-fg: var(--bp-icon-button-icon); }
+  .bp-icon-button--neutral { color: var(--bp-color-text-muted); background: var(--bp-fill-tertiary); }
 
-  /* Close button of modals and sheets: clean circular chrome button. */
-  .bp-modal__header .bp-icon-button {
-    min-height: var(--bp-control-height-sm);
-    flex: none;
-    color: var(--bp-color-text-strong);
-    background: var(--bp-button-bg);
-    border-color: transparent;
-    font-size: var(--bp-font-size-xs);
-  }
-
-  .bp-modal__header .bp-icon-button:hover {
-    color: var(--bp-color-text-strong);
-    background: var(--bp-button-bg-hover);
-    border-color: transparent;
-  }
+  .bp-modal__header .bp-icon-button { min-height: var(--bp-control-height-sm); flex: none; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .bp-icon-button:active:not(:disabled) {
-      transform: scale(0.94);
-    }
+    .bp-icon-button:active:not(:disabled) { transform: scale(0.92); }
   }
 
   .bp-status-icon--success {
@@ -2101,15 +2081,31 @@
   .bp-textarea {
     width: 100%;
     min-height: var(--bp-input-height);
-    padding: 0 var(--bp-space-3);
+    padding: 0 var(--bp-space-4);
     color: var(--bp-color-text);
-    background: var(--bp-field-bg);
-    border: 1px solid var(--bp-field-border);
+    background: var(--bp-fill-quaternary);
+    border: 0.5px solid transparent;
     border-radius: var(--bp-input-radius);
     outline: none;
     caret-color: var(--bp-color-brand-500);
     font-size: 1rem;
     transition: background var(--bp-transition-fast), border-color var(--bp-transition-fast), box-shadow var(--bp-transition-fast), opacity var(--bp-transition-fast);
+  }
+
+  .bp-input:focus,
+  .bp-select:focus,
+  .bp-textarea:focus {
+    background: var(--bp-fill-tertiary);
+    border-color: color-mix(in oklab, var(--bp-color-brand-500) 65%, transparent);
+  }
+
+  @media (max-width: 47.999rem) {
+    .bp-input,
+    .bp-select,
+    .bp-textarea {
+      min-height: 3rem;
+      font-size: 1.0625rem;
+    }
   }
 
   .bp-textarea {
@@ -2774,6 +2770,8 @@
   .bp-switch:active .bp-switch__track::after {
     background: var(--bp-lens-bg);
     box-shadow: var(--bp-lens-shadow);
+    -webkit-backdrop-filter: var(--bp-lens-backdrop);
+    backdrop-filter: var(--bp-lens-backdrop);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -3320,6 +3318,13 @@
 
   .bp-data-cards > .bp-empty {
     grid-column: 1 / -1;
+  }
+
+  @media (max-width: 47.999rem) {
+    .bp-data-cards:has(> .bp-record-card) { gap: 0; background: var(--bp-color-surface); border-radius: 1.5rem; box-shadow: var(--bp-shadow-card); overflow: hidden; }
+    .bp-data-cards > .bp-record-card { padding: 0.875rem 1rem; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+    .bp-data-cards > .bp-record-card + .bp-record-card { position: relative; }
+    .bp-data-cards > .bp-record-card + .bp-record-card::before { position: absolute; inset: 0 0 auto 1rem; height: 0.5px; content: ""; background: var(--bp-color-border); }
   }
 
   .bp-record-card {
@@ -3926,6 +3931,14 @@
   .bp-modal--lg { --bp-modal-width: 48rem; }
   .bp-modal--tall { max-height: min(52rem, calc(100dvh - var(--bp-space-12))); }
 
+  .bp-modal--alert { --bp-modal-width: 18.75rem; width: min(100%, 18.75rem); padding: 1.375rem 1rem 1rem; gap: 1rem; border-radius: 2.125rem; }
+  .bp-modal--alert::before { display: none; }
+  .bp-modal__alert-copy { display: flex; flex-direction: column; gap: 0.375rem; padding-inline: 0.375rem; }
+  .bp-modal__alert-title { margin: 0; color: var(--bp-color-text-strong); font: 600 1.0625rem/1.3 var(--bp-font-sans); letter-spacing: -0.02em; }
+  .bp-modal__alert-msg { margin: 0; color: var(--bp-color-text-muted); font-size: 0.9375rem; line-height: 1.38; }
+  .bp-modal__alert-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; }
+  .bp-modal__alert-actions > .bp-button { width: 100%; height: 3rem; min-height: 3rem; padding-inline: var(--bp-space-3); border-radius: var(--bp-radius-full); font-size: 1rem; font-weight: 600; }
+
   /* Modal de previzualizare document (aproape tot ecranul). */
   .bp-modal--preview { max-height: 92vh; }
 
@@ -3988,12 +4001,7 @@
     border-radius: 0;
   }
 
-  .bp-modal__header {
-    /* The modal is the only enclosing surface. Header and footer are layout
-       rails, not secondary cards or separated panels. */
-    border: 0;
-    border-radius: 0;
-  }
+  .bp-modal__header { border: 0; border-radius: 0; }
 
   .bp-modal__title {
     margin: 0;
@@ -4028,9 +4036,6 @@
     flex: 1 1 auto;
   }
 
-  /* Support-card modals use a dashboard-section hierarchy for backwards
-     compatibility. The modal itself remains the sole surface: its body and
-     content tile must not introduce a second card, border or padding layer. */
   .bp-modal--support-card > .bp-modal__header.bp-dashboard-section__header,
   .bp-modal--support-card > .bp-modal__support-footer.bp-dashboard-section__header {
     padding: 0;
@@ -4065,8 +4070,6 @@
     margin-top: var(--bp-space-4);
   }
 
-  /* A form grid that scrolls as a modal body sizes every row by its content. A tab bar that scrolls sideways has no minimum height
-     of its own, so with fields overflowing its row was squeezed and the first fields ended up against the tabs. */
   .bp-modal__body.bp-form-grid {
     grid-auto-rows: max-content;
     align-content: start;

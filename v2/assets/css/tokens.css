@@ -145,6 +145,7 @@
     --bp-prominent-shadow: 0 8px 20px -4px rgb(255 156 0 / 0.38), 0 1px 2px rgb(160 85 0 / 0.20), inset 0 1.5px 0.5px rgb(255 255 255 / 0.48), inset 0 -1px 1px rgb(130 65 0 / 0.16);
     --bp-lens-bg: radial-gradient(120% 100% at 50% 0%, rgb(255 255 255 / 0.84), rgb(240 240 244 / 0.52));
     --bp-lens-shadow: 0 6px 18px rgb(0 0 0 / 0.16), 0 0 0 0.5px rgb(0 0 0 / 0.10), inset 0 1.5px 0.5px rgb(255 255 255 / 0.95);
+    --bp-lens-backdrop: blur(8px) saturate(160%);
     --bp-edge-veil-top: linear-gradient(180deg, rgb(242 242 247 / 0.92) 0%, rgb(242 242 247 / 0.65) 58%, rgb(242 242 247 / 0) 100%);
     --bp-edge-veil-bottom: linear-gradient(0deg, rgb(242 242 247 / 0.94) 0%, rgb(242 242 247 / 0.68) 58%, rgb(242 242 247 / 0) 100%);
     --bp-kpi-positive-bg: color-mix(in oklab, var(--bp-system-green) 14%, transparent);

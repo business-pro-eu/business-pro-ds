@@ -236,6 +236,13 @@
     grid-column: 1 / -1;
   }
 
+  @media (max-width: 47.999rem) {
+    .bp-data-cards:has(> .bp-record-card) { gap: 0; background: var(--bp-color-surface); border-radius: 1.5rem; box-shadow: var(--bp-shadow-card); overflow: hidden; }
+    .bp-data-cards > .bp-record-card { padding: 0.875rem 1rem; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+    .bp-data-cards > .bp-record-card + .bp-record-card { position: relative; }
+    .bp-data-cards > .bp-record-card + .bp-record-card::before { position: absolute; inset: 0 0 auto 1rem; height: 0.5px; content: ""; background: var(--bp-color-border); }
+  }
+
   .bp-record-card {
     min-width: 0;
   }

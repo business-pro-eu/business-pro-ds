@@ -354,7 +354,7 @@
   }
 
   .bp-icon-button {
-    --bp-icon-button-color: var(--bp-button-primary-bg);
+    --bp-icon-button-color: var(--bp-fill-tertiary);
     display: inline-grid;
     width: var(--bp-icon-button-size);
     height: var(--bp-icon-button-size);
@@ -362,9 +362,9 @@
     min-height: var(--bp-icon-button-size);
     padding: 0;
     place-items: center;
-    color: var(--bp-icon-button-icon);
+    color: var(--bp-color-text-strong);
     background: var(--bp-icon-button-color);
-    border: 1px solid var(--bp-icon-button-color);
+    border: 1px solid transparent;
     border-radius: var(--bp-radius-full);
     box-shadow: none;
     font-size: var(--bp-font-size-xs);
@@ -374,9 +374,9 @@
 
   .bp-icon-button:hover,
   .bp-icon-button:focus-visible {
-    color: var(--bp-icon-button-icon);
-    background: var(--bp-button-primary-bg-hover);
-    border-color: var(--bp-button-primary-bg-hover);
+    color: var(--bp-color-text-strong);
+    background: var(--bp-fill-primary);
+    border-color: transparent;
   }
 
   .bp-button .bp-icon,
@@ -395,45 +395,25 @@
     min-height: 1.75rem;
   }
 
-  .bp-icon-button--danger { --bp-icon-button-color: var(--bp-color-danger-600); }
-  .bp-icon-button--success { --bp-icon-button-color: var(--bp-color-success-600); }
-  .bp-icon-button--info { --bp-icon-button-color: var(--bp-color-info-600); }
-  .bp-icon-button--warning { --bp-icon-button-color: var(--bp-color-warning-600); }
-  .bp-icon-button--neutral { --bp-icon-button-color: var(--bp-gray); }
-
-  /* Cromul antetului, paginării și meniurilor rămâne neutru (gri) când butonul nu are culoare proprie. */
-  :where(.bp-app-header, .bp-header-tools, .bp-pagination, .bp-pagination--inline, .bp-overflow, .bp-mobile-group-menu) .bp-icon-button:not(.bp-icon-button--danger, .bp-icon-button--success, .bp-icon-button--info, .bp-icon-button--warning, .bp-icon-button--neutral) {
-    color: var(--bp-color-text-strong);
-    background: var(--bp-button-bg);
-    border-color: transparent;
+  :where(.bp-icon-button--primary, .bp-icon-button--danger, .bp-icon-button--success, .bp-icon-button--info, .bp-icon-button--warning) {
+    color: var(--bp-ib-fg);
+    background: color-mix(in oklab, var(--bp-ib-fg) 16%, transparent);
   }
-
-  :where(.bp-app-header, .bp-header-tools, .bp-pagination, .bp-pagination--inline, .bp-overflow, .bp-mobile-group-menu) .bp-icon-button:not(.bp-icon-button--danger, .bp-icon-button--success, .bp-icon-button--info, .bp-icon-button--warning, .bp-icon-button--neutral):hover {
-    color: var(--bp-color-text-strong);
-    background: var(--bp-button-bg-hover);
-    border-color: transparent;
+  :where(.bp-icon-button--primary, .bp-icon-button--danger, .bp-icon-button--success, .bp-icon-button--info, .bp-icon-button--warning):is(:hover, :focus-visible) {
+    color: var(--bp-ib-hover-fg, var(--bp-color-on-dark));
+    background: var(--bp-ib-fg);
   }
+  .bp-icon-button--primary { --bp-ib-fg: var(--bp-color-brand-500); --bp-ib-hover-fg: var(--bp-icon-button-icon); }
+  .bp-icon-button--danger { --bp-ib-fg: var(--bp-color-danger-600); --bp-ib-hover-fg: var(--bp-color-on-danger); }
+  .bp-icon-button--success { --bp-ib-fg: var(--bp-color-success-600); }
+  .bp-icon-button--info { --bp-ib-fg: var(--bp-color-info-600); }
+  .bp-icon-button--warning { --bp-ib-fg: var(--bp-color-warning-600); --bp-ib-hover-fg: var(--bp-icon-button-icon); }
+  .bp-icon-button--neutral { color: var(--bp-color-text-muted); background: var(--bp-fill-tertiary); }
 
-  /* Close button of modals and sheets: clean circular chrome button. */
-  .bp-modal__header .bp-icon-button {
-    min-height: var(--bp-control-height-sm);
-    flex: none;
-    color: var(--bp-color-text-strong);
-    background: var(--bp-button-bg);
-    border-color: transparent;
-    font-size: var(--bp-font-size-xs);
-  }
-
-  .bp-modal__header .bp-icon-button:hover {
-    color: var(--bp-color-text-strong);
-    background: var(--bp-button-bg-hover);
-    border-color: transparent;
-  }
+  .bp-modal__header .bp-icon-button { min-height: var(--bp-control-height-sm); flex: none; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .bp-icon-button:active:not(:disabled) {
-      transform: scale(0.94);
-    }
+    .bp-icon-button:active:not(:disabled) { transform: scale(0.92); }
   }
 
   .bp-status-icon--success {

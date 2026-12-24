@@ -965,3 +965,5 @@ Primitive complete pentru structura mobile-first cu Sidebar Liquid Glass pe desk
 - `bp-kpi__head`, `bp-kpi__icon-pill`, `bp-kpi__icon-pill--success`, `bp-kpi__icon-pill--danger`, `bp-kpi__icon-pill--brand`, `bp-kpi__icon-pill--info`, `bp-kpi__delta`, `bp-kpi__delta--positive`, `bp-kpi__delta--negative`, `bp-kpi__spark-row`, `bp-kpi__spark`, `bp-kpi__meta`: sub-elemente pentru Bento Hero KPI și carduri secundare.
 - `bp-chip-strip`, `bp-chip`: bară orizontală de chip-uri filtrabile cu scroll-fade pur CSS.
 - `bp-filter-trigger__chevron`, `bp-filter-dropdown__combo`, `bp-filter-dropdown__input`: chevron și câmp inline de căutare pentru dropdown-urile de filtrare (`.bp-filter-dropdown`).
+- `bp-icon-button--primary`: variantă cu tint discret de brand (18%) pentru acțiunea principală într-un rând de tabel/card.
+- `bp-modal--alert`, `bp-modal__alert-copy`, `bp-modal__alert-title`, `bp-modal__alert-msg`, `bp-modal__alert-actions`: dialog compact de confirmare aliniat la Apple iOS 27 (`300px`, `border-radius: 34px`, 2 butoane pill `48px` egale).

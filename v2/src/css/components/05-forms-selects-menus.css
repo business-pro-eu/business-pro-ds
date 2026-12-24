@@ -115,15 +115,31 @@
   .bp-textarea {
     width: 100%;
     min-height: var(--bp-input-height);
-    padding: 0 var(--bp-space-3);
+    padding: 0 var(--bp-space-4);
     color: var(--bp-color-text);
-    background: var(--bp-field-bg);
-    border: 1px solid var(--bp-field-border);
+    background: var(--bp-fill-quaternary);
+    border: 0.5px solid transparent;
     border-radius: var(--bp-input-radius);
     outline: none;
     caret-color: var(--bp-color-brand-500);
     font-size: 1rem;
     transition: background var(--bp-transition-fast), border-color var(--bp-transition-fast), box-shadow var(--bp-transition-fast), opacity var(--bp-transition-fast);
+  }
+
+  .bp-input:focus,
+  .bp-select:focus,
+  .bp-textarea:focus {
+    background: var(--bp-fill-tertiary);
+    border-color: color-mix(in oklab, var(--bp-color-brand-500) 65%, transparent);
+  }
+
+  @media (max-width: 47.999rem) {
+    .bp-input,
+    .bp-select,
+    .bp-textarea {
+      min-height: 3rem;
+      font-size: 1.0625rem;
+    }
   }
 
   .bp-textarea {
@@ -788,6 +804,8 @@
   .bp-switch:active .bp-switch__track::after {
     background: var(--bp-lens-bg);
     box-shadow: var(--bp-lens-shadow);
+    -webkit-backdrop-filter: var(--bp-lens-backdrop);
+    backdrop-filter: var(--bp-lens-backdrop);
   }
 
   @media (prefers-reduced-motion: no-preference) {
