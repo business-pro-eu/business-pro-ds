@@ -195,7 +195,7 @@
 
   // Menus opened inside the mobile filter sheet are moved to <body> while open: the sheet clips its content
   // (overflow + rounded corners), which would cut the menu. They go back to their place when closed.
-  const PORTAL_RESET_PROPERTIES = ['left', 'top', 'right', 'bottom', 'minWidth', 'maxHeight', 'maxWidth', 'overflowY'];
+  const PORTAL_RESET_PROPERTIES = ['left', 'top', 'right', 'bottom', 'width', 'minWidth', 'maxHeight', 'maxWidth', 'overflowY'];
   const clearMenuPos = (m) => PORTAL_RESET_PROPERTIES.forEach((p) => m.style.removeProperty(p));
 
   function portalMenu(m, trig = null) {
@@ -237,11 +237,12 @@
     const fixed = m.hasAttribute('data-bp-floating-menu') || cs.position === 'fixed';
     const pr = fixed ? { left: 0, top: 0, bottom: vh } : (m.offsetParent || m.parentElement || D.body).getBoundingClientRect();
     const tr = trig.getBoundingClientRect();
-    const isFM = m.classList.contains('bp-filter-menu'), maxW = Math.min(vw - g * 2, isFM ? 400 : vw - g * 2);
+    const isFM = m.classList.contains('bp-filter-menu'), isCombo = trig.classList.contains('bp-filter-dropdown__combo');
+    const maxW = Math.min(vw - g * 2, isCombo ? rd(tr.width * 2) : isFM ? 400 : vw - g * 2);
 
     clearMenuPos(m);
     if (m.hasAttribute('data-bp-menu-match-trigger')) { m.style.width = `${rd(tr.width)}px`; m.style.minWidth = '0'; }
-    else if (trig.classList.contains('bp-filter-dropdown__combo')) m.style.minWidth = `${rd(tr.width)}px`;
+    else if (isCombo) { m.style.width = 'max-content'; m.style.minWidth = `${rd(tr.width)}px`; m.style.maxWidth = `${rd(maxW)}px`; }
     const rect = m.getBoundingClientRect(), mw = Math.min(rect.width || m.offsetWidth || 260, maxW);
     const start = m.dataset.bpMenuAlign === 'start' || m.matches('.bp-overflow__menu--start,.bp-filter-dropdown__menu,.bp-filter-menu')
       || (m.classList.contains('bp-overflow__menu--actions') && m.dataset.bpMenuAlign !== 'end' && (tr.left + tr.width / 2) < vw / 2);

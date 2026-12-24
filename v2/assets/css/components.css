@@ -2333,12 +2333,16 @@
 
   .bp-overflow__item--split {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(7ch, max-content);
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
     min-width: 0;
     max-width: 100%;
     align-items: center;
     justify-content: stretch;
+  }
+
+  .bp-overflow__item--split:has(> :nth-child(2)) {
+    grid-template-columns: minmax(0, 1fr) minmax(7ch, max-content);
     gap: var(--bp-space-4);
   }
 
