@@ -250,7 +250,7 @@
     min-width: 0;
     padding: 0 var(--bp-space-1) var(--bp-space-1);
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.125rem;
+    gap: var(--bp-space-1);
   }
 
   .bp-data-toolbar--bottom .bp-filter-panel [data-bp-mobile-filter-source] {
