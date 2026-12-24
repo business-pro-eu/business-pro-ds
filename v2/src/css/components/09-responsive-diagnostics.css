@@ -162,7 +162,7 @@
       flex: 0 0 auto;
     }
 
-    .bp-data-toolbar:has(.bp-pagination-controls):not(:has(> .bp-filter-panel:not([hidden]))) {
+    .bp-data-toolbar:has(.bp-pagination-controls) {
       flex-wrap: nowrap;
     }
 

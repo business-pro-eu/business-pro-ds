@@ -843,25 +843,36 @@
     each(root, '[data-bp-mobile-filter-open]', (trigger) => {
       const sources = String(trigger.dataset.bpMobileFilterOpen || '').split(',').map((s) => s.trim()).filter(Boolean).map((s) => $(D, s)).filter(Boolean);
       if (!sources.length) return;
-      const id = `bp-filter-panel-${++filterPanelSeq}`, tb = trigger.closest('.bp-data-toolbar');
-      const menu = mk('div', tb ? 'bp-filter-panel' : 'bp-overflow__menu bp-overflow__menu--start bp-filter-panel', { id, ...(tb ? {} : { 'data-bp-floating-menu': '' }), 'aria-label': trigger.dataset.bpMobileFilterTitle || 'Filtre' });
-      menu.hidden = true;
-      menu.append(...sources);
-      if (tb) {
-        trigger.parentElement?.prepend(trigger);
-        if (!$(trigger, '.bp-filter-trigger__chevron')) trigger.append(bpIcon('bp-icon--chevron-down', 'bp-filter-trigger__chevron'));
-        tb.append(menu);
-      } else {
-        const wrap = mk('div', 'bp-overflow', { 'data-bp-floating-root': '' });
-        trigger.before(wrap);
-        wrap.append(trigger, menu);
-      }
+      const id = `bp-filter-panel-${++filterPanelSeq}`;
+      const slot = mk('div', 'bp-overflow', { 'data-bp-filter-dock': '' });
+      const dock = mk('div', 'bp-filter-panel', { id, 'aria-label': trigger.dataset.bpMobileFilterTitle || 'Filtre' });
+      const body = mk('div', '', { 'data-bp-filter-body': '' });
+      body.hidden = true;
+      body.append(...sources);
+      const host = trigger.parentElement;
+      if (host?.closest?.('.bp-data-toolbar')) host.prepend(slot);
+      else trigger.before(slot);
+      if (!$(trigger, '.bp-filter-trigger__chevron')) trigger.append(bpIcon('bp-icon--chevron-down', 'bp-filter-trigger__chevron'));
+      dock.append(trigger, body);
+      slot.append(dock);
       const syncActive = () => trigger.classList.toggle('is-active', sources.some((s) => $(s, '.bp-filter-trigger.is-active,.bp-filter-trigger[aria-pressed="true"]')));
       syncActive();
       sources.forEach((s) => new MutationObserver(syncActive).observe(s, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed'] }));
       trigger.removeAttribute('data-bp-mobile-filter-open');
       trigger.dataset.bpMenuToggle = `#${id}`;
       attr(trigger, { 'aria-controls': id, 'aria-haspopup': 'true', 'aria-expanded': 'false' });
+    });
+  }
+
+  function closeFilterDocks(except = null, focus = false) {
+    $$(D, '[data-bp-filter-dock]>.bp-filter-panel.is-open').forEach((p) => {
+      if (p === except) return;
+      p.classList.remove('is-open');
+      const b = $(p, ':scope>[data-bp-filter-body]'), t = $(p, ':scope>.bp-mobile-filter-trigger');
+      if (b) b.hidden = true;
+      p.parentElement.style.width = '';
+      sa(t, 'aria-expanded', 'false');
+      if (focus) t?.focus();
     });
   }
 
@@ -897,14 +908,25 @@
     if (!m) return;
     event.preventDefault();
     event.stopPropagation();
-    const open = m.hidden, inlineFP = m.matches('.bp-data-toolbar>.bp-filter-panel');
-    closeAllDropdowns(open && !inlineFP ? m : null);
-    if (open) closeNavDocks();
+    if (m.matches('[data-bp-filter-dock]>.bp-filter-panel')) {
+      const open = !m.classList.contains('is-open'), slot = m.parentElement, body = $(m, ':scope>[data-bp-filter-body]');
+      closeAllDropdowns();
+      closeFilterDocks(open ? m : null);
+      if (open) closeNavDocks();
+      slot.style.width = open ? `${slot.getBoundingClientRect().width}px` : '';
+      m.classList.toggle('is-open', open);
+      if (body) body.hidden = !open;
+      sa(ft, 'aria-expanded', String(open));
+      return;
+    }
+    const open = m.hidden;
+    closeAllDropdowns(open ? m : null);
+    if (open) { closeNavDocks(); closeFilterDocks(); }
     m.hidden = !open;
     m.classList.toggle('is-open', open);
     sa(ft, 'aria-expanded', String(open));
     syncFilterDropdownCombo(m, open);
-    if (open && !inlineFP) requestAnimationFrame(() => {
+    if (open) requestAnimationFrame(() => {
       enhanceFilterMenu(m);
       positionDropdownInViewport(m, visibleDropdownTrigger(m) || ft);
       const af = $(m, '[data-bp-menu-autofocus]');
@@ -946,7 +968,7 @@
     const dt = t.closest('[data-bp-nav-dock] .bp-nav-dock__toggle');
     if (dt) {
       const d = dt.closest('[data-bp-nav-dock]'), open = !d.classList.contains('is-open'), p = $(d, '.bp-nav-dock__panel');
-      if (open) closeAllDropdowns();
+      if (open) { closeAllDropdowns(); closeFilterDocks(); }
       closeNavDocks(open ? d : null);
       d.classList.toggle('is-open', open);
       sa(dt, 'aria-expanded', String(open));
@@ -960,7 +982,9 @@
     if (fi && !fi.closest('.bp-filter-panel')) return closeFloatingMenus();
     if (!t.closest('.bp-combobox')) closeComboboxes();
     if (!eventTargetInsideSelect(event)) closeSelectControls();
-    if (!t.closest('[data-bp-floating-root]') && !t.closest('.bp-menu-portal')?._bpHome?.parent?.closest?.('.bp-filter-panel')) closeFloatingMenus();
+    const inPortalFP = !!t.closest('.bp-menu-portal')?._bpHome?.parent?.closest?.('.bp-filter-panel');
+    if (!t.closest('[data-bp-floating-root]') && !inPortalFP) closeFloatingMenus();
+    if (!t.closest('[data-bp-filter-dock]') && !inPortalFP) closeFilterDocks();
     if (!t.closest('[data-bp-nav-dock]')) closeNavDocks();
     if (!t.closest('.bp-filter-dropdown,.nav-dropdown,.bp-menu-portal')) closeLegacyDropdowns();
   });
@@ -1016,7 +1040,7 @@
       if (activeDialog) closeDialog();
       else {
         closeFloatingMenus();
-        $$(D, '.bp-data-toolbar>.bp-filter-panel.is-open').forEach((p) => { p.hidden = true; p.classList.remove('is-open'); $$(D, `[data-bp-menu-toggle="#${p.id}"]`).forEach((t) => sa(t, 'aria-expanded', 'false')); });
+        if ($(D, '[data-bp-filter-dock]>.bp-filter-panel.is-open')) closeFilterDocks(null, true);
         if ($(D, '[data-bp-nav-dock].is-open')) closeNavDocks(null, true);
       }
       return;

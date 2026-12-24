@@ -163,33 +163,56 @@
     font-size: var(--bp-font-size-xs);
   }
 
+  [data-bp-filter-dock] {
+    position: relative;
+    height: var(--bp-control-height-sm);
+    flex: 0 0 auto;
+  }
+
   .bp-filter-panel {
-    display: grid;
-    gap: var(--bp-space-2);
+    display: flex;
+    flex-direction: column;
   }
 
-  .bp-data-toolbar > .bp-filter-panel {
-    flex: 1 0 100%;
+  [data-bp-filter-dock] > .bp-filter-panel.is-open {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    z-index: calc(var(--bp-z-overlay) + 4);
+    width: min(16.5rem, calc(100dvw - (2 * var(--bp-page-gutter))));
+    background: var(--bp-sheet-bg);
+    border: 1px solid var(--bp-menu-border);
+    border-radius: 1.125rem;
+    box-shadow: var(--bp-sheet-shadow);
+    -webkit-backdrop-filter: var(--bp-sheet-backdrop);
+    backdrop-filter: var(--bp-sheet-backdrop);
+  }
+
+  .bp-data-toolbar--bottom [data-bp-filter-dock] > .bp-filter-panel.is-open {
+    top: auto;
+    bottom: 0;
+    flex-direction: column-reverse;
+  }
+
+  .bp-filter-panel.is-open > .bp-mobile-filter-trigger:is(*, :hover, :focus-visible) {
     width: 100%;
-    min-width: 0;
-    transition: opacity 180ms var(--bp-ease-spring), transform 200ms var(--bp-ease-spring);
+    max-width: none;
+    height: calc(var(--bp-control-height-sm) - 2px);
+    min-height: 0;
+    color: var(--bp-color-text-strong);
+    background: transparent;
+    border-color: transparent;
   }
 
-  @starting-style {
-    .bp-data-toolbar > .bp-filter-panel:not([hidden]) {
-      opacity: 0;
-      transform: translateY(-0.35rem);
-    }
+  [data-bp-filter-body] {
+    padding: var(--bp-space-1) var(--bp-space-2) var(--bp-space-2);
   }
 
-  .bp-overflow__menu.bp-filter-panel {
-    width: min(36rem, calc(100vw - (2 * var(--bp-page-gutter))));
-    padding: var(--bp-space-3);
-    gap: var(--bp-space-3);
-    overflow-y: auto;
-    overscroll-behavior: contain;
+  .bp-data-toolbar--bottom [data-bp-filter-body] {
+    padding: var(--bp-space-2) var(--bp-space-2) var(--bp-space-1);
   }
 
+  [data-bp-filter-body][hidden],
   .bp-filter-panel[hidden] {
     display: none;
   }
@@ -198,8 +221,7 @@
     display: grid !important;
     width: 100%;
     min-width: 0;
-    grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--bp-space-2);
   }
 
@@ -240,8 +262,6 @@
     animation: bp-spin 0.7s linear infinite;
   }
 
-  /* Buton doar cu pictogramă: cerc plin, pictogramă albă, negru la hover (alb în tema întunecată). Culoarea (implicit brand) se schimbă
-     doar prin --danger / --success / --info; dimensiunea compactă este --sm. */
   .bp-icon-button {
     --bp-icon-button-color: var(--bp-button-primary-bg);
     display: inline-grid;
@@ -268,7 +288,6 @@
     border-color: var(--bp-button-primary-bg-hover);
   }
 
-  /* Pictogramele din toate butoanele (.bp-button și .bp-icon-button) au dimensiune uniformă de 16px (1rem). */
   .bp-button .bp-icon,
   .bp-icon-button .bp-icon {
     width: 1rem;
@@ -285,12 +304,9 @@
     min-height: 1.75rem;
   }
 
-  /* Telefon / ecran tactil: butoanele rotunde păstrează dimensiunea de pe desktop (28px, pictogramă 12px); doar cromul (antet, modale) are 36px, prin regulile lui. */
-
   .bp-icon-button--danger { --bp-icon-button-color: var(--bp-color-danger-600); }
   .bp-icon-button--success { --bp-icon-button-color: var(--bp-color-success-600); }
   .bp-icon-button--info { --bp-icon-button-color: var(--bp-color-info-600); }
-  /* Stări de semafor (Domain Tools: diagnosticul unui monitor): atenție și necunoscut/neaplicabil. */
   .bp-icon-button--warning { --bp-icon-button-color: var(--bp-color-warning-600); }
   .bp-icon-button--neutral { --bp-icon-button-color: var(--bp-gray); }
 

@@ -184,7 +184,8 @@
 
   .bp-data-toolbar:has(.bp-overflow__menu:not([hidden])),
   .bp-data-toolbar:has(.bp-menu-toggle-state.is-open),
-  .bp-data-toolbar:has(.bp-filter-dropdown__menu.is-open) {
+  .bp-data-toolbar:has(.bp-filter-dropdown__menu.is-open),
+  .bp-data-toolbar:has(.bp-filter-panel.is-open) {
     z-index: calc(var(--bp-z-header) - 1);
   }
 
