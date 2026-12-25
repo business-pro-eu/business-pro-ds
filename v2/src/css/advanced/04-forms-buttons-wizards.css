@@ -181,10 +181,10 @@
 .bp-choice-toggle__label .bp-help { display: inline; margin: 0; }
 
 /* Header metric: a compact pill with an icon, a value and a unit; warning/danger states flag a low allowance. */
-.bp-header-metric { display: inline-flex; min-width: 0; height: var(--bp-control-height-sm); padding-inline: var(--bp-space-3); align-items: center; gap: var(--bp-space-2); color: var(--bp-color-text-strong); font-size: var(--bp-font-size-sm); font-weight: 650; background: var(--bp-color-bg); border: 1px solid var(--bp-button-border); border-radius: var(--bp-radius-full); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: default; }
+.bp-header-metric { display: inline-flex; min-width: 0; height: var(--bp-control-height-sm); padding: 0 var(--bp-space-3); align-items: center; gap: var(--bp-space-2); color: var(--bp-color-text-strong); font-size: var(--bp-font-size-sm); font-weight: 650; background: var(--bp-color-bg); border: 1px solid var(--bp-button-border); border-radius: var(--bp-radius-full); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: default; }
 .bp-header-metric:focus-visible { outline: 2px solid var(--bp-color-focus); outline-offset: 2px; }
 .bp-header-metric__icon { color: var(--bp-color-brand-500); }
-.bp-header-metric--icon { width: var(--bp-control-height-sm); padding-inline: 0; justify-content: center; } /* icon only (e.g. unlimited allowance); keep an aria-label on it */
+.bp-header-metric--icon { width: var(--bp-control-height-sm); padding: 0; justify-content: center; } /* icon only (e.g. unlimited allowance); keep an aria-label on it */
 .bp-header-metric--icon > :is(.bp-header-metric__value, .bp-header-metric__unit) { display: none; }
 .bp-header-metric__value { font-size: var(--bp-font-size-sm); font-weight: 650; }
 .bp-header-metric__unit { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 650; }
@@ -192,6 +192,12 @@
 .bp-header-metric.is-warning .bp-header-metric__icon { color: var(--bp-color-warning-600); }
 .bp-header-metric.is-danger { border-color: var(--bp-color-danger-600); }
 .bp-header-metric.is-danger .bp-header-metric__icon { color: var(--bp-color-danger-600); }
+.bp-chrome-pill .bp-header-metric { height: 2.25rem; min-height: 2.25rem; padding: 0 var(--bp-space-3); background: transparent; border: 0; font-size: var(--bp-font-size-xs); font-weight: 600; }
+.bp-chrome-pill .bp-header-metric:is(:hover, :focus-visible) { background: var(--bp-fill-quaternary); outline-offset: -1px; }
+.bp-chrome-pill .bp-header-metric .bp-header-metric__icon { color: currentColor; }
+.bp-chrome-pill .bp-header-metric :is(.bp-header-metric__value, .bp-header-metric__unit) { font-size: inherit; font-weight: 600; }
+.bp-chrome-pill .bp-header-metric__unit { font-weight: 500; margin-inline-start: calc(var(--bp-space-2) * -1); }
+.bp-chrome-pill .bp-header-metric--icon { width: 2.25rem; min-width: 2.25rem; padding: 0; gap: 0; }
 @media (max-width: 47.999rem) { .bp-header-metric__unit { display: none; } }
 
 /* Hover popover: opens with the pointer or keyboard focus on its anchor, no script needed. */

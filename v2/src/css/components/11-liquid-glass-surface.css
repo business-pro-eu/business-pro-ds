@@ -760,8 +760,8 @@
   min-width: 2.25rem;
 }
 
-.bp-chrome-pill > nav,
-.bp-chrome-pill__bar > nav {
+.bp-chrome-pill > :is(nav, .bp-header-popover-anchor),
+.bp-chrome-pill__bar > :is(nav, .bp-header-popover-anchor) {
   display: inline-flex;
   align-items: center;
 }
