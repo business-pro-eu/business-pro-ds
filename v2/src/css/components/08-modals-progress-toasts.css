@@ -185,12 +185,6 @@
     flex-wrap: wrap;
   }
 
-  .bp-modal__footer--actions :is(.bp-button, .bp-icon-button) {
-    min-height: var(--bp-control-height-sm);
-    padding-inline: var(--bp-space-3);
-    font-size: var(--bp-font-size-xs);
-  }
-
   .bp-modal__footer-alert {
     min-width: min(100%, 18rem);
     margin: 0 auto 0 0;

@@ -272,8 +272,8 @@
     --bp-mobile-nav-bottom-offset: var(--bp-space-3);
     --bp-mobile-nav-item-bg-active: var(--bp-color-brand-500);
     --bp-mobile-nav-item-text-active: var(--bp-color-on-brand);
-    --bp-input-height: 3.25rem;
-    --bp-input-radius: 1rem;
+    --bp-input-height: var(--bp-control-height-md);
+    --bp-input-radius: var(--bp-radius-full);
     --bp-textarea-radius: var(--bp-radius-lg);
     --bp-form-grid-gap: var(--bp-space-4);
     --bp-field-bg: var(--bp-fill-quaternary);
@@ -855,7 +855,6 @@
   :root {
     --bp-control-height-sm: 2.25rem;
     --bp-control-height-md: 2.5rem;
-    --bp-input-height: 2.5rem;
     --bp-icon-button-size: 2.25rem;
     --bp-menu-item-height: 2.375rem;
     --bp-button-padding-inline: var(--bp-space-4);

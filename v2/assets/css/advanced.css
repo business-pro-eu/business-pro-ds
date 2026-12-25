@@ -316,7 +316,7 @@ select.bp-native-select[hidden],
 .bp-rich-editor { overflow: hidden; background: var(--bp-color-surface); border: 1px solid var(--bp-color-border); border-radius: var(--bp-radius-lg); }
 .bp-rich-editor:has(.ql-picker.ql-expanded) { overflow: visible; }
 .bp-rich-editor__toolbar { position: relative; display: flex; padding: var(--bp-space-2); flex-wrap: wrap; align-items: center; gap: var(--bp-space-2); background: var(--bp-color-surface-subtle); border-bottom: 1px solid var(--bp-color-border); border-radius: calc(var(--bp-textarea-radius, 1.25rem) - 1px) calc(var(--bp-textarea-radius, 1.25rem) - 1px) 0 0; }
-.bp-template-toolbar.bp-rich-editor__toolbar { padding: var(--bp-space-1); gap: var(--bp-space-1); background: var(--bp-color-surface-subtle); border: 1px solid var(--bp-field-border); border-radius: var(--bp-input-radius); }
+.bp-template-toolbar.bp-rich-editor__toolbar { padding: var(--bp-space-1); gap: var(--bp-space-1); background: var(--bp-color-surface-subtle); border: 1px solid var(--bp-field-border); border-radius: var(--bp-textarea-radius); }
 .bp-template-toolbar.bp-rich-editor__toolbar :where(.bp-button, [data-insert-token]) { min-height: 2rem; padding-inline: var(--bp-space-2); color: var(--bp-color-text); background: var(--bp-color-surface); border-color: var(--bp-color-border); border-radius: var(--bp-radius-full); font-family: var(--bp-font-mono); font-size: var(--bp-font-size-xs); font-weight: 750; }
 .bp-template-toolbar.bp-rich-editor__toolbar :where(.bp-button, [data-insert-token]):hover { color: var(--bp-color-brand-700); background: var(--bp-color-brand-50); border-color: color-mix(in srgb, var(--bp-color-brand-600) 32%, var(--bp-color-border)); }
 .bp-rich-editor__button { display: inline-grid; min-width: 1.75rem; height: 1.75rem; padding-inline: var(--bp-space-2); place-items: center; color: var(--bp-color-text); background: transparent; border: 1px solid transparent; border-radius: var(--bp-radius-sm); cursor: pointer; }
@@ -341,7 +341,7 @@ select.bp-native-select[hidden],
 .bp-rich-editor .ql-snow .ql-picker-options { color: var(--bp-color-text); background: var(--bp-color-surface); border-color: var(--bp-color-border); }
 
 /* tagify.css stă în afara straturilor și își declară variabilele pe .tagify: valorile care trebuie să câștige se pun pe elementele din interior. */
-.bp-tags.tagify { --tags-border-color: var(--bp-color-border); --tags-hover-border-color: var(--bp-color-border-strong); --tags-focus-border-color: var(--bp-color-focus); width: 100%; min-height: var(--bp-control-height-md); color: var(--bp-color-text); background: var(--bp-color-surface); border-radius: var(--bp-input-radius); }
+.bp-tags.tagify { --tags-border-color: var(--bp-color-border); --tags-hover-border-color: var(--bp-color-border-strong); --tags-focus-border-color: var(--bp-color-focus); width: 100%; min-height: var(--bp-control-height-md); color: var(--bp-color-text); background: var(--bp-color-surface); border-radius: var(--bp-textarea-radius); }
 .bp-tags .tagify__tag { --tag-border-radius: var(--bp-input-radius); --tag-bg: var(--bp-color-brand-100); --tag-text-color: var(--bp-color-brand-800); --tag-hover: var(--bp-color-brand-200); --tag-inset-shadow-size: 10em; --tag-remove-btn-color: var(--bp-color-brand-800); --tag-remove-btn-bg--hover: var(--bp-color-danger-600); --tag-remove-bg: color-mix(in srgb, var(--bp-color-danger-600) 22%, transparent); }
 .bp-tags .tagify__input { color: var(--bp-color-text); --placeholder-color: var(--bp-color-text-muted); --placeholder-color-focus: var(--bp-color-text-muted); }
 /* Pe un singur rând câmpul are înălțimea inputurilor: chenar 1px + margine 5px + etichetă 24px. Cere tagify încărcat în stratul „vendor” (assets/css/tagify-layer.css). */
@@ -949,6 +949,7 @@ select.bp-native-select[hidden],
   }
 }
 .bp-field > .bp-button,
+.bp-input-group > .bp-button:not(.bp-icon-button),
 .bp-setting-tile__control > .bp-button:not(.bp-icon-button),
 .bp-setting-tile__control :where(.bp-button:not(.bp-icon-button)),
 .bp-email-test-controls > .bp-button {
@@ -1758,7 +1759,7 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-otp { position: relative; display: inline-flex; justify-content: center; justify-self: center; margin-inline: auto; gap: var(--bp-space-2); }
 .bp-otp[hidden] { display: none; }
 .bp-otp > input[data-bp-otp] { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: 0; background: transparent; color: transparent; caret-color: transparent; outline: none; box-shadow: none; font-size: 1rem; opacity: 0.001; }
-.bp-otp__digit { position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 2.75rem; height: 3.25rem; padding: 0; color: var(--bp-color-text); background: var(--bp-field-bg); border: 1px solid var(--bp-field-border); border-radius: var(--bp-input-radius); font-size: 1.5rem; font-variant-numeric: tabular-nums; line-height: 1; user-select: none; pointer-events: none; transition: background var(--bp-transition-fast), border-color var(--bp-transition-fast); }
+.bp-otp__digit { position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 2.75rem; height: 3.25rem; padding: 0; color: var(--bp-color-text); background: var(--bp-field-bg); border: 1px solid var(--bp-field-border); border-radius: var(--bp-textarea-radius); font-size: 1.5rem; font-variant-numeric: tabular-nums; line-height: 1; user-select: none; pointer-events: none; transition: background var(--bp-transition-fast), border-color var(--bp-transition-fast); }
 .bp-otp:hover .bp-otp__digit { background: var(--bp-field-bg-hover); border-color: var(--bp-field-border-hover); }
 .bp-otp:focus-within .bp-otp__digit.is-active { background: var(--bp-field-bg-focus); border-color: var(--bp-field-border-focus); }
 .bp-otp:focus-within .bp-otp__digit.is-active:empty::after { content: ""; width: 1.5px; height: 1.4rem; background: var(--bp-field-border-focus); border-radius: 1px; animation: bp-otp-caret 1s steps(1, end) infinite; }
@@ -2419,16 +2420,18 @@ html:has(.bp-pwa-refresh):has(.bp-floating-notify) { scroll-padding-bottom: calc
   .bp-attr-row__values { grid-column: 1 / -1; }
 }
 
-/* Același rând = aceeași înălțime: câmpurile din rândurile cu butoane mici (antet de card, rând câmp + buton) au înălțimea --sm, ca butoanele; forma (pastilă) vine din --bp-input-radius. */
-:is(.bp-action-group, .bp-input-row):has(.bp-button--sm) *:is(input.bp-input, select.bp-select, .bp-select-control__trigger, .bp-multiselect__trigger),
-.bp-dashboard-section__header .bp-action-group *:is(input.bp-input, select.bp-select, .bp-select-control__trigger, .bp-multiselect__trigger) { height: var(--bp-control-height-sm); min-height: var(--bp-control-height-sm); padding-block: 0; font-size: var(--bp-font-size-sm); }
+/* Același rând = aceeași înălțime: câmpurile din rândurile cu butoane mici (bare de filtrare, antet de card, rând câmp + buton) preiau înălțimea --sm, ca butoanele; forma (pastilă) vine din --bp-input-radius. */
+.bp-data-toolbar,
+:is(.bp-action-group, .bp-input-row):has(.bp-button--sm),
+.bp-dashboard-section__header .bp-action-group { --bp-input-height: var(--bp-control-height-sm); }
+:is(.bp-data-toolbar, .bp-action-group:has(.bp-button--sm), .bp-input-row:has(.bp-button--sm), .bp-dashboard-section__header .bp-action-group) :is(input.bp-input, select.bp-select, .bp-select-control__trigger, .bp-multiselect__trigger) { height: var(--bp-control-height-sm); min-height: var(--bp-control-height-sm); padding-block: 0; font-size: var(--bp-font-size-sm); }
 
 /* Câmpurile cu o singură linie sunt pastile (--bp-input-radius): textul are mai mult aer față de curbă; câmpurile pe mai multe rânduri păstrează colțurile rotunjite. */
 :is(.bp-input, .bp-select, .bp-select-control__trigger):not(textarea) { padding-inline-start: var(--bp-space-4); }
 /* The rounded-field padding above must not push the text under a leading icon. */
 .bp-input-icon .bp-input:not(textarea) { padding-inline-start: calc(var(--bp-space-8) + var(--bp-space-1)); }
 .bp-search-box { padding-inline: var(--bp-space-4); }
-.bp-textarea { border-radius: var(--bp-textarea-radius); }
+textarea.bp-input, .bp-textarea { border-radius: var(--bp-textarea-radius); }
 .bp-rich-editor { border-radius: var(--bp-textarea-radius); }
 /* Câmp cu textul centrat: padding simetric, ca valoarea să stea chiar la mijloc. */
 :is(.bp-input, .bp-select, .bp-select-control__trigger).bp-text-center:not(textarea) { padding-inline: var(--bp-space-2); text-align: center; }

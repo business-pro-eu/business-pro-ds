@@ -32,6 +32,7 @@
   }
 }
 .bp-field > .bp-button,
+.bp-input-group > .bp-button:not(.bp-icon-button),
 .bp-setting-tile__control > .bp-button:not(.bp-icon-button),
 .bp-setting-tile__control :where(.bp-button:not(.bp-icon-button)),
 .bp-email-test-controls > .bp-button {

@@ -138,14 +138,8 @@
     box-shadow: none;
   }
 
-  @media (max-width: 47.999rem) {
-    .bp-input,
-    .bp-select,
-    .bp-textarea,
-    .bp-select-control__trigger {
-      min-height: 3rem;
-      font-size: 1.0625rem;
-    }
+  :is(.bp-input, .bp-select, .bp-select-control__trigger):not(textarea) {
+    height: var(--bp-input-height);
   }
 
   .bp-textarea {
