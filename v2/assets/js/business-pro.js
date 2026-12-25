@@ -15,6 +15,7 @@
   const sa = (e, k, v) => e?.setAttribute?.(k, v);
   const ra = (e, k) => e?.removeAttribute?.(k);
   const str = (v) => String(v ?? '').trim();
+  const selText = (s) => s?.options[s.selectedIndex]?.textContent || '';
 
   let activeDialog = null;
   let activeTrigger = null;
@@ -67,10 +68,7 @@
     const m = selectMenuFor(c), t = $(c, '.bp-select-control__trigger');
     if (m) m.hidden = true;
     sa(t, 'aria-expanded', 'false');
-    if (t?.tagName === 'INPUT') {
-      const s = $(c, 'select.bp-select');
-      t.value = s?.options[s.selectedIndex]?.textContent || '';
-    }
+    if (t?.tagName === 'INPUT') t.value = selText($(c, 'select.bp-select'));
     restoreSelectMenu(c);
   }
 
@@ -90,8 +88,6 @@
     const m = selectMenuFor(c), t = $(c, '.bp-select-control__trigger');
     if (!c || !m || !t) return;
     closeAllDropdowns(c);
-    m.classList.add('bp-select-control__menu--portal');
-    m.style.position = 'fixed';
     m.hidden = false;
     D.body.append(m);
     sa(t, 'aria-expanded', 'true');
@@ -133,17 +129,6 @@
     syncThemeToggles();
   }
 
-  on(D, 'input', (e) => {
-    const inp = e.target instanceof Element ? e.target.closest('[data-bp-nav-search]') : null, m = inp?.closest('.bp-nav-grid');
-    if (!m) return;
-    const q = bpFold(inp.value).trim();
-    let shown = 0;
-    $$(m, '.bp-nav-grid__item').forEach((i) => { const ok = !q || bpFold(i.textContent).trim().includes(q); i.hidden = !ok; if (ok) shown++; });
-    $$(m, '.bp-nav-grid__section').forEach((s) => { s.hidden = !$(s, '.bp-nav-grid__item:not([hidden])'); });
-    const emp = $(m, '[data-bp-nav-empty]');
-    if (emp) emp.hidden = shown > 0;
-  });
-
   on(window, 'bp:themechange', syncThemeToggles);
   function closeSelectControls(except = null) { $$(D, '.bp-select-control').forEach((c) => { if (c !== except) closeSelectControl(c); }); }
 
@@ -156,13 +141,16 @@
     });
   }
 
+  function closeMenuEl(m, sel) {
+    m.hidden = true;
+    m.classList.remove('is-open');
+    if (sel) $$(D, sel).forEach((t) => sa(t, 'aria-expanded', 'false'));
+    syncFilterDropdownCombo(m, false);
+  }
+
   function closeLegacyDropdowns(except = null) {
     $$(D, '.bp-filter-dropdown__menu.is-open,.bp-menu-toggle-state.is-open').forEach((m) => {
-      if (m === except || m.contains(except)) return;
-      m.classList.remove('is-open');
-      m.hidden = true;
-      $$(D, `[data-bp-menu-toggle="#${m.id}"],[aria-controls="${m.id}"]`).forEach((t) => { sa(t, 'aria-expanded', 'false'); t.style.width = ''; });
-      syncFilterDropdownCombo(m, false);
+      if (m !== except && !m.contains(except)) closeMenuEl(m, `[data-bp-menu-toggle="#${m.id}"],[aria-controls="${m.id}"]`);
     });
     $$(D, '.bp-nav-dropdown.is-open').forEach((r) => {
       const m = $(r, '.nav-dropdown-menu');
@@ -310,23 +298,18 @@
   }
 
   function bindCombo(inp, m, getItems, open, pick, close) {
+    const hi = (x) => x.classList.contains('is-highlighted');
     on(inp, 'keydown', (e) => {
-      const k = e.key;
+      const k = e.key, act = () => getItems().filter((x) => !x.hidden && !x.disabled);
       if (k === 'ArrowDown' || k === 'ArrowUp') {
         e.preventDefault();
         if (m.hidden) open();
-        const list = getItems().filter((x) => !x.hidden && !x.disabled);
-        const cur = list.findIndex((x) => x.classList.contains('is-highlighted'));
-        hiItem(list, cur < 0 ? (k === 'ArrowDown' ? 0 : list.length - 1) : cur + (k === 'ArrowDown' ? 1 : -1));
-      } else if (k === 'Enter' && !m.hidden) {
-        const list = getItems().filter((x) => !x.hidden && !x.disabled);
-        const t = list.find((x) => x.classList.contains('is-highlighted')) || list[0];
+        const a = act(), cur = a.findIndex(hi);
+        hiItem(a, cur < 0 ? (k === 'ArrowDown' ? 0 : a.length - 1) : cur + (k === 'ArrowDown' ? 1 : -1));
+      } else if (!m.hidden && k === 'Enter') {
+        const a = act(), t = a.find(hi) || a[0];
         if (t) { e.preventDefault(); pick(t); }
-      } else if (k === 'Escape' && !m.hidden) {
-        e.preventDefault();
-        e.stopPropagation();
-        close();
-      }
+      } else if (!m.hidden && k === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
     });
     on(m, 'pointerdown', (e) => { if (e.target.closest('button,a')) e.preventDefault(); });
   }
@@ -398,7 +381,7 @@
     combo.hidden = true;
     combo.append(bpIcon('bp-icon--search'), inp, chev);
     trig.after(combo);
-    const close = () => { m.classList.remove('is-open'); m.hidden = true; sa(trig, 'aria-expanded', 'false'); syncFilterDropdownCombo(m, false); trig.focus(); };
+    const close = () => { closeMenuEl(m); sa(trig, 'aria-expanded', 'false'); trig.focus(); };
     on(combo, 'click', (e) => e.stopPropagation());
     on(chev, 'pointerdown', (e) => { e.preventDefault(); close(); });
     on(inp, 'input', () => {
@@ -488,7 +471,7 @@
   function renderSelectOptions(c, sel, qt) {
     const m = selectMenuFor(c);
     if (!m) return;
-    const cur = sel.options[sel.selectedIndex]?.textContent || '', q = (qt == null || qt === cur) ? '' : bpFold(qt.trim());
+    const cur = selText(sel), q = (qt == null || qt === cur) ? '' : bpFold(qt.trim());
     const nodes = sortFold([...sel.options], q, (o) => o.textContent || '').map((o) => mkOpt('bp-select-control__option', o.value, o.textContent, o.value === String(sel.value), o.disabled));
     if (!nodes.length) nodes.push(mk('span', 'bp-combobox__empty', null, 'Niciun rezultat.'));
     m.replaceChildren(...nodes);
@@ -502,7 +485,7 @@
     if (!c) return;
     const m = selectMenuFor(c), trig = $(c, '.bp-select-control__trigger'), sizer = $(c, '.bp-select-control__sizer');
     if (trig) {
-      if (D.activeElement !== trig || m?.hidden) trig.value = sel.options[sel.selectedIndex]?.textContent || '';
+      if (D.activeElement !== trig || m?.hidden) trig.value = selText(sel);
       trig.disabled = sel.disabled;
       const ph = ga(sel, 'placeholder');
       if (ph) trig.placeholder = ph;
@@ -523,7 +506,7 @@
     if (sel.classList.contains('bp-select--content')) wrap.append(mk('span', 'bp-select-control__sizer', { 'aria-hidden': 'true' }));
     wrap.append(m);
     wrap._bpSelectMenu = m;
-    const commit = (val) => { if (String(sel.value) !== String(val)) { sel.value = val; emit(sel); } trig.value = sel.options[sel.selectedIndex]?.textContent || ''; closeSelectControl(wrap); };
+    const commit = (val) => { if (String(sel.value) !== String(val)) { sel.value = val; emit(sel); } trig.value = selText(sel); closeSelectControl(wrap); };
     const open = (qt = null) => { renderSelectOptions(wrap, sel, qt); openSelectControl(wrap); };
     let justFocused = false;
     on(trig, 'focus', () => { justFocused = true; syncSelectControl(sel); trig.select(); open(null); });
@@ -566,10 +549,10 @@
     }
     const vis = $$(track, '.bp-mobile-nav__item').filter((i) => !i.hidden && ga(i, 'aria-hidden') !== 'true' && getComputedStyle(i).display !== 'none');
     const n = vis.length, vc = Math.max(1, Math.min(5, n)), full = nav.classList.contains('bp-mobile-nav--5') || n > 5, rc = nav.classList.contains('bp-mobile-nav--5') ? 5 : vc;
-    const tw = full ? '100%' : `calc(${(rc * 4.25).toFixed(2)}rem + ${Math.max(0, rc - 1)} * var(--bp-mobile-nav-gap))`;
-    nav.style.setProperty('--bp-mobile-nav-visible', String(vc));
-    nav.style.setProperty('--bp-mobile-nav-track-width', tw);
-    nav.style.setProperty('--bp-mobile-nav-shell-width', full ? '100%' : `calc(${tw.slice(5, -1)} + (var(--bp-space-1) * 2))`);
+    const tw = full ? '100%' : `calc(${(rc * 4.25).toFixed(2)}rem + ${Math.max(0, rc - 1)} * var(--bp-mobile-nav-gap))`, ns = nav.style;
+    ns.setProperty('--bp-mobile-nav-visible', String(vc));
+    ns.setProperty('--bp-mobile-nav-track-width', tw);
+    ns.setProperty('--bp-mobile-nav-shell-width', full ? '100%' : `calc(${tw.slice(5, -1)} + (var(--bp-space-1) * 2))`);
     nav.classList.toggle('bp-mobile-nav--scrollable', n > 5);
     requestAnimationFrame(() => vis.find((i) => ga(i, 'aria-current') === 'page')?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' }));
   }
@@ -580,30 +563,24 @@
     each(root, '.bp-mobile-nav', enhanceMobileNav);
   }
 
-  const tableCardInteractiveSelector = 'a, button, input, select, textarea, [tabindex], [role="button"], .bp-interactive-text';
+  const rtIntSel = 'a, button, input, select, textarea, [tabindex], [role="button"], .bp-interactive-text';
   const responsiveTableObservers = new WeakMap();
-  const emptyCardValueTokens = new Set(['', '-', '–', '—', 'n/a', 'na', 'null', 'undefined']);
+  const emptyVals = new Set(['', '-', '–', '—', 'n/a', 'na', 'null', 'undefined']);
 
-  function isEmptyCardValue(element) {
-    if (!element) return true;
-    const text = String(element.textContent || '')
-      .replace(/[\u200B-\u200D\uFEFF]/g, '')
-      .replace(/\u00A0/g, ' ')
-      .trim()
-      .toLowerCase();
-    if (emptyCardValueTokens.has(text)) return true;
-    if (text) return false;
-    return !element.querySelector('button, input, select, textarea, img, video, canvas, svg, .bp-icon, [class*="fa-"]');
+  function isEmptyVal(el) {
+    if (!el) return true;
+    const t = String(el.textContent || '').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/\u00A0/g, ' ').trim().toLowerCase();
+    return emptyVals.has(t) || (!t && !$(el, 'button,input,select,textarea,img,video,canvas,svg,.bp-icon,[class*="fa-"]'));
   }
 
   function pruneEmptyRecordCardFields(r = D) {
     each(r, '.bp-record-card__details,.bp-data-card__meta', (list) => {
-      $$(list, ':scope>dt').forEach((l) => { const v = l.nextElementSibling; if (v?.matches('dd') && isEmptyCardValue(v)) { l.remove(); v.remove(); } });
+      $$(list, ':scope>dt').forEach((l) => { const v = l.nextElementSibling; if (v?.matches('dd') && isEmptyVal(v)) { l.remove(); v.remove(); } });
       if (!$(list, ':scope>dt')) list.remove();
     });
   }
 
-  function cloneTableCardCell(cell, idx) {
+  function cloneCell(cell, idx) {
     const w = mk('span', 'bp-table-card-value', { 'data-bp-proxy-cell': String(idx) });
     [...cell.childNodes].forEach((n) => w.append(n.cloneNode(true)));
     $$(w, '.bp-select-control').forEach((c) => {
@@ -614,21 +591,17 @@
       ra(s, 'aria-hidden');
       c.replaceWith(s);
     });
-    $$(w, '[id]').forEach((n) => ra(n, 'id'));
-    $$(w, '[for]').forEach((n) => ra(n, 'for'));
-    $$(w, tableCardInteractiveSelector).forEach((n, i) => { n.dataset.bpProxyInteractive = String(i); });
+    $$(w, '[id],[for]').forEach((n) => { ra(n, 'id'); ra(n, 'for'); });
+    $$(w, rtIntSel).forEach((n, i) => { n.dataset.bpProxyInteractive = String(i); });
     return w;
   }
 
-  function normalizeRecordCardField(label) {
+  function normField(label) {
     const n = bpFold(label).trim().replace(/\s+/g, ' ');
-    if (['phone', 'telefon', 'tel'].includes(n)) return 'phone';
-    if (['email', 'e-mail', 'mail'].includes(n)) return 'email';
-    if (['website', 'site', 'web'].includes(n)) return 'website';
-    return n.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    return ({ telefon: 'phone', tel: 'phone', 'e-mail': 'email', mail: 'email', site: 'website', web: 'website' })[n] || n.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   }
 
-  function renderResponsiveTableCards(table) {
+  function renderRt(table) {
     const shell = table?.closest('.bp-table-shell');
     if (!shell) return;
     let cards = shell.nextElementSibling;
@@ -643,24 +616,24 @@
       return cards.replaceChildren(empty);
     }
     const ds = table.dataset;
-    const titleIdx = Math.max(0, Number(ds.bpCardsTitleColumn || 0));
-    const subIdx = ds.bpCardsSubtitleColumn === undefined ? -1 : Number(ds.bpCardsSubtitleColumn);
-    const hdrField = normalizeRecordCardField(ds.bpCardsHeaderField || '');
-    const hdrIdx = hdrField ? headers.findIndex((h) => normalizeRecordCardField(h.textContent || '') === hdrField) : Number(ds.bpCardsHeaderColumn ?? -1);
+    const titleIdx = Math.max(0, +(ds.bpCardsTitleColumn || 0));
+    const subIdx = ds.bpCardsSubtitleColumn === undefined ? -1 : +ds.bpCardsSubtitleColumn;
+    const hdrField = normField(ds.bpCardsHeaderField || '');
+    const hdrIdx = hdrField ? headers.findIndex((h) => normField(h.textContent || '') === hdrField) : +(ds.bpCardsHeaderColumn ?? -1);
     const chipIdxs = String(ds.bpCardsChipColumns || '').split(',').map((v) => v.trim()).filter(Boolean).map(Number).filter((v) => Number.isInteger(v) && v >= 0);
-    let actIdx = Number(ds.bpCardsActionColumn ?? -1);
+    let actIdx = +(ds.bpCardsActionColumn ?? -1);
     if (actIdx < 0) actIdx = headers.findIndex((h) => /acțiuni|actiuni/i.test(h.textContent || ''));
 
     cards.replaceChildren(...rows.map((row, ri) => {
       const cells = [...row.cells], art = mk('article', 'bp-record-card', { 'data-bp-table-row': String(ri) });
       const hdr = mk('header', 'bp-record-card__header'), tg = mk('div', 'bp-record-card__title-group'), ttl = mk('span', 'bp-record-card__title');
-      if (cells[titleIdx]) ttl.append(cloneTableCardCell(cells[titleIdx], titleIdx));
+      if (cells[titleIdx]) ttl.append(cloneCell(cells[titleIdx], titleIdx));
       tg.append(ttl);
-      if (subIdx >= 0 && cells[subIdx]) { const s = mk('span', 'bp-record-card__subtitle'); s.append(cloneTableCardCell(cells[subIdx], subIdx)); tg.append(s); }
+      if (subIdx >= 0 && cells[subIdx]) { const s = mk('span', 'bp-record-card__subtitle'); s.append(cloneCell(cells[subIdx], subIdx)); tg.append(s); }
       hdr.append(tg);
-      if (hdrIdx >= 0 && cells[hdrIdx] && !isEmptyCardValue(cells[hdrIdx])) {
+      if (hdrIdx >= 0 && cells[hdrIdx] && !isEmptyVal(cells[hdrIdx])) {
         const hm = mk('div', 'bp-record-card__header-meta', hdrField ? { 'data-bp-card-field': hdrField } : null);
-        hm.append(cloneTableCardCell(cells[hdrIdx], hdrIdx));
+        hm.append(cloneCell(cells[hdrIdx], hdrIdx));
         hdr.append(hm);
       }
       art.append(hdr);
@@ -670,9 +643,9 @@
         if (ci === titleIdx || ci === subIdx || ci === hdrIdx || ci === actIdx || chipIdxs.includes(ci)) return;
         const lbl = str(headers[ci]?.textContent);
         if (!lbl) return;
-        const fk = normalizeRecordCardField(lbl), a = fk ? { 'data-bp-card-field': fk } : null, dd = mk('dd', '', a);
-        dd.append(cloneTableCardCell(cell, ci));
-        if (!isEmptyCardValue(dd)) det.append(mk('dt', '', a, lbl), dd);
+        const fk = normField(lbl), a = fk ? { 'data-bp-card-field': fk } : null, dd = mk('dd', '', a);
+        dd.append(cloneCell(cell, ci));
+        if (!isEmptyVal(dd)) det.append(mk('dt', '', a, lbl), dd);
       });
       if (det.children.length) art.append(det);
 
@@ -682,10 +655,10 @@
         if (ct) sec.append(mk('p', 'bp-record-card__chips-title', null, ct));
         const chips = mk('div', 'bp-record-card__chips');
         cCells.forEach((i) => {
-          const lbl = str(headers[i]?.textContent), fk = normalizeRecordCardField(lbl);
+          const lbl = str(headers[i]?.textContent), fk = normField(lbl);
           const chip = mk('span', 'bp-record-card__chip', fk ? { 'data-bp-card-field': fk } : null), val = mk('span', 'bp-record-card__chip-value');
-          if (isEmptyCardValue(cells[i])) { chip.classList.add('is-empty'); val.textContent = '—'; }
-          else val.append(cloneTableCardCell(cells[i], i));
+          if (isEmptyVal(cells[i])) { chip.classList.add('is-empty'); val.textContent = '—'; }
+          else val.append(cloneCell(cells[i], i));
           chip.append(val);
           if (lbl) chip.append(mk('span', 'bp-record-card__chip-label', null, lbl));
           chips.append(chip);
@@ -694,37 +667,37 @@
         art.append(sec);
       }
 
-      if (actIdx >= 0 && (str(cells[actIdx]?.textContent) || $(cells[actIdx], tableCardInteractiveSelector))) {
+      if (actIdx >= 0 && (str(cells[actIdx]?.textContent) || $(cells[actIdx], rtIntSel))) {
         const ftr = mk('footer', 'bp-record-card__footer');
-        ftr.append(cloneTableCardCell(cells[actIdx], actIdx));
+        ftr.append(cloneCell(cells[actIdx], actIdx));
         art.append(ftr);
       }
       return art;
     }));
   }
 
-  const mobileCardsMedia = window.matchMedia?.('(max-width: 47.999rem)') || null;
-  const responsiveTableFrames = new WeakMap();
+  const mobMQ = window.matchMedia?.('(max-width: 47.999rem)') || null;
+  const rtFrames = new WeakMap();
 
-  function scheduleResponsiveTableCards(table) {
+  function schedRt(table) {
     if (!table?.isConnected) return;
-    if (mobileCardsMedia && !mobileCardsMedia.matches) {
+    if (mobMQ && !mobMQ.matches) {
       table.dataset.bpCardsDirty = '1';
       return;
     }
-    if (responsiveTableFrames.has(table)) return;
+    if (rtFrames.has(table)) return;
     const frameId = requestAnimationFrame(() => {
-      responsiveTableFrames.delete(table);
+      rtFrames.delete(table);
       if (!table.isConnected) return;
       delete table.dataset.bpCardsDirty;
-      renderResponsiveTableCards(table);
+      renderRt(table);
     });
-    responsiveTableFrames.set(table, frameId);
+    rtFrames.set(table, frameId);
   }
 
-  mobileCardsMedia?.addEventListener?.('change', (e) => {
+  mobMQ?.addEventListener?.('change', (e) => {
     if (!e.matches) return;
-    $$(D, 'table[data-bp-responsive-cards][data-bp-cards-dirty="1"]').forEach((t) => { delete t.dataset.bpCardsDirty; renderResponsiveTableCards(t); });
+    $$(D, 'table[data-bp-responsive-cards][data-bp-cards-dirty="1"]').forEach((t) => { delete t.dataset.bpCardsDirty; renderRt(t); });
   });
 
   function enhanceResponsiveTable(t) {
@@ -735,10 +708,10 @@
     if (!t.id) t.id = `bp-table-${Math.random().toString(36).slice(2)}`;
     t.dataset.bpCardsEnhanced = 'true';
     shell.classList.add('bp-table-shell--responsive');
-    if (!mobileCardsMedia || mobileCardsMedia.matches) { delete t.dataset.bpCardsDirty; renderResponsiveTableCards(t); }
+    if (!mobMQ || mobMQ.matches) { delete t.dataset.bpCardsDirty; renderRt(t); }
     else t.dataset.bpCardsDirty = '1';
     if (!responsiveTableObservers.has(t)) {
-      const o = new MutationObserver(() => scheduleResponsiveTableCards(t));
+      const o = new MutationObserver(() => schedRt(t));
       o.observe(t, { childList: true, subtree: true, characterData: true });
       responsiveTableObservers.set(t, o);
     }
@@ -749,15 +722,15 @@
   }
 
   const nodeEnhancers = [enhanceSelects, enhanceComboboxes, enhanceMobileNavs, enhanceResponsiveTables, enhanceFilterDropdowns, enhanceFilterPanels, enhanceInputActions, initOtpInputs, pruneEmptyRecordCardFields, syncThemeLogos];
-  const pendingAddedNodes = new Set(), pendingDetails = new Set();
-  let domMutationFrame = 0;
+  const pendNodes = new Set(), pendDet = new Set();
+  let mutF = 0;
 
-  function flushDomMutations() {
-    domMutationFrame = 0;
-    pendingDetails.forEach((d) => { if (d.isConnected) pruneEmptyRecordCardFields(d); });
-    pendingDetails.clear();
-    pendingAddedNodes.forEach((node) => { if (node.isConnected) nodeEnhancers.forEach((fn) => fn(node)); });
-    pendingAddedNodes.clear();
+  function flushMut() {
+    mutF = 0;
+    pendDet.forEach((d) => { if (d.isConnected) pruneEmptyRecordCardFields(d); });
+    pendDet.clear();
+    pendNodes.forEach((node) => { if (node.isConnected) nodeEnhancers.forEach((fn) => fn(node)); });
+    pendNodes.clear();
   }
 
   new MutationObserver((ms) => {
@@ -765,18 +738,18 @@
     for (const m of ms) {
       const el = m.target.nodeType === 1 ? m.target : m.target.parentElement;
       const dd = m.type === 'childList' ? el?.closest?.('.bp-filter-dropdown') : null;
-      if (dd) { pendingAddedNodes.add(dd); work = true; }
+      if (dd) { pendNodes.add(dd); work = true; }
       const det = el?.closest?.('.bp-record-card__details,.bp-data-card__meta');
-      if (det) { pendingDetails.add(det); work = true; }
-      for (const n of m.addedNodes) if (n.nodeType === 1) { pendingAddedNodes.add(n); work = true; }
+      if (det) { pendDet.add(det); work = true; }
+      for (const n of m.addedNodes) if (n.nodeType === 1) { pendNodes.add(n); work = true; }
     }
-    if (work && !domMutationFrame) domMutationFrame = requestAnimationFrame(flushDomMutations);
+    if (work && !mutF) mutF = requestAnimationFrame(flushMut);
   }).observe(D.body || D.documentElement, { childList: true, subtree: true, characterData: true });
 
-  let dropdownPositionFrame = 0;
-  const scheduleOpenDropdownSync = (m) => {
-    cancelAnimationFrame(dropdownPositionFrame);
-    dropdownPositionFrame = requestAnimationFrame(() => { if (m) closeAllDropdowns(m); positionOpenDropdowns(); });
+  let ddF = 0;
+  const syncOpenDD = (m) => {
+    cancelAnimationFrame(ddF);
+    ddF = requestAnimationFrame(() => { if (m) closeAllDropdowns(m); positionOpenDropdowns(); });
   };
 
   new MutationObserver((ms) => {
@@ -788,7 +761,7 @@
       if (t._bpHome && closed) { unportalMenu(t); continue; }
       const pf = m.attributeName === 'hidden' && t.matches('[data-bp-mobile-filter-source]>*') ? t.closest('.bp-filter-panel.is-open') : null;
       const om = pf || (t.matches('[data-bp-floating-menu]:not([hidden]),.bp-filter-dropdown__menu.is-open,.bp-menu-toggle-state.is-open') ? t : t.matches('.bp-nav-dropdown.is-open') ? $(t, '.nav-dropdown-menu') : null);
-      if (om) scheduleOpenDropdownSync(om);
+      if (om) syncOpenDD(om);
     }
   }).observe(D.documentElement, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
   function openDialog(dialog, trigger = D.activeElement) {
@@ -859,6 +832,15 @@
       t.dataset.bpMenuToggle = `#${id}`;
       attr(t, { 'aria-controls': id, 'aria-haspopup': 'true', 'aria-expanded': 'false' });
     });
+    each(root, '.bp-overflow__menu--actions', (m) => {
+      const t = visibleDropdownTrigger(m), ms = m.style;
+      if (!m.hidden || m.classList.contains('bp-filter-dropdown__menu') || !t?.matches('.bp-button:not(.bp-icon-button)')) return;
+      t.style.width = '';
+      ms.setProperty('display', 'grid', 'important');
+      const w = Math.ceil(Math.max(t.getBoundingClientRect().width, m.getBoundingClientRect().width));
+      ms.display = '';
+      if (w) t.style.width = `${w}px`;
+    });
   }
 
   function setFilterDock(p, open) {
@@ -878,13 +860,7 @@
   }
 
   function closeFloatingMenus(except = null) {
-    $$(D, '[data-bp-floating-menu]').forEach((m) => {
-      if (m === except) return;
-      m.hidden = true;
-      m.classList.remove('is-open');
-      $$(D, `[data-bp-menu-toggle="#${m.id}"]`).forEach((t) => { sa(t, 'aria-expanded', 'false'); t.style.width = ''; });
-      syncFilterDropdownCombo(m, false);
-    });
+    $$(D, '[data-bp-floating-menu]').forEach((m) => { if (m !== except) closeMenuEl(m, `[data-bp-menu-toggle="#${m.id}"]`); });
   }
 
   function closeNavDocks(except = null, focus = false) {
@@ -923,7 +899,6 @@
     m.hidden = !open;
     m.classList.toggle('is-open', open);
     sa(ft, 'aria-expanded', String(open));
-    if (!open) ft.style.width = '';
     syncFilterDropdownCombo(m, open);
     if (open) requestAnimationFrame(() => {
       enhanceFilterMenu(m);
@@ -943,7 +918,7 @@
         if (inter?.matches('input,select,textarea')) return;
         event.preventDefault();
         event.stopPropagation();
-        if (inter) $$(cell, tableCardInteractiveSelector)[+(inter.dataset.bpProxyInteractive || 0)]?.click();
+        if (inter) $$(cell, rtIntSel)[+(inter.dataset.bpProxyInteractive || 0)]?.click();
         else cell.click();
       }
       return;
@@ -1014,15 +989,27 @@
   on(visualViewport, 'resize', syncVp, { passive: true });
 
   on(D, 'input', (e) => {
-    const fs = e.target.closest('[data-bp-filter-menu-search]');
+    const et = e.target instanceof Element ? e.target : null;
+    if (!et) return;
+    const ns = et.closest('[data-bp-nav-search]'), nm = ns?.closest('.bp-nav-grid');
+    if (nm) {
+      const q = bpFold(ns.value).trim();
+      let shown = 0;
+      $$(nm, '.bp-nav-grid__item').forEach((i) => { const ok = !q || bpFold(i.textContent).trim().includes(q); i.hidden = !ok; if (ok) shown++; });
+      $$(nm, '.bp-nav-grid__section').forEach((s) => { s.hidden = !$(s, '.bp-nav-grid__item:not([hidden])'); });
+      const emp = $(nm, '[data-bp-nav-empty]');
+      if (emp) emp.hidden = shown > 0;
+      return;
+    }
+    const fs = et.closest('[data-bp-filter-menu-search]');
     if (fs) {
       const q = bpFold(str(fs.value));
       filterMenuItems(fs.closest('.bp-filter-menu')).forEach((i) => { i.hidden = !!q && !bpFold(i.textContent || '').includes(q); });
       return positionOpenDropdowns();
     }
-    const c = e.target.closest('[data-bp-cards-for] [data-bp-proxy-interactive]');
+    const c = et.closest('[data-bp-cards-for] [data-bp-proxy-interactive]');
     if (!c?.matches('input,select,textarea')) return;
-    const orig = proxyCell(c)?.querySelectorAll(tableCardInteractiveSelector)[+(c.dataset.bpProxyInteractive || 0)];
+    const orig = $$(proxyCell(c), rtIntSel)[+(c.dataset.bpProxyInteractive || 0)];
     if (!orig) return;
     if ('checked' in c) orig.checked = c.checked;
     orig.value = c.value;
@@ -1157,9 +1144,11 @@
       let sent = false;
       on(window, 'pageshow', () => { sent = false; });
 
+      const digits = (v) => String(v || '').replace(/\D/g, '').slice(0, LEN);
+      const setCaret = (n) => { try { plain.setSelectionRange(n, n); } catch (_) {} };
       const applyDigits = (raw) => {
-        const d = String(raw || '').replace(/\D/g, '').slice(0, LEN);
-        if (plain.value !== d) { plain.value = d; try { plain.setSelectionRange(d.length, d.length); } catch (_) {} }
+        const d = digits(raw);
+        if (plain.value !== d) { plain.value = d; setCaret(d.length); }
         renderSlots();
         if (d.length === LEN && !sent) form.requestSubmit();
       };
@@ -1167,13 +1156,13 @@
       on(plain, 'input', () => { if (!wrap.hidden) applyDigits(plain.value); });
       on(plain, 'paste', (e) => {
         if (wrap.hidden) return;
-        const d = ((e.clipboardData || window.clipboardData)?.getData('text') || '').replace(/\D/g, '').slice(0, LEN);
+        const d = digits((e.clipboardData || window.clipboardData)?.getData('text'));
         if (!d) return;
         e.preventDefault();
         applyDigits(d);
       });
       on(plain, 'focus', () => {
-        if (!wrap.hidden && plain.selectionStart === plain.selectionEnd) { const n = plain.value.length; try { plain.setSelectionRange(n, n); } catch (_) {} }
+        if (!wrap.hidden && plain.selectionStart === plain.selectionEnd) setCaret(plain.value.length);
         renderSlots();
       });
       ['blur', 'keyup', 'click', 'select'].forEach((ev) => on(plain, ev, renderSlots));
@@ -1181,7 +1170,7 @@
       on(form, 'submit', (e) => {
         if (sent) return e.preventDefault();
         if (!wrap.hidden) {
-          const d = plain.value.replace(/\D/g, '').slice(0, LEN);
+          const d = digits(plain.value);
           if (plain.value !== d) plain.value = d;
           renderSlots();
           if (d.length !== LEN) { e.preventDefault(); return plain.focus(); }
@@ -1248,7 +1237,7 @@
     const ua = navigator.userAgent || '';
     const browser = brand?.brand || (/Firefox\//.test(ua) ? 'Firefox' : /Edg\//.test(ua) ? 'Microsoft Edge' : /Chrome\//.test(ua) ? 'Google Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Unknown');
     const displayContext = () => {
-      const visual = visualViewport, th = ga(de, 'data-bp-theme');
+      const visual = visualViewport;
       return {
         viewport_width: innerWidth,
         viewport_height: innerHeight,
@@ -1264,7 +1253,7 @@
         browser,
         input: matchMedia?.('(pointer: coarse)').matches ? 'touch' : 'mouse',
         overflow: de.scrollWidth > de.clientWidth + 1 ? 1 : 0,
-        theme: th === 'dark' || (th !== 'light' && matchMedia?.('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light',
+        theme: resolvedTheme(),
       };
     };
     const flush = () => {

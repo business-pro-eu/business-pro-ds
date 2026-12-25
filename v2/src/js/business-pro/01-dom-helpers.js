@@ -14,6 +14,7 @@
   const sa = (e, k, v) => e?.setAttribute?.(k, v);
   const ra = (e, k) => e?.removeAttribute?.(k);
   const str = (v) => String(v ?? '').trim();
+  const selText = (s) => s?.options[s.selectedIndex]?.textContent || '';
 
   let activeDialog = null;
   let activeTrigger = null;

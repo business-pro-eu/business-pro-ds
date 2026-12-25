@@ -109,9 +109,11 @@
       let sent = false;
       on(window, 'pageshow', () => { sent = false; });
 
+      const digits = (v) => String(v || '').replace(/\D/g, '').slice(0, LEN);
+      const setCaret = (n) => { try { plain.setSelectionRange(n, n); } catch (_) {} };
       const applyDigits = (raw) => {
-        const d = String(raw || '').replace(/\D/g, '').slice(0, LEN);
-        if (plain.value !== d) { plain.value = d; try { plain.setSelectionRange(d.length, d.length); } catch (_) {} }
+        const d = digits(raw);
+        if (plain.value !== d) { plain.value = d; setCaret(d.length); }
         renderSlots();
         if (d.length === LEN && !sent) form.requestSubmit();
       };
@@ -119,13 +121,13 @@
       on(plain, 'input', () => { if (!wrap.hidden) applyDigits(plain.value); });
       on(plain, 'paste', (e) => {
         if (wrap.hidden) return;
-        const d = ((e.clipboardData || window.clipboardData)?.getData('text') || '').replace(/\D/g, '').slice(0, LEN);
+        const d = digits((e.clipboardData || window.clipboardData)?.getData('text'));
         if (!d) return;
         e.preventDefault();
         applyDigits(d);
       });
       on(plain, 'focus', () => {
-        if (!wrap.hidden && plain.selectionStart === plain.selectionEnd) { const n = plain.value.length; try { plain.setSelectionRange(n, n); } catch (_) {} }
+        if (!wrap.hidden && plain.selectionStart === plain.selectionEnd) setCaret(plain.value.length);
         renderSlots();
       });
       ['blur', 'keyup', 'click', 'select'].forEach((ev) => on(plain, ev, renderSlots));
@@ -133,7 +135,7 @@
       on(form, 'submit', (e) => {
         if (sent) return e.preventDefault();
         if (!wrap.hidden) {
-          const d = plain.value.replace(/\D/g, '').slice(0, LEN);
+          const d = digits(plain.value);
           if (plain.value !== d) plain.value = d;
           renderSlots();
           if (d.length !== LEN) { e.preventDefault(); return plain.focus(); }
@@ -200,7 +202,7 @@
     const ua = navigator.userAgent || '';
     const browser = brand?.brand || (/Firefox\//.test(ua) ? 'Firefox' : /Edg\//.test(ua) ? 'Microsoft Edge' : /Chrome\//.test(ua) ? 'Google Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Unknown');
     const displayContext = () => {
-      const visual = visualViewport, th = ga(de, 'data-bp-theme');
+      const visual = visualViewport;
       return {
         viewport_width: innerWidth,
         viewport_height: innerHeight,
@@ -216,7 +218,7 @@
         browser,
         input: matchMedia?.('(pointer: coarse)').matches ? 'touch' : 'mouse',
         overflow: de.scrollWidth > de.clientWidth + 1 ? 1 : 0,
-        theme: th === 'dark' || (th !== 'light' && matchMedia?.('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light',
+        theme: resolvedTheme(),
       };
     };
     const flush = () => {

@@ -12,10 +12,7 @@
     const m = selectMenuFor(c), t = $(c, '.bp-select-control__trigger');
     if (m) m.hidden = true;
     sa(t, 'aria-expanded', 'false');
-    if (t?.tagName === 'INPUT') {
-      const s = $(c, 'select.bp-select');
-      t.value = s?.options[s.selectedIndex]?.textContent || '';
-    }
+    if (t?.tagName === 'INPUT') t.value = selText($(c, 'select.bp-select'));
     restoreSelectMenu(c);
   }
 
@@ -35,8 +32,6 @@
     const m = selectMenuFor(c), t = $(c, '.bp-select-control__trigger');
     if (!c || !m || !t) return;
     closeAllDropdowns(c);
-    m.classList.add('bp-select-control__menu--portal');
-    m.style.position = 'fixed';
     m.hidden = false;
     D.body.append(m);
     sa(t, 'aria-expanded', 'true');
@@ -77,17 +72,6 @@
     }
     syncThemeToggles();
   }
-
-  on(D, 'input', (e) => {
-    const inp = e.target instanceof Element ? e.target.closest('[data-bp-nav-search]') : null, m = inp?.closest('.bp-nav-grid');
-    if (!m) return;
-    const q = bpFold(inp.value).trim();
-    let shown = 0;
-    $$(m, '.bp-nav-grid__item').forEach((i) => { const ok = !q || bpFold(i.textContent).trim().includes(q); i.hidden = !ok; if (ok) shown++; });
-    $$(m, '.bp-nav-grid__section').forEach((s) => { s.hidden = !$(s, '.bp-nav-grid__item:not([hidden])'); });
-    const emp = $(m, '[data-bp-nav-empty]');
-    if (emp) emp.hidden = shown > 0;
-  });
 
   on(window, 'bp:themechange', syncThemeToggles);
 

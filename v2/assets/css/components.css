@@ -2352,8 +2352,8 @@
     position: relative;
     z-index: calc(var(--bp-z-overlay) + 16);
   }
-  .bp-overflow__trigger.bp-button[aria-expanded="true"] { justify-content: flex-start; padding-inline: calc(var(--bp-menu-padding) + var(--bp-menu-item-padding-inline)); }
-  .bp-overflow__trigger[aria-expanded="true"] .bp-icon--chevron-down { margin-inline-start: auto; }
+  .bp-overflow:has(> .bp-overflow__menu--actions) > .bp-overflow__trigger.bp-button { justify-content: flex-start; padding-inline: calc(var(--bp-menu-padding) + var(--bp-menu-item-padding-inline)); }
+  .bp-overflow:has(> .bp-overflow__menu--actions) > .bp-overflow__trigger .bp-icon--chevron-down { margin-inline-start: auto; }
 
   .bp-select-control__menu--portal {
     z-index: calc(var(--bp-z-overlay) + 40);   /* above the file viewer window (overlay + 30), where selects are also used */

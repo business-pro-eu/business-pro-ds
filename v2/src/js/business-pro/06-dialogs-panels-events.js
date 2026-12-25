@@ -66,6 +66,15 @@
       t.dataset.bpMenuToggle = `#${id}`;
       attr(t, { 'aria-controls': id, 'aria-haspopup': 'true', 'aria-expanded': 'false' });
     });
+    each(root, '.bp-overflow__menu--actions', (m) => {
+      const t = visibleDropdownTrigger(m), ms = m.style;
+      if (!m.hidden || m.classList.contains('bp-filter-dropdown__menu') || !t?.matches('.bp-button:not(.bp-icon-button)')) return;
+      t.style.width = '';
+      ms.setProperty('display', 'grid', 'important');
+      const w = Math.ceil(Math.max(t.getBoundingClientRect().width, m.getBoundingClientRect().width));
+      ms.display = '';
+      if (w) t.style.width = `${w}px`;
+    });
   }
 
   function setFilterDock(p, open) {
@@ -85,13 +94,7 @@
   }
 
   function closeFloatingMenus(except = null) {
-    $$(D, '[data-bp-floating-menu]').forEach((m) => {
-      if (m === except) return;
-      m.hidden = true;
-      m.classList.remove('is-open');
-      $$(D, `[data-bp-menu-toggle="#${m.id}"]`).forEach((t) => { sa(t, 'aria-expanded', 'false'); t.style.width = ''; });
-      syncFilterDropdownCombo(m, false);
-    });
+    $$(D, '[data-bp-floating-menu]').forEach((m) => { if (m !== except) closeMenuEl(m, `[data-bp-menu-toggle="#${m.id}"]`); });
   }
 
   function closeNavDocks(except = null, focus = false) {
@@ -130,7 +133,6 @@
     m.hidden = !open;
     m.classList.toggle('is-open', open);
     sa(ft, 'aria-expanded', String(open));
-    if (!open) ft.style.width = '';
     syncFilterDropdownCombo(m, open);
     if (open) requestAnimationFrame(() => {
       enhanceFilterMenu(m);
@@ -150,7 +152,7 @@
         if (inter?.matches('input,select,textarea')) return;
         event.preventDefault();
         event.stopPropagation();
-        if (inter) $$(cell, tableCardInteractiveSelector)[+(inter.dataset.bpProxyInteractive || 0)]?.click();
+        if (inter) $$(cell, rtIntSel)[+(inter.dataset.bpProxyInteractive || 0)]?.click();
         else cell.click();
       }
       return;
@@ -221,15 +223,27 @@
   on(visualViewport, 'resize', syncVp, { passive: true });
 
   on(D, 'input', (e) => {
-    const fs = e.target.closest('[data-bp-filter-menu-search]');
+    const et = e.target instanceof Element ? e.target : null;
+    if (!et) return;
+    const ns = et.closest('[data-bp-nav-search]'), nm = ns?.closest('.bp-nav-grid');
+    if (nm) {
+      const q = bpFold(ns.value).trim();
+      let shown = 0;
+      $$(nm, '.bp-nav-grid__item').forEach((i) => { const ok = !q || bpFold(i.textContent).trim().includes(q); i.hidden = !ok; if (ok) shown++; });
+      $$(nm, '.bp-nav-grid__section').forEach((s) => { s.hidden = !$(s, '.bp-nav-grid__item:not([hidden])'); });
+      const emp = $(nm, '[data-bp-nav-empty]');
+      if (emp) emp.hidden = shown > 0;
+      return;
+    }
+    const fs = et.closest('[data-bp-filter-menu-search]');
     if (fs) {
       const q = bpFold(str(fs.value));
       filterMenuItems(fs.closest('.bp-filter-menu')).forEach((i) => { i.hidden = !!q && !bpFold(i.textContent || '').includes(q); });
       return positionOpenDropdowns();
     }
-    const c = e.target.closest('[data-bp-cards-for] [data-bp-proxy-interactive]');
+    const c = et.closest('[data-bp-cards-for] [data-bp-proxy-interactive]');
     if (!c?.matches('input,select,textarea')) return;
-    const orig = proxyCell(c)?.querySelectorAll(tableCardInteractiveSelector)[+(c.dataset.bpProxyInteractive || 0)];
+    const orig = $$(proxyCell(c), rtIntSel)[+(c.dataset.bpProxyInteractive || 0)];
     if (!orig) return;
     if ('checked' in c) orig.checked = c.checked;
     orig.value = c.value;

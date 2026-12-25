@@ -9,13 +9,16 @@
     });
   }
 
+  function closeMenuEl(m, sel) {
+    m.hidden = true;
+    m.classList.remove('is-open');
+    if (sel) $$(D, sel).forEach((t) => sa(t, 'aria-expanded', 'false'));
+    syncFilterDropdownCombo(m, false);
+  }
+
   function closeLegacyDropdowns(except = null) {
     $$(D, '.bp-filter-dropdown__menu.is-open,.bp-menu-toggle-state.is-open').forEach((m) => {
-      if (m === except || m.contains(except)) return;
-      m.classList.remove('is-open');
-      m.hidden = true;
-      $$(D, `[data-bp-menu-toggle="#${m.id}"],[aria-controls="${m.id}"]`).forEach((t) => { sa(t, 'aria-expanded', 'false'); t.style.width = ''; });
-      syncFilterDropdownCombo(m, false);
+      if (m !== except && !m.contains(except)) closeMenuEl(m, `[data-bp-menu-toggle="#${m.id}"],[aria-controls="${m.id}"]`);
     });
     $$(D, '.bp-nav-dropdown.is-open').forEach((r) => {
       const m = $(r, '.nav-dropdown-menu');

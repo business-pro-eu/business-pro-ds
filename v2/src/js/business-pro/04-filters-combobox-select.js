@@ -17,23 +17,18 @@
   }
 
   function bindCombo(inp, m, getItems, open, pick, close) {
+    const hi = (x) => x.classList.contains('is-highlighted');
     on(inp, 'keydown', (e) => {
-      const k = e.key;
+      const k = e.key, act = () => getItems().filter((x) => !x.hidden && !x.disabled);
       if (k === 'ArrowDown' || k === 'ArrowUp') {
         e.preventDefault();
         if (m.hidden) open();
-        const list = getItems().filter((x) => !x.hidden && !x.disabled);
-        const cur = list.findIndex((x) => x.classList.contains('is-highlighted'));
-        hiItem(list, cur < 0 ? (k === 'ArrowDown' ? 0 : list.length - 1) : cur + (k === 'ArrowDown' ? 1 : -1));
-      } else if (k === 'Enter' && !m.hidden) {
-        const list = getItems().filter((x) => !x.hidden && !x.disabled);
-        const t = list.find((x) => x.classList.contains('is-highlighted')) || list[0];
+        const a = act(), cur = a.findIndex(hi);
+        hiItem(a, cur < 0 ? (k === 'ArrowDown' ? 0 : a.length - 1) : cur + (k === 'ArrowDown' ? 1 : -1));
+      } else if (!m.hidden && k === 'Enter') {
+        const a = act(), t = a.find(hi) || a[0];
         if (t) { e.preventDefault(); pick(t); }
-      } else if (k === 'Escape' && !m.hidden) {
-        e.preventDefault();
-        e.stopPropagation();
-        close();
-      }
+      } else if (!m.hidden && k === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
     });
     on(m, 'pointerdown', (e) => { if (e.target.closest('button,a')) e.preventDefault(); });
   }
@@ -105,7 +100,7 @@
     combo.hidden = true;
     combo.append(bpIcon('bp-icon--search'), inp, chev);
     trig.after(combo);
-    const close = () => { m.classList.remove('is-open'); m.hidden = true; sa(trig, 'aria-expanded', 'false'); syncFilterDropdownCombo(m, false); trig.focus(); };
+    const close = () => { closeMenuEl(m); sa(trig, 'aria-expanded', 'false'); trig.focus(); };
     on(combo, 'click', (e) => e.stopPropagation());
     on(chev, 'pointerdown', (e) => { e.preventDefault(); close(); });
     on(inp, 'input', () => {
@@ -195,7 +190,7 @@
   function renderSelectOptions(c, sel, qt) {
     const m = selectMenuFor(c);
     if (!m) return;
-    const cur = sel.options[sel.selectedIndex]?.textContent || '', q = (qt == null || qt === cur) ? '' : bpFold(qt.trim());
+    const cur = selText(sel), q = (qt == null || qt === cur) ? '' : bpFold(qt.trim());
     const nodes = sortFold([...sel.options], q, (o) => o.textContent || '').map((o) => mkOpt('bp-select-control__option', o.value, o.textContent, o.value === String(sel.value), o.disabled));
     if (!nodes.length) nodes.push(mk('span', 'bp-combobox__empty', null, 'Niciun rezultat.'));
     m.replaceChildren(...nodes);
@@ -209,7 +204,7 @@
     if (!c) return;
     const m = selectMenuFor(c), trig = $(c, '.bp-select-control__trigger'), sizer = $(c, '.bp-select-control__sizer');
     if (trig) {
-      if (D.activeElement !== trig || m?.hidden) trig.value = sel.options[sel.selectedIndex]?.textContent || '';
+      if (D.activeElement !== trig || m?.hidden) trig.value = selText(sel);
       trig.disabled = sel.disabled;
       const ph = ga(sel, 'placeholder');
       if (ph) trig.placeholder = ph;
@@ -230,7 +225,7 @@
     if (sel.classList.contains('bp-select--content')) wrap.append(mk('span', 'bp-select-control__sizer', { 'aria-hidden': 'true' }));
     wrap.append(m);
     wrap._bpSelectMenu = m;
-    const commit = (val) => { if (String(sel.value) !== String(val)) { sel.value = val; emit(sel); } trig.value = sel.options[sel.selectedIndex]?.textContent || ''; closeSelectControl(wrap); };
+    const commit = (val) => { if (String(sel.value) !== String(val)) { sel.value = val; emit(sel); } trig.value = selText(sel); closeSelectControl(wrap); };
     const open = (qt = null) => { renderSelectOptions(wrap, sel, qt); openSelectControl(wrap); };
     let justFocused = false;
     on(trig, 'focus', () => { justFocused = true; syncSelectControl(sel); trig.select(); open(null); });
