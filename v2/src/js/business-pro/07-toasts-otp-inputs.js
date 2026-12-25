@@ -324,16 +324,16 @@
     const hide = () => { if (!bubble || bubble.hidden) return; if (native) bubble.hidePopover(); bubble.hidden = true; };
     const pos = () => {
       if (!anchor?.isConnected || !visible || dismissed) return hide();
-      const t = anchor.getBoundingClientRect(), W = D.documentElement.clientWidth, H = D.documentElement.clientHeight;
+      const { clientWidth: W, clientHeight: H } = D.documentElement, t = anchor.getBoundingClientRect();
       if (!t.width || t.bottom <= 0 || t.top >= H || t.right <= 0 || t.left >= W) return hide();
       bubble.hidden = false;
       if (native && !bubble.matches(':popover-open')) bubble.showPopover();
       const { width: w, height: h } = bubble.getBoundingClientRect(), above = t.top - M - h, below = t.bottom + M;
       const fA = above >= M, fB = below + h <= H - M, belowOk = fB && (anchor.matches('.bp-tooltip--bottom,.bp-smart-tip--bottom,.bp-tooltip--field,.bp-info-tip') || !fA) || (!fA && !fB && H - t.bottom > t.top);
       const x = anchor.matches('.bp-tooltip--end,.bp-smart-tip--end') ? t.right - w : $(anchor, ':scope>.bp-tooltip__bubble') ? (t.left + t.right - w) / 2 : t.left;
-      const cl = (v, s, a) => rd(Math.max(M, Math.min(v, a - s - M)));
-      bubble.style.setProperty('--bp-tip-left', `${cl(x, w, W)}px`);
-      bubble.style.setProperty('--bp-tip-top', `${cl(belowOk ? below : above, h, H)}px`);
+      const cl = (v, s, a) => `${rd(Math.max(M, Math.min(v, a - s - M)))}px`, bs = bubble.style;
+      bs.setProperty('--bp-tip-left', cl(x, w, W));
+      bs.setProperty('--bp-tip-top', cl(belowOk ? below : above, h, H));
     };
     const io = new IntersectionObserver((es) => { const e = es.find((x) => x.target === anchor); if (e) { visible = e.isIntersecting; pos(); } });
     const refresh = () => {
