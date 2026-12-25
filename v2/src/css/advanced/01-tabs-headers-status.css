@@ -51,11 +51,17 @@
   .bp-page-header--inline > :not(:first-child) > :not(:only-child) > .bp-button { justify-content: center; }
   .bp-page-header--inline > :not(:first-child) > :not(:only-child):not(.bp-button) .bp-button { width: 100%; justify-content: center; }
 }
-@media (min-width: 48rem) {
-  .bp-page-header.bp-page-header--inline { margin-bottom: var(--bp-space-8); }
-}
 :is(.bp-stack, .bp-stack--page) > :is(.bp-page-header, .bp-page-header--inline, .bp-page-header.bp-page-header--inline) {
   margin-bottom: 0;
+}
+.bp-shell__content > :is(.bp-stack, .bp-stack--page) > .bp-page-header.bp-page-header--inline {
+  margin-bottom: calc(var(--bp-space-6) - var(--bp-stack-gap, var(--bp-space-4)));
+}
+@media (min-width: 48rem) {
+  .bp-page-header.bp-page-header--inline { margin-bottom: var(--bp-space-8); }
+  .bp-shell__content > :is(.bp-stack, .bp-stack--page) > .bp-page-header.bp-page-header--inline {
+    margin-bottom: calc(var(--bp-space-8) - var(--bp-stack-gap, var(--bp-space-4)));
+  }
 }
 .bp-page.bp-stack > :is(.bp-page-header, .bp-page-header--inline, .bp-page-header.bp-page-header--inline) {
   margin-block: var(--bp-stack-gap, var(--bp-space-4));
