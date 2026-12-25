@@ -191,27 +191,6 @@
     flex: 1 1 auto;
   }
 
-  .bp-modal--support-card > .bp-modal__header.bp-dashboard-section__header,
-  .bp-modal--support-card > .bp-modal__support-footer.bp-dashboard-section__header {
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-  }
-
-  .bp-modal--support-card > .bp-modal__support-footer.bp-dashboard-section__header {
-    justify-content: flex-end;
-  }
-
-  .bp-modal--support-card > .bp-modal__support-body,
-  .bp-modal--support-card .bp-modal__content-tile {
-    margin: 0;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
-
   .bp-modal__section {
     padding: var(--bp-space-4);
     border-top: 1px solid var(--bp-modal-section-border);

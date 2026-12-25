@@ -97,14 +97,19 @@
     $$(D, '[data-bp-floating-menu]').forEach((m) => { if (m !== except) closeMenuEl(m, `[data-bp-menu-toggle="#${m.id}"]`); });
   }
 
+  function setNavDock(d, open) {
+    const s = d.parentElement, t = $(d, '.bp-nav-dock__toggle'), p = $(d, '.bp-nav-dock__panel');
+    if (s?.closest?.('.bp-chrome-bar__tools')) s.style.width = open ? `${s.getBoundingClientRect().width}px` : '';
+    d.classList.toggle('is-open', open);
+    sa(t, 'aria-expanded', String(open));
+    if (p) p.hidden = !open;
+  }
+
   function closeNavDocks(except = null, focus = false) {
     $$(D, '[data-bp-nav-dock].is-open').forEach((d) => {
       if (d === except) return;
-      d.classList.remove('is-open');
-      const t = $(d, '.bp-nav-dock__toggle'), p = $(d, '.bp-nav-dock__panel');
-      sa(t, 'aria-expanded', 'false');
-      if (p) p.hidden = true;
-      if (focus) t?.focus();
+      setNavDock(d, false);
+      if (focus) $(d, '.bp-nav-dock__toggle')?.focus();
     });
   }
 
@@ -175,12 +180,10 @@
     if (t.closest('[data-bp-print]')) return print();
     const dt = t.closest('[data-bp-nav-dock] .bp-nav-dock__toggle');
     if (dt) {
-      const d = dt.closest('[data-bp-nav-dock]'), open = !d.classList.contains('is-open'), p = $(d, '.bp-nav-dock__panel');
+      const d = dt.closest('[data-bp-nav-dock]'), open = !d.classList.contains('is-open');
       if (open) { closeAllDropdowns(); closeFilterDocks(); }
       closeNavDocks(open ? d : null);
-      d.classList.toggle('is-open', open);
-      sa(dt, 'aria-expanded', String(open));
-      if (p) p.hidden = !open;
+      setNavDock(d, open);
       return;
     }
     if (t.closest('[data-bp-nav-dock].is-open :is(.bp-sidebar__item,.bp-sidebar__search,.bp-nav-dock__brand)')) closeNavDocks();
