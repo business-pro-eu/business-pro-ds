@@ -190,6 +190,7 @@
   });
   nodeEnhancers.forEach((fn) => fn());
   syncThemeToggles();
+  on(window, 'load', () => enhanceFilterPanels());
 
   // Telemetrie opțională către <html data-bp-client-events>.
   (function () {

@@ -833,12 +833,12 @@
       attr(t, { 'aria-controls': id, 'aria-haspopup': 'true', 'aria-expanded': 'false' });
     });
     each(root, '.bp-overflow__menu--actions', (m) => {
-      const t = visibleDropdownTrigger(m), ms = m.style;
+      const t = visibleDropdownTrigger(m);
       if (!m.hidden || m.classList.contains('bp-filter-dropdown__menu') || !t?.matches('.bp-button:not(.bp-icon-button)')) return;
       t.style.width = '';
-      ms.setProperty('display', 'grid', 'important');
+      m.hidden = false;
       const w = Math.ceil(Math.max(t.getBoundingClientRect().width, m.getBoundingClientRect().width));
-      ms.display = '';
+      m.hidden = true;
       if (w) t.style.width = `${w}px`;
     });
   }
@@ -1225,6 +1225,7 @@
   });
   nodeEnhancers.forEach((fn) => fn());
   syncThemeToggles();
+  on(window, 'load', () => enhanceFilterPanels());
 
   // Telemetrie opțională către <html data-bp-client-events>.
   (function () {
