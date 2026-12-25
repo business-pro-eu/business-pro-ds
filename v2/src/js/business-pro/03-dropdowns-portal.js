@@ -90,8 +90,8 @@
     const fixed = m.hasAttribute('data-bp-floating-menu') || cs.position === 'fixed';
     const pr = fixed ? { left: 0, top: 0, bottom: vh } : (m.offsetParent || m.parentElement || D.body).getBoundingClientRect();
     const tr = trig.getBoundingClientRect();
-    const st = m.style, isFM = m.classList.contains('bp-filter-menu'), isAct = m.classList.contains('bp-overflow__menu--actions'), isCombo = !!$(m, ':scope>.bp-filter-dropdown__combo:not([hidden])'), fm = isFM && !isCombo;
-    const isExt = !isFM && !isCombo && isAct && trig.matches('.bp-button:not(.bp-icon-button)'), pad = isExt ? 4 : 0, att = isCombo || isExt, gap = att ? 0 : 6;
+    const st = m.style, isFM = m.classList.contains('bp-filter-menu'), isAct = m.classList.contains('bp-overflow__menu--actions'), isCombo = !!$(m, ':scope>.bp-filter-dropdown__combo:not([hidden])');
+    const isExt = !isCombo && isAct && trig.matches('.bp-button:not(.bp-icon-button)'), fm = isFM && !isCombo && !isExt, pad = isExt ? 4 : 0, att = isCombo || isExt, gap = att ? 0 : 6;
     const yD = att ? tr.top - pad : tr.bottom, yU = att ? tr.bottom + pad : tr.top;
     const maxW = Math.min(vw - g * 2, isCombo ? rd(tr.width * 2) : isFM ? 400 : vw - g * 2);
 
