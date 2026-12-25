@@ -97,7 +97,7 @@
       if (m === except) return;
       m.hidden = true;
       m.classList.remove('is-open');
-      $$(D, `[data-bp-menu-toggle="#${m.id}"]`).forEach((t) => sa(t, 'aria-expanded', 'false'));
+      $$(D, `[data-bp-menu-toggle="#${m.id}"]`).forEach((t) => { sa(t, 'aria-expanded', 'false'); t.style.width = ''; });
       syncFilterDropdownCombo(m, false);
     });
   }
@@ -138,6 +138,7 @@
     m.hidden = !open;
     m.classList.toggle('is-open', open);
     sa(ft, 'aria-expanded', String(open));
+    if (!open) ft.style.width = '';
     syncFilterDropdownCombo(m, open);
     if (open) requestAnimationFrame(() => {
       enhanceFilterMenu(m);

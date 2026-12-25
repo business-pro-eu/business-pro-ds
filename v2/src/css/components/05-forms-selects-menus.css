@@ -415,7 +415,6 @@
     position: relative;
     z-index: calc(var(--bp-z-overlay) + 16);
   }
-  .bp-overflow__menu--actions { border-radius: calc(var(--bp-control-height-sm) / 2 + var(--bp-menu-padding)); }
 
   .bp-select-control__menu--portal {
     z-index: calc(var(--bp-z-overlay) + 40);   /* above the file viewer window (overlay + 30), where selects are also used */

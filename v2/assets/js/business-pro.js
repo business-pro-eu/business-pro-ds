@@ -161,7 +161,7 @@
       if (m === except || m.contains(except)) return;
       m.classList.remove('is-open');
       m.hidden = true;
-      $$(D, `[data-bp-menu-toggle="#${m.id}"],[aria-controls="${m.id}"]`).forEach((t) => sa(t, 'aria-expanded', 'false'));
+      $$(D, `[data-bp-menu-toggle="#${m.id}"],[aria-controls="${m.id}"]`).forEach((t) => { sa(t, 'aria-expanded', 'false'); t.style.width = ''; });
       syncFilterDropdownCombo(m, false);
     });
     $$(D, '.bp-nav-dropdown.is-open').forEach((r) => {
@@ -236,25 +236,26 @@
     const { vw, vh, fs, g } = vpMetrics();
     const fixed = m.hasAttribute('data-bp-floating-menu') || cs.position === 'fixed';
     const pr = fixed ? { left: 0, top: 0, bottom: vh } : (m.offsetParent || m.parentElement || D.body).getBoundingClientRect();
-    const tr = trig.getBoundingClientRect();
     const st = m.style, isFM = m.classList.contains('bp-filter-menu'), isAct = m.classList.contains('bp-overflow__menu--actions'), isCombo = !!$(m, ':scope>.bp-filter-dropdown__combo:not([hidden])');
-    const isExt = !isCombo && isAct && trig.matches('.bp-button:not(.bp-icon-button)'), fm = isFM && !isCombo && !isExt, pad = isExt ? 6 : 0, att = isCombo || isExt, gap = att ? 0 : 6;
-    const yD = att ? tr.top - pad : tr.bottom, yU = att ? tr.bottom + pad : tr.top;
+    const isExt = !isCombo && isAct && trig.matches('.bp-button:not(.bp-icon-button)'), fm = isFM && !isCombo && !isExt, att = isCombo || isExt, gap = att ? 0 : 6;
+    if (isExt) trig.style.width = '';
+    const tr = trig.getBoundingClientRect();
+    const yD = att ? tr.top : tr.bottom, yU = att ? tr.bottom : tr.top;
     const maxW = Math.min(vw - g * 2, isCombo ? rd(tr.width * 2) : isFM ? 400 : vw - g * 2);
 
     clearMenuPos(m);
     if (m.hasAttribute('data-bp-menu-match-trigger')) { st.width = `${rd(tr.width)}px`; st.minWidth = '0'; }
-    else if (att) { if (isCombo) { st.width = 'max-content'; st.maxWidth = `${rd(maxW)}px`; } st.minWidth = `${rd(tr.width + pad * 2)}px`; }
-    const rect = m.getBoundingClientRect(), mw = Math.min(rect.width || m.offsetWidth || 260, maxW), eh = isExt ? rd(tr.height + pad * 2) : 0, rh = rect.height + eh;
+    else if (att) { if (isCombo) { st.width = 'max-content'; st.maxWidth = `${rd(maxW)}px`; } st.minWidth = `${rd(tr.width)}px`; }
+    const rect = m.getBoundingClientRect(), mw = Math.min(rect.width || m.offsetWidth || 260, maxW), eh = isExt ? rd(tr.height + 4) : 0, rh = rect.height + eh;
     const start = m.dataset.bpMenuAlign === 'start' || (!isExt && m.matches('.bp-overflow__menu--start,.bp-filter-dropdown__menu,.bp-filter-menu'))
       || (isAct && m.dataset.bpMenuAlign !== 'end' && (tr.left + tr.width / 2) < vw / 2);
-    const left = Math.min(Math.max(g, start ? tr.left - pad : tr.right + pad - mw), Math.max(g, vw - mw - g));
+    const left = Math.min(Math.max(g, start ? tr.left : tr.right - mw), Math.max(g, vw - mw - g));
     const below = Math.max(0, vh - yD - gap - g), above = Math.max(0, yU - gap - g), upPref = !!trig.closest?.('.bp-data-toolbar--bottom');
     const openUp = isFM ? (upPref ? above >= rh : rh > below && above >= rh) : upPref ? above > 0 && (above >= rh || above > below) : rh > below && above > below;
     const pinFM = fm && rh > 0 && !openUp && rh > below;
     const maxH = Math.max(96, Math.min(fm ? Infinity : openUp ? above : below, vh - g * 2));
     if (isCombo) m.classList.toggle('is-opening-up', openUp);
-    if (isExt) st[openUp ? 'paddingBottom' : 'paddingTop'] = `${eh}px`;
+    if (isExt) { st[openUp ? 'paddingBottom' : 'paddingTop'] = `${eh}px`; trig.style.width = `${rd(mw)}px`; }
 
     Object.assign(st, {
       left: `${rd(left - pr.left)}px`, right: 'auto',
@@ -884,7 +885,7 @@
       if (m === except) return;
       m.hidden = true;
       m.classList.remove('is-open');
-      $$(D, `[data-bp-menu-toggle="#${m.id}"]`).forEach((t) => sa(t, 'aria-expanded', 'false'));
+      $$(D, `[data-bp-menu-toggle="#${m.id}"]`).forEach((t) => { sa(t, 'aria-expanded', 'false'); t.style.width = ''; });
       syncFilterDropdownCombo(m, false);
     });
   }
@@ -925,6 +926,7 @@
     m.hidden = !open;
     m.classList.toggle('is-open', open);
     sa(ft, 'aria-expanded', String(open));
+    if (!open) ft.style.width = '';
     syncFilterDropdownCombo(m, open);
     if (open) requestAnimationFrame(() => {
       enhanceFilterMenu(m);
