@@ -375,38 +375,13 @@
     border-radius: var(--bp-menu-item-radius);
   }
 
-  .bp-filter-menu .bp-dropdown-list::-webkit-scrollbar,
-  .bp-filter-menu .bp-filter-dropdown__list::-webkit-scrollbar {
-    width: 0.625rem;
-    height: 0.625rem;
-    background: transparent;
-  }
-
-  .bp-filter-menu .bp-dropdown-list::-webkit-scrollbar-track,
-  .bp-filter-menu .bp-filter-dropdown__list::-webkit-scrollbar-track,
-  .bp-filter-menu .bp-dropdown-list::-webkit-scrollbar-corner,
-  .bp-filter-menu .bp-filter-dropdown__list::-webkit-scrollbar-corner {
-    background: transparent;
-    border-radius: inherit;
-  }
-
   /* Inset Chromium's scrollbar track from the rounded popover edge. */
-  .bp-filter-menu .bp-dropdown-list::-webkit-scrollbar-track,
-  .bp-filter-menu .bp-filter-dropdown__list::-webkit-scrollbar-track {
+  .bp-filter-menu :is(.bp-dropdown-list, .bp-filter-dropdown__list)::-webkit-scrollbar-track {
     margin: var(--bp-space-2) 0;
   }
 
-  .bp-filter-menu .bp-dropdown-list::-webkit-scrollbar-thumb,
-  .bp-filter-menu .bp-filter-dropdown__list::-webkit-scrollbar-thumb {
-    background: color-mix(in srgb, var(--bp-color-text-muted) 36%, transparent);
-    background-clip: content-box;
-    border: 0.1875rem solid transparent;
-    border-radius: var(--bp-radius-full);
-  }
-
   .bp-filter-menu > :where(.bp-overflow__item, button, a)[hidden],
-  .bp-filter-menu .bp-dropdown-list > :where(.bp-overflow__item, button, a)[hidden],
-  .bp-filter-menu .bp-filter-dropdown__list > :where(.bp-overflow__item, button, a)[hidden] {
+  .bp-filter-menu :is(.bp-dropdown-list, .bp-filter-dropdown__list) > :where(.bp-overflow__item, button, a)[hidden] {
     display: none;
   }
 
@@ -415,6 +390,8 @@
     position: relative;
     z-index: calc(var(--bp-z-overlay) + 16);
   }
+  .bp-overflow__trigger.bp-button[aria-expanded="true"] { justify-content: flex-start; padding-inline: calc(var(--bp-menu-padding) + var(--bp-menu-item-padding-inline)); }
+  .bp-overflow__trigger[aria-expanded="true"] .bp-icon--chevron-down { margin-inline-start: auto; }
 
   .bp-select-control__menu--portal {
     z-index: calc(var(--bp-z-overlay) + 40);   /* above the file viewer window (overlay + 30), where selects are also used */

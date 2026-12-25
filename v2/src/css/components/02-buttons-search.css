@@ -24,7 +24,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .bp-button:active:not(:disabled) {
+    .bp-button:active:not(:disabled, .bp-overflow__trigger) {
       transform: scale(0.96);
     }
   }

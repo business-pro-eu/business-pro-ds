@@ -93,7 +93,7 @@
     const isExt = !isCombo && isAct && trig.matches('.bp-button:not(.bp-icon-button)'), fm = isFM && !isCombo && !isExt, att = isCombo || isExt, gap = att ? 0 : 6;
     if (isExt) trig.style.width = '';
     const tr = trig.getBoundingClientRect();
-    const yD = att ? tr.top : tr.bottom, yU = att ? tr.bottom : tr.top;
+    let yD = att ? tr.top : tr.bottom, yU = att ? tr.bottom : tr.top;
     const maxW = Math.min(vw - g * 2, isCombo ? rd(tr.width * 2) : isFM ? 400 : vw - g * 2);
 
     clearMenuPos(m);
@@ -102,18 +102,23 @@
     const rect = m.getBoundingClientRect(), mw = Math.min(rect.width || m.offsetWidth || 260, maxW), eh = isExt ? rd(tr.height + 4) : 0, rh = rect.height + eh;
     const start = m.dataset.bpMenuAlign === 'start' || (!isExt && m.matches('.bp-overflow__menu--start,.bp-filter-dropdown__menu,.bp-filter-menu'))
       || (isAct && m.dataset.bpMenuAlign !== 'end' && (tr.left + tr.width / 2) < vw / 2);
-    const left = Math.min(Math.max(g, start ? tr.left : tr.right - mw), Math.max(g, vw - mw - g));
+    let left = Math.min(Math.max(g, start ? tr.left : tr.right - mw), Math.max(g, vw - mw - g));
     const below = Math.max(0, vh - yD - gap - g), above = Math.max(0, yU - gap - g), upPref = !!trig.closest?.('.bp-data-toolbar--bottom');
     const openUp = isFM ? (upPref ? above >= rh : rh > below && above >= rh) : upPref ? above > 0 && (above >= rh || above > below) : rh > below && above > below;
     const pinFM = fm && rh > 0 && !openUp && rh > below;
     const maxH = Math.max(96, Math.min(fm ? Infinity : openUp ? above : below, vh - g * 2));
     if (isCombo) m.classList.toggle('is-opening-up', openUp);
-    if (isExt) { st[openUp ? 'paddingBottom' : 'paddingTop'] = `${eh}px`; trig.style.width = `${rd(mw)}px`; }
+    if (isExt) {
+      st.width = trig.style.width = `${Math.ceil(mw)}px`;
+      st[openUp ? 'paddingBottom' : 'paddingTop'] = `${eh}px`;
+      const nr = trig.getBoundingClientRect();
+      left = nr.left; yD = nr.top; yU = nr.bottom;
+    }
 
     Object.assign(st, {
-      left: `${rd(left - pr.left)}px`, right: 'auto',
-      top: pinFM ? `${rd(Math.max(g, vh - g - rect.height) - pr.top)}px` : openUp ? 'auto' : `${rd(yD + gap - pr.top)}px`,
-      bottom: openUp ? `${rd(pr.bottom - yU + gap)}px` : 'auto',
+      left: `${left - pr.left}px`, right: 'auto',
+      top: pinFM ? `${rd(Math.max(g, vh - g - rect.height) - pr.top)}px` : openUp ? 'auto' : `${yD + gap - pr.top}px`,
+      bottom: openUp ? `${pr.bottom - yU + gap}px` : 'auto',
       maxHeight: `${rd(maxH)}px`, maxWidth: `${rd(maxW)}px`, overflowY: isFM ? 'hidden' : 'auto',
     });
 

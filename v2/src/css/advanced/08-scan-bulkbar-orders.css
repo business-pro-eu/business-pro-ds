@@ -264,7 +264,7 @@ html:has(.bp-pwa-refresh):has(.bp-floating-notify) { scroll-padding-bottom: calc
 .bp-order-line > .bp-thumb { --bp-thumb-pad: var(--bp-space-2); inline-size: 5rem; block-size: 5rem; }
 .bp-order-line__info { display: flex; min-width: 0; flex-direction: column; gap: var(--bp-space-1); }
 .bp-order-line__total { display: flex; flex-direction: column; align-items: flex-end; gap: var(--bp-space-1); text-align: end; }
-.bp-overflow__menu--actions { border-radius: calc(var(--bp-control-height-sm) / 2); }
+.bp-overflow__menu--actions { border-radius: calc(var(--bp-control-height-sm) / 2); corner-shape: round; }
 @media (max-width: 47.999rem) {
   .bp-data-cards:has(> .bp-record-card) { gap: 0; background: var(--bp-color-surface); border-radius: 1.5rem; box-shadow: var(--bp-shadow-card); overflow: hidden; }
   .bp-data-cards > .bp-record-card { position: relative; padding: 0.875rem 1rem; gap: var(--bp-space-2); background: transparent; border: 0; border-radius: 0; box-shadow: none; }
