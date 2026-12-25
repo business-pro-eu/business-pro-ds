@@ -58,13 +58,13 @@
   .bp-theme-logo__image {
     display: block;
     width: auto;
-    height: 20px;
+    height: 1.25rem;
     object-fit: contain;
   }
 
   /* Overrides the generic .bp-brand--image img height used by app headers. */
   .bp-brand--image .bp-theme-logo__image {
-    height: 20px;
+    height: 1.25rem;
   }
 
   /* Comutare logo pe temă FĂRĂ JavaScript: pentru consumatori care nu încarcă

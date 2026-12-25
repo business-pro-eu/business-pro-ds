@@ -28,7 +28,7 @@ button.bp-day-cal__cell:hover { border-color: var(--bp-color-text-muted); }
 .bp-day-cal__cell--free .bp-day-cal__num, .bp-day-cal__cell--present .bp-day-cal__num, .bp-day-cal__cell--absent .bp-day-cal__num { color: inherit; }
 .bp-day-cal__cell:not(.bp-day-cal__cell--free):not(.bp-day-cal__cell--present):not(.bp-day-cal__cell--absent) .bp-day-cal__num { color: var(--bp-color-text-muted); }
 .bp-day-cal__legend { display: flex; flex-wrap: wrap; gap: var(--bp-space-2) var(--bp-space-4); margin-top: var(--bp-space-3); font-size: var(--bp-font-size-sm); color: var(--bp-color-text-muted); }
-.bp-day-cal__swatch { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 3px; margin-right: var(--bp-space-1); vertical-align: -1px; border: 1px solid var(--bp-card-border); }
+.bp-day-cal__swatch { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 0.1875rem; margin-right: var(--bp-space-1); vertical-align: -1px; border: 1px solid var(--bp-card-border); }
 .bp-day-cal__swatch--today { outline: 2px solid var(--bp-color-brand-500); outline-offset: -2px; background: transparent; border: 0; }
 /* Toggle on the left, child picker centred, month navigation on the right. */
 .bp-day-cal__toolbar > .bp-segmented-control { grid-column: 1; justify-self: start; }
@@ -50,7 +50,7 @@ button.bp-day-cal__cell:hover { border-color: var(--bp-color-text-muted); }
   .bp-day-cal__drop .bp-filter-trigger { justify-content: center; }
   .bp-day-cal__spacer { display: none; }
   /* the toggle, the child picker and the month navigation share one row */
-  .bp-day-cal__toolbar { display: grid; grid-template-columns: auto 1fr auto; gap: 2px; }
+  .bp-day-cal__toolbar { display: grid; grid-template-columns: auto 1fr auto; gap: 0.125rem; }
   .bp-day-cal__toolbar .bp-segmented-control__item { padding-left: 0.4rem; padding-right: 0.4rem; }
   .bp-day-cal .bp-day-cal__nav .bp-pagination__label { min-width: 0; padding-left: 0.15rem; padding-right: 0.15rem; font-size: var(--bp-font-size-xs); }
   /* DS pagination / segmented sizes win on specificity, so the phone sizes are forced here */
@@ -71,7 +71,7 @@ button.bp-day-cal__cell:hover { border-color: var(--bp-color-text-muted); }
 .bp-day-cal__legend .bp-icon { color: var(--bp-color-text-strong); }
 
 /* Very narrow phones (< 360px) cannot fit toggle + picker + navigation: the picker gets its own centred row. */
-@media (max-width: 359px) {
+@media (max-width: 22.4375rem) {
   .bp-day-cal__toolbar > .bp-day-cal__drop { grid-column: 1 / -1; grid-row: 2; justify-self: center; margin-top: var(--bp-space-2); }
   .bp-day-cal__toolbar > .bp-day-cal__nav { grid-column: 2 / 4; }
 }
@@ -99,7 +99,7 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 /* Extracurricular activities: orange kind, weekly chips inside the calendar cells, weekday picker. */
 .bp-day-kind--activity { background: var(--bp-day-activity-bg); border-color: var(--bp-day-activity-border); color: var(--bp-day-activity-text); }
 .bp-day-cal__acts { display: flex; flex-direction: column; gap: 0.2rem; width: 100%; min-width: 0; }
-.bp-day-cal__act { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.1rem 0.35rem; border: 1px solid; border-radius: var(--bp-radius-sm, 6px); font-size: 0.7rem; line-height: 1.25; min-width: 0; max-width: 100%; }
+.bp-day-cal__act { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.1rem 0.35rem; border: 1px solid; border-radius: var(--bp-radius-sm); font-size: 0.7rem; line-height: 1.25; min-width: 0; max-width: 100%; }
 .bp-day-cal__act .bp-icon { font-size: 0.65rem; flex: none; }
 .bp-day-cal__act-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Butonul mic din chip: șterge activitatea din ziua aceea (pentru personal). */
@@ -131,16 +131,16 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 
 /* ── Proof-of-payment files (edit payment modal): one card per file ── */
 .bp-file-card { display: flex; align-items: center; gap: var(--bp-space-3); }
-.bp-file-card__icon { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 1.1rem; background: var(--bp-status-danger-bg); color: var(--bp-status-danger-text); }
+.bp-file-card__icon { flex: none; width: 2.5rem; height: 2.5rem; border-radius: var(--bp-radius-md); display: grid; place-items: center; font-size: 1.1rem; background: var(--bp-status-danger-bg); color: var(--bp-status-danger-text); }
 .bp-file-card__icon--img { background: var(--bp-status-info-bg); color: var(--bp-status-info-text); }
-.bp-file-card__meta { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.bp-file-card__meta { flex: 1; min-width: 0; display: grid; gap: 0.125rem; }
 .bp-file-card__name { font-weight: 600; font-size: var(--bp-font-size-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bp-file-card__sub { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); }
 .bp-file-card__rename { display: none; align-items: center; gap: var(--bp-space-2); }
 .bp-file-card__rename input { flex: 1; min-width: 0; }
 .bp-file-card.is-editing .bp-file-card__name, .bp-file-card.is-editing .bp-file-card__sub, .bp-file-card.is-editing > .bp-action-group { display: none; }
 .bp-file-card.is-editing .bp-file-card__rename { display: flex; }
-.bp-file-card .bp-action-group { display: inline-flex; gap: 6px; flex: none; }
+.bp-file-card .bp-action-group { display: inline-flex; gap: 0.375rem; flex: none; }
 .bp-file-card-list { display: grid; gap: var(--bp-space-2); }
 
 /* ── File viewer modal (assets/file-viewer.js): sits above the edit-payment modal ── */
@@ -168,12 +168,12 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-file-viewer__image { display: block; margin: 0 auto; max-width: none; height: auto; width: var(--bp-viewer-w, auto); }
 .bp-file-viewer__pages { display: grid; gap: var(--bp-space-3); justify-content: center; padding: var(--bp-space-2); width: max-content; min-width: 100%; box-sizing: border-box; }
 .bp-file-viewer__page { display: block; background: var(--bp-color-paper); box-shadow: var(--bp-shadow-page-edge); width: var(--bp-viewer-w, auto); height: var(--bp-viewer-h, auto); }
-.bp-file-viewer__scrollprobe { position: absolute; visibility: hidden; width: 100px; height: 100px; overflow: scroll; }
+.bp-file-viewer__scrollprobe { position: absolute; visibility: hidden; width: 6.25rem; height: 6.25rem; overflow: scroll; }
 .bp-file-viewer__message { margin: 0; padding: var(--bp-space-6); text-align: center; color: var(--bp-color-text-muted); }
 
 /* Several documents in the viewer: one after the other, each under its own name bar. */
 .bp-file-viewer__docs { display: grid; }
-.bp-file-viewer__doclabel { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: var(--bp-space-3); height: 40px; padding: 0 var(--bp-space-3); background: var(--bp-color-surface); border-bottom: 1px solid var(--bp-card-border); font-size: var(--bp-font-size-sm); font-weight: 650; }
+.bp-file-viewer__doclabel { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: var(--bp-space-3); height: 2.5rem; padding: 0 var(--bp-space-3); background: var(--bp-color-surface); border-bottom: 1px solid var(--bp-card-border); font-size: var(--bp-font-size-sm); font-weight: 650; }
 .bp-file-viewer__doclabel span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bp-file-viewer__doclabel .bp-icon-button { flex: none; }
 .bp-file-viewer__doc + .bp-file-viewer__doc { margin-top: var(--bp-space-3); }
@@ -203,7 +203,7 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-otp__switch { display: block; margin: var(--bp-space-2) auto 0; }
 @keyframes bp-otp-caret { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .bp-otp:focus-within .bp-otp__digit.is-active:empty::after { animation: none; } }
-@media (max-width: 380px) { .bp-otp__digit { width: 2.4rem; height: 3rem; } }
+@media (max-width: 23.75rem) { .bp-otp__digit { width: 2.4rem; height: 3rem; } }
 
 /* ══ Unificare stiluri asemănătoare (generat din alegerile din demo; sursa aspectului e clasa-model citată în fiecare grup) ══ */
 /* Familia „meniuri”: aspect comun cu .bp-overflow__menu (decizie de unificare; :where păstrează variantele și stările fiecărei clase) */

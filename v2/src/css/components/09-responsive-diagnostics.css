@@ -516,7 +516,7 @@
 
 .bp-dropzone {
   border: 2px dashed var(--bp-color-border, rgba(255,255,255,.15));
-  border-radius: var(--bp-radius-lg, 12px);
+  border-radius: var(--bp-radius-lg);
   padding: var(--bp-space-6, 2rem) var(--bp-space-4, 1rem);
   text-align: center;
   cursor: pointer;
@@ -578,7 +578,7 @@
 }
 .bp-dropzone__filename {
   font-weight: 500;
-  max-width: 300px;
+  max-width: 18.75rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

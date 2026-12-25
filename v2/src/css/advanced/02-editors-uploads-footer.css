@@ -160,7 +160,7 @@
 [role="tabpanel"] { padding-top: var(--bp-space-4); }
 .bp-calendar { padding: var(--bp-space-2); }
 .bp-calendar__nav { display: flex; margin-bottom: var(--bp-space-3); align-items: center; justify-content: space-between; gap: var(--bp-space-3); }
-.bp-calendar__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.bp-calendar__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.125rem; }
 .bp-calendar__cell--header { text-align: center; }
 .bp-calendar__cell { position: relative; display: grid; aspect-ratio: 1; place-items: center; color: var(--bp-calendar-cell-text); border: 2px solid transparent; border-radius: var(--bp-calendar-cell-radius); font-size: var(--bp-font-size-sm); }
 .bp-calendar__cell--empty { background: transparent; }

@@ -97,7 +97,7 @@
   .bp-table-cell__contact {
     display: grid;
     min-width: 10rem;
-    gap: 2px;
+    gap: 0.125rem;
   }
 
   .bp-table-cell__contact span {

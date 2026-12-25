@@ -262,12 +262,12 @@
    Autocomplete companie (selecție lead din admin_users)
    ============================================================ */
 .bp-autocomplete { position: relative; }
-.bp-autocomplete__list { position: absolute; top: 100%; left: 0; right: 0; z-index: 200; max-height: 14rem; overflow-y: auto; margin-top: 4px; display: flex; flex-direction: column; gap: 2px; }
+.bp-autocomplete__list { position: absolute; top: 100%; left: 0; right: 0; z-index: 200; max-height: 14rem; overflow-y: auto; margin-top: var(--bp-space-1); display: flex; flex-direction: column; gap: 0.125rem; }
 .bp-autocomplete__list--portal { position: fixed; right: auto; z-index: calc(var(--bp-z-modal) + 15); margin-top: 0; }
-.bp-autocomplete__item { display: flex; flex-direction: column; padding: var(--bp-space-2) var(--bp-space-3); cursor: pointer; gap: 2px; border-radius: var(--bp-radius-lg); transition: background-color 120ms ease; }
+.bp-autocomplete__item { display: flex; flex-direction: column; padding: var(--bp-space-2) var(--bp-space-3); cursor: pointer; gap: 0.125rem; border-radius: var(--bp-radius-lg); transition: background-color 120ms ease; }
 .bp-autocomplete__item:hover, .bp-autocomplete__item--active { background: var(--bp-fill-tertiary); }
 .bp-autocomplete__item__name { font-size: var(--bp-font-size-sm); font-weight: 500; color: var(--bp-color-text-strong); }
-.bp-autocomplete__item__meta { font-size: 11px; color: var(--bp-color-text-muted); }
+.bp-autocomplete__item__meta { font-size: 0.6875rem; color: var(--bp-color-text-muted); }
 .bp-autocomplete__empty { padding: var(--bp-space-3); font-size: var(--bp-font-size-sm); color: var(--bp-color-text-muted); text-align: center; border-radius: var(--bp-radius-lg); }
 
 /* ---------------------------------------------------------------------------
@@ -331,7 +331,7 @@
 .bp-entity-row__avatar--success { color: var(--bp-status-success-text); background: var(--bp-status-success-bg); }
 
 /* Controale de branding (upload logo, culoare brand). */
-.bp-input--color { width: 3rem; height: 2.5rem; padding: 2px; cursor: pointer; }
+.bp-input--color { width: 3rem; height: 2.5rem; padding: 0.125rem; cursor: pointer; }
 .bp-input--compact { width: 7rem; }
 
 /* ── Tipare migrate din platforma Contracts (reutilizabile) ──────────────── */

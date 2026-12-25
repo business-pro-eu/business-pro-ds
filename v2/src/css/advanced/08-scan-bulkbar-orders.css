@@ -144,11 +144,11 @@ html:has(.bp-pwa-refresh):has(.bp-floating-notify) { scroll-padding-bottom: calc
 /* Bara de acțiuni în masă: plutește jos, centrată, doar când sunt rânduri bifate (atributul hidden o ascunde); acțiunile sunt butoane directe, în formă de pastilă. */
 .bp-bulkbar { position: fixed; bottom: var(--bp-space-4); right: 0; left: 0; z-index: 30; display: flex; width: max-content; max-width: calc(100vw - var(--bp-space-4)); margin-inline: auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--bp-toolbar-gap); padding: var(--bp-toolbar-padding); border-radius: var(--bp-toolbar-radius); background: var(--bp-color-tooltip-bg); color: var(--bp-color-tooltip-text); box-shadow: var(--bp-shadow-md); }
 .bp-bulkbar[hidden] { display: none; }
-.bp-bulkbar__meta { display: grid; gap: 2px; font-size: var(--bp-font-size-sm); line-height: 1.3; }
+.bp-bulkbar__meta { display: grid; gap: 0.125rem; font-size: var(--bp-font-size-sm); line-height: 1.3; }
 .bp-bulkbar__link { display: inline-flex; align-items: center; gap: var(--bp-space-1); padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--bp-font-size-xs); opacity: 0.8; cursor: pointer; text-align: left; }
 .bp-bulkbar__link:is(:hover, :focus-visible) { opacity: 1; text-decoration: underline; }
 .bp-bulkbar__divider { align-self: stretch; width: 1px; background: rgb(255 255 255 / 0.2); }
-.bp-bulkbar__button { display: inline-flex; align-items: center; gap: var(--bp-space-2); padding: var(--bp-space-2) var(--bp-space-3); border: 0; border-radius: 999px; background: rgb(255 255 255 / 0.12); color: inherit; font: inherit; font-size: var(--bp-font-size-sm); font-weight: 600; cursor: pointer; }
+.bp-bulkbar__button { display: inline-flex; align-items: center; gap: var(--bp-space-2); padding: var(--bp-space-2) var(--bp-space-3); border: 0; border-radius: var(--bp-radius-full); background: rgb(255 255 255 / 0.12); color: inherit; font: inherit; font-size: var(--bp-font-size-sm); font-weight: 600; cursor: pointer; }
 .bp-bulkbar__button:is(:hover, :focus-visible) { background: rgb(255 255 255 / 0.22); }
 
 /* Alegerea orei (24 de ore) în calendarul cu oră: două câmpuri (ora, minutul) cu listă derulantă proprie; lista se deschide în jos sau, dacă nu încape, în sus. */
@@ -156,7 +156,7 @@ html:has(.bp-pwa-refresh):has(.bp-floating-notify) { scroll-padding-bottom: calc
 .bp-timepicker__sep { font-weight: 600; }
 .bp-timepicker__field { position: relative; width: 4.75rem; }
 .bp-timepicker__trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--bp-space-1); text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; }
-.bp-timepicker__menu { position: absolute; z-index: 3; top: calc(100% + var(--bp-space-1)); right: 0; left: 0; display: grid; max-height: 9.5rem; overflow-y: auto; gap: 2px; padding: var(--bp-space-1); color: var(--bp-color-text); background: var(--bp-menu-bg); border: 1px solid var(--bp-menu-border); border-radius: var(--bp-radius-md); scrollbar-width: thin; }
+.bp-timepicker__menu { position: absolute; z-index: 3; top: calc(100% + var(--bp-space-1)); right: 0; left: 0; display: grid; max-height: 9.5rem; overflow-y: auto; gap: 0.125rem; padding: var(--bp-space-1); color: var(--bp-color-text); background: var(--bp-menu-bg); border: 1px solid var(--bp-menu-border); border-radius: var(--bp-radius-md); scrollbar-width: thin; }
 .bp-timepicker__menu[hidden] { display: none; }
 .bp-timepicker__menu--up { top: auto; bottom: calc(100% + var(--bp-space-1)); }
 .bp-timepicker__option { padding: var(--bp-space-1) var(--bp-space-2); border: 0; border-radius: var(--bp-radius-sm); background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; text-align: center; cursor: pointer; }
@@ -189,8 +189,8 @@ html:has(.bp-pwa-refresh):has(.bp-floating-notify) { scroll-padding-bottom: calc
 
 /* Carduri de alegere (radio) compacte: titlul și explicația pe rânduri separate, radio-ul aliniat la primul rând. */
 .bp-choice-card--compact { display: flex; align-items: flex-start; gap: var(--bp-space-3); }
-.bp-choice-card--compact > span { display: grid; gap: 2px; min-width: 0; }
-.bp-choice-card--compact > input { margin-top: 2px; flex: none; }
+.bp-choice-card--compact > span { display: grid; gap: 0.125rem; min-width: 0; }
+.bp-choice-card--compact > input { margin-top: 0.125rem; flex: none; }
 
 /* Listă derulantă cu căutare și bife: butonul arată ca un câmp, cu rezumatul alegerilor și săgeată; căutarea stă fixată în capul meniului. */
 .bp-multiselect__trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--bp-space-2); text-align: left; cursor: pointer; }

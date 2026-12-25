@@ -136,11 +136,11 @@
 .bp-card.bp-card--flush.bp-overflow-visible .bp-overflow { overflow: visible; }
 /* The class may sit on a control or on a wrapper; only controls get the fixed height (a wrapper must keep its content height). */
 .bp-control-fixed-md:where(input, select, button, .bp-input, .bp-select):not(textarea),
-.bp-control-fixed-md :where(.bp-input:not(textarea), .bp-select) { min-height: 44px; height: 44px; box-sizing: border-box; }
+.bp-control-fixed-md :where(.bp-input:not(textarea), .bp-select) { min-height: 2.75rem; height: 2.75rem; box-sizing: border-box; }
 .bp-control-fixed-md textarea.bp-input,
-.bp-control-fixed-md .bp-textarea--short { min-height: 88px; height: 88px; resize: vertical; }
+.bp-control-fixed-md .bp-textarea--short { min-height: 5.5rem; height: 5.5rem; resize: vertical; }
 textarea.bp-textarea--short,
-.bp-textarea--short { min-height: 88px; resize: vertical; }
+.bp-textarea--short { min-height: 5.5rem; resize: vertical; }
 .bp-mapping-form textarea.bp-input,
 .bp-mapping-form textarea.bp-textarea,
 [data-mapping-form] textarea.bp-input,

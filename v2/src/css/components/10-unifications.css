@@ -131,7 +131,7 @@
    Utility: page/hero/section spacing
    ═══════════════════════════════════════════ */
 
-.bp-page-bottom { padding-bottom: 32px; }
+.bp-page-bottom { padding-bottom: var(--bp-space-8); }
 
 @media (max-width: 47.999rem) {
   .bp-page-bottom {
@@ -151,7 +151,7 @@
    Upload strip (document/import actions)
    ═══════════════════════════════════════════ */
 
-.bp-upload-strip { margin-bottom: 16px; }
+.bp-upload-strip { margin-bottom: var(--bp-space-4); }
 .bp-upload-strip__body {
   display: flex;
   align-items: center;
@@ -172,13 +172,13 @@
 
 .bp-brand-logo .bp-theme-logo__image {
   width: auto;
-  max-width: 164px;
-  max-height: 42px;
+  max-width: 10.25rem;
+  max-height: 2.625rem;
   object-fit: contain;
 }
 .bp-login-card .bp-brand-logo .bp-theme-logo__image {
-  max-width: 190px;
-  max-height: 56px;
+  max-width: 11.875rem;
+  max-height: 3.5rem;
 }
 
 /* ═══════════════════════════════════════════

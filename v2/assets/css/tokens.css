@@ -252,8 +252,8 @@
     --bp-menu-visible-rows: 10;
     --bp-menu-item-gap: var(--bp-space-1);
     --bp-diagnostic-table-max-height: 32rem;
-    --bp-menu-padding-roomy: 10px;
-    --bp-list-stack-gap-roomy: 10px;
+    --bp-menu-padding-roomy: 0.625rem;
+    --bp-list-stack-gap-roomy: 0.625rem;
     --bp-menu-visible-height: calc(var(--bp-menu-visible-rows) * var(--bp-menu-item-height) + (var(--bp-menu-visible-rows) - 1) * var(--bp-menu-item-gap));
     --bp-menu-item-padding-inline: var(--bp-space-3);
     --bp-menu-item-radius: var(--bp-radius-md);
