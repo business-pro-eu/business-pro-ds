@@ -209,6 +209,11 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-dashboard-section--glass`
 - `bp-dashboard-section__header`
 - `bp-dashboard-section__title`
+- `bp-dashboard-usage`
+- `bp-dashboard-usage__card`
+- `bp-dashboard-usage__empty`
+- `bp-dashboard-usage__grid`
+- `bp-dashboard-usage__tile`
 - `bp-dashboard__grid`
 - `bp-dashboard__grid--2`
 - `bp-dashboard__grid--primary`
@@ -229,6 +234,9 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-metric-row__fill`
 - `bp-metric-row__label`
 - `bp-metric-row__meter`
+- `bp-metric-row__meter--danger`
+- `bp-metric-row__meter--success`
+- `bp-metric-row__meter--warning`
 - `bp-metric-row__value`
 - `bp-metric-row__value--danger`
 - `bp-metric-row__value--success`

@@ -82,6 +82,13 @@
 .bp-metric-row__label { min-width: 0; flex: 1; overflow: hidden; color: var(--bp-color-text); font-size: var(--bp-font-size-xs); text-overflow: ellipsis; white-space: nowrap; }
 .bp-metric-row__label small { color: var(--bp-color-text-muted); }
 .bp-metric-row__meter { width: 4rem; height: 0.375rem; overflow: hidden; background: var(--bp-metric-row-meter-bg); border-radius: var(--bp-radius-full); }
+progress.bp-metric-row__meter { display: block; width: 100%; height: 0.1875rem; appearance: none; border: 0 solid; overflow: clip; background: var(--bp-metric-row-meter-bg); border-radius: var(--bp-radius-full); }
+progress.bp-metric-row__meter::-webkit-progress-bar { background: transparent; }
+progress.bp-metric-row__meter::-webkit-progress-value { background: var(--bp-meter-fill, var(--bp-metric-row-meter-fill)); border-radius: var(--bp-radius-full); transition: inline-size var(--bp-transition-normal); }
+progress.bp-metric-row__meter::-moz-progress-bar { background: var(--bp-meter-fill, var(--bp-metric-row-meter-fill)); border-radius: var(--bp-radius-full); transition: inline-size var(--bp-transition-normal); }
+.bp-metric-row__meter--success { --bp-meter-fill: var(--bp-color-success-600); }
+.bp-metric-row__meter--warning { --bp-meter-fill: var(--bp-color-warning-600); }
+.bp-metric-row__meter--danger { --bp-meter-fill: var(--bp-color-danger-600); }
 .bp-metric-row__fill { display: block; height: 100%; background: var(--bp-metric-row-meter-fill); border-radius: inherit; transition: width var(--bp-transition-normal); }
 .bp-metric-row__value { min-width: 3.75rem; color: var(--bp-color-text-strong); font-size: var(--bp-font-size-xs); font-weight: 750; text-align: right; white-space: nowrap; }
 .bp-metric-row__value--success { color: var(--bp-color-success-700); }
@@ -89,16 +96,22 @@
 .bp-metric-row__value--danger { color: var(--bp-color-danger-700); }
 
 /* Dashboard usage cards. Each communication channel remains independently extensible. */
+.bp-dashboard-usage__card { container-type: inline-size; }
 .bp-dashboard-usage__card .bp-metric-panel__title { margin-bottom: var(--bp-space-3); }
-.bp-dashboard-usage__card .bp-metric-row { min-height: 2rem; }
-.bp-dashboard-usage__card .bp-metric-row__meter { width: clamp(4rem, 22%, 7rem); }
 .bp-dashboard-usage__empty { margin: 0; padding: var(--bp-space-2) 0; }
-.bp-dashboard-usage__token-grid { display: grid; gap: 0 var(--bp-space-4); }
-.bp-provider-identity { display: inline-flex; align-items: center; gap: var(--bp-space-1); max-width: 100%; vertical-align: middle; }
+.bp-dashboard-usage__grid { display: grid; gap: var(--bp-space-2); }
+.bp-dashboard-usage__tile { display: grid; gap: 0.3125rem; min-width: 0; padding: var(--bp-space-2) 0.625rem; background: var(--bp-fill-quaternary); border-radius: var(--bp-radius-md); align-content: start; }
+.bp-dashboard-usage__tile .bp-metric-row { min-height: 0; padding-block: 0; justify-content: space-between; }
+.bp-dashboard-usage__tile .bp-metric-row__value { min-width: 0; text-align: left; font-variant-numeric: tabular-nums; }
+.bp-dashboard-usage__tile small { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bp-provider-identity { display: inline-flex; align-items: center; gap: var(--bp-space-1); max-width: 100%; min-width: 0; vertical-align: middle; }
+.bp-provider-identity > span:not(.bp-icon) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .bp-provider-mark { display: block; width: 1em; height: 1em; flex: 0 0 1em; object-fit: contain; }
+@container (min-width: 24rem) {
+  .bp-dashboard-usage__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (min-width: 48rem) {
   .bp-dashboard-usage { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .bp-dashboard-usage__token-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .bp-icon-picker { position: fixed; z-index: var(--bp-z-toast); display: flex; width: min(14rem, calc(100vw - 2rem)); flex-wrap: wrap; gap: var(--bp-space-1); }
@@ -539,8 +552,8 @@ select.bp-native-select[hidden],
 .bp-rank-list__share { min-width: 3.5rem; padding: 0.125rem var(--bp-space-2); flex: none; color: var(--bp-status-info-text); background: var(--bp-status-info-bg); border-radius: var(--bp-radius-full); font-size: var(--bp-font-size-xs); font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; }
 /* Dashboard cards: content that carries its own vertical padding is pulled back at the body edges,
    so every card shows the same distance from its title and from its bottom edge. */
-.bp-dashboard-usage .bp-dashboard-section__body > :is(.bp-metric-row, .bp-dashboard-usage__empty, .bp-dashboard-usage__token-grid):first-child { margin-top: calc(var(--bp-space-2) * -1); }
-.bp-dashboard-usage .bp-dashboard-section__body > :is(.bp-metric-row, .bp-dashboard-usage__empty, .bp-dashboard-usage__token-grid):last-child { margin-bottom: calc(var(--bp-space-2) * -1); }
+.bp-dashboard-usage .bp-dashboard-section__body > :is(.bp-metric-row, .bp-dashboard-usage__empty):first-child { margin-top: calc(var(--bp-space-2) * -1); }
+.bp-dashboard-usage .bp-dashboard-section__body > :is(.bp-metric-row, .bp-dashboard-usage__empty):last-child { margin-bottom: calc(var(--bp-space-2) * -1); }
 .bp-dashboard-section__body > .bp-rank-list:first-child { margin-top: calc((var(--bp-rank-row) - var(--bp-rank-content)) / -2); }
 /* Navigation launcher: one "Meniu" button in the header opens a panel with every page, grouped in sections. The header
    keeps the same size whatever the number of pages and the mobile bottom bar is not needed (body.bp-root--no-bottom-nav).
