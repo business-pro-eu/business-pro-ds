@@ -6213,8 +6213,7 @@
 .bp-chrome-bar__tools .bp-nav-dock { position: relative; inset-inline-start: auto; }
 .bp-chrome-bar__tools .bp-nav-dock.is-open { position: absolute; inset-inline-end: 0; }
 .bp-chrome-bar__tools .bp-nav-dock.is-open .bp-nav-dock__panel { width: max-content; }
-.bp-chrome-bar__tools .bp-nav-dock__bar.bp-nav-dock__toggle:is(*, :hover, :active) { display: flex; width: 100%; min-width: 0; padding: 0 0 0 var(--bp-space-3); justify-content: space-between; background: transparent; font-size: var(--bp-font-size-sm); font-weight: 700; transform: none; }
-.bp-chrome-bar__tools .bp-nav-dock.is-open .bp-nav-dock__bar.bp-nav-dock__toggle { padding-inline-start: var(--bp-space-4); }
+.bp-chrome-bar__tools .bp-nav-dock__bar.bp-nav-dock__toggle:is(*, :hover, :active) { display: flex; width: 100%; min-width: 0; padding: 0 0 0 var(--bp-space-4); justify-content: space-between; background: transparent; font-size: var(--bp-font-size-sm); font-weight: 700; transform: none; }
 .bp-chrome-bar .bp-header-profile__avatar { width: 2.25rem; min-width: 2.25rem; height: 2.25rem; min-height: 2.25rem; }
 
 .bp-mobile-nav {
