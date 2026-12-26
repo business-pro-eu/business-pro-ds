@@ -1,42 +1,42 @@
 {
   "name": "Business PRO Design System",
   "environment": "dev",
-  "version": "20261224-46",
-  "generatedAt": "2026-12-26T10:33:59.025Z",
+  "version": "20261224-47",
+  "generatedAt": "2026-12-26T13:23:28.077Z",
   "entrypoints": {
-    "css": "assets/css/business-pro.bundle.min.css?v=20261224-46",
-    "cssBundle": "assets/css/business-pro.bundle.css?v=20261224-46",
-    "cssModules": "assets/css/business-pro.css?v=20261224-46",
-    "js": "assets/js/business-pro.min.js?v=20261224-46",
-    "jsSource": "assets/js/business-pro.js?v=20261224-46",
-    "theme": "assets/js/theme.min.js?v=20261224-46",
-    "themeSource": "assets/js/theme.js?v=20261224-46"
+    "css": "assets/css/business-pro.bundle.min.css?v=20261224-47",
+    "cssBundle": "assets/css/business-pro.bundle.css?v=20261224-47",
+    "cssModules": "assets/css/business-pro.css?v=20261224-47",
+    "js": "assets/js/business-pro.min.js?v=20261224-47",
+    "jsSource": "assets/js/business-pro.js?v=20261224-47",
+    "theme": "assets/js/theme.min.js?v=20261224-47",
+    "themeSource": "assets/js/theme.js?v=20261224-47"
   },
   "files": [
     {
       "path": "responsive-manifest.json",
       "bytes": 916,
-      "sha256": "9f6231b3072c61ef53a1957d6fd9af466fa89a8af46889721c8121e90f7394ec"
+      "sha256": "5ab6063a4571a92b70ebb22acb405514117e613174f14c1d2418f69c11a9864d"
     },
     {
       "path": "index.html",
       "bytes": 41070,
-      "sha256": "73e2093cd36338165c03449c1f0b1b3bd00f8756ed2116dfa169df3e41842b71"
+      "sha256": "35d54937ff2a02e4413005f581381ef8b04e1f5ce439b8dd42be5d1db97b0a24"
     },
     {
       "path": "assets/css/business-pro.bundle.min.css",
-      "bytes": 488828,
-      "sha256": "b2d0164699763ad1ad70ce6ff2cdb873b9e414f6dceb03cf2860f51eefb8997a"
+      "bytes": 488854,
+      "sha256": "1cbd1ae5fa8ea5fa25f334f620fc3c014401ddfad5266aacf47dc446bf3bb661"
     },
     {
       "path": "assets/css/business-pro.bundle.css",
-      "bytes": 589716,
-      "sha256": "cf92ddd76e3bf87036ea5426106bb0f82256724f7f2a16a5fe43d3dbfeaa66df"
+      "bytes": 589748,
+      "sha256": "9f4dff8ea1fcfbdc1a523df0e543cc92f2507513e6f8cc8635cc2cbc79eaa398"
     },
     {
       "path": "assets/css/business-pro.css",
       "bytes": 641,
-      "sha256": "780eb102f4cbf82be4db1f3e03576745cdf96945870bb008a5afa0532f40ba2b"
+      "sha256": "cf78e0b15d672b504dc0f0c195f38caf160ce6f95c5b926067489f53f7fdb028"
     },
     {
       "path": "assets/css/business-pro-brands.css",
@@ -65,8 +65,8 @@
     },
     {
       "path": "assets/css/advanced.css",
-      "bytes": 219251,
-      "sha256": "c88743bc4cdcb1222058ee9bc77beca5b74df2aca1173591721fae81f64c8026"
+      "bytes": 219283,
+      "sha256": "0a683d42882333e9ff354c8a867343fac3225c1d8b152ae8a8430125c0ac648d"
     },
     {
       "path": "assets/css/gallery.css",
@@ -126,7 +126,7 @@
     {
       "path": "assets/js/theme.min.js",
       "bytes": 2009,
-      "sha256": "b3861ac5199037f6a6f9d2e4db05d358a950ad00ac3714ffc4596043b3aa131c"
+      "sha256": "c82eb0c3b87d04af2c60e3dcdfc60173111b3fefa9bd4d12e35eedfa367d9d61"
     },
     {
       "path": "assets/js/business-pro.js",
@@ -136,7 +136,7 @@
     {
       "path": "assets/js/business-pro.min.js",
       "bytes": 47579,
-      "sha256": "4236617f3f0b853b636e276df1ff4d26d7803559f38e4fcf931b59c7f61a12fb"
+      "sha256": "7cda7c0b2854482588718adc83ce6138f9b209e063518e2e4623dd752dda9a55"
     },
     {
       "path": "assets/js/bp-timings.js",
@@ -146,7 +146,7 @@
     {
       "path": "assets/js/bp-timings.min.js",
       "bytes": 3009,
-      "sha256": "9a73a4954915ea45e3a76003da63f13063674cef584f97aef1b07b98f084cabe"
+      "sha256": "653bf632957af2d508b679cdf15f7c669c2f1db98c31c8a06e84240f0211c2e3"
     },
     {
       "path": "assets/js/gallery.js",

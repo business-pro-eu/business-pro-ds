@@ -147,7 +147,7 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-record-card--glass`
 - `bp-record-card__details`
 - `bp-input--picker` (read-only display of a date/calendar picker; normal text colour)
-- `bp-table--fixed` (+ `bp-col--xs`, `--sm`, `--md`, `--lg`, `--xl` column widths)
+- `bp-table--fixed` (+ `bp-col--xs`, `--sm`, `--md`, `--ml`, `--lg`, `--xl` column widths)
 - `bp-record-card__chips-section` (+ `__chips-title`, `__chips`, `__chip`, `__chip-value`, `__chip-label`, `is-empty`; table attributes `data-bp-cards-chip-columns`, `data-bp-cards-chips-title`)
 - `bp-record-card__footer`
 - `bp-record-card__header`
@@ -775,7 +775,7 @@ Adăugate când Pușculița, Domain Tools și CRM au renunțat la CSS-ul local. 
 | `bp-brand` | `bp-brand--image-lg` | Pattern extras din platformă (vezi advanced.css) |
 | `bp-brand-icon` | `bp-brand-icon`, `bp-brand-icon--astro` | Pattern extras din platformă (vezi advanced.css) |
 | `bp-calendar` | `bp-calendar__cell--unavailable`, `bp-calendar__grid--weekdays` | Pattern extras din platformă (vezi advanced.css) |
-| `bp-col` | `bp-col--lg`, `bp-col--md`, `bp-col--sm`, `bp-col--xl` | Pattern extras din platformă (vezi advanced.css) |
+| `bp-col` | `bp-col--lg`, `bp-col--md`, `bp-col--ml`, `bp-col--sm`, `bp-col--xl` | Pattern extras din platformă (vezi advanced.css) |
 | `bp-copy-value` | `bp-copy-value` | Pattern extras din platformă (vezi advanced.css) |
 | `bp-cursor-pointer` | `bp-cursor-pointer` | Pattern extras din platformă (vezi advanced.css) |
 | `bp-danger-zone` | `bp-danger-zone` | Pattern extras din platformă (vezi advanced.css) |

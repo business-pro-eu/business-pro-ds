@@ -109,6 +109,7 @@
 .bp-col--xs { width: 5.5rem; }
 .bp-col--sm { width: 7rem; }
 .bp-col--md { width: 9rem; }
+.bp-col--ml { width: 12.5rem; }
 .bp-col--lg { width: 16rem; }
 .bp-col--xl { width: 28rem; }
 /* Floating Liquid Glass App Header (iOS 27): inset pill bar without harsh orange box border. */
