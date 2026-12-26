@@ -31,7 +31,7 @@
 
   function isEmptyVal(el) {
     if (!el) return true;
-    const t = String(el.textContent || '').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/\u00A0/g, ' ').trim().toLowerCase();
+    const t = str(el.textContent).replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ').trim().toLowerCase();
     return emptyVals.has(t) || (!t && !$(el, 'button,input,select,textarea,img,video,canvas,svg,.bp-icon,[class*="fa-"]'));
   }
 
@@ -59,7 +59,7 @@
   }
 
   function normField(label) {
-    const n = bpFold(label).trim().replace(/\s+/g, ' ');
+    const n = str(bpFold(label)).replace(/\s+/g, ' ');
     return ({ telefon: 'phone', tel: 'phone', 'e-mail': 'email', mail: 'email', site: 'website', web: 'website' })[n] || n.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   }
 
@@ -82,7 +82,7 @@
     const subIdx = ds.bpCardsSubtitleColumn === undefined ? -1 : +ds.bpCardsSubtitleColumn;
     const hdrField = normField(ds.bpCardsHeaderField || '');
     const hdrIdx = hdrField ? headers.findIndex((h) => normField(h.textContent || '') === hdrField) : +(ds.bpCardsHeaderColumn ?? -1);
-    const chipIdxs = String(ds.bpCardsChipColumns || '').split(',').map((v) => v.trim()).filter(Boolean).map(Number).filter((v) => Number.isInteger(v) && v >= 0);
+    const chipIdxs = str(ds.bpCardsChipColumns).split(',').filter(Boolean).map(Number).filter((v) => Number.isInteger(v) && v >= 0);
     let actIdx = +(ds.bpCardsActionColumn ?? -1);
     if (actIdx < 0) actIdx = headers.findIndex((h) => /acțiuni|actiuni/i.test(h.textContent || ''));
 
@@ -148,13 +148,10 @@
       return;
     }
     if (rtFrames.has(table)) return;
-    const frameId = requestAnimationFrame(() => {
+    rtFrames.set(table, requestAnimationFrame(() => {
       rtFrames.delete(table);
-      if (!table.isConnected) return;
-      delete table.dataset.bpCardsDirty;
-      renderRt(table);
-    });
-    rtFrames.set(table, frameId);
+      if (table.isConnected) { delete table.dataset.bpCardsDirty; renderRt(table); }
+    }));
   }
 
   mobMQ?.addEventListener?.('change', (e) => {
@@ -222,7 +219,7 @@
       if (closed && t.matches('.bp-filter-dropdown__menu')) syncFilterDropdownCombo(t, false);
       if (t._bpHome && closed) { unportalMenu(t); continue; }
       const pf = m.attributeName === 'hidden' && t.matches('[data-bp-mobile-filter-source]>*') ? t.closest('.bp-filter-panel.is-open') : null;
-      const om = pf || (t.matches('[data-bp-floating-menu]:not([hidden]),.bp-filter-dropdown__menu.is-open,.bp-menu-toggle-state.is-open') ? t : t.matches('.bp-nav-dropdown.is-open') ? $(t, '.nav-dropdown-menu') : null);
+      const om = pf || (t.matches(OPEN_MENU_SEL) ? t : t.matches('.bp-nav-dropdown.is-open') ? $(t, '.nav-dropdown-menu') : null);
       if (om) syncOpenDD(om);
     }
   }).observe(D.documentElement, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });

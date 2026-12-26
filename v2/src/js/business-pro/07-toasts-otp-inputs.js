@@ -224,14 +224,11 @@
     };
     const flush = () => {
       timer = null;
-      if (!queue.length) { return; }
-      const batch = queue.splice(0, 20);
+      if (!queue.length) return;
+      const batch = queue.splice(0, 20), body = JSON.stringify({ events: batch });
       sent += batch.length;
-      const body = JSON.stringify({ events: batch });
-      try {
-        if (navigator.sendBeacon && navigator.sendBeacon(endpoint, new Blob([body], { type: 'application/json' }))) { return; }
-      } catch (e) { /* încearcă fetch */ }
-      try { fetch(endpoint, { method: 'POST', body, headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', keepalive: true }).catch(() => {}); } catch (e) { /* telemetria nu strică pagina */ }
+      try { if (navigator.sendBeacon?.(endpoint, new Blob([body], { type: 'application/json' }))) return; } catch (_) {}
+      try { fetch(endpoint, { method: 'POST', body, headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', keepalive: true }).catch(() => {}); } catch (_) {}
     };
     const push = (type, message, value) => {
       if (sent + queue.length >= 20) { return; }
@@ -253,8 +250,7 @@
       resizeTimer = setTimeout(observeDisplay, 500);
     };
     observeDisplay();
-    on(window, 'resize', scheduleDisplay, { passive: true });
-    on(visualViewport, 'resize', scheduleDisplay, { passive: true });
+    [window, visualViewport].forEach((x) => x && on(x, 'resize', scheduleDisplay, { passive: true }));
     try {
       navigator.userAgentData?.getHighEntropyValues?.(['model']).then((h) => { model = String(h.model || '').slice(0, 80); observeDisplay(); }).catch(() => {});
     } catch (_) {}
@@ -269,12 +265,14 @@
       push('js_error', `${e.message || 'error'} @${file.split('/').pop().split('?')[0]}:${e.lineno || 0}`);
     }, true);
     on(window, 'unhandledrejection', (e) => { push('unhandled_rejection', e.reason?.message || e.reason); });
+    const base = D.currentScript?.src;
     on(window, 'load', () => {
       setTimeout(() => {
         const nav = performance.getEntriesByType?.('navigation')[0];
         if (nav && nav.loadEventEnd > 4000) push('slow_load', location.pathname, rd(nav.loadEventEnd));
       }, 0);
       setTimeout(observeDisplay, 4000);
+      if (base) D.head.append(Object.assign(mk('script'), { async: true, src: base.replace(/business-pro(\.min)?\.js/, 'bp-timings.min.js') }));
     });
     // Doar directiva și gazda blocată: fără URL complet, eșantion de script sau query string.
     const cspSeen = new Set();
@@ -313,8 +311,6 @@
       }
       flush();
     });
-    const base = D.currentScript?.src;
-    if (base) on(window, 'load', () => D.head.append(Object.assign(D.createElement('script'), { async: true, src: base.replace(/business-pro(\.min)?\.js/, 'bp-timings.min.js') })));
   })();
 
   // Afișează bula în afara containerelor care decupează conținutul, cum sunt tabelele cu scroll.

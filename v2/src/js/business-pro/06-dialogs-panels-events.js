@@ -48,7 +48,7 @@
   let filterPanelSeq = 0;
   function enhanceFilterPanels(root = D) {
     each(root, '[data-bp-mobile-filter-open]', (t) => {
-      const sources = String(t.dataset.bpMobileFilterOpen || '').split(',').map((s) => $(D, s.trim())).filter(Boolean);
+      const sources = str(t.dataset.bpMobileFilterOpen).split(',').map((s) => $(D, s.trim())).filter(Boolean);
       if (!sources.length) return;
       const id = `bp-filter-panel-${++filterPanelSeq}`, slot = mk('div', 'bp-overflow', { 'data-bp-filter-dock': '' }), dock = mk('div', 'bp-filter-panel', { id, 'aria-label': t.dataset.bpMobileFilterTitle || 'Filtre' }), body = mk('div', '', { 'data-bp-filter-body': '' });
       body.hidden = true;
@@ -81,13 +81,10 @@
     sa(t, 'aria-expanded', String(open));
   }
 
-  function closeFilterDocks(except = null, focus = false) {
-    $$(D, '[data-bp-filter-dock]>.bp-filter-panel.is-open').forEach((p) => {
-      if (p === except) return;
-      setFilterDock(p, false);
-      if (focus) $(p, ':scope>.bp-mobile-filter-trigger')?.focus();
-    });
+  function closeDocks(sel, set, trigSel, except, focus) {
+    $$(D, sel).forEach((d) => { if (d !== except) { set(d, false); if (focus) $(d, trigSel)?.focus(); } });
   }
+  const closeFilterDocks = (ex = null, f = false) => closeDocks('[data-bp-filter-dock]>.bp-filter-panel.is-open', setFilterDock, ':scope>.bp-mobile-filter-trigger', ex, f);
 
   function closeFloatingMenus(except = null) {
     $$(D, '[data-bp-floating-menu]').forEach((m) => { if (m !== except) closeMenuEl(m, `[data-bp-menu-toggle="#${m.id}"]`); });
@@ -101,13 +98,7 @@
     if (p) p.hidden = !open;
   }
 
-  function closeNavDocks(except = null, focus = false) {
-    $$(D, '[data-bp-nav-dock].is-open').forEach((d) => {
-      if (d === except) return;
-      setNavDock(d, false);
-      if (focus) $(d, '.bp-nav-dock__toggle')?.focus();
-    });
-  }
+  const closeNavDocks = (ex = null, f = false) => closeDocks('[data-bp-nav-dock].is-open', setNavDock, '.bp-nav-dock__toggle', ex, f);
 
   on(D, 'click', (event) => {
     const legacy = event.target.closest('[aria-controls],.nav-dropdown>[data-menu]');
@@ -197,38 +188,33 @@
   });
 
   let vpF = 0;
-  const hasSel = () => !!$(D, '.bp-select-control__menu--portal:not([hidden])');
-  const hasMenu = () => !!$(D, OPEN_MENU_SEL);
   function syncVp() {
-    if ((!hasSel() && !hasMenu()) || vpF) return;
+    if (vpF || (!$(D, '.bp-select-control__menu--portal:not([hidden])') && !$(D, OPEN_MENU_SEL))) return;
     vpF = requestAnimationFrame(() => {
       vpF = 0;
-      if (hasSel()) {
-        const vh = visualViewport?.height || innerHeight;
-        $$(D, '.bp-select-control').forEach((c) => {
-          const m = selectMenuFor(c);
-          if (!m || m.hidden) return;
-          const r = $(c, '.bp-select-control__trigger')?.getBoundingClientRect();
-          if (!r || r.bottom < 0 || r.top > vh) closeSelectControl(c);
-          else positionSelectMenu(c);
-        });
-      }
-      if (hasMenu()) positionOpenDropdowns();
+      const vh = visualViewport?.height || innerHeight;
+      $$(D, '.bp-select-control').forEach((c) => {
+        const m = selectMenuFor(c);
+        if (!m || m.hidden) return;
+        const r = $(c, '.bp-select-control__trigger')?.getBoundingClientRect();
+        if (!r || r.bottom < 0 || r.top > vh) closeSelectControl(c);
+        else positionSelectMenu(c);
+      });
+      if ($(D, OPEN_MENU_SEL)) positionOpenDropdowns();
     });
   }
 
   on(D, 'scroll', (e) => { if (!(e.target instanceof Element && e.target.closest('.bp-select-control__menu--portal'))) syncVp(); }, { capture: true, passive: true });
-  on(window, 'resize', syncVp, { passive: true });
-  on(visualViewport, 'resize', syncVp, { passive: true });
+  [window, visualViewport].forEach((x) => x && on(x, 'resize', syncVp, { passive: true }));
 
   on(D, 'input', (e) => {
     const et = e.target instanceof Element ? e.target : null;
     if (!et) return;
     const ns = et.closest('[data-bp-nav-search]'), nm = ns?.closest('.bp-nav-grid');
     if (nm) {
-      const q = bpFold(ns.value).trim();
+      const q = str(bpFold(ns.value));
       let shown = 0;
-      $$(nm, '.bp-nav-grid__item').forEach((i) => { const ok = !q || bpFold(i.textContent).trim().includes(q); i.hidden = !ok; if (ok) shown++; });
+      $$(nm, '.bp-nav-grid__item').forEach((i) => { const ok = !q || bpFold(i.textContent).includes(q); i.hidden = !ok; if (ok) shown++; });
       $$(nm, '.bp-nav-grid__section').forEach((s) => { s.hidden = !$(s, '.bp-nav-grid__item:not([hidden])'); });
       const emp = $(nm, '[data-bp-nav-empty]');
       if (emp) emp.hidden = shown > 0;

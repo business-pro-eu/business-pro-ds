@@ -3,7 +3,7 @@
   const bpFold = (value) => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   window.bpFold = bpFold;
 
-  const focusableSelector = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const focusableSelector = 'a[href],:is(button,input,select,textarea):not([disabled]),[tabindex]:not([tabindex="-1"])';
   const OPEN_MENU_SEL = '[data-bp-floating-menu]:not([hidden]),.bp-filter-dropdown__menu.is-open,.bp-menu-toggle-state.is-open,.bp-nav-dropdown.is-open>.bp-nav-dropdown__menu';
   const FILTER_SEARCH_SEL = '.bp-dropdown-search,.bp-filter-dropdown__search';
   const D = document;
@@ -224,27 +224,25 @@
     const { vw, vh, fs, g } = vpMetrics();
     const fixed = m.hasAttribute('data-bp-floating-menu') || cs.position === 'fixed';
     const pr = fixed ? { left: 0, top: 0, bottom: vh } : (m.offsetParent || m.parentElement || D.body).getBoundingClientRect();
-    const st = m.style, isFM = m.classList.contains('bp-filter-menu'), isAct = m.classList.contains('bp-overflow__menu--actions'), isCombo = !!$(m, ':scope>.bp-filter-dropdown__combo:not([hidden])');
-    const isExt = !isCombo && m.classList.contains('bp-filter-dropdown__menu') && trig.matches('.bp-button:not(.bp-icon-button)'), fm = isFM && !isCombo && !isExt, att = isCombo || isExt, gap = att ? 0 : 6;
+    const st = m.style, cl = m.classList, isFM = cl.contains('bp-filter-menu'), isAct = cl.contains('bp-overflow__menu--actions'), isFD = cl.contains('bp-filter-dropdown__menu'), isBtn = trig.matches('.bp-button:not(.bp-icon-button)'), isCombo = !!$(m, ':scope>.bp-filter-dropdown__combo:not([hidden])');
+    const isExt = !isCombo && isFD && isBtn, fm = isFM && !isCombo && !isExt, att = isCombo || isExt, gap = att ? 0 : 6;
     if (isExt) trig.style.width = '';
-    const tr = trig.getBoundingClientRect();
+    const tr = trig.getBoundingClientRect(), tw = rd(tr.width);
     let yD = att ? tr.top : tr.bottom, yU = att ? tr.bottom : tr.top;
-    const maxW = Math.min(vw - g * 2, isCombo ? rd(tr.width * 2) : isFM ? 400 : vw - g * 2);
+    const maxW = Math.min(vw - g * 2, isCombo ? tw * 2 : isFM ? 400 : vw - g * 2);
 
     clearMenuPos(m);
-    if (m.hasAttribute('data-bp-menu-match-trigger')) { st.width = `${rd(tr.width)}px`; st.minWidth = '0'; }
-    else if (att) { if (isCombo) { st.width = 'max-content'; st.maxWidth = `${rd(maxW)}px`; } st.minWidth = `${rd(tr.width)}px`; }
-    else if (isAct && trig.matches('.bp-button:not(.bp-icon-button)')) { st.minWidth = `${rd(Math.max(tr.width, 11 * fs))}px`; }
+    if (m.hasAttribute('data-bp-menu-match-trigger')) { st.width = `${tw}px`; st.minWidth = '0'; }
+    else if (att) { if (isCombo) { st.width = 'max-content'; st.maxWidth = `${rd(maxW)}px`; } st.minWidth = `${tw}px`; }
+    else if (isAct && isBtn) { st.minWidth = `${Math.max(tw, rd(11 * fs))}px`; }
     const rect = m.getBoundingClientRect(), mw = Math.min(rect.width || m.offsetWidth || 260, maxW), eh = isExt ? rd(tr.height + 4) : 0, rh = rect.height + eh;
-    const start = m.dataset.bpMenuAlign === 'start' || (!isExt && m.matches('.bp-overflow__menu--start,.bp-filter-dropdown__menu'))
-      || (!isExt && !isAct && m.matches('.bp-filter-menu'))
-      || (isAct && m.dataset.bpMenuAlign !== 'end' && (tr.left + tr.width / 2) < vw / 2);
-    let left = Math.min(Math.max(g, start ? tr.left : tr.right - mw), Math.max(g, vw - mw - g));
+    const spR = vw - tr.right, al = m.dataset.bpMenuAlign || (cl.contains('bp-overflow__menu--start') || (!isExt && (isFD || (!isAct && isFM))) || tr.left * 13 < spR * 7 ? 'start' : spR * 13 < tr.left * 7 ? 'end' : 'center');
+    let left = Math.min(Math.max(g, al === 'end' ? tr.right - mw : al === 'center' ? rd(tr.left + (tr.width - mw) / 2) : tr.left), Math.max(g, vw - mw - g));
     const below = Math.max(0, vh - yD - gap - g), above = Math.max(0, yU - gap - g), upPref = !!trig.closest?.('.bp-data-toolbar--bottom');
     const openUp = isFM ? (upPref ? above >= rh : rh > below && above >= rh) : upPref ? above > 0 && (above >= rh || above > below) : rh > below && above > below;
     const pinFM = fm && rh > 0 && !openUp && rh > below;
     const maxH = Math.max(96, Math.min(fm ? Infinity : openUp ? above : below, vh - g * 2));
-    if (isCombo) m.classList.toggle('is-opening-up', openUp);
+    if (isCombo) cl.toggle('is-opening-up', openUp);
     if (isExt) {
       st.width = trig.style.width = `${Math.ceil(mw)}px`;
       st[openUp ? 'paddingBottom' : 'paddingTop'] = `${eh}px`;
@@ -259,13 +257,13 @@
       maxHeight: `${rd(maxH)}px`, maxWidth: `${rd(maxW)}px`, overflowY: isFM ? 'hidden' : 'auto',
     });
 
-    if (m.matches('.bp-nav-grid')) {
+    if (cl.contains('bp-nav-grid')) {
       const host = trig.closest('.bp-app-header__inner');
       if (host) {
         const hr = host.getBoundingClientRect(), top = rd(tr.bottom + 16);
-        m.classList.toggle('bp-nav-grid--single', $$(m, '.bp-nav-grid__section').filter((s) => !s.hidden).length <= 1);
+        cl.toggle('bp-nav-grid--single', $$(m, '.bp-nav-grid__section').filter((s) => !s.hidden).length <= 1);
         if (vw >= 768) requestAnimationFrame(() => $(m, '[data-bp-nav-search]')?.focus({ preventScroll: true }));
-        const pw = !m.matches('.bp-nav-grid--switcher') ? Math.min(vw - 16, 23.5 * fs) : vw >= 768 ? Math.min(hr.width, Math.max(340, rd(22 * fs))) : hr.width;
+        const pw = !cl.contains('bp-nav-grid--switcher') ? Math.min(vw - 16, 23.5 * fs) : vw >= 768 ? Math.min(hr.width, Math.max(340, rd(22 * fs))) : hr.width;
         Object.assign(st, {
           left: `${rd(Math.max(8, Math.min(hr.right - pw, vw - 8 - pw)))}px`, right: 'auto',
           width: `${rd(pw)}px`, maxWidth: `${rd(pw)}px`, top: `${top}px`, bottom: 'auto',
@@ -288,7 +286,7 @@
 
   function filterMenuItems(m) {
     if (!m) return [];
-    return [...new Set($$(m, '.bp-dropdown-list>button,.bp-dropdown-list>a,.bp-filter-dropdown__list>button,.bp-filter-dropdown__list>a,:scope>.bp-overflow__item,:scope>button,:scope>a').filter((i) => !i.closest(FILTER_SEARCH_SEL)))];
+    return [...new Set($$(m, ':is(.bp-dropdown-list,.bp-filter-dropdown__list)>:is(button,a),:scope>:is(.bp-overflow__item,button,a)').filter((i) => !i.closest(FILTER_SEARCH_SEL)))];
   }
 
   function hiItem(list, idx) {
@@ -306,8 +304,8 @@
       if (k === 'ArrowDown' || k === 'ArrowUp') {
         e.preventDefault();
         if (m.hidden) open();
-        const a = act(), cur = a.findIndex(hi);
-        hiItem(a, cur < 0 ? (k === 'ArrowDown' ? 0 : a.length - 1) : cur + (k === 'ArrowDown' ? 1 : -1));
+        const a = act(), cur = a.findIndex(hi), d = k === 'ArrowDown';
+        hiItem(a, cur < 0 ? (d ? 0 : a.length - 1) : cur + (d ? 1 : -1));
       } else if (!m.hidden && k === 'Enter') {
         const a = act(), t = a.find(hi) || a[0];
         if (t) { e.preventDefault(); pick(t); }
@@ -343,7 +341,7 @@
     const items = filterMenuItems(menuForFilterTrigger(t) || $(d, '.bp-filter-dropdown__menu'));
     const ours = d.hasAttribute('data-bp-single-option');
     if (d.hidden && !ours) return;
-    const isAll = (i) => i.hasAttribute('data-bp-filter-all') || [...i.attributes].some((a) => /^(data-.*)?value$/.test(a.name) && (a.value === 'all' || a.value === '')) || FILTER_ALL_LABEL.test(i.textContent || '');
+    const isAll = (i) => i.hasAttribute('data-bp-filter-all') || [...i.attributes].some((a) => /^(data-.*)?value$/.test(a.name) && (!a.value || a.value === 'all')) || FILTER_ALL_LABEL.test(i.textContent || '');
     const real = items.filter((i) => !isAll(i)).length;
     const hide = items.length > 0 && real < items.length && real <= 1 && !t?.classList.contains('is-active') && ga(t, 'aria-expanded') !== 'true';
     if (hide !== ours) { d.hidden = hide; d.toggleAttribute('data-bp-single-option', hide); }
@@ -387,9 +385,9 @@
     on(combo, 'click', (e) => e.stopPropagation());
     on(chev, 'pointerdown', (e) => { e.preventDefault(); close(); });
     on(inp, 'input', () => {
-      const q = bpFold(inp.value.trim()), items = filterMenuItems(m);
+      const q = bpFold(str(inp.value)), items = filterMenuItems(m);
       const vis = items.filter((i) => { const ok = !q || bpFold(i.textContent || '').includes(q); i.hidden = !ok; return ok; });
-      const wrap = $(m, '.bp-filter-dropdown__list,.bp-dropdown-list') || m, emp = $(wrap, '[data-bp-filter-empty]');
+      const wrap = $(m, '.bp-dropdown-list,.bp-filter-dropdown__list') || m, emp = $(wrap, '[data-bp-filter-empty]');
       if (!vis.length) { if (!emp) wrap.append(mk('span', 'bp-combobox__empty', { 'data-bp-filter-empty': '' }, 'Niciun rezultat.')); }
       else emp?.remove();
       if (q && vis.length) hiItem(vis, 0);
@@ -413,7 +411,7 @@
   }
 
   function enhanceFilterDropdowns(r = D) {
-    each(r, '.bp-data-toolbar button,[data-bp-mobile-filter-source] button,.bp-toolbar-row button,[data-bp-filter-region] button', (trig) => {
+    each(r, ':is(.bp-data-toolbar,[data-bp-mobile-filter-source],.bp-toolbar-row,[data-bp-filter-region]) button', (trig) => {
       if (trig.matches('.bp-mobile-filter-trigger,.bp-icon-button,[data-bp-dialog-open],[data-bp-theme-toggle]')) return;
       const m = menuForFilterTrigger(trig);
       if (!m) { if (trig.hasAttribute('aria-pressed')) trig.classList.add('bp-button', 'bp-button--sm', 'bp-filter-trigger'); return; }
@@ -452,7 +450,7 @@
     m.hidden = true;
     inp.before(wrap);
     wrap.append(inp, tog, m);
-    const setExp = (v) => { sa(tog, 'aria-expanded', v); sa(inp, 'aria-expanded', v); };
+    const setExp = (v) => [tog, inp].forEach((x) => sa(x, 'aria-expanded', v));
     const open = () => { closeAllDropdowns(wrap); renderCombobox(inp); m.hidden = false; setExp('true'); requestAnimationFrame(() => positionDropdownInViewport(m, inp)); };
     const close = () => { m.hidden = true; setExp('false'); };
     const pick = (o) => {
@@ -473,7 +471,7 @@
   function renderSelectOptions(c, sel, qt) {
     const m = selectMenuFor(c);
     if (!m) return;
-    const cur = selText(sel), q = (qt == null || qt === cur) ? '' : bpFold(qt.trim());
+    const cur = selText(sel), q = (qt == null || qt === cur) ? '' : bpFold(str(qt));
     const nodes = sortFold([...sel.options], q, (o) => o.textContent || '').map((o) => mkOpt('bp-select-control__option', o.value, o.textContent, o.value === String(sel.value), o.disabled));
     if (!nodes.length) nodes.push(mk('span', 'bp-combobox__empty', null, 'Niciun rezultat.'));
     m.replaceChildren(...nodes);
@@ -517,7 +515,7 @@
     on(ico, 'pointerdown', (e) => { e.preventDefault(); if (!trig.disabled) { if (m.hidden) trig.focus(); else closeSelectControl(wrap); } });
     on(trig, 'input', () => { renderSelectOptions(wrap, sel, trig.value); if (m.hidden) openSelectControl(wrap); else positionSelectMenu(wrap); });
     on(trig, 'blur', () => {
-      const q = bpFold(trig.value.trim()), exact = q ? [...sel.options].find((o) => !o.disabled && bpFold(o.textContent.trim()) === q) : null;
+      const q = bpFold(str(trig.value)), exact = q ? [...sel.options].find((o) => !o.disabled && bpFold(str(o.textContent)) === q) : null;
       if (exact && String(exact.value) !== String(sel.value)) commit(exact.value);
       else closeSelectControl(wrap);
     });
@@ -571,7 +569,7 @@
 
   function isEmptyVal(el) {
     if (!el) return true;
-    const t = String(el.textContent || '').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/\u00A0/g, ' ').trim().toLowerCase();
+    const t = str(el.textContent).replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ').trim().toLowerCase();
     return emptyVals.has(t) || (!t && !$(el, 'button,input,select,textarea,img,video,canvas,svg,.bp-icon,[class*="fa-"]'));
   }
 
@@ -599,7 +597,7 @@
   }
 
   function normField(label) {
-    const n = bpFold(label).trim().replace(/\s+/g, ' ');
+    const n = str(bpFold(label)).replace(/\s+/g, ' ');
     return ({ telefon: 'phone', tel: 'phone', 'e-mail': 'email', mail: 'email', site: 'website', web: 'website' })[n] || n.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   }
 
@@ -622,7 +620,7 @@
     const subIdx = ds.bpCardsSubtitleColumn === undefined ? -1 : +ds.bpCardsSubtitleColumn;
     const hdrField = normField(ds.bpCardsHeaderField || '');
     const hdrIdx = hdrField ? headers.findIndex((h) => normField(h.textContent || '') === hdrField) : +(ds.bpCardsHeaderColumn ?? -1);
-    const chipIdxs = String(ds.bpCardsChipColumns || '').split(',').map((v) => v.trim()).filter(Boolean).map(Number).filter((v) => Number.isInteger(v) && v >= 0);
+    const chipIdxs = str(ds.bpCardsChipColumns).split(',').filter(Boolean).map(Number).filter((v) => Number.isInteger(v) && v >= 0);
     let actIdx = +(ds.bpCardsActionColumn ?? -1);
     if (actIdx < 0) actIdx = headers.findIndex((h) => /acțiuni|actiuni/i.test(h.textContent || ''));
 
@@ -688,13 +686,10 @@
       return;
     }
     if (rtFrames.has(table)) return;
-    const frameId = requestAnimationFrame(() => {
+    rtFrames.set(table, requestAnimationFrame(() => {
       rtFrames.delete(table);
-      if (!table.isConnected) return;
-      delete table.dataset.bpCardsDirty;
-      renderRt(table);
-    });
-    rtFrames.set(table, frameId);
+      if (table.isConnected) { delete table.dataset.bpCardsDirty; renderRt(table); }
+    }));
   }
 
   mobMQ?.addEventListener?.('change', (e) => {
@@ -762,7 +757,7 @@
       if (closed && t.matches('.bp-filter-dropdown__menu')) syncFilterDropdownCombo(t, false);
       if (t._bpHome && closed) { unportalMenu(t); continue; }
       const pf = m.attributeName === 'hidden' && t.matches('[data-bp-mobile-filter-source]>*') ? t.closest('.bp-filter-panel.is-open') : null;
-      const om = pf || (t.matches('[data-bp-floating-menu]:not([hidden]),.bp-filter-dropdown__menu.is-open,.bp-menu-toggle-state.is-open') ? t : t.matches('.bp-nav-dropdown.is-open') ? $(t, '.nav-dropdown-menu') : null);
+      const om = pf || (t.matches(OPEN_MENU_SEL) ? t : t.matches('.bp-nav-dropdown.is-open') ? $(t, '.nav-dropdown-menu') : null);
       if (om) syncOpenDD(om);
     }
   }).observe(D.documentElement, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
@@ -816,7 +811,7 @@
   let filterPanelSeq = 0;
   function enhanceFilterPanels(root = D) {
     each(root, '[data-bp-mobile-filter-open]', (t) => {
-      const sources = String(t.dataset.bpMobileFilterOpen || '').split(',').map((s) => $(D, s.trim())).filter(Boolean);
+      const sources = str(t.dataset.bpMobileFilterOpen).split(',').map((s) => $(D, s.trim())).filter(Boolean);
       if (!sources.length) return;
       const id = `bp-filter-panel-${++filterPanelSeq}`, slot = mk('div', 'bp-overflow', { 'data-bp-filter-dock': '' }), dock = mk('div', 'bp-filter-panel', { id, 'aria-label': t.dataset.bpMobileFilterTitle || 'Filtre' }), body = mk('div', '', { 'data-bp-filter-body': '' });
       body.hidden = true;
@@ -849,13 +844,10 @@
     sa(t, 'aria-expanded', String(open));
   }
 
-  function closeFilterDocks(except = null, focus = false) {
-    $$(D, '[data-bp-filter-dock]>.bp-filter-panel.is-open').forEach((p) => {
-      if (p === except) return;
-      setFilterDock(p, false);
-      if (focus) $(p, ':scope>.bp-mobile-filter-trigger')?.focus();
-    });
+  function closeDocks(sel, set, trigSel, except, focus) {
+    $$(D, sel).forEach((d) => { if (d !== except) { set(d, false); if (focus) $(d, trigSel)?.focus(); } });
   }
+  const closeFilterDocks = (ex = null, f = false) => closeDocks('[data-bp-filter-dock]>.bp-filter-panel.is-open', setFilterDock, ':scope>.bp-mobile-filter-trigger', ex, f);
 
   function closeFloatingMenus(except = null) {
     $$(D, '[data-bp-floating-menu]').forEach((m) => { if (m !== except) closeMenuEl(m, `[data-bp-menu-toggle="#${m.id}"]`); });
@@ -869,13 +861,7 @@
     if (p) p.hidden = !open;
   }
 
-  function closeNavDocks(except = null, focus = false) {
-    $$(D, '[data-bp-nav-dock].is-open').forEach((d) => {
-      if (d === except) return;
-      setNavDock(d, false);
-      if (focus) $(d, '.bp-nav-dock__toggle')?.focus();
-    });
-  }
+  const closeNavDocks = (ex = null, f = false) => closeDocks('[data-bp-nav-dock].is-open', setNavDock, '.bp-nav-dock__toggle', ex, f);
 
   on(D, 'click', (event) => {
     const legacy = event.target.closest('[aria-controls],.nav-dropdown>[data-menu]');
@@ -965,38 +951,33 @@
   });
 
   let vpF = 0;
-  const hasSel = () => !!$(D, '.bp-select-control__menu--portal:not([hidden])');
-  const hasMenu = () => !!$(D, OPEN_MENU_SEL);
   function syncVp() {
-    if ((!hasSel() && !hasMenu()) || vpF) return;
+    if (vpF || (!$(D, '.bp-select-control__menu--portal:not([hidden])') && !$(D, OPEN_MENU_SEL))) return;
     vpF = requestAnimationFrame(() => {
       vpF = 0;
-      if (hasSel()) {
-        const vh = visualViewport?.height || innerHeight;
-        $$(D, '.bp-select-control').forEach((c) => {
-          const m = selectMenuFor(c);
-          if (!m || m.hidden) return;
-          const r = $(c, '.bp-select-control__trigger')?.getBoundingClientRect();
-          if (!r || r.bottom < 0 || r.top > vh) closeSelectControl(c);
-          else positionSelectMenu(c);
-        });
-      }
-      if (hasMenu()) positionOpenDropdowns();
+      const vh = visualViewport?.height || innerHeight;
+      $$(D, '.bp-select-control').forEach((c) => {
+        const m = selectMenuFor(c);
+        if (!m || m.hidden) return;
+        const r = $(c, '.bp-select-control__trigger')?.getBoundingClientRect();
+        if (!r || r.bottom < 0 || r.top > vh) closeSelectControl(c);
+        else positionSelectMenu(c);
+      });
+      if ($(D, OPEN_MENU_SEL)) positionOpenDropdowns();
     });
   }
 
   on(D, 'scroll', (e) => { if (!(e.target instanceof Element && e.target.closest('.bp-select-control__menu--portal'))) syncVp(); }, { capture: true, passive: true });
-  on(window, 'resize', syncVp, { passive: true });
-  on(visualViewport, 'resize', syncVp, { passive: true });
+  [window, visualViewport].forEach((x) => x && on(x, 'resize', syncVp, { passive: true }));
 
   on(D, 'input', (e) => {
     const et = e.target instanceof Element ? e.target : null;
     if (!et) return;
     const ns = et.closest('[data-bp-nav-search]'), nm = ns?.closest('.bp-nav-grid');
     if (nm) {
-      const q = bpFold(ns.value).trim();
+      const q = str(bpFold(ns.value));
       let shown = 0;
-      $$(nm, '.bp-nav-grid__item').forEach((i) => { const ok = !q || bpFold(i.textContent).trim().includes(q); i.hidden = !ok; if (ok) shown++; });
+      $$(nm, '.bp-nav-grid__item').forEach((i) => { const ok = !q || bpFold(i.textContent).includes(q); i.hidden = !ok; if (ok) shown++; });
       $$(nm, '.bp-nav-grid__section').forEach((s) => { s.hidden = !$(s, '.bp-nav-grid__item:not([hidden])'); });
       const emp = $(nm, '[data-bp-nav-empty]');
       if (emp) emp.hidden = shown > 0;
@@ -1260,14 +1241,11 @@
     };
     const flush = () => {
       timer = null;
-      if (!queue.length) { return; }
-      const batch = queue.splice(0, 20);
+      if (!queue.length) return;
+      const batch = queue.splice(0, 20), body = JSON.stringify({ events: batch });
       sent += batch.length;
-      const body = JSON.stringify({ events: batch });
-      try {
-        if (navigator.sendBeacon && navigator.sendBeacon(endpoint, new Blob([body], { type: 'application/json' }))) { return; }
-      } catch (e) { /* încearcă fetch */ }
-      try { fetch(endpoint, { method: 'POST', body, headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', keepalive: true }).catch(() => {}); } catch (e) { /* telemetria nu strică pagina */ }
+      try { if (navigator.sendBeacon?.(endpoint, new Blob([body], { type: 'application/json' }))) return; } catch (_) {}
+      try { fetch(endpoint, { method: 'POST', body, headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', keepalive: true }).catch(() => {}); } catch (_) {}
     };
     const push = (type, message, value) => {
       if (sent + queue.length >= 20) { return; }
@@ -1289,8 +1267,7 @@
       resizeTimer = setTimeout(observeDisplay, 500);
     };
     observeDisplay();
-    on(window, 'resize', scheduleDisplay, { passive: true });
-    on(visualViewport, 'resize', scheduleDisplay, { passive: true });
+    [window, visualViewport].forEach((x) => x && on(x, 'resize', scheduleDisplay, { passive: true }));
     try {
       navigator.userAgentData?.getHighEntropyValues?.(['model']).then((h) => { model = String(h.model || '').slice(0, 80); observeDisplay(); }).catch(() => {});
     } catch (_) {}
@@ -1305,12 +1282,14 @@
       push('js_error', `${e.message || 'error'} @${file.split('/').pop().split('?')[0]}:${e.lineno || 0}`);
     }, true);
     on(window, 'unhandledrejection', (e) => { push('unhandled_rejection', e.reason?.message || e.reason); });
+    const base = D.currentScript?.src;
     on(window, 'load', () => {
       setTimeout(() => {
         const nav = performance.getEntriesByType?.('navigation')[0];
         if (nav && nav.loadEventEnd > 4000) push('slow_load', location.pathname, rd(nav.loadEventEnd));
       }, 0);
       setTimeout(observeDisplay, 4000);
+      if (base) D.head.append(Object.assign(mk('script'), { async: true, src: base.replace(/business-pro(\.min)?\.js/, 'bp-timings.min.js') }));
     });
     // Doar directiva și gazda blocată: fără URL complet, eșantion de script sau query string.
     const cspSeen = new Set();
@@ -1349,8 +1328,6 @@
       }
       flush();
     });
-    const base = D.currentScript?.src;
-    if (base) on(window, 'load', () => D.head.append(Object.assign(D.createElement('script'), { async: true, src: base.replace(/business-pro(\.min)?\.js/, 'bp-timings.min.js') })));
   })();
 
   // Afișează bula în afara containerelor care decupează conținutul, cum sunt tabelele cu scroll.

@@ -169,6 +169,11 @@
     flex: 0 0 auto;
   }
 
+  [data-bp-filter-dock]:has(> .bp-filter-panel > .bp-mobile-filter-trigger[hidden]),
+  [data-bp-filter-dock]:not(:has([data-bp-filter-body] > :not([hidden]) > :not([hidden]):not([style*="display: none"]))) {
+    display: none;
+  }
+
   .bp-filter-panel {
     display: flex;
     flex-direction: column;
