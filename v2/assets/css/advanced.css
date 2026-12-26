@@ -537,24 +537,10 @@ select.bp-native-select[hidden],
 @media (min-width: 48rem) {
   .bp-app-footer__inner { flex-direction: row; justify-content: space-between; text-align: left; }
 }
-/* Every row has the same content height (--bp-rank-content, enough for a label and a description) centred in a fixed
-   row; the leftover space at the list ends is pulled back so the list starts and ends at the same distance from the
-   card edges as any other card content, whatever the data. */
-.bp-rank-list { --bp-rank-row: 3.75rem; --bp-rank-size: 1.5rem; --bp-rank-content: 2.5rem; display: grid; margin: calc((var(--bp-rank-row) - var(--bp-rank-content)) / -2) 0; padding: 0; }
-.bp-rank-list__row { display: flex; min-width: 0; min-height: var(--bp-rank-row); padding: var(--bp-space-2) 0; align-items: center; gap: var(--bp-space-3); border-bottom: 1px solid var(--bp-color-border); }
-.bp-rank-list__row:last-child { border-bottom: 0; }
-.bp-rank-list__row--placeholder { visibility: hidden; }
-.bp-rank-list__rank { display: inline-grid; width: var(--bp-rank-size); height: var(--bp-rank-size); flex: none; place-items: center; font-variant-numeric: tabular-nums; }
-.bp-rank-list__main { display: grid; min-width: 0; min-height: var(--bp-rank-content); flex: 1; align-content: center; gap: 0.125rem; }
-.bp-rank-list__label { overflow: hidden; color: var(--bp-color-text); font-size: var(--bp-font-size-sm); font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
-.bp-rank-list__sub { overflow: hidden; color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); text-overflow: ellipsis; white-space: nowrap; }
-.bp-rank-list__value { flex: none; margin-left: auto; color: var(--bp-color-text); font-size: var(--bp-font-size-sm); font-weight: 750; font-variant-numeric: tabular-nums; }
-.bp-rank-list__share { min-width: 3.5rem; padding: 0.125rem var(--bp-space-2); flex: none; color: var(--bp-status-info-text); background: var(--bp-status-info-bg); border-radius: var(--bp-radius-full); font-size: var(--bp-font-size-xs); font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; }
 /* Dashboard cards: content that carries its own vertical padding is pulled back at the body edges,
    so every card shows the same distance from its title and from its bottom edge. */
 .bp-dashboard-usage .bp-dashboard-section__body > :is(.bp-metric-row, .bp-dashboard-usage__empty):first-child { margin-top: calc(var(--bp-space-2) * -1); }
 .bp-dashboard-usage .bp-dashboard-section__body > :is(.bp-metric-row, .bp-dashboard-usage__empty):last-child { margin-bottom: calc(var(--bp-space-2) * -1); }
-.bp-dashboard-section__body > .bp-rank-list:first-child { margin-top: calc((var(--bp-rank-row) - var(--bp-rank-content)) / -2); }
 /* Navigation launcher: one "Meniu" button in the header opens a panel with every page, grouped in sections. The header
    keeps the same size whatever the number of pages and the mobile bottom bar is not needed (body.bp-root--no-bottom-nav).
    Items or sections hidden by permission use the hidden attribute. */
@@ -600,10 +586,6 @@ select.bp-native-select[hidden],
 }
 /* Wide screens have room for the whole search hint in a data toolbar. */
 @media (min-width: 64rem) { .bp-data-toolbar .bp-search-box--toolbar { max-width: 24rem; } }
-.bp-bar-chart { display: flex; flex-direction: column; inline-size: 100%; height: auto; padding-top: var(--bp-space-2); align-items: stretch; gap: var(--bp-space-3); }
-.bp-bar-chart__bar { position: relative; width: 100%; height: var(--bp-bar-value, auto); min-height: 0; background: var(--bp-chart-primary-bg); border-radius: var(--bp-radius-md) var(--bp-radius-md) 0 0; opacity: .85; transition: opacity var(--bp-transition-fast); }
-.bp-bar-chart__bar:hover { opacity: 1; }
-.bp-bar-chart__label { max-width: 100%; overflow: hidden; color: var(--bp-chart-label-text); font-size: .625rem; text-overflow: ellipsis; white-space: nowrap; }
 .bp-summary-panel { display: grid; padding: var(--bp-space-4); margin-bottom: var(--bp-space-6); gap: var(--bp-space-2); background: var(--bp-summary-panel-bg); border: 1px solid var(--bp-summary-panel-border); border-radius: var(--bp-summary-panel-radius); }
 .bp-summary-panel--flush { padding: 0; margin-bottom: 0; gap: 0; background: transparent; border: 0; border-radius: 0; }
 .bp-stack > .bp-summary-panel { margin-bottom: 0; }
@@ -1866,14 +1848,6 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   border-radius: var(--bp-radius-md);
 }
 
-:where(.bp-rank-list__rank) {
-  color: var(--bp-color-text-muted);
-  background: var(--bp-fill-tertiary);
-  border-radius: var(--bp-radius-sm);
-  font-size: var(--bp-font-size-xs);
-  font-weight: 700;
-}
-
 :where(.bp-link-chip, .bp-list-chip, .bp-day-cal__tag) {
   padding-inline: var(--bp-space-2);
   color: var(--bp-status-text);
@@ -1927,9 +1901,6 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-document-viewer-wrap.is-fullscreen .bp-document-viewer-wrap__toggle.bp-icon-button { bottom: calc(var(--bp-space-4) + env(safe-area-inset-bottom, 0px)); }
 .bp-signature-pad { display: block; width: 100%; height: var(--bp-viewer-height, min(78dvh, 130vw)); background: var(--bp-color-paper); border: 1px dashed var(--bp-color-border-strong); border-radius: var(--bp-radius-md); cursor: crosshair; touch-action: none; }
 
-/* Empty state inside a chart or card grid fills the whole area instead of shrinking to its content. */
-.bp-bar-chart:has(> .bp-empty) { height: auto; padding-top: 0; }
-.bp-bar-chart > .bp-empty { flex: 1; }
 .bp-city-card-grid > .bp-empty { grid-column: 1 / -1; }
 .bp-list-stack.bp-directory-grid > :only-child { grid-column: 1 / -1; }
 /* Filter menus: the options list shrinks to the menu (which is capped to the viewport) and shows at most --bp-menu-visible-rows rows. */

@@ -277,14 +277,6 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   border-radius: var(--bp-radius-md);
 }
 
-:where(.bp-rank-list__rank) {
-  color: var(--bp-color-text-muted);
-  background: var(--bp-fill-tertiary);
-  border-radius: var(--bp-radius-sm);
-  font-size: var(--bp-font-size-xs);
-  font-weight: 700;
-}
-
 :where(.bp-link-chip, .bp-list-chip, .bp-day-cal__tag) {
   padding-inline: var(--bp-space-2);
   color: var(--bp-status-text);
@@ -338,9 +330,6 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-document-viewer-wrap.is-fullscreen .bp-document-viewer-wrap__toggle.bp-icon-button { bottom: calc(var(--bp-space-4) + env(safe-area-inset-bottom, 0px)); }
 .bp-signature-pad { display: block; width: 100%; height: var(--bp-viewer-height, min(78dvh, 130vw)); background: var(--bp-color-paper); border: 1px dashed var(--bp-color-border-strong); border-radius: var(--bp-radius-md); cursor: crosshair; touch-action: none; }
 
-/* Empty state inside a chart or card grid fills the whole area instead of shrinking to its content. */
-.bp-bar-chart:has(> .bp-empty) { height: auto; padding-top: 0; }
-.bp-bar-chart > .bp-empty { flex: 1; }
 .bp-city-card-grid > .bp-empty { grid-column: 1 / -1; }
 .bp-list-stack.bp-directory-grid > :only-child { grid-column: 1 / -1; }
 /* Filter menus: the options list shrinks to the menu (which is capped to the viewport) and shows at most --bp-menu-visible-rows rows. */

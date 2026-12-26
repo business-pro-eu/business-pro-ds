@@ -897,16 +897,6 @@
   }
 }
 
-.bp-section-group > .bp-card > .bp-chart {
-  flex: 1 1 auto;
-  align-items: stretch;
-  border-radius: 0;
-}
-
-.bp-section-group > .bp-card > .bp-chart :is(.bp-chart__group, .bp-chart__bars) {
-  height: 100%;
-}
-
 .bp-section-group__head {
   display: flex;
   flex: 0 0 auto;
@@ -959,11 +949,6 @@
 
   .bp-dashboard__grid--primary .bp-table {
     min-width: 0;
-  }
-
-  .bp-dashboard__grid--primary .bp-chart--12 {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: var(--bp-space-2);
   }
 }
 
