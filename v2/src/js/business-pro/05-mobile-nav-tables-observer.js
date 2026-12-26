@@ -79,7 +79,7 @@
     }
     const ds = table.dataset;
     const titleIdx = Math.max(0, +(ds.bpCardsTitleColumn || 0));
-    const subIdx = ds.bpCardsSubtitleColumn === undefined ? -1 : +ds.bpCardsSubtitleColumn;
+    const subIdx = +(ds.bpCardsSubtitleColumn ?? -1);
     const hdrField = normField(ds.bpCardsHeaderField || '');
     const hdrIdx = hdrField ? headers.findIndex((h) => normField(h.textContent || '') === hdrField) : +(ds.bpCardsHeaderColumn ?? -1);
     const chipIdxs = str(ds.bpCardsChipColumns).split(',').filter(Boolean).map(Number).filter((v) => Number.isInteger(v) && v >= 0);
@@ -154,7 +154,7 @@
     }));
   }
 
-  mobMQ?.addEventListener?.('change', (e) => {
+  if (mobMQ) on(mobMQ, 'change', (e) => {
     if (!e.matches) return;
     $$(D, 'table[data-bp-responsive-cards][data-bp-cards-dirty="1"]').forEach((t) => { delete t.dataset.bpCardsDirty; renderRt(t); });
   });
@@ -167,8 +167,8 @@
     if (!t.id) t.id = `bp-table-${Math.random().toString(36).slice(2)}`;
     t.dataset.bpCardsEnhanced = 'true';
     shell.classList.add('bp-table-shell--responsive');
-    if (!mobMQ || mobMQ.matches) { delete t.dataset.bpCardsDirty; renderRt(t); }
-    else t.dataset.bpCardsDirty = '1';
+    if (mobMQ && !mobMQ.matches) t.dataset.bpCardsDirty = '1';
+    else { delete t.dataset.bpCardsDirty; renderRt(t); }
     if (!responsiveTableObservers.has(t)) {
       const o = new MutationObserver(() => schedRt(t));
       o.observe(t, { childList: true, subtree: true, characterData: true });
@@ -216,7 +216,7 @@
       const t = m.target;
       if (!(t instanceof Element)) continue;
       const closed = t.hidden || !t.classList.contains('is-open');
-      if (closed && t.matches('.bp-filter-dropdown__menu')) syncFilterDropdownCombo(t, false);
+      if (closed && t.matches('.bp-filter-dropdown__menu')) { syncFilterDropdownCombo(t, false); if (t.closest('.bp-filter-panel.is-open')) syncOpenDD(); }
       if (t._bpHome && closed) { unportalMenu(t); continue; }
       const pf = m.attributeName === 'hidden' && t.matches('[data-bp-mobile-filter-source]>*') ? t.closest('.bp-filter-panel.is-open') : null;
       const om = pf || (t.matches(OPEN_MENU_SEL) ? t : t.matches('.bp-nav-dropdown.is-open') ? $(t, '.nav-dropdown-menu') : null);

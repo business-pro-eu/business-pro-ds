@@ -384,8 +384,6 @@
     position: relative;
     z-index: calc(var(--bp-z-overlay) + 16);
   }
-  .bp-overflow:has(> .bp-filter-dropdown__menu) > .bp-overflow__trigger.bp-button { justify-content: flex-start; padding-inline: calc(var(--bp-menu-padding) + var(--bp-menu-item-padding-inline)); }
-  .bp-overflow:has(> .bp-filter-dropdown__menu) > .bp-overflow__trigger .bp-icon--chevron-down { margin-inline-start: auto; }
   .bp-overflow__trigger .bp-icon--chevron-down { transition: transform var(--bp-transition-fast); }
 
   .bp-select-control__menu--portal {
@@ -540,17 +538,54 @@
     color: var(--bp-color-text-muted);
   }
 
-  .bp-filter-dropdown__menu > .bp-filter-dropdown__combo {
+  .bp-filter-dropdown__menu > .bp-filter-dropdown__combo:not([hidden]) {
     display: flex;
     width: 100%;
     max-width: none;
-    height: calc(var(--bp-control-height-sm) - 2px);
+    height: 2rem;
     min-height: 0;
-    padding-inline: var(--bp-space-2);
+    margin-bottom: var(--bp-space-1);
+    padding-inline: var(--bp-space-3);
+    background: var(--bp-fill-quaternary);
+    border: 1px solid var(--bp-field-border);
+    border-radius: var(--bp-radius-full);
+    flex: none;
+  }
+
+  .bp-filter-dropdown__menu > .bp-filter-dropdown__combo:focus-within {
+    border-color: var(--bp-field-border-focus);
+  }
+
+  .bp-filter-dropdown__menu > .bp-filter-dropdown__combo .bp-filter-trigger__chevron {
+    display: none;
+  }
+
+  .bp-filter-panel.is-open .bp-filter-dropdown > .bp-filter-dropdown__menu.is-open {
+    position: static;
+    inset: auto;
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    gap: var(--bp-space-1);
     background: transparent;
     border: 0;
     border-radius: 0;
-    flex: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    overflow: visible;
+  }
+
+  .bp-filter-panel.is-open .bp-filter-dropdown > .bp-filter-dropdown__menu.is-open > :is(.bp-dropdown-list, .bp-filter-dropdown__list) {
+    max-height: min(17.5rem, 48dvh);
+  }
+
+  .bp-filter-panel.is-open .bp-filter-dropdown > .bp-filter-dropdown__menu.is-open:not(:has(> :is(.bp-dropdown-list, .bp-filter-dropdown__list))) {
+    max-height: min(17.5rem, 48dvh);
+    overflow-y: auto;
   }
 
   .bp-combobox .bp-input {

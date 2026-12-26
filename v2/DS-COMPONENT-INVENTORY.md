@@ -691,6 +691,7 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-toast-source`
 - `bp-toast-stack`
 - `bp-toast__close`
+- `bp-toast__icon`
 - `bp-toast__message`
 
 ### Tables / data display

@@ -22,17 +22,9 @@
     return new Promise((resolve) => {
       const b = mk('div', 'bp-modal-backdrop'), d = mk('section', 'bp-modal bp-modal--compact', { role: 'alertdialog', 'aria-modal': 'true', 'aria-describedby': 'bpConfirmMessage', ...(title ? { 'aria-labelledby': 'bpConfirmTitle' } : {}) });
       b.hidden = true;
-      if (title) {
-        const h = mk('header', 'bp-modal__header'), tw = mk('div'), cb = mk('button', 'bp-icon-button', { type: 'button', 'data-bp-dialog-close': '', 'aria-label': 'Închide' });
-        tw.append(mk('h2', 'bp-heading-2', { id: 'bpConfirmTitle' }, title));
-        cb.append(bpIcon('bp-icon--x'));
-        h.append(tw, cb);
-        d.append(h);
-      }
-      const bd = mk('div', 'bp-modal__body'), ft = mk('footer', 'bp-modal__footer'), ca = mk('button', 'bp-button', { type: 'button' }, cancelLabel), ok = mk('button', `bp-button${danger ? ' bp-button--danger' : ''}`, { type: 'button' }, confirmLabel);
-      bd.append(mk('p', '', { id: 'bpConfirmMessage' }, message));
-      ft.append(ca, ok);
-      d.append(bd, ft);
+      if (title) d.append(mk('header', 'bp-modal__header', 0, mk('div', '', 0, mk('h2', 'bp-heading-2', { id: 'bpConfirmTitle' }, title)), mk('button', 'bp-icon-button', { type: 'button', 'data-bp-dialog-close': '', 'aria-label': 'Închide' }, bpIcon('bp-icon--x'))));
+      const ca = mk('button', 'bp-button', { type: 'button' }, cancelLabel), ok = mk('button', `bp-button${danger ? ' bp-button--danger' : ''}`, { type: 'button' }, confirmLabel);
+      d.append(mk('div', 'bp-modal__body', 0, mk('p', '', { id: 'bpConfirmMessage' }, message)), mk('footer', 'bp-modal__footer', 0, ca, ok));
       b.append(d);
       D.body.append(b);
       let done = false;
@@ -50,44 +42,49 @@
     each(root, '[data-bp-mobile-filter-open]', (t) => {
       const sources = str(t.dataset.bpMobileFilterOpen).split(',').map((s) => $(D, s.trim())).filter(Boolean);
       if (!sources.length) return;
-      const id = `bp-filter-panel-${++filterPanelSeq}`, slot = mk('div', 'bp-overflow', { 'data-bp-filter-dock': '' }), dock = mk('div', 'bp-filter-panel', { id, 'aria-label': t.dataset.bpMobileFilterTitle || 'Filtre' }), body = mk('div', '', { 'data-bp-filter-body': '' });
-      body.hidden = true;
-      body.append(...sources);
+      const id = `bp-filter-panel-${++filterPanelSeq}`;
+      const slot = mk('div', 'bp-overflow', { 'data-bp-filter-dock': '', 'data-bp-floating-root': '' });
+      const dock = mk('div', 'bp-filter-panel bp-overflow__menu bp-overflow__menu--actions', { id, 'aria-label': t.dataset.bpMobileFilterTitle || 'Filtre' });
+      const rst = mk('button', 'bp-button bp-button--ghost bp-button--sm', { type: 'button', 'data-bp-filter-reset': '' }, isEn() ? 'Reset all' : 'Resetează toate'), ftr = mk('div', '', { 'data-bp-filter-footer': '' }, rst), cnt = mk('span', '', { 'data-bp-filter-count': '' });
+      dock.hidden = ftr.hidden = cnt.hidden = true;
+      dock.append(...sources, ftr);
       const host = t.parentElement;
       if (host?.closest?.('.bp-data-toolbar')) host.prepend(slot);
       else t.before(slot);
+      t.append(cnt);
       if (!$(t, '.bp-filter-trigger__chevron')) t.append(bpIcon('bp-icon--chevron-down', 'bp-filter-trigger__chevron'));
-      dock.append(t, body);
-      slot.append(dock);
-      const syncActive = () => t.classList.toggle('is-active', sources.some((s) => $(s, '.bp-filter-trigger.is-active,.bp-filter-trigger[aria-pressed="true"]')));
-      syncActive();
-      sources.forEach((s) => new MutationObserver(syncActive).observe(s, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed'] }));
+      slot.append(t, dock);
+      const actSel = '.bp-filter-trigger.is-active,.bp-filter-trigger[aria-pressed="true"]';
+      const syncDock = () => {
+        const vis = sources.reduce((n, s) => n + (s.hidden ? 0 : [...s.children].filter((c) => !c.hidden && c.style.display !== 'none').length), 0);
+        const act = $$(dock, actSel).length, inl = vis > 0 && vis <= 2, di = inl && !mobMQ?.matches;
+        slot.toggleAttribute('data-bp-empty', !vis);
+        slot.toggleAttribute('data-bp-inline', inl);
+        dock.toggleAttribute('data-bp-floating-menu', !di);
+        if (di) { dock.classList.remove('is-open'); sa(t, 'aria-expanded', 'false'); clearMenuPos(dock); }
+        dock.hidden = !di && !dock.classList.contains('is-open');
+        t.classList.toggle('is-active', !!act);
+        cnt.textContent = act || '';
+        cnt.hidden = ftr.hidden = !act;
+      };
+      on(rst, 'click', () => $$(dock, actSel).map((tr) => filterMenuItems(menuForFilterTrigger(tr)).find(isAllFilterItem) || tr).forEach((b) => b.click()));
+      if (mobMQ) on(mobMQ, 'change', syncDock);
+      syncDock();
+      const mo = new MutationObserver(syncDock);
+      sources.forEach((s) => mo.observe(s, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'hidden', 'style'] }));
       ra(t, 'data-bp-mobile-filter-open');
       t.dataset.bpMenuToggle = `#${id}`;
       attr(t, { 'aria-controls': id, 'aria-haspopup': 'true', 'aria-expanded': 'false' });
     });
     each(root, '.bp-overflow__menu--actions', (m) => {
       const t = visibleDropdownTrigger(m);
-      if (m.classList.contains('bp-filter-dropdown__menu') || !t?.matches('.bp-button:not(.bp-icon-button)')) return;
+      if (m.classList.contains('bp-filter-dropdown__menu') || m.classList.contains('bp-filter-panel') || !t?.matches('.bp-button:not(.bp-icon-button)')) return;
       if (!$(t, '.bp-icon--chevron-down')) t.append(bpIcon('bp-icon--chevron-down'));
     });
   }
 
-  function setFilterDock(p, open) {
-    const slot = p.parentElement, b = $(p, ':scope>[data-bp-filter-body]'), t = $(p, ':scope>.bp-mobile-filter-trigger');
-    slot.style.width = open ? `${slot.getBoundingClientRect().width}px` : '';
-    p.classList.toggle('is-open', open);
-    if (b) b.hidden = !open;
-    sa(t, 'aria-expanded', String(open));
-  }
-
-  function closeDocks(sel, set, trigSel, except, focus) {
-    $$(D, sel).forEach((d) => { if (d !== except) { set(d, false); if (focus) $(d, trigSel)?.focus(); } });
-  }
-  const closeFilterDocks = (ex = null, f = false) => closeDocks('[data-bp-filter-dock]>.bp-filter-panel.is-open', setFilterDock, ':scope>.bp-mobile-filter-trigger', ex, f);
-
   function closeFloatingMenus(except = null) {
-    $$(D, '[data-bp-floating-menu]').forEach((m) => { if (m !== except) closeMenuEl(m, `[data-bp-menu-toggle="#${m.id}"]`); });
+    $$(D, '[data-bp-floating-menu]').forEach((m) => { if (m !== except && !m.contains(except)) closeMenuEl(m, `[data-bp-menu-toggle="#${m.id}"]`); });
   }
 
   function setNavDock(d, open) {
@@ -98,7 +95,9 @@
     if (p) p.hidden = !open;
   }
 
-  const closeNavDocks = (ex = null, f = false) => closeDocks('[data-bp-nav-dock].is-open', setNavDock, '.bp-nav-dock__toggle', ex, f);
+  function closeNavDocks(except = null, focus = false) {
+    $$(D, '[data-bp-nav-dock].is-open').forEach((d) => { if (d !== except) { setNavDock(d, false); if (focus) $(d, '.bp-nav-dock__toggle')?.focus(); } });
+  }
 
   on(D, 'click', (event) => {
     const legacy = event.target.closest('[aria-controls],.nav-dropdown>[data-menu]');
@@ -111,17 +110,9 @@
     if (!m) return;
     event.preventDefault();
     event.stopPropagation();
-    if (m.matches('[data-bp-filter-dock]>.bp-filter-panel')) {
-      const open = !m.classList.contains('is-open');
-      closeAllDropdowns();
-      closeFilterDocks(open ? m : null);
-      if (open) closeNavDocks();
-      setFilterDock(m, open);
-      return;
-    }
     const open = m.hidden;
-    closeAllDropdowns(open ? m : null);
-    if (open) { closeNavDocks(); closeFilterDocks(); }
+    closeAllDropdowns(open ? m : ft.closest('.bp-filter-panel'));
+    if (open) closeNavDocks();
     m.hidden = !open;
     m.classList.toggle('is-open', open);
     sa(ft, 'aria-expanded', String(open));
@@ -137,9 +128,9 @@
   const proxyCell = (el) => D.getElementById(el.closest('[data-bp-cards-for]')?.dataset.bpCardsFor || '')?.tBodies?.[0]?.rows?.[+(el.closest('[data-bp-table-row]')?.dataset.bpTableRow ?? -1)]?.cells?.[+(el.closest('[data-bp-proxy-cell]')?.dataset.bpProxyCell ?? -1)];
 
   on(D, 'click', (event) => {
-    const t = event.target, tc = t.closest('.bp-menu-portal') ? null : t.closest('[data-bp-cards-for] [data-bp-proxy-cell]');
+    const t = event.target, cl = (s) => t.closest(s), tc = cl('.bp-menu-portal') ? null : cl('[data-bp-cards-for] [data-bp-proxy-cell]');
     if (tc) {
-      const cell = proxyCell(tc), inter = t.closest('[data-bp-proxy-interactive]');
+      const cell = proxyCell(tc), inter = cl('[data-bp-proxy-interactive]');
       if (cell) {
         if (inter?.matches('input,select,textarea')) return;
         event.preventDefault();
@@ -149,8 +140,8 @@
       }
       return;
     }
-    if (t.closest('[data-bp-theme-toggle]')) return setTheme(resolvedTheme() === 'dark' ? 'light' : 'dark');
-    const pw = t.closest('[data-bp-password-toggle]');
+    if (cl('[data-bp-theme-toggle]')) return setTheme(resolvedTheme() === 'dark' ? 'light' : 'dark');
+    const pw = cl('[data-bp-password-toggle]');
     if (pw) {
       const inp = $(D, pw.dataset.bpPasswordToggle);
       if (inp) {
@@ -162,29 +153,27 @@
       }
       return;
     }
-    const dOpen = t.closest('[data-bp-dialog-open]');
+    const dOpen = cl('[data-bp-dialog-open]');
     if (dOpen) { if (dOpen.closest('[data-bp-floating-menu]')) closeFloatingMenus(); return openDialog($(D, dOpen.dataset.bpDialogOpen), dOpen); }
-    if (t.closest('[data-bp-print]')) return print();
-    const dt = t.closest('[data-bp-nav-dock] .bp-nav-dock__toggle');
+    if (cl('[data-bp-print]')) return print();
+    const dt = cl('[data-bp-nav-dock] .bp-nav-dock__toggle');
     if (dt) {
       const d = dt.closest('[data-bp-nav-dock]'), open = !d.classList.contains('is-open');
-      if (open) { closeAllDropdowns(); closeFilterDocks(); }
+      if (open) closeAllDropdowns();
       closeNavDocks(open ? d : null);
       setNavDock(d, open);
       return;
     }
-    if (t.closest('[data-bp-nav-dock].is-open :is(.bp-sidebar__item,.bp-sidebar__search,.bp-nav-dock__brand)')) closeNavDocks();
-    const dClose = t.closest('[data-bp-dialog-close]');
+    if (cl('[data-bp-nav-dock].is-open :is(.bp-sidebar__item,.bp-sidebar__search,.bp-nav-dock__brand)')) closeNavDocks();
+    const dClose = cl('[data-bp-dialog-close]');
     if (dClose) return closeDialog(dClose.closest('.bp-modal-backdrop'));
-    const fi = t.closest('[data-bp-floating-menu] .bp-overflow__item,[data-bp-floating-menu] .bp-nav-grid__item');
+    const fi = cl('[data-bp-floating-menu] .bp-overflow__item,[data-bp-floating-menu] .bp-nav-grid__item');
     if (fi && !fi.closest('.bp-filter-panel')) return closeFloatingMenus();
-    if (!t.closest('.bp-combobox')) closeComboboxes();
+    if (!cl('.bp-combobox')) closeComboboxes();
     if (!eventTargetInsideSelect(event)) closeSelectControls();
-    const inPortalFP = !!t.closest('.bp-menu-portal')?._bpHome?.parent?.closest?.('.bp-filter-panel');
-    if (!t.closest('[data-bp-floating-root]') && !inPortalFP) closeFloatingMenus();
-    if (!t.closest('[data-bp-filter-dock]') && !inPortalFP) closeFilterDocks();
-    if (!t.closest('[data-bp-nav-dock]')) closeNavDocks();
-    if (!t.closest('.bp-filter-dropdown,.nav-dropdown,.bp-menu-portal')) closeLegacyDropdowns();
+    if (!cl('[data-bp-floating-root],.bp-menu-portal')) closeFloatingMenus();
+    if (!cl('[data-bp-nav-dock]')) closeNavDocks();
+    if (!cl('.bp-filter-dropdown,.nav-dropdown,.bp-menu-portal')) closeLegacyDropdowns();
   });
 
   let vpF = 0;
@@ -237,12 +226,11 @@
 
   on(D, 'keydown', (e) => {
     if (e.key === 'Escape') {
+      const drill = $(D, '.bp-filter-panel.is-open .bp-filter-dropdown__menu.is-open');
+      if (drill) { const tr = visibleDropdownTrigger(drill); closeLegacyDropdowns(); tr?.focus(); return; }
       closeAllDropdowns();
       if (activeDialog) closeDialog();
-      else {
-        closeFilterDocks(null, true);
-        closeNavDocks(null, true);
-      }
+      else closeNavDocks(null, true);
       return;
     }
     if (e.key !== 'Tab' || !activeDialog) return;

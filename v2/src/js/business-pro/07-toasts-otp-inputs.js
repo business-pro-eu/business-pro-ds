@@ -3,9 +3,10 @@
   let toastStack = null;
 
   function getToastStack() {
-    if (toastStack?.isConnected) return toastStack;
-    toastStack = mk('div', 'bp-toast-stack', { 'aria-label': 'Notificări' });
-    (D.body || D.documentElement).append(toastStack);
+    if (!toastStack?.isConnected) {
+      toastStack = $(D, '.bp-toast-stack') || mk('div', 'bp-toast-stack', { 'aria-label': 'Notificări' });
+      if (!toastStack.isConnected) (D.body || D.documentElement).append(toastStack);
+    }
     return toastStack;
   }
 
@@ -13,10 +14,8 @@
     const icons = { success: 'circle-check', danger: 'circle-x', warning: 'triangle-alert', info: 'info' };
     const norm = type === 'error' ? 'danger' : type, valid = icons[norm] ? norm : 'info', content = str(message);
     if (!content) return null;
-    const toast = mk('div', `bp-toast bp-toast--${valid}`, { role: valid === 'danger' ? 'alert' : 'status', 'aria-live': valid === 'danger' ? 'assertive' : 'polite', 'aria-atomic': 'true' });
-    const close = mk('button', 'bp-toast__close', { type: 'button', 'aria-label': 'Închide notificarea' });
-    close.append(bpIcon('bp-icon--x'));
-    toast.append(bpIcon(`bp-icon--${icons[valid]}`), mk('span', 'bp-toast__message', null, content), close);
+    const close = mk('button', 'bp-toast__close', { type: 'button', 'aria-label': 'Închide notificarea' }, bpIcon('bp-icon--x'));
+    const toast = mk('div', `bp-toast bp-toast--${valid}`, { role: valid === 'danger' ? 'alert' : 'status', 'aria-live': valid === 'danger' ? 'assertive' : 'polite', 'aria-atomic': 'true' }, mk('span', 'bp-toast__icon', 0, bpIcon(`bp-icon--${icons[valid]}`)), mk('span', 'bp-toast__message', 0, content), close);
 
     let dismissed = false, timer = null;
     const dismiss = () => {
@@ -30,7 +29,9 @@
     };
 
     on(close, 'click', dismiss);
-    getToastStack().append(toast);
+    const s = getToastStack();
+    while (s.children.length > 2) s.lastChild.remove();
+    s.prepend(toast);
     requestAnimationFrame(() => toast.classList.add('is-visible'));
     if (+duration > 0) timer = setTimeout(dismiss, +duration);
     dispatchEvent(new CustomEvent('bp:toast', { detail: { element: toast, dismiss, type: valid } }));
@@ -68,21 +69,20 @@
   };
   // OTP 6 cifre peste un singur <input> (data-bp-otp="plain|recovery").
   function initOtpInputs(root = D) {
-    const LEN = 6;
     each(root, 'input[data-bp-otp]:not([data-bp-otp-ready])', (plain) => {
       const form = plain.form, field = plain.closest('.bp-field');
       if (!form || !field) return;
       plain.dataset.bpOtpReady = '1';
       const allowRecovery = plain.dataset.bpOtp === 'recovery', label = $(field, 'label');
-      const otpLabel = plain.dataset.bpOtpLabel || str(label?.textContent) || (`Cod de ${LEN} cifre`);
+      const otpLabel = plain.dataset.bpOtpLabel || str(label?.textContent) || 'Cod de 6 cifre';
       const origAttrs = ['maxlength', 'inputmode', 'autocomplete', 'pattern', 'aria-label'].map((k) => [k, ga(plain, k)]);
       const wrap = mk('div', 'bp-otp');
-      const slots = Array.from({ length: LEN }, () => { const s = mk('span', 'bp-otp__digit', { 'aria-hidden': 'true' }); wrap.append(s); return s; });
+      const slots = Array.from({ length: 6 }, () => { const s = mk('span', 'bp-otp__digit', { 'aria-hidden': 'true' }); wrap.append(s); return s; });
 
       const renderSlots = () => {
         if (wrap.hidden) return;
         const val = plain.value, focused = D.activeElement === plain;
-        const ss = Math.min(LEN - 1, typeof plain.selectionStart === 'number' ? plain.selectionStart : val.length);
+        const ss = Math.min(5, typeof plain.selectionStart === 'number' ? plain.selectionStart : val.length);
         const se = typeof plain.selectionEnd === 'number' ? plain.selectionEnd : ss;
         slots.forEach((s, i) => { s.textContent = val[i] || ''; s.classList.toggle('is-active', focused && (se > ss ? i >= ss && i < se : i === ss)); });
       };
@@ -94,7 +94,7 @@
           wrap.prepend(plain);
           Object.assign(plain, { type: 'text', inputMode: 'numeric', autocomplete: 'one-time-code' });
           ra(plain, 'maxlength');
-          attr(plain, { pattern: `\\d{${LEN}}`, autocorrect: 'off', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'done', 'aria-label': otpLabel });
+          attr(plain, { pattern: '\\d{6}', autocorrect: 'off', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'done', 'aria-label': otpLabel });
         } else {
           wrap.after(plain);
           origAttrs.forEach(([k, v]) => v === null ? ra(plain, k) : sa(plain, k, v));
@@ -109,13 +109,13 @@
       let sent = false;
       on(window, 'pageshow', () => { sent = false; });
 
-      const digits = (v) => String(v || '').replace(/\D/g, '').slice(0, LEN);
+      const digits = (v) => String(v || '').replace(/\D/g, '').slice(0, 6);
       const setCaret = (n) => { try { plain.setSelectionRange(n, n); } catch (_) {} };
       const applyDigits = (raw) => {
         const d = digits(raw);
         if (plain.value !== d) { plain.value = d; setCaret(d.length); }
         renderSlots();
-        if (d.length === LEN && !sent) form.requestSubmit();
+        if (d.length === 6 && !sent) form.requestSubmit();
       };
 
       on(plain, 'input', () => { if (!wrap.hidden) applyDigits(plain.value); });
@@ -138,7 +138,7 @@
           const d = digits(plain.value);
           if (plain.value !== d) plain.value = d;
           renderSlots();
-          if (d.length !== LEN) { e.preventDefault(); return plain.focus(); }
+          if (d.length !== 6) { e.preventDefault(); return plain.focus(); }
         }
         sent = true;
       });
@@ -245,12 +245,8 @@
       observations++;
       push('display', '');
     };
-    const scheduleDisplay = () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(observeDisplay, 500);
-    };
     observeDisplay();
-    [window, visualViewport].forEach((x) => x && on(x, 'resize', scheduleDisplay, { passive: true }));
+    [window, visualViewport].forEach((x) => x && on(x, 'resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(observeDisplay, 500); }, { passive: true }));
     try {
       navigator.userAgentData?.getHighEntropyValues?.(['model']).then((h) => { model = String(h.model || '').slice(0, 80); observeDisplay(); }).catch(() => {});
     } catch (_) {}
@@ -373,19 +369,16 @@
 
   function installPwaRefresh() {
     if (!$(D, 'link[rel="manifest"]') || (!matchMedia('(display-mode: standalone),(display-mode: minimal-ui)').matches && navigator.standalone !== true)) return;
-    const ro = D.documentElement.lang.toLowerCase().startsWith('ro'), label = ro ? 'Reîmprospătează pagina' : 'Refresh page', edited = new WeakSet();
+    const ro = !isEn(), label = ro ? 'Reîmprospătează pagina' : 'Refresh page', edited = new WeakSet();
     ['input', 'change'].forEach((t) => on(D, t, (e) => { if (e.target.form && (e.isTrusted || navigator.userActivation?.isActive)) edited.add(e.target.form); }, true));
     ['reset', 'submit'].forEach((t) => on(window, t, (e) => { if (!e.defaultPrevented) edited.delete(e.target); }));
-    const btn = mk('button', 'bp-icon-button bp-overflow__trigger', { type: 'button', 'aria-label': label, title: label });
-    btn.append(bpIcon('bp-icon--refresh-cw'));
+    const btn = mk('button', 'bp-icon-button bp-overflow__trigger', { type: 'button', 'aria-label': label, title: label }, bpIcon('bp-icon--refresh-cw'));
     on(btn, 'click', async () => {
       if ([...D.forms].some((f) => edited.has(f) && f.getClientRects().length) && !(await confirmDialog({ message: ro ? 'Modificările nesalvate se vor pierde.' : 'Unsaved changes will be lost.', confirmLabel: label, cancelLabel: ro ? 'Anulează' : 'Cancel', danger: true }))) return;
       dispatchEvent(new Event('bp:page-refresh'));
       location.reload();
     });
-    const c = mk('div', 'bp-pwa-refresh');
-    c.append(btn);
-    D.body.append(c);
+    D.body.append(mk('div', 'bp-pwa-refresh', 0, btn));
   }
   if (D.body) installPwaRefresh();
   else on(D, 'DOMContentLoaded', installPwaRefresh, { once: true });

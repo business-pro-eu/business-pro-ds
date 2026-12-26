@@ -51,7 +51,9 @@
     return [...a, ...b];
   }
 
-  const FILTER_ALL_LABEL = /^\s*(toate|toți|toti|tot|all|any|oricare)\b/i;
+  const FILTER_ALL_LABEL = /^\s*(toate|toți|toti|tot|all|any|oricare)(\b|\d|$)/i;
+
+  const isAllFilterItem = (i) => i.hasAttribute('data-bp-filter-all') || [...i.attributes].some((a) => /^data-(?!bp-)|^value$/.test(a.name) && (!a.value || a.value === 'all')) || FILTER_ALL_LABEL.test(i.textContent || '');
 
   function syncSingleOptionFilter(node) {
     const d = node?.closest?.('.bp-filter-dropdown');
@@ -60,8 +62,7 @@
     const items = filterMenuItems(menuForFilterTrigger(t) || $(d, '.bp-filter-dropdown__menu'));
     const ours = d.hasAttribute('data-bp-single-option');
     if (d.hidden && !ours) return;
-    const isAll = (i) => i.hasAttribute('data-bp-filter-all') || [...i.attributes].some((a) => /^(data-.*)?value$/.test(a.name) && (!a.value || a.value === 'all')) || FILTER_ALL_LABEL.test(i.textContent || '');
-    const real = items.filter((i) => !isAll(i)).length;
+    const real = items.filter((i) => !isAllFilterItem(i)).length;
     const hide = items.length > 0 && real < items.length && real <= 1 && !t?.classList.contains('is-active') && ga(t, 'aria-expanded') !== 'true';
     if (hide !== ours) { d.hidden = hide; d.toggleAttribute('data-bp-single-option', hide); }
   }
@@ -82,27 +83,24 @@
 
   function syncFilterDropdownCombo(m, open) {
     const d = filterDropFor(m), trig = $(d, ':scope>.bp-filter-trigger'), combo = comboFor(d, m);
-    if (!combo || !trig || open !== combo.hidden) return;
-    const inp = $(combo, '.bp-filter-dropdown__input');
-    if (open) { m.prepend(combo); inp.placeholder = trig.textContent.trim(); }
-    else trig.after(combo);
-    combo.hidden = !open;
-    trig.style.opacity = open ? '0' : '';
+    if (!combo || !trig) return;
+    const inp = $(combo, '.bp-filter-dropdown__input'), show = open && filterMenuItems(m).length > 8;
+    if (show && combo.parentElement !== m) m.prepend(combo);
+    if (combo.hidden === !show) return;
+    combo.hidden = !show;
     inp.value = '';
     resetFilterList(m);
-    if (open) inp.focus({ preventScroll: true });
+    if (show) { inp.placeholder = isEn() ? 'Search…' : 'Caută…'; requestAnimationFrame(() => inp.focus({ preventScroll: true })); }
   }
 
   function attachFilterDropdownCombo(d, trig, m) {
     if (!$(trig, '.bp-filter-trigger__chevron')) trig.append(bpIcon('bp-icon--chevron-down', 'bp-filter-trigger__chevron'));
     if (comboFor(d, m) || m.dataset.bpNoSearch === '1' || $(m, FILTER_SEARCH_SEL)) return;
-    const combo = mk('span', 'bp-filter-dropdown__combo'), inp = mkComboInput('bp-filter-dropdown__input', 'true'), chev = bpIcon('bp-icon--chevron-down', 'bp-filter-trigger__chevron');
+    const inp = mkComboInput('bp-filter-dropdown__input', 'true'), combo = mk('span', 'bp-filter-dropdown__combo', 0, bpIcon('bp-icon--search'), inp);
     combo.hidden = true;
-    combo.append(bpIcon('bp-icon--search'), inp, chev);
     trig.after(combo);
     const close = () => { closeMenuEl(m); sa(trig, 'aria-expanded', 'false'); trig.focus(); };
     on(combo, 'click', (e) => e.stopPropagation());
-    on(chev, 'pointerdown', (e) => { e.preventDefault(); close(); });
     on(inp, 'input', () => {
       const q = bpFold(str(inp.value)), items = filterMenuItems(m);
       const vis = items.filter((i) => { const ok = !q || bpFold(i.textContent || '').includes(q); i.hidden = !ok; return ok; });
@@ -164,8 +162,7 @@
     inp.dataset.bpComboboxList = listId;
     ra(inp, 'list');
     attr(inp, { role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false' });
-    const wrap = mk('span', 'bp-combobox'), tog = mk('button', 'bp-icon-button bp-combobox__toggle', { type: 'button', tabindex: '-1', 'aria-label': 'Afișează opțiunile', 'aria-expanded': 'false' }), m = mk('div', 'bp-combobox__menu', { role: 'listbox' });
-    tog.append(bpIcon('bp-icon--chevron-down'));
+    const wrap = mk('span', 'bp-combobox'), tog = mk('button', 'bp-icon-button bp-combobox__toggle', { type: 'button', tabindex: '-1', 'aria-label': 'Afișează opțiunile', 'aria-expanded': 'false' }, bpIcon('bp-icon--chevron-down')), m = mk('div', 'bp-combobox__menu', { role: 'listbox' });
     m.hidden = true;
     inp.before(wrap);
     wrap.append(inp, tog, m);

@@ -16,21 +16,20 @@
   const ra = (e, k) => e?.removeAttribute?.(k);
   const str = (v) => String(v ?? '').trim();
   const selText = (s) => s?.options[s.selectedIndex]?.textContent || '';
+  const isEn = () => D.documentElement.lang?.toLowerCase().startsWith('en');
 
-  let activeDialog = null;
-  let activeTrigger = null;
-  const themeStorageKey = 'bp-theme';
+  let activeDialog = null, activeTrigger = null;
 
   function attr(e, o) {
     if (e && o) Object.entries(o).forEach(([k, v]) => sa(e, k, v));
     return e;
   }
 
-  function mk(tag, cls, attrs, text) {
+  function mk(tag, cls, attrs, ...kids) {
     const e = D.createElement(tag);
     if (cls) e.className = cls;
     attr(e, attrs);
-    if (text) e.textContent = text;
+    if (kids.length) e.append(...kids);
     return e;
   }
 
@@ -75,13 +74,13 @@
   function positionSelectMenu(c) {
     const t = $(c, '.bp-select-control__trigger'), m = selectMenuFor(c);
     if (!t || !m || m.hidden) return;
-    const r = t.getBoundingClientRect(), { vw, vh, g } = vpMetrics(), gap = 4;
-    const below = Math.max(0, vh - r.bottom - gap - g), above = Math.max(0, r.top - gap - g);
+    const r = t.getBoundingClientRect(), { vw, vh, g } = vpMetrics();
+    const below = Math.max(0, vh - r.bottom - 4 - g), above = Math.max(0, r.top - 4 - g);
     const up = below < 180 && above > below, w = Math.min(r.width, vw - g * 2);
     const left = Math.min(Math.max(g, r.left), Math.max(g, vw - w - g));
     m.classList.add('bp-select-control__menu--portal');
     m.classList.toggle('is-opening-up', up);
-    Object.assign(m.style, { position: 'fixed', right: 'auto', left: `${left}px`, width: `${w}px`, maxHeight: `${Math.max(96, up ? above : below)}px`, top: up ? 'auto' : `${r.bottom + gap}px`, bottom: up ? `${vh - r.top + gap}px` : 'auto' });
+    Object.assign(m.style, { position: 'fixed', right: 'auto', left: `${left}px`, width: `${w}px`, maxHeight: `${Math.max(96, up ? above : below)}px`, top: up ? 'auto' : `${r.bottom + 4}px`, bottom: up ? `${vh - r.top + 4}px` : 'auto' });
   }
 
   function openSelectControl(c) {
@@ -124,7 +123,7 @@
     if (window.BPTheme?.set) window.BPTheme.set(theme);
     else {
       Object.assign(D.documentElement.dataset, { bpTheme: theme, bpThemeSource: 'manual' });
-      try { localStorage.setItem(themeStorageKey, theme); localStorage.setItem('bp-theme-preference', theme); } catch (_) {}
+      try { localStorage.setItem('bp-theme', theme); localStorage.setItem('bp-theme-preference', theme); } catch (_) {}
     }
     syncThemeToggles();
   }
@@ -163,7 +162,7 @@
   function closeAllDropdowns(except = null) {
     closeSelectControls(except?.closest?.('.bp-select-control') || null);
     closeComboboxes(except?.closest?.('.bp-combobox') || null);
-    closeFloatingMenus(except?.matches?.('[data-bp-floating-menu]') ? except : (except ? visibleDropdownTrigger(except)?.closest?.('.bp-filter-panel') || null : null));
+    closeFloatingMenus(except?.matches?.('[data-bp-floating-menu]') ? except : visibleDropdownTrigger(except)?.closest?.('.bp-filter-panel') || null);
     closeLegacyDropdowns(except);
   }
 
@@ -182,14 +181,12 @@
 
   // Menus opened inside the mobile filter sheet are moved to <body> while open: the sheet clips its content
   // (overflow + rounded corners), which would cut the menu. They go back to their place when closed.
-  const clearMenuPos = (m) => 'left top right bottom width minWidth maxHeight maxWidth overflowY paddingTop paddingBottom'.split(' ').forEach((p) => { m.style[p] = ''; });
+  const clearMenuPos = (m) => 'left top right bottom width minWidth maxHeight maxWidth overflowY'.split(' ').forEach((p) => { m.style[p] = ''; });
 
   function portalMenu(m, trig = null) {
     if (m._bpHome) return;
-    const target = m.parentElement?.closest?.('.bp-filter-panel')
-      ? D.body
-      : (m.closest?.('.bp-table-shell--responsive') && !m.getClientRects().length && trig?.isConnected && trig.getClientRects().length)
-        ? (trig.closest('.bp-overflow') || trig.parentElement) : null;
+    const target = (m.closest?.('.bp-table-shell--responsive') && !m.getClientRects().length && trig?.isConnected && trig.getClientRects().length)
+      ? (trig.closest('.bp-overflow') || trig.parentElement) : null;
     if (!target) return;
     const table = m.closest('table[data-bp-responsive-cards]');
     m._bpHome = { parent: m.parentNode, next: m.nextSibling, table };
@@ -222,48 +219,43 @@
     syncFilterMenuSearchVisibility(m);
 
     const { vw, vh, fs, g } = vpMetrics();
+    const dp = m.parentElement?.closest?.('.bp-filter-panel.is-open');
+    if (dp) {
+      clearMenuPos(m);
+      return positionDropdownInViewport(dp, visibleDropdownTrigger(dp));
+    }
     const fixed = m.hasAttribute('data-bp-floating-menu') || cs.position === 'fixed';
     const pr = fixed ? { left: 0, top: 0, bottom: vh } : (m.offsetParent || m.parentElement || D.body).getBoundingClientRect();
-    const st = m.style, cl = m.classList, isFM = cl.contains('bp-filter-menu'), isAct = cl.contains('bp-overflow__menu--actions'), isFD = cl.contains('bp-filter-dropdown__menu'), isBtn = trig.matches('.bp-button:not(.bp-icon-button)'), isCombo = !!$(m, ':scope>.bp-filter-dropdown__combo:not([hidden])');
-    const isExt = !isCombo && isFD && isBtn, fm = isFM && !isCombo && !isExt, att = isCombo || isExt, gap = att ? 0 : 6;
-    if (isExt) trig.style.width = '';
-    const tr = trig.getBoundingClientRect(), tw = rd(tr.width);
-    let yD = att ? tr.top : tr.bottom, yU = att ? tr.bottom : tr.top;
-    const maxW = Math.min(vw - g * 2, isCombo ? tw * 2 : isFM ? 400 : vw - g * 2);
+    const st = m.style, cl = m.classList, has = (c) => cl.contains(c), isFM = has('bp-filter-menu'), isAct = has('bp-overflow__menu--actions'), isFD = has('bp-filter-dropdown__menu'), isFP = has('bp-filter-panel');
+    const fm = isFM && !isFD, tr = trig.getBoundingClientRect(), tw = rd(tr.width), yD = tr.bottom, yU = tr.top;
+    const maxW = Math.min(vw - g * 2, isFD ? rd(21.5 * fs) : isFM ? 400 : vw - g * 2);
 
     clearMenuPos(m);
     if (m.hasAttribute('data-bp-menu-match-trigger')) { st.width = `${tw}px`; st.minWidth = '0'; }
-    else if (att) { if (isCombo) { st.width = 'max-content'; st.maxWidth = `${rd(maxW)}px`; } st.minWidth = `${tw}px`; }
-    else if (isAct && isBtn) { st.minWidth = `${Math.max(tw, rd(11 * fs))}px`; }
-    const rect = m.getBoundingClientRect(), mw = Math.min(rect.width || m.offsetWidth || 260, maxW), eh = isExt ? rd(tr.height + 4) : 0, rh = rect.height + eh;
-    const spR = vw - tr.right, al = m.dataset.bpMenuAlign || (cl.contains('bp-overflow__menu--start') || (!isExt && (isFD || (!isAct && isFM))) || tr.left * 13 < spR * 7 ? 'start' : spR * 13 < tr.left * 7 ? 'end' : 'center');
-    let left = Math.min(Math.max(g, al === 'end' ? tr.right - mw : al === 'center' ? rd(tr.left + (tr.width - mw) / 2) : tr.left), Math.max(g, vw - mw - g));
-    const below = Math.max(0, vh - yD - gap - g), above = Math.max(0, yU - gap - g), upPref = !!trig.closest?.('.bp-data-toolbar--bottom');
+    else if (isFD) st.minWidth = `${Math.max(tw, rd(13 * fs))}px`;
+    else if (isAct && !isFP && trig.matches('.bp-button:not(.bp-icon-button)')) st.minWidth = `${Math.max(tw, rd(11 * fs))}px`;
+    const rect = m.getBoundingClientRect(), mw = Math.min(rect.width || m.offsetWidth || 260, maxW), rh = rect.height;
+    const spR = vw - tr.right, al = m.dataset.bpMenuAlign || ((has('bp-overflow__menu--start') && !isFD) || (!isAct && !isFD && isFM) || tr.left * 13 < spR * 7 ? 'start' : spR * 13 < tr.left * 7 ? 'end' : 'center');
+    const left = Math.min(Math.max(g, al === 'end' ? tr.right - mw : al === 'center' ? rd(tr.left + (tr.width - mw) / 2) : tr.left), Math.max(g, vw - mw - g));
+    const below = Math.max(0, vh - yD - 6 - g), above = Math.max(0, yU - 6 - g), upPref = !!trig.closest?.('.bp-data-toolbar--bottom');
     const openUp = isFM ? (upPref ? above >= rh : rh > below && above >= rh) : upPref ? above > 0 && (above >= rh || above > below) : rh > below && above > below;
     const pinFM = fm && rh > 0 && !openUp && rh > below;
     const maxH = Math.max(96, Math.min(fm ? Infinity : openUp ? above : below, vh - g * 2));
-    if (isCombo) cl.toggle('is-opening-up', openUp);
-    if (isExt) {
-      st.width = trig.style.width = `${Math.ceil(mw)}px`;
-      st[openUp ? 'paddingBottom' : 'paddingTop'] = `${eh}px`;
-      const nr = trig.getBoundingClientRect();
-      left = nr.left; yD = nr.top; yU = nr.bottom;
-    }
 
     Object.assign(st, {
       left: `${left - pr.left}px`, right: 'auto',
-      top: pinFM ? `${rd(Math.max(g, vh - g - rect.height) - pr.top)}px` : openUp ? 'auto' : `${yD + gap - pr.top}px`,
-      bottom: openUp ? `${pr.bottom - yU + gap}px` : 'auto',
-      maxHeight: `${rd(maxH)}px`, maxWidth: `${rd(maxW)}px`, overflowY: isFM ? 'hidden' : 'auto',
+      top: pinFM ? `${rd(Math.max(g, vh - g - rect.height) - pr.top)}px` : openUp ? 'auto' : `${yD + 6 - pr.top}px`,
+      bottom: openUp ? `${pr.bottom - yU + 6}px` : 'auto',
+      maxHeight: `${rd(maxH)}px`, maxWidth: `${rd(maxW)}px`, overflowY: isFM || isFP ? 'hidden' : 'auto',
     });
 
-    if (cl.contains('bp-nav-grid')) {
+    if (has('bp-nav-grid')) {
       const host = trig.closest('.bp-app-header__inner');
       if (host) {
         const hr = host.getBoundingClientRect(), top = rd(tr.bottom + 16);
         cl.toggle('bp-nav-grid--single', $$(m, '.bp-nav-grid__section').filter((s) => !s.hidden).length <= 1);
         if (vw >= 768) requestAnimationFrame(() => $(m, '[data-bp-nav-search]')?.focus({ preventScroll: true }));
-        const pw = !cl.contains('bp-nav-grid--switcher') ? Math.min(vw - 16, 23.5 * fs) : vw >= 768 ? Math.min(hr.width, Math.max(340, rd(22 * fs))) : hr.width;
+        const pw = !has('bp-nav-grid--switcher') ? Math.min(vw - 16, 23.5 * fs) : vw >= 768 ? Math.min(hr.width, Math.max(340, rd(22 * fs))) : hr.width;
         Object.assign(st, {
           left: `${rd(Math.max(8, Math.min(hr.right - pw, vw - 8 - pw)))}px`, right: 'auto',
           width: `${rd(pw)}px`, maxWidth: `${rd(pw)}px`, top: `${top}px`, bottom: 'auto',
@@ -332,7 +324,9 @@
     return [...a, ...b];
   }
 
-  const FILTER_ALL_LABEL = /^\s*(toate|toți|toti|tot|all|any|oricare)\b/i;
+  const FILTER_ALL_LABEL = /^\s*(toate|toți|toti|tot|all|any|oricare)(\b|\d|$)/i;
+
+  const isAllFilterItem = (i) => i.hasAttribute('data-bp-filter-all') || [...i.attributes].some((a) => /^data-(?!bp-)|^value$/.test(a.name) && (!a.value || a.value === 'all')) || FILTER_ALL_LABEL.test(i.textContent || '');
 
   function syncSingleOptionFilter(node) {
     const d = node?.closest?.('.bp-filter-dropdown');
@@ -341,8 +335,7 @@
     const items = filterMenuItems(menuForFilterTrigger(t) || $(d, '.bp-filter-dropdown__menu'));
     const ours = d.hasAttribute('data-bp-single-option');
     if (d.hidden && !ours) return;
-    const isAll = (i) => i.hasAttribute('data-bp-filter-all') || [...i.attributes].some((a) => /^(data-.*)?value$/.test(a.name) && (!a.value || a.value === 'all')) || FILTER_ALL_LABEL.test(i.textContent || '');
-    const real = items.filter((i) => !isAll(i)).length;
+    const real = items.filter((i) => !isAllFilterItem(i)).length;
     const hide = items.length > 0 && real < items.length && real <= 1 && !t?.classList.contains('is-active') && ga(t, 'aria-expanded') !== 'true';
     if (hide !== ours) { d.hidden = hide; d.toggleAttribute('data-bp-single-option', hide); }
   }
@@ -363,27 +356,24 @@
 
   function syncFilterDropdownCombo(m, open) {
     const d = filterDropFor(m), trig = $(d, ':scope>.bp-filter-trigger'), combo = comboFor(d, m);
-    if (!combo || !trig || open !== combo.hidden) return;
-    const inp = $(combo, '.bp-filter-dropdown__input');
-    if (open) { m.prepend(combo); inp.placeholder = trig.textContent.trim(); }
-    else trig.after(combo);
-    combo.hidden = !open;
-    trig.style.opacity = open ? '0' : '';
+    if (!combo || !trig) return;
+    const inp = $(combo, '.bp-filter-dropdown__input'), show = open && filterMenuItems(m).length > 8;
+    if (show && combo.parentElement !== m) m.prepend(combo);
+    if (combo.hidden === !show) return;
+    combo.hidden = !show;
     inp.value = '';
     resetFilterList(m);
-    if (open) inp.focus({ preventScroll: true });
+    if (show) { inp.placeholder = isEn() ? 'Search…' : 'Caută…'; requestAnimationFrame(() => inp.focus({ preventScroll: true })); }
   }
 
   function attachFilterDropdownCombo(d, trig, m) {
     if (!$(trig, '.bp-filter-trigger__chevron')) trig.append(bpIcon('bp-icon--chevron-down', 'bp-filter-trigger__chevron'));
     if (comboFor(d, m) || m.dataset.bpNoSearch === '1' || $(m, FILTER_SEARCH_SEL)) return;
-    const combo = mk('span', 'bp-filter-dropdown__combo'), inp = mkComboInput('bp-filter-dropdown__input', 'true'), chev = bpIcon('bp-icon--chevron-down', 'bp-filter-trigger__chevron');
+    const inp = mkComboInput('bp-filter-dropdown__input', 'true'), combo = mk('span', 'bp-filter-dropdown__combo', 0, bpIcon('bp-icon--search'), inp);
     combo.hidden = true;
-    combo.append(bpIcon('bp-icon--search'), inp, chev);
     trig.after(combo);
     const close = () => { closeMenuEl(m); sa(trig, 'aria-expanded', 'false'); trig.focus(); };
     on(combo, 'click', (e) => e.stopPropagation());
-    on(chev, 'pointerdown', (e) => { e.preventDefault(); close(); });
     on(inp, 'input', () => {
       const q = bpFold(str(inp.value)), items = filterMenuItems(m);
       const vis = items.filter((i) => { const ok = !q || bpFold(i.textContent || '').includes(q); i.hidden = !ok; return ok; });
@@ -445,8 +435,7 @@
     inp.dataset.bpComboboxList = listId;
     ra(inp, 'list');
     attr(inp, { role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false' });
-    const wrap = mk('span', 'bp-combobox'), tog = mk('button', 'bp-icon-button bp-combobox__toggle', { type: 'button', tabindex: '-1', 'aria-label': 'Afișează opțiunile', 'aria-expanded': 'false' }), m = mk('div', 'bp-combobox__menu', { role: 'listbox' });
-    tog.append(bpIcon('bp-icon--chevron-down'));
+    const wrap = mk('span', 'bp-combobox'), tog = mk('button', 'bp-icon-button bp-combobox__toggle', { type: 'button', tabindex: '-1', 'aria-label': 'Afișează opțiunile', 'aria-expanded': 'false' }, bpIcon('bp-icon--chevron-down')), m = mk('div', 'bp-combobox__menu', { role: 'listbox' });
     m.hidden = true;
     inp.before(wrap);
     wrap.append(inp, tog, m);
@@ -617,7 +606,7 @@
     }
     const ds = table.dataset;
     const titleIdx = Math.max(0, +(ds.bpCardsTitleColumn || 0));
-    const subIdx = ds.bpCardsSubtitleColumn === undefined ? -1 : +ds.bpCardsSubtitleColumn;
+    const subIdx = +(ds.bpCardsSubtitleColumn ?? -1);
     const hdrField = normField(ds.bpCardsHeaderField || '');
     const hdrIdx = hdrField ? headers.findIndex((h) => normField(h.textContent || '') === hdrField) : +(ds.bpCardsHeaderColumn ?? -1);
     const chipIdxs = str(ds.bpCardsChipColumns).split(',').filter(Boolean).map(Number).filter((v) => Number.isInteger(v) && v >= 0);
@@ -692,7 +681,7 @@
     }));
   }
 
-  mobMQ?.addEventListener?.('change', (e) => {
+  if (mobMQ) on(mobMQ, 'change', (e) => {
     if (!e.matches) return;
     $$(D, 'table[data-bp-responsive-cards][data-bp-cards-dirty="1"]').forEach((t) => { delete t.dataset.bpCardsDirty; renderRt(t); });
   });
@@ -705,8 +694,8 @@
     if (!t.id) t.id = `bp-table-${Math.random().toString(36).slice(2)}`;
     t.dataset.bpCardsEnhanced = 'true';
     shell.classList.add('bp-table-shell--responsive');
-    if (!mobMQ || mobMQ.matches) { delete t.dataset.bpCardsDirty; renderRt(t); }
-    else t.dataset.bpCardsDirty = '1';
+    if (mobMQ && !mobMQ.matches) t.dataset.bpCardsDirty = '1';
+    else { delete t.dataset.bpCardsDirty; renderRt(t); }
     if (!responsiveTableObservers.has(t)) {
       const o = new MutationObserver(() => schedRt(t));
       o.observe(t, { childList: true, subtree: true, characterData: true });
@@ -754,7 +743,7 @@
       const t = m.target;
       if (!(t instanceof Element)) continue;
       const closed = t.hidden || !t.classList.contains('is-open');
-      if (closed && t.matches('.bp-filter-dropdown__menu')) syncFilterDropdownCombo(t, false);
+      if (closed && t.matches('.bp-filter-dropdown__menu')) { syncFilterDropdownCombo(t, false); if (t.closest('.bp-filter-panel.is-open')) syncOpenDD(); }
       if (t._bpHome && closed) { unportalMenu(t); continue; }
       const pf = m.attributeName === 'hidden' && t.matches('[data-bp-mobile-filter-source]>*') ? t.closest('.bp-filter-panel.is-open') : null;
       const om = pf || (t.matches(OPEN_MENU_SEL) ? t : t.matches('.bp-nav-dropdown.is-open') ? $(t, '.nav-dropdown-menu') : null);
@@ -785,17 +774,9 @@
     return new Promise((resolve) => {
       const b = mk('div', 'bp-modal-backdrop'), d = mk('section', 'bp-modal bp-modal--compact', { role: 'alertdialog', 'aria-modal': 'true', 'aria-describedby': 'bpConfirmMessage', ...(title ? { 'aria-labelledby': 'bpConfirmTitle' } : {}) });
       b.hidden = true;
-      if (title) {
-        const h = mk('header', 'bp-modal__header'), tw = mk('div'), cb = mk('button', 'bp-icon-button', { type: 'button', 'data-bp-dialog-close': '', 'aria-label': 'Închide' });
-        tw.append(mk('h2', 'bp-heading-2', { id: 'bpConfirmTitle' }, title));
-        cb.append(bpIcon('bp-icon--x'));
-        h.append(tw, cb);
-        d.append(h);
-      }
-      const bd = mk('div', 'bp-modal__body'), ft = mk('footer', 'bp-modal__footer'), ca = mk('button', 'bp-button', { type: 'button' }, cancelLabel), ok = mk('button', `bp-button${danger ? ' bp-button--danger' : ''}`, { type: 'button' }, confirmLabel);
-      bd.append(mk('p', '', { id: 'bpConfirmMessage' }, message));
-      ft.append(ca, ok);
-      d.append(bd, ft);
+      if (title) d.append(mk('header', 'bp-modal__header', 0, mk('div', '', 0, mk('h2', 'bp-heading-2', { id: 'bpConfirmTitle' }, title)), mk('button', 'bp-icon-button', { type: 'button', 'data-bp-dialog-close': '', 'aria-label': 'Închide' }, bpIcon('bp-icon--x'))));
+      const ca = mk('button', 'bp-button', { type: 'button' }, cancelLabel), ok = mk('button', `bp-button${danger ? ' bp-button--danger' : ''}`, { type: 'button' }, confirmLabel);
+      d.append(mk('div', 'bp-modal__body', 0, mk('p', '', { id: 'bpConfirmMessage' }, message)), mk('footer', 'bp-modal__footer', 0, ca, ok));
       b.append(d);
       D.body.append(b);
       let done = false;
@@ -813,44 +794,49 @@
     each(root, '[data-bp-mobile-filter-open]', (t) => {
       const sources = str(t.dataset.bpMobileFilterOpen).split(',').map((s) => $(D, s.trim())).filter(Boolean);
       if (!sources.length) return;
-      const id = `bp-filter-panel-${++filterPanelSeq}`, slot = mk('div', 'bp-overflow', { 'data-bp-filter-dock': '' }), dock = mk('div', 'bp-filter-panel', { id, 'aria-label': t.dataset.bpMobileFilterTitle || 'Filtre' }), body = mk('div', '', { 'data-bp-filter-body': '' });
-      body.hidden = true;
-      body.append(...sources);
+      const id = `bp-filter-panel-${++filterPanelSeq}`;
+      const slot = mk('div', 'bp-overflow', { 'data-bp-filter-dock': '', 'data-bp-floating-root': '' });
+      const dock = mk('div', 'bp-filter-panel bp-overflow__menu bp-overflow__menu--actions', { id, 'aria-label': t.dataset.bpMobileFilterTitle || 'Filtre' });
+      const rst = mk('button', 'bp-button bp-button--ghost bp-button--sm', { type: 'button', 'data-bp-filter-reset': '' }, isEn() ? 'Reset all' : 'Resetează toate'), ftr = mk('div', '', { 'data-bp-filter-footer': '' }, rst), cnt = mk('span', '', { 'data-bp-filter-count': '' });
+      dock.hidden = ftr.hidden = cnt.hidden = true;
+      dock.append(...sources, ftr);
       const host = t.parentElement;
       if (host?.closest?.('.bp-data-toolbar')) host.prepend(slot);
       else t.before(slot);
+      t.append(cnt);
       if (!$(t, '.bp-filter-trigger__chevron')) t.append(bpIcon('bp-icon--chevron-down', 'bp-filter-trigger__chevron'));
-      dock.append(t, body);
-      slot.append(dock);
-      const syncActive = () => t.classList.toggle('is-active', sources.some((s) => $(s, '.bp-filter-trigger.is-active,.bp-filter-trigger[aria-pressed="true"]')));
-      syncActive();
-      sources.forEach((s) => new MutationObserver(syncActive).observe(s, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed'] }));
+      slot.append(t, dock);
+      const actSel = '.bp-filter-trigger.is-active,.bp-filter-trigger[aria-pressed="true"]';
+      const syncDock = () => {
+        const vis = sources.reduce((n, s) => n + (s.hidden ? 0 : [...s.children].filter((c) => !c.hidden && c.style.display !== 'none').length), 0);
+        const act = $$(dock, actSel).length, inl = vis > 0 && vis <= 2, di = inl && !mobMQ?.matches;
+        slot.toggleAttribute('data-bp-empty', !vis);
+        slot.toggleAttribute('data-bp-inline', inl);
+        dock.toggleAttribute('data-bp-floating-menu', !di);
+        if (di) { dock.classList.remove('is-open'); sa(t, 'aria-expanded', 'false'); clearMenuPos(dock); }
+        dock.hidden = !di && !dock.classList.contains('is-open');
+        t.classList.toggle('is-active', !!act);
+        cnt.textContent = act || '';
+        cnt.hidden = ftr.hidden = !act;
+      };
+      on(rst, 'click', () => $$(dock, actSel).map((tr) => filterMenuItems(menuForFilterTrigger(tr)).find(isAllFilterItem) || tr).forEach((b) => b.click()));
+      if (mobMQ) on(mobMQ, 'change', syncDock);
+      syncDock();
+      const mo = new MutationObserver(syncDock);
+      sources.forEach((s) => mo.observe(s, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'hidden', 'style'] }));
       ra(t, 'data-bp-mobile-filter-open');
       t.dataset.bpMenuToggle = `#${id}`;
       attr(t, { 'aria-controls': id, 'aria-haspopup': 'true', 'aria-expanded': 'false' });
     });
     each(root, '.bp-overflow__menu--actions', (m) => {
       const t = visibleDropdownTrigger(m);
-      if (m.classList.contains('bp-filter-dropdown__menu') || !t?.matches('.bp-button:not(.bp-icon-button)')) return;
+      if (m.classList.contains('bp-filter-dropdown__menu') || m.classList.contains('bp-filter-panel') || !t?.matches('.bp-button:not(.bp-icon-button)')) return;
       if (!$(t, '.bp-icon--chevron-down')) t.append(bpIcon('bp-icon--chevron-down'));
     });
   }
 
-  function setFilterDock(p, open) {
-    const slot = p.parentElement, b = $(p, ':scope>[data-bp-filter-body]'), t = $(p, ':scope>.bp-mobile-filter-trigger');
-    slot.style.width = open ? `${slot.getBoundingClientRect().width}px` : '';
-    p.classList.toggle('is-open', open);
-    if (b) b.hidden = !open;
-    sa(t, 'aria-expanded', String(open));
-  }
-
-  function closeDocks(sel, set, trigSel, except, focus) {
-    $$(D, sel).forEach((d) => { if (d !== except) { set(d, false); if (focus) $(d, trigSel)?.focus(); } });
-  }
-  const closeFilterDocks = (ex = null, f = false) => closeDocks('[data-bp-filter-dock]>.bp-filter-panel.is-open', setFilterDock, ':scope>.bp-mobile-filter-trigger', ex, f);
-
   function closeFloatingMenus(except = null) {
-    $$(D, '[data-bp-floating-menu]').forEach((m) => { if (m !== except) closeMenuEl(m, `[data-bp-menu-toggle="#${m.id}"]`); });
+    $$(D, '[data-bp-floating-menu]').forEach((m) => { if (m !== except && !m.contains(except)) closeMenuEl(m, `[data-bp-menu-toggle="#${m.id}"]`); });
   }
 
   function setNavDock(d, open) {
@@ -861,7 +847,9 @@
     if (p) p.hidden = !open;
   }
 
-  const closeNavDocks = (ex = null, f = false) => closeDocks('[data-bp-nav-dock].is-open', setNavDock, '.bp-nav-dock__toggle', ex, f);
+  function closeNavDocks(except = null, focus = false) {
+    $$(D, '[data-bp-nav-dock].is-open').forEach((d) => { if (d !== except) { setNavDock(d, false); if (focus) $(d, '.bp-nav-dock__toggle')?.focus(); } });
+  }
 
   on(D, 'click', (event) => {
     const legacy = event.target.closest('[aria-controls],.nav-dropdown>[data-menu]');
@@ -874,17 +862,9 @@
     if (!m) return;
     event.preventDefault();
     event.stopPropagation();
-    if (m.matches('[data-bp-filter-dock]>.bp-filter-panel')) {
-      const open = !m.classList.contains('is-open');
-      closeAllDropdowns();
-      closeFilterDocks(open ? m : null);
-      if (open) closeNavDocks();
-      setFilterDock(m, open);
-      return;
-    }
     const open = m.hidden;
-    closeAllDropdowns(open ? m : null);
-    if (open) { closeNavDocks(); closeFilterDocks(); }
+    closeAllDropdowns(open ? m : ft.closest('.bp-filter-panel'));
+    if (open) closeNavDocks();
     m.hidden = !open;
     m.classList.toggle('is-open', open);
     sa(ft, 'aria-expanded', String(open));
@@ -900,9 +880,9 @@
   const proxyCell = (el) => D.getElementById(el.closest('[data-bp-cards-for]')?.dataset.bpCardsFor || '')?.tBodies?.[0]?.rows?.[+(el.closest('[data-bp-table-row]')?.dataset.bpTableRow ?? -1)]?.cells?.[+(el.closest('[data-bp-proxy-cell]')?.dataset.bpProxyCell ?? -1)];
 
   on(D, 'click', (event) => {
-    const t = event.target, tc = t.closest('.bp-menu-portal') ? null : t.closest('[data-bp-cards-for] [data-bp-proxy-cell]');
+    const t = event.target, cl = (s) => t.closest(s), tc = cl('.bp-menu-portal') ? null : cl('[data-bp-cards-for] [data-bp-proxy-cell]');
     if (tc) {
-      const cell = proxyCell(tc), inter = t.closest('[data-bp-proxy-interactive]');
+      const cell = proxyCell(tc), inter = cl('[data-bp-proxy-interactive]');
       if (cell) {
         if (inter?.matches('input,select,textarea')) return;
         event.preventDefault();
@@ -912,8 +892,8 @@
       }
       return;
     }
-    if (t.closest('[data-bp-theme-toggle]')) return setTheme(resolvedTheme() === 'dark' ? 'light' : 'dark');
-    const pw = t.closest('[data-bp-password-toggle]');
+    if (cl('[data-bp-theme-toggle]')) return setTheme(resolvedTheme() === 'dark' ? 'light' : 'dark');
+    const pw = cl('[data-bp-password-toggle]');
     if (pw) {
       const inp = $(D, pw.dataset.bpPasswordToggle);
       if (inp) {
@@ -925,29 +905,27 @@
       }
       return;
     }
-    const dOpen = t.closest('[data-bp-dialog-open]');
+    const dOpen = cl('[data-bp-dialog-open]');
     if (dOpen) { if (dOpen.closest('[data-bp-floating-menu]')) closeFloatingMenus(); return openDialog($(D, dOpen.dataset.bpDialogOpen), dOpen); }
-    if (t.closest('[data-bp-print]')) return print();
-    const dt = t.closest('[data-bp-nav-dock] .bp-nav-dock__toggle');
+    if (cl('[data-bp-print]')) return print();
+    const dt = cl('[data-bp-nav-dock] .bp-nav-dock__toggle');
     if (dt) {
       const d = dt.closest('[data-bp-nav-dock]'), open = !d.classList.contains('is-open');
-      if (open) { closeAllDropdowns(); closeFilterDocks(); }
+      if (open) closeAllDropdowns();
       closeNavDocks(open ? d : null);
       setNavDock(d, open);
       return;
     }
-    if (t.closest('[data-bp-nav-dock].is-open :is(.bp-sidebar__item,.bp-sidebar__search,.bp-nav-dock__brand)')) closeNavDocks();
-    const dClose = t.closest('[data-bp-dialog-close]');
+    if (cl('[data-bp-nav-dock].is-open :is(.bp-sidebar__item,.bp-sidebar__search,.bp-nav-dock__brand)')) closeNavDocks();
+    const dClose = cl('[data-bp-dialog-close]');
     if (dClose) return closeDialog(dClose.closest('.bp-modal-backdrop'));
-    const fi = t.closest('[data-bp-floating-menu] .bp-overflow__item,[data-bp-floating-menu] .bp-nav-grid__item');
+    const fi = cl('[data-bp-floating-menu] .bp-overflow__item,[data-bp-floating-menu] .bp-nav-grid__item');
     if (fi && !fi.closest('.bp-filter-panel')) return closeFloatingMenus();
-    if (!t.closest('.bp-combobox')) closeComboboxes();
+    if (!cl('.bp-combobox')) closeComboboxes();
     if (!eventTargetInsideSelect(event)) closeSelectControls();
-    const inPortalFP = !!t.closest('.bp-menu-portal')?._bpHome?.parent?.closest?.('.bp-filter-panel');
-    if (!t.closest('[data-bp-floating-root]') && !inPortalFP) closeFloatingMenus();
-    if (!t.closest('[data-bp-filter-dock]') && !inPortalFP) closeFilterDocks();
-    if (!t.closest('[data-bp-nav-dock]')) closeNavDocks();
-    if (!t.closest('.bp-filter-dropdown,.nav-dropdown,.bp-menu-portal')) closeLegacyDropdowns();
+    if (!cl('[data-bp-floating-root],.bp-menu-portal')) closeFloatingMenus();
+    if (!cl('[data-bp-nav-dock]')) closeNavDocks();
+    if (!cl('.bp-filter-dropdown,.nav-dropdown,.bp-menu-portal')) closeLegacyDropdowns();
   });
 
   let vpF = 0;
@@ -1000,12 +978,11 @@
 
   on(D, 'keydown', (e) => {
     if (e.key === 'Escape') {
+      const drill = $(D, '.bp-filter-panel.is-open .bp-filter-dropdown__menu.is-open');
+      if (drill) { const tr = visibleDropdownTrigger(drill); closeLegacyDropdowns(); tr?.focus(); return; }
       closeAllDropdowns();
       if (activeDialog) closeDialog();
-      else {
-        closeFilterDocks(null, true);
-        closeNavDocks(null, true);
-      }
+      else closeNavDocks(null, true);
       return;
     }
     if (e.key !== 'Tab' || !activeDialog) return;
@@ -1020,9 +997,10 @@
   let toastStack = null;
 
   function getToastStack() {
-    if (toastStack?.isConnected) return toastStack;
-    toastStack = mk('div', 'bp-toast-stack', { 'aria-label': 'Notificări' });
-    (D.body || D.documentElement).append(toastStack);
+    if (!toastStack?.isConnected) {
+      toastStack = $(D, '.bp-toast-stack') || mk('div', 'bp-toast-stack', { 'aria-label': 'Notificări' });
+      if (!toastStack.isConnected) (D.body || D.documentElement).append(toastStack);
+    }
     return toastStack;
   }
 
@@ -1030,10 +1008,8 @@
     const icons = { success: 'circle-check', danger: 'circle-x', warning: 'triangle-alert', info: 'info' };
     const norm = type === 'error' ? 'danger' : type, valid = icons[norm] ? norm : 'info', content = str(message);
     if (!content) return null;
-    const toast = mk('div', `bp-toast bp-toast--${valid}`, { role: valid === 'danger' ? 'alert' : 'status', 'aria-live': valid === 'danger' ? 'assertive' : 'polite', 'aria-atomic': 'true' });
-    const close = mk('button', 'bp-toast__close', { type: 'button', 'aria-label': 'Închide notificarea' });
-    close.append(bpIcon('bp-icon--x'));
-    toast.append(bpIcon(`bp-icon--${icons[valid]}`), mk('span', 'bp-toast__message', null, content), close);
+    const close = mk('button', 'bp-toast__close', { type: 'button', 'aria-label': 'Închide notificarea' }, bpIcon('bp-icon--x'));
+    const toast = mk('div', `bp-toast bp-toast--${valid}`, { role: valid === 'danger' ? 'alert' : 'status', 'aria-live': valid === 'danger' ? 'assertive' : 'polite', 'aria-atomic': 'true' }, mk('span', 'bp-toast__icon', 0, bpIcon(`bp-icon--${icons[valid]}`)), mk('span', 'bp-toast__message', 0, content), close);
 
     let dismissed = false, timer = null;
     const dismiss = () => {
@@ -1047,7 +1023,9 @@
     };
 
     on(close, 'click', dismiss);
-    getToastStack().append(toast);
+    const s = getToastStack();
+    while (s.children.length > 2) s.lastChild.remove();
+    s.prepend(toast);
     requestAnimationFrame(() => toast.classList.add('is-visible'));
     if (+duration > 0) timer = setTimeout(dismiss, +duration);
     dispatchEvent(new CustomEvent('bp:toast', { detail: { element: toast, dismiss, type: valid } }));
@@ -1085,21 +1063,20 @@
   };
   // OTP 6 cifre peste un singur <input> (data-bp-otp="plain|recovery").
   function initOtpInputs(root = D) {
-    const LEN = 6;
     each(root, 'input[data-bp-otp]:not([data-bp-otp-ready])', (plain) => {
       const form = plain.form, field = plain.closest('.bp-field');
       if (!form || !field) return;
       plain.dataset.bpOtpReady = '1';
       const allowRecovery = plain.dataset.bpOtp === 'recovery', label = $(field, 'label');
-      const otpLabel = plain.dataset.bpOtpLabel || str(label?.textContent) || (`Cod de ${LEN} cifre`);
+      const otpLabel = plain.dataset.bpOtpLabel || str(label?.textContent) || 'Cod de 6 cifre';
       const origAttrs = ['maxlength', 'inputmode', 'autocomplete', 'pattern', 'aria-label'].map((k) => [k, ga(plain, k)]);
       const wrap = mk('div', 'bp-otp');
-      const slots = Array.from({ length: LEN }, () => { const s = mk('span', 'bp-otp__digit', { 'aria-hidden': 'true' }); wrap.append(s); return s; });
+      const slots = Array.from({ length: 6 }, () => { const s = mk('span', 'bp-otp__digit', { 'aria-hidden': 'true' }); wrap.append(s); return s; });
 
       const renderSlots = () => {
         if (wrap.hidden) return;
         const val = plain.value, focused = D.activeElement === plain;
-        const ss = Math.min(LEN - 1, typeof plain.selectionStart === 'number' ? plain.selectionStart : val.length);
+        const ss = Math.min(5, typeof plain.selectionStart === 'number' ? plain.selectionStart : val.length);
         const se = typeof plain.selectionEnd === 'number' ? plain.selectionEnd : ss;
         slots.forEach((s, i) => { s.textContent = val[i] || ''; s.classList.toggle('is-active', focused && (se > ss ? i >= ss && i < se : i === ss)); });
       };
@@ -1111,7 +1088,7 @@
           wrap.prepend(plain);
           Object.assign(plain, { type: 'text', inputMode: 'numeric', autocomplete: 'one-time-code' });
           ra(plain, 'maxlength');
-          attr(plain, { pattern: `\\d{${LEN}}`, autocorrect: 'off', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'done', 'aria-label': otpLabel });
+          attr(plain, { pattern: '\\d{6}', autocorrect: 'off', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'done', 'aria-label': otpLabel });
         } else {
           wrap.after(plain);
           origAttrs.forEach(([k, v]) => v === null ? ra(plain, k) : sa(plain, k, v));
@@ -1126,13 +1103,13 @@
       let sent = false;
       on(window, 'pageshow', () => { sent = false; });
 
-      const digits = (v) => String(v || '').replace(/\D/g, '').slice(0, LEN);
+      const digits = (v) => String(v || '').replace(/\D/g, '').slice(0, 6);
       const setCaret = (n) => { try { plain.setSelectionRange(n, n); } catch (_) {} };
       const applyDigits = (raw) => {
         const d = digits(raw);
         if (plain.value !== d) { plain.value = d; setCaret(d.length); }
         renderSlots();
-        if (d.length === LEN && !sent) form.requestSubmit();
+        if (d.length === 6 && !sent) form.requestSubmit();
       };
 
       on(plain, 'input', () => { if (!wrap.hidden) applyDigits(plain.value); });
@@ -1155,7 +1132,7 @@
           const d = digits(plain.value);
           if (plain.value !== d) plain.value = d;
           renderSlots();
-          if (d.length !== LEN) { e.preventDefault(); return plain.focus(); }
+          if (d.length !== 6) { e.preventDefault(); return plain.focus(); }
         }
         sent = true;
       });
@@ -1262,12 +1239,8 @@
       observations++;
       push('display', '');
     };
-    const scheduleDisplay = () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(observeDisplay, 500);
-    };
     observeDisplay();
-    [window, visualViewport].forEach((x) => x && on(x, 'resize', scheduleDisplay, { passive: true }));
+    [window, visualViewport].forEach((x) => x && on(x, 'resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(observeDisplay, 500); }, { passive: true }));
     try {
       navigator.userAgentData?.getHighEntropyValues?.(['model']).then((h) => { model = String(h.model || '').slice(0, 80); observeDisplay(); }).catch(() => {});
     } catch (_) {}
@@ -1390,19 +1363,16 @@
 
   function installPwaRefresh() {
     if (!$(D, 'link[rel="manifest"]') || (!matchMedia('(display-mode: standalone),(display-mode: minimal-ui)').matches && navigator.standalone !== true)) return;
-    const ro = D.documentElement.lang.toLowerCase().startsWith('ro'), label = ro ? 'Reîmprospătează pagina' : 'Refresh page', edited = new WeakSet();
+    const ro = !isEn(), label = ro ? 'Reîmprospătează pagina' : 'Refresh page', edited = new WeakSet();
     ['input', 'change'].forEach((t) => on(D, t, (e) => { if (e.target.form && (e.isTrusted || navigator.userActivation?.isActive)) edited.add(e.target.form); }, true));
     ['reset', 'submit'].forEach((t) => on(window, t, (e) => { if (!e.defaultPrevented) edited.delete(e.target); }));
-    const btn = mk('button', 'bp-icon-button bp-overflow__trigger', { type: 'button', 'aria-label': label, title: label });
-    btn.append(bpIcon('bp-icon--refresh-cw'));
+    const btn = mk('button', 'bp-icon-button bp-overflow__trigger', { type: 'button', 'aria-label': label, title: label }, bpIcon('bp-icon--refresh-cw'));
     on(btn, 'click', async () => {
       if ([...D.forms].some((f) => edited.has(f) && f.getClientRects().length) && !(await confirmDialog({ message: ro ? 'Modificările nesalvate se vor pierde.' : 'Unsaved changes will be lost.', confirmLabel: label, cancelLabel: ro ? 'Anulează' : 'Cancel', danger: true }))) return;
       dispatchEvent(new Event('bp:page-refresh'));
       location.reload();
     });
-    const c = mk('div', 'bp-pwa-refresh');
-    c.append(btn);
-    D.body.append(c);
+    D.body.append(mk('div', 'bp-pwa-refresh', 0, btn));
   }
   if (D.body) installPwaRefresh();
   else on(D, 'DOMContentLoaded', installPwaRefresh, { once: true });

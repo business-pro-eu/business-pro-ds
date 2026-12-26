@@ -15,21 +15,20 @@
   const ra = (e, k) => e?.removeAttribute?.(k);
   const str = (v) => String(v ?? '').trim();
   const selText = (s) => s?.options[s.selectedIndex]?.textContent || '';
+  const isEn = () => D.documentElement.lang?.toLowerCase().startsWith('en');
 
-  let activeDialog = null;
-  let activeTrigger = null;
-  const themeStorageKey = 'bp-theme';
+  let activeDialog = null, activeTrigger = null;
 
   function attr(e, o) {
     if (e && o) Object.entries(o).forEach(([k, v]) => sa(e, k, v));
     return e;
   }
 
-  function mk(tag, cls, attrs, text) {
+  function mk(tag, cls, attrs, ...kids) {
     const e = D.createElement(tag);
     if (cls) e.className = cls;
     attr(e, attrs);
-    if (text) e.textContent = text;
+    if (kids.length) e.append(...kids);
     return e;
   }
 

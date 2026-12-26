@@ -19,13 +19,13 @@
   function positionSelectMenu(c) {
     const t = $(c, '.bp-select-control__trigger'), m = selectMenuFor(c);
     if (!t || !m || m.hidden) return;
-    const r = t.getBoundingClientRect(), { vw, vh, g } = vpMetrics(), gap = 4;
-    const below = Math.max(0, vh - r.bottom - gap - g), above = Math.max(0, r.top - gap - g);
+    const r = t.getBoundingClientRect(), { vw, vh, g } = vpMetrics();
+    const below = Math.max(0, vh - r.bottom - 4 - g), above = Math.max(0, r.top - 4 - g);
     const up = below < 180 && above > below, w = Math.min(r.width, vw - g * 2);
     const left = Math.min(Math.max(g, r.left), Math.max(g, vw - w - g));
     m.classList.add('bp-select-control__menu--portal');
     m.classList.toggle('is-opening-up', up);
-    Object.assign(m.style, { position: 'fixed', right: 'auto', left: `${left}px`, width: `${w}px`, maxHeight: `${Math.max(96, up ? above : below)}px`, top: up ? 'auto' : `${r.bottom + gap}px`, bottom: up ? `${vh - r.top + gap}px` : 'auto' });
+    Object.assign(m.style, { position: 'fixed', right: 'auto', left: `${left}px`, width: `${w}px`, maxHeight: `${Math.max(96, up ? above : below)}px`, top: up ? 'auto' : `${r.bottom + 4}px`, bottom: up ? `${vh - r.top + 4}px` : 'auto' });
   }
 
   function openSelectControl(c) {
@@ -68,7 +68,7 @@
     if (window.BPTheme?.set) window.BPTheme.set(theme);
     else {
       Object.assign(D.documentElement.dataset, { bpTheme: theme, bpThemeSource: 'manual' });
-      try { localStorage.setItem(themeStorageKey, theme); localStorage.setItem('bp-theme-preference', theme); } catch (_) {}
+      try { localStorage.setItem('bp-theme', theme); localStorage.setItem('bp-theme-preference', theme); } catch (_) {}
     }
     syncThemeToggles();
   }
