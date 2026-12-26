@@ -93,7 +93,7 @@
     const fixed = m.hasAttribute('data-bp-floating-menu') || cs.position === 'fixed';
     const pr = fixed ? { left: 0, top: 0, bottom: vh } : (m.offsetParent || m.parentElement || D.body).getBoundingClientRect();
     const st = m.style, isFM = m.classList.contains('bp-filter-menu'), isAct = m.classList.contains('bp-overflow__menu--actions'), isCombo = !!$(m, ':scope>.bp-filter-dropdown__combo:not([hidden])');
-    const isExt = !isCombo && isAct && trig.matches('.bp-button:not(.bp-icon-button)'), fm = isFM && !isCombo && !isExt, att = isCombo || isExt, gap = att ? 0 : 6;
+    const isExt = !isCombo && m.classList.contains('bp-filter-dropdown__menu') && trig.matches('.bp-button:not(.bp-icon-button)'), fm = isFM && !isCombo && !isExt, att = isCombo || isExt, gap = att ? 0 : 6;
     if (isExt) trig.style.width = '';
     const tr = trig.getBoundingClientRect();
     let yD = att ? tr.top : tr.bottom, yU = att ? tr.bottom : tr.top;
@@ -102,8 +102,10 @@
     clearMenuPos(m);
     if (m.hasAttribute('data-bp-menu-match-trigger')) { st.width = `${rd(tr.width)}px`; st.minWidth = '0'; }
     else if (att) { if (isCombo) { st.width = 'max-content'; st.maxWidth = `${rd(maxW)}px`; } st.minWidth = `${rd(tr.width)}px`; }
+    else if (isAct && trig.matches('.bp-button:not(.bp-icon-button)')) { st.minWidth = `${rd(Math.max(tr.width, 11 * fs))}px`; }
     const rect = m.getBoundingClientRect(), mw = Math.min(rect.width || m.offsetWidth || 260, maxW), eh = isExt ? rd(tr.height + 4) : 0, rh = rect.height + eh;
-    const start = m.dataset.bpMenuAlign === 'start' || (!isExt && m.matches('.bp-overflow__menu--start,.bp-filter-dropdown__menu,.bp-filter-menu'))
+    const start = m.dataset.bpMenuAlign === 'start' || (!isExt && m.matches('.bp-overflow__menu--start,.bp-filter-dropdown__menu'))
+      || (!isExt && !isAct && m.matches('.bp-filter-menu'))
       || (isAct && m.dataset.bpMenuAlign !== 'end' && (tr.left + tr.width / 2) < vw / 2);
     let left = Math.min(Math.max(g, start ? tr.left : tr.right - mw), Math.max(g, vw - mw - g));
     const below = Math.max(0, vh - yD - gap - g), above = Math.max(0, yU - gap - g), upPref = !!trig.closest?.('.bp-data-toolbar--bottom');

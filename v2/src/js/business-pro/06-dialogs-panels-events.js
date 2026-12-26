@@ -68,12 +68,8 @@
     });
     each(root, '.bp-overflow__menu--actions', (m) => {
       const t = visibleDropdownTrigger(m);
-      if (!m.hidden || m.classList.contains('bp-filter-dropdown__menu') || !t?.matches('.bp-button:not(.bp-icon-button)')) return;
-      t.style.width = '';
-      m.hidden = false;
-      const w = Math.ceil(Math.max(t.getBoundingClientRect().width, m.getBoundingClientRect().width));
-      m.hidden = true;
-      if (w) t.style.width = `${w}px`;
+      if (m.classList.contains('bp-filter-dropdown__menu') || !t?.matches('.bp-button:not(.bp-icon-button)')) return;
+      if (!$(t, '.bp-icon--chevron-down')) t.append(bpIcon('bp-icon--chevron-down'));
     });
   }
 
