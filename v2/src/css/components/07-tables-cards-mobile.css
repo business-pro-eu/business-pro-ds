@@ -41,7 +41,9 @@
   }
 
   .bp-table-shell {
+    width: 100%;
     overflow-x: auto;
+    container-type: inline-size;
   }
 
   .bp-table-scroll {

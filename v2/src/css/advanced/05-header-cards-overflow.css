@@ -106,12 +106,25 @@
 .bp-record-card__chip.is-empty .bp-record-card__chip-value { color: var(--bp-color-text-muted); }
 
 .bp-table--fixed { min-width: 0; table-layout: fixed; }
+.bp-col--xxs { width: 4.5rem; }
 .bp-col--xs { width: 5.5rem; }
 .bp-col--sm { width: 7rem; }
 .bp-col--md { width: 9rem; }
 .bp-col--ml { width: 12.5rem; }
 .bp-col--lg { width: 16rem; }
 .bp-col--xl { width: 28rem; }
+@container (max-width: 84rem) {
+  .bp-table--fixed { --bp-table-cell-padding-x: var(--bp-space-2); }
+  .bp-table--fixed th.bp-col--code-adapt { width: 4.75rem; text-align: center; }
+  .bp-table--fixed td.bp-col--code-adapt { text-align: center; }
+  .bp-table--fixed .bp-col__detail { display: none; }
+  .bp-table--fixed th.bp-col--ml { width: 10.5rem; }
+  .bp-table--fixed th.bp-col--sm { width: 6.5rem; }
+}
+@container (max-width: 68rem) {
+  .bp-table--fixed th.bp-col--ml { width: 9rem; }
+  .bp-table--fixed th.bp-col--xxs { width: 4rem; }
+}
 /* Floating Liquid Glass App Header (iOS 27): inset pill bar without harsh orange box border. */
 .bp-app-header {
   width: 100%;
