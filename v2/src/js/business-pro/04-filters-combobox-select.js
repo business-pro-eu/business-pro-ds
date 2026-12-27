@@ -138,8 +138,7 @@
       enhanceFilterMenu(m);
     });
     syncSingleOptionFilters(r);
-    const m = r.matches?.('.bp-filter-menu,.bp-filter-dropdown__menu,[data-bp-floating-menu],.bp-overflow__menu') ? r : r.closest?.('.bp-filter-menu');
-    if (m?.classList?.contains('bp-filter-menu')) enhanceFilterMenu(m);
+    enhanceFilterMenu(r.closest?.('.bp-filter-menu'));
   }
 
   function renderCombobox(inp) {

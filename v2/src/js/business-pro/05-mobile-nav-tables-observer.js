@@ -86,16 +86,10 @@
 
     cards.replaceChildren(...rows.map((row, ri) => {
       const cells = [...row.cells], art = mk('article', 'bp-record-card', { 'data-bp-table-row': String(ri) });
-      const hdr = mk('header', 'bp-record-card__header'), tg = mk('div', 'bp-record-card__title-group'), ttl = mk('span', 'bp-record-card__title');
-      if (cells[titleIdx]) ttl.append(cloneCell(cells[titleIdx], titleIdx));
-      tg.append(ttl);
-      if (subIdx >= 0 && cells[subIdx]) { const s = mk('span', 'bp-record-card__subtitle'); s.append(cloneCell(cells[subIdx], subIdx)); tg.append(s); }
-      hdr.append(tg);
-      if (hdrIdx >= 0 && cells[hdrIdx] && !isEmptyVal(cells[hdrIdx])) {
-        const hm = mk('div', 'bp-record-card__header-meta', hdrField ? { 'data-bp-card-field': hdrField } : null);
-        hm.append(cloneCell(cells[hdrIdx], hdrIdx));
-        hdr.append(hm);
-      }
+      const tg = mk('div', 'bp-record-card__title-group', 0, mk('span', 'bp-record-card__title', 0, ...(cells[titleIdx] ? [cloneCell(cells[titleIdx], titleIdx)] : [])));
+      if (subIdx >= 0 && cells[subIdx]) tg.append(mk('span', 'bp-record-card__subtitle', 0, cloneCell(cells[subIdx], subIdx)));
+      const hdr = mk('header', 'bp-record-card__header', 0, tg);
+      if (hdrIdx >= 0 && cells[hdrIdx] && !isEmptyVal(cells[hdrIdx])) hdr.append(mk('div', 'bp-record-card__header-meta', hdrField ? { 'data-bp-card-field': hdrField } : 0, cloneCell(cells[hdrIdx], hdrIdx)));
       art.append(hdr);
 
       const det = mk('dl', 'bp-record-card__details');

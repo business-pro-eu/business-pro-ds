@@ -275,9 +275,8 @@
     let vitalsSent = false;
     const observe = (type, handle, options) => {
       try {
-        if (typeof PerformanceObserver !== 'function' || !PerformanceObserver.supportedEntryTypes?.includes(type)) return;
-        new PerformanceObserver((list) => list.getEntries().forEach(handle)).observe({ type, buffered: true, ...options });
-      } catch (error) { /* browser fără suport */ }
+        if (window.PerformanceObserver?.supportedEntryTypes?.includes(type)) new PerformanceObserver((list) => list.getEntries().forEach(handle)).observe({ type, buffered: true, ...options });
+      } catch (_) {}
     };
     observe('largest-contentful-paint', (e) => { vitals.LCP = rd(e.startTime); });
     let shiftSum = 0, shiftStart = 0, shiftLast = 0;

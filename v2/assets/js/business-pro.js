@@ -405,8 +405,7 @@
       enhanceFilterMenu(m);
     });
     syncSingleOptionFilters(r);
-    const m = r.matches?.('.bp-filter-menu,.bp-filter-dropdown__menu,[data-bp-floating-menu],.bp-overflow__menu') ? r : r.closest?.('.bp-filter-menu');
-    if (m?.classList?.contains('bp-filter-menu')) enhanceFilterMenu(m);
+    enhanceFilterMenu(r.closest?.('.bp-filter-menu'));
   }
 
   function renderCombobox(inp) {
@@ -608,16 +607,10 @@
 
     cards.replaceChildren(...rows.map((row, ri) => {
       const cells = [...row.cells], art = mk('article', 'bp-record-card', { 'data-bp-table-row': String(ri) });
-      const hdr = mk('header', 'bp-record-card__header'), tg = mk('div', 'bp-record-card__title-group'), ttl = mk('span', 'bp-record-card__title');
-      if (cells[titleIdx]) ttl.append(cloneCell(cells[titleIdx], titleIdx));
-      tg.append(ttl);
-      if (subIdx >= 0 && cells[subIdx]) { const s = mk('span', 'bp-record-card__subtitle'); s.append(cloneCell(cells[subIdx], subIdx)); tg.append(s); }
-      hdr.append(tg);
-      if (hdrIdx >= 0 && cells[hdrIdx] && !isEmptyVal(cells[hdrIdx])) {
-        const hm = mk('div', 'bp-record-card__header-meta', hdrField ? { 'data-bp-card-field': hdrField } : null);
-        hm.append(cloneCell(cells[hdrIdx], hdrIdx));
-        hdr.append(hm);
-      }
+      const tg = mk('div', 'bp-record-card__title-group', 0, mk('span', 'bp-record-card__title', 0, ...(cells[titleIdx] ? [cloneCell(cells[titleIdx], titleIdx)] : [])));
+      if (subIdx >= 0 && cells[subIdx]) tg.append(mk('span', 'bp-record-card__subtitle', 0, cloneCell(cells[subIdx], subIdx)));
+      const hdr = mk('header', 'bp-record-card__header', 0, tg);
+      if (hdrIdx >= 0 && cells[hdrIdx] && !isEmptyVal(cells[hdrIdx])) hdr.append(mk('div', 'bp-record-card__header-meta', hdrField ? { 'data-bp-card-field': hdrField } : 0, cloneCell(cells[hdrIdx], hdrIdx)));
       art.append(hdr);
 
       const det = mk('dl', 'bp-record-card__details');
@@ -779,9 +772,9 @@
       const id = `bp-filter-panel-${++filterPanelSeq}`;
       const slot = mk('div', 'bp-overflow', { 'data-bp-filter-dock': '', 'data-bp-floating-root': '' });
       const dock = mk('div', 'bp-filter-panel bp-overflow__menu bp-overflow__menu--actions', { id, 'aria-label': t.dataset.bpMobileFilterTitle || 'Filtre' });
-      const rst = mk('button', 'bp-button bp-button--ghost bp-button--sm', { type: 'button', 'data-bp-filter-reset': '' }, isEn() ? 'Reset all' : 'Resetează toate'), ftr = mk('div', '', { 'data-bp-filter-footer': '' }, rst), cnt = mk('span', '', { 'data-bp-filter-count': '' });
+      const rst = mk('button', 'bp-button bp-button--ghost bp-button--sm', { type: 'button', 'data-bp-filter-reset': '' }, isEn() ? 'Reset all' : 'Resetează toate'), ftr = mk('div', 0, { 'data-bp-filter-footer': '' }, rst), cnt = mk('span', 0, { 'data-bp-filter-count': '' }), cls = mk('button', 0, { type: 'button', 'data-bp-filter-close': '' }, isEn() ? 'Close' : 'Închide');
       dock.hidden = ftr.hidden = cnt.hidden = true;
-      dock.append(...sources, ftr);
+      dock.append(cls, ...sources, ftr);
       const host = t.parentElement;
       if (host?.closest?.('.bp-data-toolbar')) host.prepend(slot);
       else t.before(slot);
@@ -800,12 +793,14 @@
         t.classList.toggle('is-active', !!act);
         cnt.textContent = act || '';
         cnt.hidden = ftr.hidden = !act;
+        $$(dock, '.bp-responsive-label__desktop').forEach((s) => { s.dataset.bpLabel = str(s.textContent).replace(/:$/, ''); });
       };
+      on(cls, 'click', () => { closeAllDropdowns(); t.focus(); });
       on(rst, 'click', () => $$(dock, actSel).map((tr) => filterMenuItems(menuForFilterTrigger(tr)).find(isAllFilterItem) || tr).forEach((b) => b.click()));
       if (mobMQ) on(mobMQ, 'change', syncDock);
       syncDock();
       const mo = new MutationObserver(syncDock);
-      sources.forEach((s) => mo.observe(s, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'hidden', 'style'] }));
+      sources.forEach((s) => mo.observe(s, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'hidden', 'style'] }));
       ra(t, 'data-bp-mobile-filter-open');
       t.dataset.bpMenuToggle = `#${id}`;
       attr(t, { 'aria-controls': id, 'aria-haspopup': 'true', 'aria-expanded': 'false' });
@@ -915,7 +910,7 @@
     if (vpF || (!$(D, '.bp-select-control__menu--portal:not([hidden])') && !$(D, OPEN_MENU_SEL))) return;
     vpF = requestAnimationFrame(() => {
       vpF = 0;
-      const vh = visualViewport?.height || innerHeight;
+      const { vh } = vpMetrics();
       $$(D, '.bp-select-control').forEach((c) => {
         const m = selectMenuFor(c);
         if (!m || m.hidden) return;
@@ -1251,9 +1246,8 @@
     let vitalsSent = false;
     const observe = (type, handle, options) => {
       try {
-        if (typeof PerformanceObserver !== 'function' || !PerformanceObserver.supportedEntryTypes?.includes(type)) return;
-        new PerformanceObserver((list) => list.getEntries().forEach(handle)).observe({ type, buffered: true, ...options });
-      } catch (error) { /* browser fără suport */ }
+        if (window.PerformanceObserver?.supportedEntryTypes?.includes(type)) new PerformanceObserver((list) => list.getEntries().forEach(handle)).observe({ type, buffered: true, ...options });
+      } catch (_) {}
     };
     observe('largest-contentful-paint', (e) => { vitals.LCP = rd(e.startTime); });
     let shiftSum = 0, shiftStart = 0, shiftLast = 0;

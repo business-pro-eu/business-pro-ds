@@ -45,9 +45,9 @@
       const id = `bp-filter-panel-${++filterPanelSeq}`;
       const slot = mk('div', 'bp-overflow', { 'data-bp-filter-dock': '', 'data-bp-floating-root': '' });
       const dock = mk('div', 'bp-filter-panel bp-overflow__menu bp-overflow__menu--actions', { id, 'aria-label': t.dataset.bpMobileFilterTitle || 'Filtre' });
-      const rst = mk('button', 'bp-button bp-button--ghost bp-button--sm', { type: 'button', 'data-bp-filter-reset': '' }, isEn() ? 'Reset all' : 'Resetează toate'), ftr = mk('div', '', { 'data-bp-filter-footer': '' }, rst), cnt = mk('span', '', { 'data-bp-filter-count': '' });
+      const rst = mk('button', 'bp-button bp-button--ghost bp-button--sm', { type: 'button', 'data-bp-filter-reset': '' }, isEn() ? 'Reset all' : 'Resetează toate'), ftr = mk('div', 0, { 'data-bp-filter-footer': '' }, rst), cnt = mk('span', 0, { 'data-bp-filter-count': '' }), cls = mk('button', 0, { type: 'button', 'data-bp-filter-close': '' }, isEn() ? 'Close' : 'Închide');
       dock.hidden = ftr.hidden = cnt.hidden = true;
-      dock.append(...sources, ftr);
+      dock.append(cls, ...sources, ftr);
       const host = t.parentElement;
       if (host?.closest?.('.bp-data-toolbar')) host.prepend(slot);
       else t.before(slot);
@@ -66,12 +66,14 @@
         t.classList.toggle('is-active', !!act);
         cnt.textContent = act || '';
         cnt.hidden = ftr.hidden = !act;
+        $$(dock, '.bp-responsive-label__desktop').forEach((s) => { s.dataset.bpLabel = str(s.textContent).replace(/:$/, ''); });
       };
+      on(cls, 'click', () => { closeAllDropdowns(); t.focus(); });
       on(rst, 'click', () => $$(dock, actSel).map((tr) => filterMenuItems(menuForFilterTrigger(tr)).find(isAllFilterItem) || tr).forEach((b) => b.click()));
       if (mobMQ) on(mobMQ, 'change', syncDock);
       syncDock();
       const mo = new MutationObserver(syncDock);
-      sources.forEach((s) => mo.observe(s, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'hidden', 'style'] }));
+      sources.forEach((s) => mo.observe(s, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'hidden', 'style'] }));
       ra(t, 'data-bp-mobile-filter-open');
       t.dataset.bpMenuToggle = `#${id}`;
       attr(t, { 'aria-controls': id, 'aria-haspopup': 'true', 'aria-expanded': 'false' });
@@ -181,7 +183,7 @@
     if (vpF || (!$(D, '.bp-select-control__menu--portal:not([hidden])') && !$(D, OPEN_MENU_SEL))) return;
     vpF = requestAnimationFrame(() => {
       vpF = 0;
-      const vh = visualViewport?.height || innerHeight;
+      const { vh } = vpMetrics();
       $$(D, '.bp-select-control').forEach((c) => {
         const m = selectMenuFor(c);
         if (!m || m.hidden) return;
