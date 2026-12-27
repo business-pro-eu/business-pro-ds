@@ -11,6 +11,7 @@
   const $$ = (r, s) => [...(r?.querySelectorAll?.(s) || [])];
   const rd = Math.round;
   const on = (t, e, f, o) => t.addEventListener(e, f, o);
+  const asEl = (e) => (e instanceof Element ? e : null);
   const ga = (e, k) => e?.getAttribute?.(k);
   const sa = (e, k, v) => e?.setAttribute?.(k, v);
   const ra = (e, k) => e?.removeAttribute?.(k);
@@ -55,20 +56,15 @@
   }
   function selectMenuFor(c) { return c?._bpSelectMenu || $(c, '.bp-select-control__menu'); }
 
-  function restoreSelectMenu(c) {
-    const m = selectMenuFor(c);
-    if (!c || !m) return;
-    if (m.parentElement !== c) c.append(m);
-    m.classList.remove('bp-select-control__menu--portal', 'is-opening-up');
-    ra(m, 'style');
-  }
-
   function closeSelectControl(c) {
     const m = selectMenuFor(c), t = $(c, '.bp-select-control__trigger');
-    if (m) m.hidden = true;
     sa(t, 'aria-expanded', 'false');
     if (t?.tagName === 'INPUT') t.value = selText($(c, 'select.bp-select'));
-    restoreSelectMenu(c);
+    if (!m) return;
+    m.hidden = true;
+    if (c && m.parentElement !== c) c.append(m);
+    m.classList.remove('bp-select-control__menu--portal', 'is-opening-up');
+    ra(m, 'style');
   }
 
   function positionSelectMenu(c) {
@@ -197,9 +193,7 @@
     discardTableMutations(table);
   }
 
-  function discardTableMutations(t) {
-    if (t && typeof responsiveTableObservers !== 'undefined') responsiveTableObservers.get(t)?.takeRecords();
-  }
+  const discardTableMutations = (t) => t && responsiveTableObservers.get(t)?.takeRecords();
 
   function unportalMenu(m) {
     const h = m._bpHome;
@@ -435,8 +429,7 @@
     inp.dataset.bpComboboxList = listId;
     ra(inp, 'list');
     attr(inp, { role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false' });
-    const wrap = mk('span', 'bp-combobox'), tog = mk('button', 'bp-icon-button bp-combobox__toggle', { type: 'button', tabindex: '-1', 'aria-label': 'Afișează opțiunile', 'aria-expanded': 'false' }, bpIcon('bp-icon--chevron-down')), m = mk('div', 'bp-combobox__menu', { role: 'listbox' });
-    m.hidden = true;
+    const wrap = mk('span', 'bp-combobox'), tog = mk('button', 'bp-icon-button bp-combobox__toggle', { type: 'button', tabindex: '-1', 'aria-label': 'Afișează opțiunile', 'aria-expanded': 'false' }, bpIcon('bp-icon--chevron-down')), m = mk('div', 'bp-combobox__menu', { role: 'listbox', hidden: '' });
     inp.before(wrap);
     wrap.append(inp, tog, m);
     const setExp = (v) => [tog, inp].forEach((x) => sa(x, 'aria-expanded', v));
@@ -463,7 +456,7 @@
     const cur = selText(sel), q = (qt == null || qt === cur) ? '' : bpFold(str(qt));
     const nodes = sortFold([...sel.options], q, (o) => o.textContent || '').map((o) => mkOpt('bp-select-control__option', o.value, o.textContent, o.value === String(sel.value), o.disabled));
     if (!nodes.length) nodes.push(mk('span', 'bp-combobox__empty', null, 'Niciun rezultat.'));
-    m.replaceChildren(...nodes);
+    ($(m, '.bp-select-control__options') || m).replaceChildren(...nodes);
     const vis = $$(m, '.bp-select-control__option').filter((x) => !x.disabled);
     const idx = q ? 0 : vis.findIndex((o) => ga(o, 'aria-selected') === 'true');
     if (idx >= 0) hiItem(vis, idx);
@@ -480,14 +473,15 @@
       if (ph) trig.placeholder = ph;
     }
     if (sizer) sizer.textContent = [...sel.options].reduce((a, o) => (o.textContent.length > a.length ? o.textContent : a), '');
-    if (m?.hidden) renderSelectOptions(c, sel, null);
+    if (m && !m.hidden) renderSelectOptions(c, sel, null);
   }
 
   function enhanceSelect(sel) {
     if (!sel?.classList?.contains('bp-select') || sel.parentElement?.classList.contains('bp-select-control')) return;
     const wrap = mk('span', `bp-select-control${sel.classList.contains('bp-data-toolbar__control') ? ' bp-data-toolbar__control' : ''}${sel.classList.contains('bp-select--content') ? ' bp-select-control--content' : ''}`);
-    const trig = mkComboInput('bp-input bp-select-control__trigger'), ico = bpIcon('bp-icon--chevron-down', 'bp-select-control__icon'), m = mk('div', 'bp-select-control__menu', { role: 'listbox' });
-    m.hidden = true;
+    const trig = mkComboInput('bp-input bp-select-control__trigger'), ico = bpIcon('bp-icon--chevron-down', 'bp-select-control__icon'), m = mk('div', 'bp-select-control__menu', { role: 'listbox', hidden: '' });
+    const al = ga(sel, 'aria-label');
+    if (al) sa(trig, 'aria-label', al);
     sel.before(wrap);
     sel.classList.add('bp-sr-only');
     attr(sel, { tabindex: '-1', 'aria-hidden': 'true' });
@@ -503,7 +497,8 @@
     on(trig, 'click', () => { if (m.hidden) { trig.select(); open(null); } });
     on(ico, 'pointerdown', (e) => { e.preventDefault(); if (!trig.disabled) { if (m.hidden) trig.focus(); else closeSelectControl(wrap); } });
     on(trig, 'input', () => { renderSelectOptions(wrap, sel, trig.value); if (m.hidden) openSelectControl(wrap); else positionSelectMenu(wrap); });
-    on(trig, 'blur', () => {
+    on(trig, 'blur', (e) => {
+      if (m.contains(e.relatedTarget)) return;
       const q = bpFold(str(trig.value)), exact = q ? [...sel.options].find((o) => !o.disabled && bpFold(str(o.textContent)) === q) : null;
       if (exact && String(exact.value) !== String(sel.value)) commit(exact.value);
       else closeSelectControl(wrap);
@@ -515,7 +510,7 @@
   }
 
   on(D, 'click', (e) => {
-    const t = e.target instanceof Element ? e.target : null, lbl = t?.closest('label'), sel = lbl?.control;
+    const t = asEl(e.target), lbl = t?.closest('label'), sel = lbl?.control;
     const trig = sel?.matches('select.bp-select') ? $(sel.closest('.bp-select-control'), '.bp-select-control__trigger') : null;
     if (!trig || t.closest('button,a[href],input,textarea,select')) return;
     e.preventDefault();
@@ -600,9 +595,7 @@
     }
     const headers = $$(table, 'thead th'), rows = $$(table, 'tbody tr');
     if (!rows.length || (rows.length === 1 && rows[0].cells.length === 1 && rows[0].cells[0].hasAttribute('colspan'))) {
-      const empty = mk('div', 'bp-empty bp-empty--compact');
-      empty.append(mk('span', '', null, str(rows[0]?.textContent) || 'Nu există înregistrări.'));
-      return cards.replaceChildren(empty);
+      return cards.replaceChildren(mk('div', 'bp-empty bp-empty--compact', 0, mk('span', 0, 0, str(rows[0]?.textContent) || 'Nu există înregistrări.')));
     }
     const ds = table.dataset;
     const titleIdx = Math.max(0, +(ds.bpCardsTitleColumn || 0));
@@ -657,9 +650,7 @@
       }
 
       if (actIdx >= 0 && (str(cells[actIdx]?.textContent) || $(cells[actIdx], rtIntSel))) {
-        const ftr = mk('footer', 'bp-record-card__footer');
-        ftr.append(cloneCell(cells[actIdx], actIdx));
-        art.append(ftr);
+        art.append(mk('footer', 'bp-record-card__footer', 0, cloneCell(cells[actIdx], actIdx)));
       }
       return art;
     }));
@@ -667,35 +658,26 @@
 
   const mobMQ = window.matchMedia?.('(max-width: 47.999rem)') || null;
   const rtFrames = new WeakMap();
+  const runRt = (t) => { delete t.dataset.bpCardsDirty; renderRt(t); };
 
   function schedRt(table) {
     if (!table?.isConnected) return;
-    if (mobMQ && !mobMQ.matches) {
-      table.dataset.bpCardsDirty = '1';
-      return;
-    }
+    if (mobMQ && !mobMQ.matches) { table.dataset.bpCardsDirty = '1'; return; }
     if (rtFrames.has(table)) return;
-    rtFrames.set(table, requestAnimationFrame(() => {
-      rtFrames.delete(table);
-      if (table.isConnected) { delete table.dataset.bpCardsDirty; renderRt(table); }
-    }));
+    rtFrames.set(table, requestAnimationFrame(() => { rtFrames.delete(table); if (table.isConnected) runRt(table); }));
   }
 
-  if (mobMQ) on(mobMQ, 'change', (e) => {
-    if (!e.matches) return;
-    $$(D, 'table[data-bp-responsive-cards][data-bp-cards-dirty="1"]').forEach((t) => { delete t.dataset.bpCardsDirty; renderRt(t); });
-  });
+  if (mobMQ) on(mobMQ, 'change', (e) => { if (e.matches) $$(D, 'table[data-bp-responsive-cards][data-bp-cards-dirty="1"]').forEach(runRt); });
 
   function enhanceResponsiveTable(t) {
     if (!t?.matches?.('table[data-bp-responsive-cards]')) return;
-    let shell = t.closest('.bp-table-shell');
-    if (!shell && t.parentElement) { shell = t.parentElement; shell.classList.add('bp-table-shell'); }
+    const shell = t.closest('.bp-table-shell') || t.parentElement;
     if (!shell) return;
     if (!t.id) t.id = `bp-table-${Math.random().toString(36).slice(2)}`;
     t.dataset.bpCardsEnhanced = 'true';
-    shell.classList.add('bp-table-shell--responsive');
+    shell.classList.add('bp-table-shell', 'bp-table-shell--responsive');
     if (mobMQ && !mobMQ.matches) t.dataset.bpCardsDirty = '1';
-    else { delete t.dataset.bpCardsDirty; renderRt(t); }
+    else runRt(t);
     if (!responsiveTableObservers.has(t)) {
       const o = new MutationObserver(() => schedRt(t));
       o.observe(t, { childList: true, subtree: true, characterData: true });
@@ -740,8 +722,8 @@
 
   new MutationObserver((ms) => {
     for (const m of ms) {
-      const t = m.target;
-      if (!(t instanceof Element)) continue;
+      const t = asEl(m.target);
+      if (!t) continue;
       const closed = t.hidden || !t.classList.contains('is-open');
       if (closed && t.matches('.bp-filter-dropdown__menu')) { syncFilterDropdownCombo(t, false); if (t.closest('.bp-filter-panel.is-open')) syncOpenDD(); }
       if (t._bpHome && closed) { unportalMenu(t); continue; }
@@ -884,7 +866,7 @@
     if (tc) {
       const cell = proxyCell(tc), inter = cl('[data-bp-proxy-interactive]');
       if (cell) {
-        if (inter?.matches('input,select,textarea')) return;
+        if (inter?.matches('input,select,textarea') || cl('.bp-select-control')) return;
         event.preventDefault();
         event.stopPropagation();
         if (inter) $$(cell, rtIntSel)[+(inter.dataset.bpProxyInteractive || 0)]?.click();
@@ -945,11 +927,11 @@
     });
   }
 
-  on(D, 'scroll', (e) => { if (!(e.target instanceof Element && e.target.closest('.bp-select-control__menu--portal'))) syncVp(); }, { capture: true, passive: true });
+  on(D, 'scroll', (e) => { if (!asEl(e.target)?.closest('.bp-select-control__menu--portal')) syncVp(); }, { capture: true, passive: true });
   [window, visualViewport].forEach((x) => x && on(x, 'resize', syncVp, { passive: true }));
 
   on(D, 'input', (e) => {
-    const et = e.target instanceof Element ? e.target : null;
+    const et = asEl(e.target);
     if (!et) return;
     const ns = et.closest('[data-bp-nav-search]'), nm = ns?.closest('.bp-nav-grid');
     if (nm) {
@@ -996,14 +978,6 @@
 
   let toastStack = null;
 
-  function getToastStack() {
-    if (!toastStack?.isConnected) {
-      toastStack = $(D, '.bp-toast-stack') || mk('div', 'bp-toast-stack', { 'aria-label': 'Notificări' });
-      if (!toastStack.isConnected) (D.body || D.documentElement).append(toastStack);
-    }
-    return toastStack;
-  }
-
   function showToast(message, type = 'info', duration = 4000, onDismiss) {
     const icons = { success: 'circle-check', danger: 'circle-x', warning: 'triangle-alert', info: 'info' };
     const norm = type === 'error' ? 'danger' : type, valid = icons[norm] ? norm : 'info', content = str(message);
@@ -1023,9 +997,12 @@
     };
 
     on(close, 'click', dismiss);
-    const s = getToastStack();
-    while (s.children.length > 2) s.lastChild.remove();
-    s.prepend(toast);
+    if (!toastStack?.isConnected) {
+      toastStack = $(D, '.bp-toast-stack') || mk('div', 'bp-toast-stack', { 'aria-label': 'Notificări' });
+      if (!toastStack.isConnected) (D.body || D.documentElement).append(toastStack);
+    }
+    while (toastStack.children.length > 2) toastStack.lastChild.remove();
+    toastStack.prepend(toast);
     requestAnimationFrame(() => toast.classList.add('is-visible'));
     if (+duration > 0) timer = setTimeout(dismiss, +duration);
     dispatchEvent(new CustomEvent('bp:toast', { detail: { element: toast, dismiss, type: valid } }));
@@ -1175,11 +1152,11 @@
   function enhanceInputActions(r = D) { each(r, '.bp-input-action', enhanceInputActionWrap); }
 
   ['input', 'change'].forEach((ev) => on(D, ev, (e) => {
-    const w = e.target instanceof Element ? e.target.closest('.bp-input-action') : null;
+    const w = asEl(e.target)?.closest('.bp-input-action');
     if (w) syncInputActionWrap(w);
   }));
   on(D, 'reset', (e) => {
-    const f = e.target instanceof Element ? e.target : null;
+    const f = asEl(e.target);
     if (f) requestAnimationFrame(() => { $$(f, 'select.bp-select').forEach(syncSelectControl); each(f, '.bp-input-action', syncInputActionWrap); });
   });
   nodeEnhancers.forEach((fn) => fn());
@@ -1188,13 +1165,12 @@
 
   // Telemetrie opțională către <html data-bp-client-events>.
   (function () {
-    const de = D.documentElement, endpoint = ga(de, 'data-bp-client-events');
+    const de = D.documentElement, endpoint = ga(de, 'data-bp-client-events'), N = navigator, S = (v) => String(v || '');
     if (!endpoint) return;
     const queue = [];
     let sent = 0, timer = null, model = '';
-    const brands = navigator.userAgentData?.brands || [];
-    const brand = brands.find((i) => /Microsoft Edge|Google Chrome|Chromium/i.test(i.brand));
-    const ua = navigator.userAgent || '';
+    const brand = (N.userAgentData?.brands || []).find((i) => /Microsoft Edge|Google Chrome|Chromium/i.test(i.brand));
+    const ua = N.userAgent || '';
     const browser = brand?.brand || (/Firefox\//.test(ua) ? 'Firefox' : /Edg\//.test(ua) ? 'Microsoft Edge' : /Chrome\//.test(ua) ? 'Google Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Unknown');
     const displayContext = () => {
       const visual = visualViewport;
@@ -1208,7 +1184,7 @@
         dpr: devicePixelRatio || 1,
         scale: visual?.scale || 1,
         orientation: innerWidth > innerHeight ? 'landscape' : 'portrait',
-        platform: String(navigator.userAgentData?.platform || navigator.platform || '').slice(0, 80),
+        platform: S(N.userAgentData?.platform || N.platform).slice(0, 80),
         model,
         browser,
         input: matchMedia?.('(pointer: coarse)').matches ? 'touch' : 'mouse',
@@ -1219,19 +1195,17 @@
     const flush = () => {
       timer = null;
       if (!queue.length) return;
-      const batch = queue.splice(0, 20), body = JSON.stringify({ events: batch });
+      const batch = queue.splice(0, 20), body = JSON.stringify({ events: batch }), type = 'application/json';
       sent += batch.length;
-      try { if (navigator.sendBeacon?.(endpoint, new Blob([body], { type: 'application/json' }))) return; } catch (_) {}
-      try { fetch(endpoint, { method: 'POST', body, headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', keepalive: true }).catch(() => {}); } catch (_) {}
+      try { if (N.sendBeacon?.(endpoint, new Blob([body], { type }))) return; } catch (_) {}
+      try { fetch(endpoint, { method: 'POST', body, headers: { 'Content-Type': type }, credentials: 'same-origin', keepalive: true }).catch(() => {}); } catch (_) {}
     };
     const push = (type, message, value) => {
-      if (sent + queue.length >= 20) { return; }
-      queue.push({ type, page: location.pathname, message: String(message || '').slice(0, 200), value, display: displayContext() });
-      if (!timer) { timer = window.setTimeout(flush, 2000); }
+      if (sent + queue.length >= 20) return;
+      queue.push({ type, page: location.pathname, message: S(message).slice(0, 200), value, display: displayContext() });
+      if (!timer) timer = setTimeout(flush, 2000);
     };
-    let observations = 0;
-    let lastDisplay = '';
-    let resizeTimer = null;
+    let observations = 0, lastDisplay = '', resizeTimer = null;
     const observeDisplay = () => {
       const snapshot = JSON.stringify(displayContext());
       if (observations >= 5 || snapshot === lastDisplay) return;
@@ -1241,16 +1215,14 @@
     };
     observeDisplay();
     [window, visualViewport].forEach((x) => x && on(x, 'resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(observeDisplay, 500); }, { passive: true }));
-    try {
-      navigator.userAgentData?.getHighEntropyValues?.(['model']).then((h) => { model = String(h.model || '').slice(0, 80); observeDisplay(); }).catch(() => {});
-    } catch (_) {}
+    N.userAgentData?.getHighEntropyValues?.(['model'])?.then((h) => { model = S(h.model).slice(0, 80); observeDisplay(); }, () => {});
     on(window, 'error', (e) => {
       const t = e.target;
       if (t && t !== window && t.tagName) {
-        if (['IMG', 'SCRIPT', 'LINK'].includes(t.tagName)) push('resource_error', String(t.src || t.href || '').split('?')[0]);
+        if (/^(IMG|SCRIPT|LINK)$/.test(t.tagName)) push('resource_error', S(t.src || t.href).split('?')[0]);
         return;
       }
-      const file = String(e.filename || '');
+      const file = S(e.filename);
       if (!file || /^(chrome|moz|safari)-extension:/.test(file)) return;
       push('js_error', `${e.message || 'error'} @${file.split('/').pop().split('?')[0]}:${e.lineno || 0}`);
     }, true);
@@ -1262,12 +1234,12 @@
         if (nav && nav.loadEventEnd > 4000) push('slow_load', location.pathname, rd(nav.loadEventEnd));
       }, 0);
       setTimeout(observeDisplay, 4000);
-      if (base) D.head.append(Object.assign(mk('script'), { async: true, src: base.replace(/business-pro(\.min)?\.js/, 'bp-timings.min.js') }));
+      if (base) D.head.append(mk('script', 0, { async: '', src: base.replace(/business-pro(\.min)?\.js/, 'bp-timings.min.js') }));
     });
     // Doar directiva și gazda blocată: fără URL complet, eșantion de script sau query string.
     const cspSeen = new Set();
     on(D, 'securitypolicyviolation', (e) => {
-      const blocked = String(e.blockedURI || '');
+      const blocked = S(e.blockedURI);
       let host = blocked.split(':')[0];
       try { if (blocked.includes('://')) host = new URL(blocked).host; } catch (_) {}
       const message = `${e.effectiveDirective || e.violatedDirective || ''} ${host}${e.disposition === 'report' ? ' (doar raportat)' : ''}`;
@@ -1308,7 +1280,7 @@
     const M = 8, sel = '.bp-tooltip:has(>.bp-tooltip__bubble),:is(.bp-tooltip,.bp-smart-tip,.bp-info-tip,.bp-tooltip--field)[data-tooltip]';
     const native = typeof HTMLElement.prototype.showPopover === 'function';
     let anchor = null, hovered = null, focused = null, bubble = null, dismissed = false, visible = true, leaveT = 0, frame = 0;
-    const find = (e) => e instanceof Element ? e.closest(sel) : null;
+    const find = (e) => asEl(e)?.closest(sel) || null;
     const inBub = (e) => e instanceof Node && bubble?.contains(e);
     const hide = () => { if (!bubble || bubble.hidden) return; if (native) bubble.hidePopover(); bubble.hidden = true; };
     const pos = () => {
@@ -1343,7 +1315,7 @@
       if (!anchor) return;
       const inl = $(anchor, ':scope>.bp-tooltip__bubble'), txt = ga(anchor, 'data-tooltip');
       if (!inl && !txt?.trim()) return;
-      if (!bubble) { bubble = mk('div', 'bp-tooltip--floating', { 'data-bp-tooltip-portal': '', 'aria-hidden': 'true', ...(native ? { popover: 'manual' } : {}) }); bubble.hidden = true; }
+      if (!bubble) bubble = mk('div', 'bp-tooltip--floating', { 'data-bp-tooltip-portal': '', 'aria-hidden': 'true', hidden: '', ...(native ? { popover: 'manual' } : {}) });
       const host = (native && anchor.closest('dialog[open]')) || D.body;
       if (bubble.parentElement !== host) host.append(bubble);
       sa(anchor, 'data-bp-tooltip-managed', '');

@@ -2,14 +2,6 @@
 
   let toastStack = null;
 
-  function getToastStack() {
-    if (!toastStack?.isConnected) {
-      toastStack = $(D, '.bp-toast-stack') || mk('div', 'bp-toast-stack', { 'aria-label': 'Notificări' });
-      if (!toastStack.isConnected) (D.body || D.documentElement).append(toastStack);
-    }
-    return toastStack;
-  }
-
   function showToast(message, type = 'info', duration = 4000, onDismiss) {
     const icons = { success: 'circle-check', danger: 'circle-x', warning: 'triangle-alert', info: 'info' };
     const norm = type === 'error' ? 'danger' : type, valid = icons[norm] ? norm : 'info', content = str(message);
@@ -29,9 +21,12 @@
     };
 
     on(close, 'click', dismiss);
-    const s = getToastStack();
-    while (s.children.length > 2) s.lastChild.remove();
-    s.prepend(toast);
+    if (!toastStack?.isConnected) {
+      toastStack = $(D, '.bp-toast-stack') || mk('div', 'bp-toast-stack', { 'aria-label': 'Notificări' });
+      if (!toastStack.isConnected) (D.body || D.documentElement).append(toastStack);
+    }
+    while (toastStack.children.length > 2) toastStack.lastChild.remove();
+    toastStack.prepend(toast);
     requestAnimationFrame(() => toast.classList.add('is-visible'));
     if (+duration > 0) timer = setTimeout(dismiss, +duration);
     dispatchEvent(new CustomEvent('bp:toast', { detail: { element: toast, dismiss, type: valid } }));
@@ -181,11 +176,11 @@
   function enhanceInputActions(r = D) { each(r, '.bp-input-action', enhanceInputActionWrap); }
 
   ['input', 'change'].forEach((ev) => on(D, ev, (e) => {
-    const w = e.target instanceof Element ? e.target.closest('.bp-input-action') : null;
+    const w = asEl(e.target)?.closest('.bp-input-action');
     if (w) syncInputActionWrap(w);
   }));
   on(D, 'reset', (e) => {
-    const f = e.target instanceof Element ? e.target : null;
+    const f = asEl(e.target);
     if (f) requestAnimationFrame(() => { $$(f, 'select.bp-select').forEach(syncSelectControl); each(f, '.bp-input-action', syncInputActionWrap); });
   });
   nodeEnhancers.forEach((fn) => fn());
@@ -194,13 +189,12 @@
 
   // Telemetrie opțională către <html data-bp-client-events>.
   (function () {
-    const de = D.documentElement, endpoint = ga(de, 'data-bp-client-events');
+    const de = D.documentElement, endpoint = ga(de, 'data-bp-client-events'), N = navigator, S = (v) => String(v || '');
     if (!endpoint) return;
     const queue = [];
     let sent = 0, timer = null, model = '';
-    const brands = navigator.userAgentData?.brands || [];
-    const brand = brands.find((i) => /Microsoft Edge|Google Chrome|Chromium/i.test(i.brand));
-    const ua = navigator.userAgent || '';
+    const brand = (N.userAgentData?.brands || []).find((i) => /Microsoft Edge|Google Chrome|Chromium/i.test(i.brand));
+    const ua = N.userAgent || '';
     const browser = brand?.brand || (/Firefox\//.test(ua) ? 'Firefox' : /Edg\//.test(ua) ? 'Microsoft Edge' : /Chrome\//.test(ua) ? 'Google Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Unknown');
     const displayContext = () => {
       const visual = visualViewport;
@@ -214,7 +208,7 @@
         dpr: devicePixelRatio || 1,
         scale: visual?.scale || 1,
         orientation: innerWidth > innerHeight ? 'landscape' : 'portrait',
-        platform: String(navigator.userAgentData?.platform || navigator.platform || '').slice(0, 80),
+        platform: S(N.userAgentData?.platform || N.platform).slice(0, 80),
         model,
         browser,
         input: matchMedia?.('(pointer: coarse)').matches ? 'touch' : 'mouse',
@@ -225,19 +219,17 @@
     const flush = () => {
       timer = null;
       if (!queue.length) return;
-      const batch = queue.splice(0, 20), body = JSON.stringify({ events: batch });
+      const batch = queue.splice(0, 20), body = JSON.stringify({ events: batch }), type = 'application/json';
       sent += batch.length;
-      try { if (navigator.sendBeacon?.(endpoint, new Blob([body], { type: 'application/json' }))) return; } catch (_) {}
-      try { fetch(endpoint, { method: 'POST', body, headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', keepalive: true }).catch(() => {}); } catch (_) {}
+      try { if (N.sendBeacon?.(endpoint, new Blob([body], { type }))) return; } catch (_) {}
+      try { fetch(endpoint, { method: 'POST', body, headers: { 'Content-Type': type }, credentials: 'same-origin', keepalive: true }).catch(() => {}); } catch (_) {}
     };
     const push = (type, message, value) => {
-      if (sent + queue.length >= 20) { return; }
-      queue.push({ type, page: location.pathname, message: String(message || '').slice(0, 200), value, display: displayContext() });
-      if (!timer) { timer = window.setTimeout(flush, 2000); }
+      if (sent + queue.length >= 20) return;
+      queue.push({ type, page: location.pathname, message: S(message).slice(0, 200), value, display: displayContext() });
+      if (!timer) timer = setTimeout(flush, 2000);
     };
-    let observations = 0;
-    let lastDisplay = '';
-    let resizeTimer = null;
+    let observations = 0, lastDisplay = '', resizeTimer = null;
     const observeDisplay = () => {
       const snapshot = JSON.stringify(displayContext());
       if (observations >= 5 || snapshot === lastDisplay) return;
@@ -247,16 +239,14 @@
     };
     observeDisplay();
     [window, visualViewport].forEach((x) => x && on(x, 'resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(observeDisplay, 500); }, { passive: true }));
-    try {
-      navigator.userAgentData?.getHighEntropyValues?.(['model']).then((h) => { model = String(h.model || '').slice(0, 80); observeDisplay(); }).catch(() => {});
-    } catch (_) {}
+    N.userAgentData?.getHighEntropyValues?.(['model'])?.then((h) => { model = S(h.model).slice(0, 80); observeDisplay(); }, () => {});
     on(window, 'error', (e) => {
       const t = e.target;
       if (t && t !== window && t.tagName) {
-        if (['IMG', 'SCRIPT', 'LINK'].includes(t.tagName)) push('resource_error', String(t.src || t.href || '').split('?')[0]);
+        if (/^(IMG|SCRIPT|LINK)$/.test(t.tagName)) push('resource_error', S(t.src || t.href).split('?')[0]);
         return;
       }
-      const file = String(e.filename || '');
+      const file = S(e.filename);
       if (!file || /^(chrome|moz|safari)-extension:/.test(file)) return;
       push('js_error', `${e.message || 'error'} @${file.split('/').pop().split('?')[0]}:${e.lineno || 0}`);
     }, true);
@@ -268,12 +258,12 @@
         if (nav && nav.loadEventEnd > 4000) push('slow_load', location.pathname, rd(nav.loadEventEnd));
       }, 0);
       setTimeout(observeDisplay, 4000);
-      if (base) D.head.append(Object.assign(mk('script'), { async: true, src: base.replace(/business-pro(\.min)?\.js/, 'bp-timings.min.js') }));
+      if (base) D.head.append(mk('script', 0, { async: '', src: base.replace(/business-pro(\.min)?\.js/, 'bp-timings.min.js') }));
     });
     // Doar directiva și gazda blocată: fără URL complet, eșantion de script sau query string.
     const cspSeen = new Set();
     on(D, 'securitypolicyviolation', (e) => {
-      const blocked = String(e.blockedURI || '');
+      const blocked = S(e.blockedURI);
       let host = blocked.split(':')[0];
       try { if (blocked.includes('://')) host = new URL(blocked).host; } catch (_) {}
       const message = `${e.effectiveDirective || e.violatedDirective || ''} ${host}${e.disposition === 'report' ? ' (doar raportat)' : ''}`;
@@ -314,7 +304,7 @@
     const M = 8, sel = '.bp-tooltip:has(>.bp-tooltip__bubble),:is(.bp-tooltip,.bp-smart-tip,.bp-info-tip,.bp-tooltip--field)[data-tooltip]';
     const native = typeof HTMLElement.prototype.showPopover === 'function';
     let anchor = null, hovered = null, focused = null, bubble = null, dismissed = false, visible = true, leaveT = 0, frame = 0;
-    const find = (e) => e instanceof Element ? e.closest(sel) : null;
+    const find = (e) => asEl(e)?.closest(sel) || null;
     const inBub = (e) => e instanceof Node && bubble?.contains(e);
     const hide = () => { if (!bubble || bubble.hidden) return; if (native) bubble.hidePopover(); bubble.hidden = true; };
     const pos = () => {
@@ -349,7 +339,7 @@
       if (!anchor) return;
       const inl = $(anchor, ':scope>.bp-tooltip__bubble'), txt = ga(anchor, 'data-tooltip');
       if (!inl && !txt?.trim()) return;
-      if (!bubble) { bubble = mk('div', 'bp-tooltip--floating', { 'data-bp-tooltip-portal': '', 'aria-hidden': 'true', ...(native ? { popover: 'manual' } : {}) }); bubble.hidden = true; }
+      if (!bubble) bubble = mk('div', 'bp-tooltip--floating', { 'data-bp-tooltip-portal': '', 'aria-hidden': 'true', hidden: '', ...(native ? { popover: 'manual' } : {}) });
       const host = (native && anchor.closest('dialog[open]')) || D.body;
       if (bubble.parentElement !== host) host.append(bubble);
       sa(anchor, 'data-bp-tooltip-managed', '');

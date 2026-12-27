@@ -10,6 +10,7 @@
   const $$ = (r, s) => [...(r?.querySelectorAll?.(s) || [])];
   const rd = Math.round;
   const on = (t, e, f, o) => t.addEventListener(e, f, o);
+  const asEl = (e) => (e instanceof Element ? e : null);
   const ga = (e, k) => e?.getAttribute?.(k);
   const sa = (e, k, v) => e?.setAttribute?.(k, v);
   const ra = (e, k) => e?.removeAttribute?.(k);

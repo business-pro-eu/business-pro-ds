@@ -1,19 +1,14 @@
   function selectMenuFor(c) { return c?._bpSelectMenu || $(c, '.bp-select-control__menu'); }
 
-  function restoreSelectMenu(c) {
-    const m = selectMenuFor(c);
-    if (!c || !m) return;
-    if (m.parentElement !== c) c.append(m);
-    m.classList.remove('bp-select-control__menu--portal', 'is-opening-up');
-    ra(m, 'style');
-  }
-
   function closeSelectControl(c) {
     const m = selectMenuFor(c), t = $(c, '.bp-select-control__trigger');
-    if (m) m.hidden = true;
     sa(t, 'aria-expanded', 'false');
     if (t?.tagName === 'INPUT') t.value = selText($(c, 'select.bp-select'));
-    restoreSelectMenu(c);
+    if (!m) return;
+    m.hidden = true;
+    if (c && m.parentElement !== c) c.append(m);
+    m.classList.remove('bp-select-control__menu--portal', 'is-opening-up');
+    ra(m, 'style');
   }
 
   function positionSelectMenu(c) {

@@ -162,8 +162,7 @@
     inp.dataset.bpComboboxList = listId;
     ra(inp, 'list');
     attr(inp, { role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false' });
-    const wrap = mk('span', 'bp-combobox'), tog = mk('button', 'bp-icon-button bp-combobox__toggle', { type: 'button', tabindex: '-1', 'aria-label': 'Afișează opțiunile', 'aria-expanded': 'false' }, bpIcon('bp-icon--chevron-down')), m = mk('div', 'bp-combobox__menu', { role: 'listbox' });
-    m.hidden = true;
+    const wrap = mk('span', 'bp-combobox'), tog = mk('button', 'bp-icon-button bp-combobox__toggle', { type: 'button', tabindex: '-1', 'aria-label': 'Afișează opțiunile', 'aria-expanded': 'false' }, bpIcon('bp-icon--chevron-down')), m = mk('div', 'bp-combobox__menu', { role: 'listbox', hidden: '' });
     inp.before(wrap);
     wrap.append(inp, tog, m);
     const setExp = (v) => [tog, inp].forEach((x) => sa(x, 'aria-expanded', v));
@@ -190,7 +189,7 @@
     const cur = selText(sel), q = (qt == null || qt === cur) ? '' : bpFold(str(qt));
     const nodes = sortFold([...sel.options], q, (o) => o.textContent || '').map((o) => mkOpt('bp-select-control__option', o.value, o.textContent, o.value === String(sel.value), o.disabled));
     if (!nodes.length) nodes.push(mk('span', 'bp-combobox__empty', null, 'Niciun rezultat.'));
-    m.replaceChildren(...nodes);
+    ($(m, '.bp-select-control__options') || m).replaceChildren(...nodes);
     const vis = $$(m, '.bp-select-control__option').filter((x) => !x.disabled);
     const idx = q ? 0 : vis.findIndex((o) => ga(o, 'aria-selected') === 'true');
     if (idx >= 0) hiItem(vis, idx);
@@ -207,14 +206,15 @@
       if (ph) trig.placeholder = ph;
     }
     if (sizer) sizer.textContent = [...sel.options].reduce((a, o) => (o.textContent.length > a.length ? o.textContent : a), '');
-    if (m?.hidden) renderSelectOptions(c, sel, null);
+    if (m && !m.hidden) renderSelectOptions(c, sel, null);
   }
 
   function enhanceSelect(sel) {
     if (!sel?.classList?.contains('bp-select') || sel.parentElement?.classList.contains('bp-select-control')) return;
     const wrap = mk('span', `bp-select-control${sel.classList.contains('bp-data-toolbar__control') ? ' bp-data-toolbar__control' : ''}${sel.classList.contains('bp-select--content') ? ' bp-select-control--content' : ''}`);
-    const trig = mkComboInput('bp-input bp-select-control__trigger'), ico = bpIcon('bp-icon--chevron-down', 'bp-select-control__icon'), m = mk('div', 'bp-select-control__menu', { role: 'listbox' });
-    m.hidden = true;
+    const trig = mkComboInput('bp-input bp-select-control__trigger'), ico = bpIcon('bp-icon--chevron-down', 'bp-select-control__icon'), m = mk('div', 'bp-select-control__menu', { role: 'listbox', hidden: '' });
+    const al = ga(sel, 'aria-label');
+    if (al) sa(trig, 'aria-label', al);
     sel.before(wrap);
     sel.classList.add('bp-sr-only');
     attr(sel, { tabindex: '-1', 'aria-hidden': 'true' });
@@ -230,7 +230,8 @@
     on(trig, 'click', () => { if (m.hidden) { trig.select(); open(null); } });
     on(ico, 'pointerdown', (e) => { e.preventDefault(); if (!trig.disabled) { if (m.hidden) trig.focus(); else closeSelectControl(wrap); } });
     on(trig, 'input', () => { renderSelectOptions(wrap, sel, trig.value); if (m.hidden) openSelectControl(wrap); else positionSelectMenu(wrap); });
-    on(trig, 'blur', () => {
+    on(trig, 'blur', (e) => {
+      if (m.contains(e.relatedTarget)) return;
       const q = bpFold(str(trig.value)), exact = q ? [...sel.options].find((o) => !o.disabled && bpFold(str(o.textContent)) === q) : null;
       if (exact && String(exact.value) !== String(sel.value)) commit(exact.value);
       else closeSelectControl(wrap);
@@ -242,7 +243,7 @@
   }
 
   on(D, 'click', (e) => {
-    const t = e.target instanceof Element ? e.target : null, lbl = t?.closest('label'), sel = lbl?.control;
+    const t = asEl(e.target), lbl = t?.closest('label'), sel = lbl?.control;
     const trig = sel?.matches('select.bp-select') ? $(sel.closest('.bp-select-control'), '.bp-select-control__trigger') : null;
     if (!trig || t.closest('button,a[href],input,textarea,select')) return;
     e.preventDefault();

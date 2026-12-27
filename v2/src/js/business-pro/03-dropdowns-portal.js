@@ -66,9 +66,7 @@
     discardTableMutations(table);
   }
 
-  function discardTableMutations(t) {
-    if (t && typeof responsiveTableObservers !== 'undefined') responsiveTableObservers.get(t)?.takeRecords();
-  }
+  const discardTableMutations = (t) => t && responsiveTableObservers.get(t)?.takeRecords();
 
   function unportalMenu(m) {
     const h = m._bpHome;

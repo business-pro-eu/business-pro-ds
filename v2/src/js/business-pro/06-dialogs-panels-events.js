@@ -132,7 +132,7 @@
     if (tc) {
       const cell = proxyCell(tc), inter = cl('[data-bp-proxy-interactive]');
       if (cell) {
-        if (inter?.matches('input,select,textarea')) return;
+        if (inter?.matches('input,select,textarea') || cl('.bp-select-control')) return;
         event.preventDefault();
         event.stopPropagation();
         if (inter) $$(cell, rtIntSel)[+(inter.dataset.bpProxyInteractive || 0)]?.click();
@@ -193,11 +193,11 @@
     });
   }
 
-  on(D, 'scroll', (e) => { if (!(e.target instanceof Element && e.target.closest('.bp-select-control__menu--portal'))) syncVp(); }, { capture: true, passive: true });
+  on(D, 'scroll', (e) => { if (!asEl(e.target)?.closest('.bp-select-control__menu--portal')) syncVp(); }, { capture: true, passive: true });
   [window, visualViewport].forEach((x) => x && on(x, 'resize', syncVp, { passive: true }));
 
   on(D, 'input', (e) => {
-    const et = e.target instanceof Element ? e.target : null;
+    const et = asEl(e.target);
     if (!et) return;
     const ns = et.closest('[data-bp-nav-search]'), nm = ns?.closest('.bp-nav-grid');
     if (nm) {

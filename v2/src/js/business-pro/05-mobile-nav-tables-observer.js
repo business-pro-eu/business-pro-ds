@@ -73,9 +73,7 @@
     }
     const headers = $$(table, 'thead th'), rows = $$(table, 'tbody tr');
     if (!rows.length || (rows.length === 1 && rows[0].cells.length === 1 && rows[0].cells[0].hasAttribute('colspan'))) {
-      const empty = mk('div', 'bp-empty bp-empty--compact');
-      empty.append(mk('span', '', null, str(rows[0]?.textContent) || 'Nu există înregistrări.'));
-      return cards.replaceChildren(empty);
+      return cards.replaceChildren(mk('div', 'bp-empty bp-empty--compact', 0, mk('span', 0, 0, str(rows[0]?.textContent) || 'Nu există înregistrări.')));
     }
     const ds = table.dataset;
     const titleIdx = Math.max(0, +(ds.bpCardsTitleColumn || 0));
@@ -130,9 +128,7 @@
       }
 
       if (actIdx >= 0 && (str(cells[actIdx]?.textContent) || $(cells[actIdx], rtIntSel))) {
-        const ftr = mk('footer', 'bp-record-card__footer');
-        ftr.append(cloneCell(cells[actIdx], actIdx));
-        art.append(ftr);
+        art.append(mk('footer', 'bp-record-card__footer', 0, cloneCell(cells[actIdx], actIdx)));
       }
       return art;
     }));
@@ -140,35 +136,26 @@
 
   const mobMQ = window.matchMedia?.('(max-width: 47.999rem)') || null;
   const rtFrames = new WeakMap();
+  const runRt = (t) => { delete t.dataset.bpCardsDirty; renderRt(t); };
 
   function schedRt(table) {
     if (!table?.isConnected) return;
-    if (mobMQ && !mobMQ.matches) {
-      table.dataset.bpCardsDirty = '1';
-      return;
-    }
+    if (mobMQ && !mobMQ.matches) { table.dataset.bpCardsDirty = '1'; return; }
     if (rtFrames.has(table)) return;
-    rtFrames.set(table, requestAnimationFrame(() => {
-      rtFrames.delete(table);
-      if (table.isConnected) { delete table.dataset.bpCardsDirty; renderRt(table); }
-    }));
+    rtFrames.set(table, requestAnimationFrame(() => { rtFrames.delete(table); if (table.isConnected) runRt(table); }));
   }
 
-  if (mobMQ) on(mobMQ, 'change', (e) => {
-    if (!e.matches) return;
-    $$(D, 'table[data-bp-responsive-cards][data-bp-cards-dirty="1"]').forEach((t) => { delete t.dataset.bpCardsDirty; renderRt(t); });
-  });
+  if (mobMQ) on(mobMQ, 'change', (e) => { if (e.matches) $$(D, 'table[data-bp-responsive-cards][data-bp-cards-dirty="1"]').forEach(runRt); });
 
   function enhanceResponsiveTable(t) {
     if (!t?.matches?.('table[data-bp-responsive-cards]')) return;
-    let shell = t.closest('.bp-table-shell');
-    if (!shell && t.parentElement) { shell = t.parentElement; shell.classList.add('bp-table-shell'); }
+    const shell = t.closest('.bp-table-shell') || t.parentElement;
     if (!shell) return;
     if (!t.id) t.id = `bp-table-${Math.random().toString(36).slice(2)}`;
     t.dataset.bpCardsEnhanced = 'true';
-    shell.classList.add('bp-table-shell--responsive');
+    shell.classList.add('bp-table-shell', 'bp-table-shell--responsive');
     if (mobMQ && !mobMQ.matches) t.dataset.bpCardsDirty = '1';
-    else { delete t.dataset.bpCardsDirty; renderRt(t); }
+    else runRt(t);
     if (!responsiveTableObservers.has(t)) {
       const o = new MutationObserver(() => schedRt(t));
       o.observe(t, { childList: true, subtree: true, characterData: true });
@@ -213,8 +200,8 @@
 
   new MutationObserver((ms) => {
     for (const m of ms) {
-      const t = m.target;
-      if (!(t instanceof Element)) continue;
+      const t = asEl(m.target);
+      if (!t) continue;
       const closed = t.hidden || !t.classList.contains('is-open');
       if (closed && t.matches('.bp-filter-dropdown__menu')) { syncFilterDropdownCombo(t, false); if (t.closest('.bp-filter-panel.is-open')) syncOpenDD(); }
       if (t._bpHome && closed) { unportalMenu(t); continue; }
