@@ -948,7 +948,7 @@ select.bp-native-select[hidden],
     justify-content: center;
     border-radius: var(--bp-radius-full);
   }
-  .bp-button--icon-only-mobile > :not(.bp-icon) {
+  .bp-button--icon-only-mobile > :not(.bp-icon, img) {
     display: none;
   }
 }

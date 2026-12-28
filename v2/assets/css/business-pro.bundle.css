@@ -1591,6 +1591,8 @@
     transition: color var(--bp-transition-fast);
   }
 
+  button.bp-link { padding: 0; background: none; border: 0; font-family: inherit; cursor: pointer; }
+
   .bp-link:hover {
     color: var(--bp-color-interactive-hover);
     text-decoration: none;
@@ -6241,6 +6243,10 @@
     .bp-responsive-label__mobile {
       display: inline;
     }
+
+    .bp-nav-dock__brand.bp-responsive-label__desktop {
+      display: none;
+    }
 }
 
   @media (min-width: 36rem) and (max-width: 47.999rem) {
@@ -9181,7 +9187,7 @@ select.bp-native-select[hidden],
     justify-content: center;
     border-radius: var(--bp-radius-full);
   }
-  .bp-button--icon-only-mobile > :not(.bp-icon) {
+  .bp-button--icon-only-mobile > :not(.bp-icon, img) {
     display: none;
   }
 }
