@@ -4,6 +4,7 @@
     "php/crm": "v2",
     "php/profit": "v2",
     "php/studio": "v2",
-    "php/sustine": "v2"
+    "php/sustine": "v2",
+    "php/fleet": "v2"
   }
 }
