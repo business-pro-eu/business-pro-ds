@@ -261,7 +261,7 @@
     color: var(--bp-color-text-strong);
     border-radius: var(--bp-mobile-nav-item-radius);
     font-size: 0.66rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.01em;
     scroll-snap-align: start;
     text-decoration: none;

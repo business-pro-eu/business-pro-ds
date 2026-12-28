@@ -10,8 +10,8 @@
     border: 1px solid transparent;
     border-radius: var(--bp-button-radius);
     box-shadow: var(--bp-prominent-shadow);
-    font-size: var(--bp-font-size-sm);
-    font-weight: 650;
+    font-size: var(--bp-font-size-md);
+    font-weight: 500;
     line-height: 1;
     text-decoration: none;
     cursor: pointer;
@@ -158,9 +158,9 @@
   }
 
   .bp-button--sm {
-    min-height: var(--bp-control-height-sm);
+    min-height: var(--bp-icon-button-size);
     padding-inline: var(--bp-space-3);
-    font-size: var(--bp-font-size-xs);
+    font-size: 0.9375rem;
   }
 
   [data-bp-filter-dock] {

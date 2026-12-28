@@ -46,7 +46,6 @@ button.bp-day-cal__cell:hover { border-color: var(--bp-color-text-muted); }
   .bp-day-cal__initials { font: inherit; letter-spacing: 0.02em; }
   .bp-day-cal__toolbar { display: grid; grid-template-columns: auto 1fr auto; gap: 0.125rem; }
   .bp-day-cal .bp-day-cal__nav .bp-pagination__label { min-width: 0; padding-inline: 0.15rem; font-size: var(--bp-font-size-xs); }
-  .bp-day-cal .bp-day-cal__nav .bp-icon-button { width: 1.75rem; min-width: 1.75rem; height: 1.75rem; }
   .bp-day-cal .bp-day-cal__toolbar .bp-segmented-control__item { font-size: var(--bp-font-size-xs); padding-inline: 0.35rem; }
   .bp-day-cal__drop .bp-filter-trigger { min-width: 0; padding-inline: 0.4rem; gap: 0.2rem; }
 }
@@ -210,18 +209,15 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 
 :where(.bp-kpi__label, .bp-form-section-label, .bp-calendar__cell--header, .bp-diagnostic-row__label, .bp-facet__title, .bp-document-section__title, .bp-eyebrow, .bp-city-card__subtitle, .bp-record-card__chips-title) {
   color: var(--bp-color-text-muted);
-  font-size: var(--bp-font-size-xs);
-  font-weight: 750;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 
 :where(.bp-record-card__title, .bp-section-title, .bp-diagnostic-block__title, .bp-list-card__title, .bp-item-list__name) {
   color: var(--bp-color-text-strong);
   font-size: var(--bp-font-size-md);
-  font-weight: 800;
+  font-weight: 600;
 }
-.bp-list-card__title { font-weight: 600; }
 
 :where(.bp-metric-panel__empty, .bp-metric-panel__loading, .bp-city-card__empty, .bp-combobox__empty) {
   padding: var(--bp-space-3);

@@ -33,14 +33,16 @@
     cursor: pointer;
   }
 
-  .bp-root a,
-  .bp-root a:hover {
+  a:any-link { color: var(--bp-system-blue); }
+
+  .bp-root a {
     text-decoration: none;
   }
 
   /* The document scrollbar belongs to the application canvas. Its track uses
      the canvas color, without reserving an empty gutter when no scroll is needed. */
   html {
+    accent-color: var(--bp-color-brand-500);
     min-height: 100%;
     background: var(--bp-color-bg);
     scroll-padding-top: calc(var(--bp-header-height) + var(--bp-space-4));

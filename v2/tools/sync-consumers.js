@@ -16,7 +16,7 @@ const channelName = path.basename(dsRoot);
 const channelsFile = path.resolve(dsRoot, '../channels.json');
 const channelCfg = fs.existsSync(channelsFile) ? JSON.parse(fs.readFileSync(channelsFile, 'utf8')) : { default: 'dev', platforms: {} };
 const channelOf = (p) => (channelCfg.platforms && channelCfg.platforms[p]) || channelCfg.default || 'dev';
-const platforms = ['php/crm', 'php/profit', 'php/fleet', 'php/domain-tools', 'php/family-hub', 'php/pusculita', 'php/idp', 'php/bookings', 'php/accounting', 'php/store', 'php/studio']
+const platforms = ['php/crm', 'php/profit', 'php/fleet', 'php/domain-tools', 'php/family-hub', 'php/pusculita', 'php/idp', 'php/bookings', 'php/accounting', 'php/store', 'php/studio', 'php/sustine']
   .filter((p) => channelOf(p) === channelName);
 const skipped = new Set(['node_modules', '.git', 'vendor', 'tests', 'mockups', 'graphify-out', 'docs', 'imports', 'database']);
 const dry = process.argv.includes('--dry-run');

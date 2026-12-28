@@ -79,7 +79,7 @@
 .bp-metric-panel__section:last-child { border-bottom: 0; }
 .bp-metric-panel__title { display: flex; margin-bottom: var(--bp-space-2); align-items: center; gap: var(--bp-space-2); color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 800; text-transform: uppercase; }
 .bp-metric-row { display: flex; min-height: 1.75rem; padding-block: var(--bp-space-1); align-items: center; gap: var(--bp-space-2); }
-.bp-metric-row__label { min-width: 0; flex: 1; overflow: hidden; color: var(--bp-color-text); font-size: var(--bp-font-size-xs); text-overflow: ellipsis; white-space: nowrap; }
+.bp-metric-row__label { min-width: 0; flex: 1; overflow: hidden; color: var(--bp-color-text); font-size: 0.8125rem; text-overflow: ellipsis; white-space: nowrap; }
 .bp-metric-row__label small { color: var(--bp-color-text-muted); }
 .bp-metric-row__meter { width: 4rem; height: 0.375rem; overflow: hidden; background: var(--bp-metric-row-meter-bg); border-radius: var(--bp-radius-full); }
 progress.bp-metric-row__meter { display: block; width: 100%; height: 0.1875rem; appearance: none; border: 0 solid; overflow: clip; background: var(--bp-metric-row-meter-bg); border-radius: var(--bp-radius-full); }
@@ -169,7 +169,7 @@ textarea.bp-textarea--short,
 [data-mapping-form] textarea.bp-input::-webkit-scrollbar,
 [data-mapping-form] textarea.bp-textarea::-webkit-scrollbar { display: none; }
 [data-mapping-wizard] .bp-field > .bp-cluster { min-height: var(--bp-control-height-sm); align-items: center; }
-.bp-card__title { margin: 0; color: var(--bp-color-text-strong); font-size: var(--bp-font-size-md); font-weight: 800; }
+.bp-card__title { margin: 0; color: var(--bp-color-text-strong); font-size: var(--bp-font-size-md); font-weight: 600; }
 .bp-popover__body { padding: var(--bp-space-3); }
 .bp-mobile-nav__label { display: block; width: 100%; max-width: 100%; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
 .bp-form-section-label { margin: var(--bp-space-1) 0 0; }

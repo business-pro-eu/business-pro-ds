@@ -94,7 +94,7 @@
   .bp-kpi__value {
     color: var(--bp-kpi-value-text);
     font-size: clamp(1.5rem, 6vw, 2rem);
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.03em;
   }
 

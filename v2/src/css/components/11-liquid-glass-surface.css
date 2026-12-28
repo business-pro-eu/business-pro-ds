@@ -173,10 +173,8 @@
 .bp-sidebar__label {
   padding: 0 var(--bp-space-3) var(--bp-space-1);
   color: var(--bp-color-text-muted);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .bp-sidebar__nav {
@@ -195,8 +193,8 @@
   background: transparent;
   border: 0;
   border-radius: var(--bp-radius-full);
-  font-size: var(--bp-font-size-sm);
-  font-weight: 550;
+  font-size: var(--bp-font-size-md);
+  font-weight: 400;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
@@ -464,7 +462,7 @@
   .bp-nav-dock .bp-sidebar__search {
     padding-inline: var(--bp-space-2);
     gap: var(--bp-space-2);
-    font-size: 0.8125rem;
+    font-size: var(--bp-font-size-md);
   }
 
   .bp-nav-dock .bp-sidebar__kbd {
@@ -1232,6 +1230,6 @@
 @media (pointer: coarse) {
   .bp-nav-dock:not(.is-open), .bp-chrome-pill { padding: 0; }
   .bp-nav-dock__bar { height: 2.75rem; padding-inline-end: var(--bp-space-3); }
-  .bp-nav-dock__toggle, .bp-chrome-pill :is(.bp-button, .bp-icon-button, .bp-chrome-pill__btn) { min-width: 2.75rem; height: 2.75rem; min-height: 2.75rem; }
-  :is(.bp-action-group, .bp-day-cal__nav, .bp-calendar__nav) .bp-icon-button { position: relative; &::after { content: ""; position: absolute; inset: -0.5rem; } }
+  .bp-nav-dock__toggle, .bp-pagination--inline .bp-icon-button, .bp-chrome-pill :is(.bp-button, .bp-icon-button, .bp-chrome-pill__btn) { min-width: 2.75rem; height: 2.75rem; min-height: 2.75rem; }
+  .bp-action-group .bp-icon-button { position: relative; &::after { content: ""; position: absolute; inset: -0.5rem; } }
 }

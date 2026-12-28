@@ -107,7 +107,7 @@
   }.bp-help,
 .bp-list-card__meta {
     color: var(--bp-color-text-muted);
-    font-size: var(--bp-font-size-xs);
+    font-size: 0.8125rem;
   }
 
   .bp-input,

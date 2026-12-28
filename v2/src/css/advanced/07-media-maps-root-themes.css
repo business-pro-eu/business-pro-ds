@@ -41,7 +41,7 @@
 /* Date picker popup (DD.MM.YYYY): unificat pe suprafața standard DS (--bp-menu-*). */
 .bp-datepicker-popup { width: 19rem; max-width: calc(100vw - 1rem); padding: var(--bp-space-3); color: var(--bp-color-text); background: var(--bp-menu-bg); border: 0; border-radius: var(--bp-menu-radius); box-shadow: var(--bp-sheet-shadow); -webkit-backdrop-filter: var(--bp-sheet-backdrop); backdrop-filter: var(--bp-sheet-backdrop); z-index: calc(var(--bp-z-overlay) + 20); }
 .bp-datepicker-popup .bp-calendar__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.125rem; }
-.bp-datepicker-popup .bp-calendar__cell { display: flex; width: 2.375rem; height: 2.375rem; margin-inline: auto; align-items: center; justify-content: center; border-radius: var(--bp-radius-full); font-size: var(--bp-font-size-xs); font-variant-numeric: tabular-nums; cursor: pointer; }
+.bp-datepicker-popup .bp-calendar__cell { display: flex; width: 2.375rem; height: 2.375rem; margin-inline: auto; align-items: center; justify-content: center; border-radius: var(--bp-radius-full); font-size: 1.25rem; font-variant-numeric: tabular-nums; cursor: pointer; }
 .bp-datepicker-popup .bp-calendar__cell--header { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 600; cursor: default; }
 .bp-datepicker-popup .bp-calendar__cell--interactive:hover { background-color: var(--bp-fill-secondary); }
 .bp-datepicker-popup .bp-calendar__cell--today:not(.bp-calendar__cell--selected) { color: var(--bp-color-brand-text); font-weight: 700; }

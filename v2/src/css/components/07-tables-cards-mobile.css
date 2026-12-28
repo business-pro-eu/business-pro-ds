@@ -135,9 +135,7 @@
     background: transparent;
     white-space: nowrap; /* header labels stay on one line ("Date / Time"); long ones are truncated in fixed tables */
     font-size: var(--bp-font-size-xs);
-    font-weight: 650;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-weight: 600;
   }
 
   .bp-table tbody tr:last-child td {
@@ -286,7 +284,7 @@
 
   .bp-record-card__subtitle {
     color: var(--bp-color-text-muted);
-    font-size: var(--bp-font-size-xs);
+    font-size: 0.8125rem;
     overflow-wrap: anywhere;
   }
 
