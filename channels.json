@@ -2,6 +2,7 @@
   "default": "dev",
   "platforms": {
     "php/crm": "v2",
-    "php/profit": "v2"
+    "php/profit": "v2",
+    "php/sustine": "v2"
   }
 }
