@@ -6633,5 +6633,5 @@
   .bp-nav-dock:not(.is-open), .bp-chrome-pill { padding: 0; }
   .bp-nav-dock__bar { height: 2.75rem; padding-inline-end: var(--bp-space-3); }
   .bp-nav-dock__toggle, .bp-chrome-pill :is(.bp-button, .bp-icon-button, .bp-chrome-pill__btn) { min-width: 2.75rem; height: 2.75rem; min-height: 2.75rem; }
-  :is(.bp-action-group, .bp-day-cal__nav) .bp-icon-button { position: relative; &::after { content: ""; position: absolute; inset: -0.5rem; } }
+  :is(.bp-action-group, .bp-day-cal__nav, .bp-calendar__nav) .bp-icon-button { position: relative; &::after { content: ""; position: absolute; inset: -0.5rem; } }
 }
