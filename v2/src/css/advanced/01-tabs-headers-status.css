@@ -41,7 +41,7 @@
   .bp-page-header--inline > :not(:first-child) {
     display: flex;
     flex: 1 1 auto;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: var(--bp-space-2);
     width: auto;
     max-width: 100%;

@@ -41,7 +41,7 @@
   .bp-page-header--inline > :not(:first-child) {
     display: flex;
     flex: 1 1 auto;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: var(--bp-space-2);
     width: auto;
     max-width: 100%;
@@ -2135,7 +2135,6 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 .bp-record-card:has(> .bp-record-card__parents) > .bp-balance-card { grid-row: 5; }
 .bp-record-card:has(> .bp-record-card__parents) > .bp-record-card__details { grid-template-columns: minmax(0, 1fr) auto; } /* values take what they need, the labels the rest */
 /* Icon buttons next to the page-header buttons (e.g. the danger-zone menu beside "Acțiuni") match their 36px height. */
-.bp-page-header__actions .bp-icon-button { width: var(--bp-control-height-sm); min-width: var(--bp-control-height-sm); height: var(--bp-control-height-sm); min-height: var(--bp-control-height-sm); }
 /* Floating notification centre: a round button fixed at the bottom-right of the screen; with unread items it is brand-coloured, rings its bell now and then and sends out a halo. The panel opens upwards from it. */
 /* Refresh uses the bottom slot. Existing notification centres move up only when a refresh button exists. */
 :is(.bp-floating-notify, .bp-pwa-refresh) {

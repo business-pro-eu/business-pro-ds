@@ -127,6 +127,8 @@ function minifyCss(source) {
       return next === '=' ? '>' : '>';
     })
     .replace(/ !important/g, '!important')
+    // `/` nu cere spații nici în calc(), nici în grid sau culori
+    .replace(/ \/ /g, '/')
     .replace(/;}/g, '}')
     // `0.5rem` → `.5rem` (string-urile și url(...) sunt deja protejate)
     .replace(/([\s:(,]-?)0(?=\.\d)/g, '$1')

@@ -134,7 +134,7 @@
     color: var(--bp-table-header-text);
     background: transparent;
     white-space: nowrap; /* header labels stay on one line ("Date / Time"); long ones are truncated in fixed tables */
-    font-size: var(--bp-font-size-xs);
+    font-size: 0.8125rem;
     font-weight: 600;
   }
 
