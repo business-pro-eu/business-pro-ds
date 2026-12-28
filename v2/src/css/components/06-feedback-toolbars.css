@@ -8,7 +8,7 @@
     background: var(--bp-status-bg);
     border-radius: var(--bp-status-radius);
     font-size: var(--bp-font-size-xs);
-    font-weight: 750;
+    font-weight: 600;
   }
 
   .bp-badge[hidden] {

@@ -2,7 +2,7 @@
   "name": "Business PRO Design System",
   "environment": "dev",
   "version": "20261228-7",
-  "generatedAt": "2026-12-28T20:00:04.402Z",
+  "generatedAt": "2026-12-28T20:05:59.568Z",
   "entrypoints": {
     "css": "assets/css/business-pro.bundle.min.css?v=20261228-7",
     "cssBundle": "assets/css/business-pro.bundle.css?v=20261228-7",
@@ -16,7 +16,7 @@
     {
       "path": "responsive-manifest.json",
       "bytes": 935,
-      "sha256": "4ceaf02e525712270d954a49a16f7b6a0087ed60710ba9d2ca7619bd6d68af29"
+      "sha256": "3bb1e7be238310208ef7a29ca048127804f7dc9f2556d969ea5989527f8f5b94"
     },
     {
       "path": "index.html",
@@ -25,13 +25,13 @@
     },
     {
       "path": "assets/css/business-pro.bundle.min.css",
-      "bytes": 490351,
-      "sha256": "a3f4f2f4edf7464d939102eb4792af55847ef6dcc68755d3c0b4485718531536"
+      "bytes": 490281,
+      "sha256": "6e60dde04f7342ed0c3d72c02a0380e0317691405acc29e91697a369b0b686fe"
     },
     {
       "path": "assets/css/business-pro.bundle.css",
-      "bytes": 590594,
-      "sha256": "7d6013376c49e8b2b1a53fb6d0e926e2816bd4fdbf626390d2963ed5a5447734"
+      "bytes": 590609,
+      "sha256": "5c2ea2a5c474165eff5dea7090e67bbf702a7dab02bab206f470798edf864cd4"
     },
     {
       "path": "assets/css/business-pro.css",
@@ -55,8 +55,8 @@
     },
     {
       "path": "assets/css/components.css",
-      "bytes": 176343,
-      "sha256": "abf52ae0176af18d4269aa1f3a003996349dcb7b56b62c9c15959ce1185c5c2e"
+      "bytes": 176358,
+      "sha256": "7aa64a1f9ad3f58d3d57b50864b769c3ab0d022dd1ae451450d0adad00243371"
     },
     {
       "path": "assets/css/documents.css",

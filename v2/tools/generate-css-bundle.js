@@ -129,6 +129,8 @@ function minifyCss(source) {
     .replace(/;}/g, '}')
     // `0.5rem` → `.5rem` (string-urile și url(...) sunt deja protejate)
     .replace(/([\s:(,]-?)0(?=\.\d)/g, '$1')
+    // `#ffffff` → `#fff` (doar în valori: după spațiu, `:`, `(` sau `,`)
+    .replace(/([\s:(,])#([\da-f])\2([\da-f])\3([\da-f])\4(?![\da-f])/gi, '$1#$2$3$4')
     .trim();
 
   // 3. Restaurează string-urile și url(...) protejate

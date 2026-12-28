@@ -738,7 +738,7 @@
     border: 1px solid transparent;
     border-radius: calc(var(--bp-segmented-radius) - var(--bp-segmented-padding));
     font-size: var(--bp-font-size-sm);
-    font-weight: 650;
+    font-weight: 500;
     cursor: pointer;
     transition: background var(--bp-transition-fast), border-color var(--bp-transition-fast), color var(--bp-transition-fast), box-shadow var(--bp-transition-fast), transform var(--bp-transition-fast);
   }
@@ -764,6 +764,7 @@
   .bp-segmented-control__item[aria-pressed="true"],
   .bp-segmented-control__item[aria-selected="true"],
   .bp-segmented-control__item.is-active {
+    font-weight: 600;
     color: var(--bp-segment-text-selected);
     background: var(--bp-segment-bg-selected);
     border-color: var(--bp-segment-border-selected);
