@@ -967,7 +967,7 @@ select.bp-native-select[hidden],
 .bp-badge--plain:not(.bp-badge--success, .bp-badge--warning, .bp-badge--danger, .bp-badge--info, .bp-badge--brand) { color: var(--bp-color-text-muted); background: var(--bp-color-surface-subtle); }
 
 /* Sub-elemente pentru starea goală. */
-.bp-empty__title { margin: 0; color: var(--bp-color-text-strong); font-size: var(--bp-font-size-md); font-weight: 700; }
+.bp-empty__title { margin: 0; color: var(--bp-color-text-strong); font-size: 1.375rem; font-weight: 700; }
 .bp-empty__text { margin: 0; color: var(--bp-color-text-muted); font-size: var(--bp-font-size-sm); }
 
 /* Container de încărcare inline (text + eventual spinner). */
@@ -1441,10 +1441,10 @@ main[tabindex="-1"]:is(:focus, :focus-visible) { outline: 0; }
     display: none;
   }
   .bp-chrome-pill #bpLoginLangTrigger {
-    width: 2.25rem;
-    min-width: 2.25rem;
-    height: 2.25rem;
-    min-height: 2.25rem;
+    width: var(--bp-icon-button-size);
+    min-width: var(--bp-icon-button-size);
+    height: var(--bp-icon-button-size);
+    min-height: var(--bp-icon-button-size);
   }
 }
 .bp-login-card .bp-button--ghost { justify-self: center; }
@@ -1559,7 +1559,7 @@ input.bp-multiselect__search { width: 100%; min-height: var(--bp-menu-item-heigh
 .bp-segmented-control--tabs { display: inline-flex; align-self: flex-start; gap: var(--bp-space-1); box-shadow: none; }
 .bp-segmented-control--fit { width: fit-content; }
 .bp-segmented-control--center { display: flex; width: fit-content; max-width: 100%; margin-inline: auto; align-self: center; }
-.bp-segmented-control--tabs .bp-segmented-control__item { min-height: 2rem; padding: var(--bp-space-1) var(--bp-space-3); font-size: 0.75rem; border-radius: var(--bp-radius-full); }
+.bp-segmented-control--tabs .bp-segmented-control__item { padding: var(--bp-space-1) var(--bp-space-3); border-radius: var(--bp-radius-full); }
 .bp-form-grid--collapse-hidden:has(> [hidden]) { grid-template-columns: 1fr; }
 .bp-file-drop--single-border { overflow: hidden; }
 .bp-file-drop--single-border .bp-file-drop__target { border: 0; border-radius: 0; }
@@ -1801,6 +1801,7 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   font-size: var(--bp-font-size-md);
   font-weight: 800;
 }
+.bp-list-card__title { font-weight: 600; }
 
 :where(.bp-metric-panel__empty, .bp-metric-panel__loading, .bp-city-card__empty, .bp-combobox__empty) {
   padding: var(--bp-space-3);

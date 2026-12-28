@@ -164,7 +164,7 @@
     --bp-font-size-md: 1.0625rem; /* Body iOS 27: 17pt */
     --bp-font-size-lg: 1.125rem;
     --bp-font-size-xl: 1.25rem;
-    --bp-font-size-2xl: clamp(1.625rem, 1.3rem + 1.4vw, 2.125rem);
+    --bp-font-size-2xl: 2.125rem;
     --bp-line-height-tight: 1.2;
     --bp-line-height-normal: 1.5;
 

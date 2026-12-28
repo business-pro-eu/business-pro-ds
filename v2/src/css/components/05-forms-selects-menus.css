@@ -362,7 +362,7 @@
     background: transparent;
     border: 0;
     border-radius: var(--bp-menu-item-radius);
-    font-size: var(--bp-font-size-sm);
+    font-size: var(--bp-font-size-md);
     line-height: 1.2;
     text-align: left;
   }
