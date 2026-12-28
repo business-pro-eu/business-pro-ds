@@ -2,6 +2,7 @@
   "default": "dev",
   "platforms": {
     "php/crm": "v2",
+    "php/domain-tools": "v2",
     "php/idp": "v2",
     "php/profit": "v2",
     "php/family-hub": "v2",
