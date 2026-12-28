@@ -1148,7 +1148,7 @@
     border: 1px solid transparent;
     border-radius: calc(var(--bp-segmented-radius) - var(--bp-segmented-padding));
     font-size: var(--bp-font-size-sm);
-    font-weight: 650;
+    font-weight: 500;
     cursor: pointer;
     transition: background var(--bp-transition-fast), border-color var(--bp-transition-fast), color var(--bp-transition-fast), box-shadow var(--bp-transition-fast), transform var(--bp-transition-fast);
   }
@@ -1174,6 +1174,7 @@
   .bp-segmented-control__item[aria-pressed="true"],
   .bp-segmented-control__item[aria-selected="true"],
   .bp-segmented-control__item.is-active {
+    font-weight: 600;
     color: var(--bp-segment-text-selected);
     background: var(--bp-segment-bg-selected);
     border-color: var(--bp-segment-border-selected);
@@ -2924,7 +2925,7 @@
     background: var(--bp-status-bg);
     border-radius: var(--bp-status-radius);
     font-size: var(--bp-font-size-xs);
-    font-weight: 750;
+    font-weight: 600;
   }
 
   .bp-badge[hidden] {
@@ -5841,10 +5842,6 @@
     gap: 0.25rem;
   }
 
-  .bp-nav-dock__brand .bp-theme-logo__image {
-    height: 0.72rem;
-  }
-
   .bp-chrome-pill__bar {
     gap: 0;
   }
@@ -6376,7 +6373,7 @@
   margin: 0;
   color: var(--bp-color-text-strong);
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
@@ -6629,6 +6626,6 @@
 @media (pointer: coarse) {
   .bp-nav-dock:not(.is-open), .bp-chrome-pill { padding: 0; }
   .bp-nav-dock__bar { height: 2.75rem; padding-inline-end: var(--bp-space-3); }
-  .bp-nav-dock__toggle, .bp-pagination--inline .bp-icon-button, .bp-chrome-pill :is(.bp-button, .bp-icon-button, .bp-chrome-pill__btn) { min-width: 2.75rem; height: 2.75rem; min-height: 2.75rem; }
-  .bp-action-group .bp-icon-button { position: relative; &::after { content: ""; position: absolute; inset: -0.5rem; } }
+  .bp-nav-dock__toggle, .bp-pagination--inline .bp-icon-button, .bp-rich-editor__button, .bp-chrome-pill__close, .bp-chrome-pill :is(.bp-button, .bp-icon-button, .bp-chrome-pill__btn) { min-width: 2.75rem; height: 2.75rem; min-height: 2.75rem; }
+  :is(.bp-action-group .bp-icon-button, .bp-toast__close, .bp-chip-remove, .bp-header-profile__logout) { position: relative; &::after { content: ""; position: absolute; inset: -8px; } }
 }
