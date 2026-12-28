@@ -27,8 +27,6 @@
     .bp-toast,
     .bp-pwa-install,
     .bp-pwa-install__icon,
-    .bp-nav-dock,
-    .bp-chrome-pill,
     .bp-setting-tile,
     .bp-choice-card,
     .bp-datepicker-popup,
@@ -337,6 +335,7 @@
 }
 
 .bp-nav-dock.is-open {
+  min-width: 12rem;
   z-index: calc(var(--bp-z-overlay) + 4);
   max-height: calc(100dvh - (2 * var(--bp-space-4)));
   background: var(--bp-sheet-bg);

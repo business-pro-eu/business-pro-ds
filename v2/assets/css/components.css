@@ -909,7 +909,6 @@
   .bp-icon-button--warning { --bp-ib-fg: var(--bp-color-warning-600); --bp-ib-hover-fg: var(--bp-icon-button-icon); }
   .bp-icon-button--neutral { color: var(--bp-color-text-muted); background: var(--bp-fill-tertiary); }
 
-  .bp-modal__header .bp-icon-button { min-height: var(--bp-control-height-sm); flex: none; }
 
   @media (prefers-reduced-motion: no-preference) {
     .bp-icon-button:active:not(:disabled) { transform: scale(0.92); }
@@ -2251,7 +2250,7 @@
     border-radius: var(--bp-input-radius);
     outline: none;
     caret-color: var(--bp-color-brand-500);
-    font-size: 1rem;
+    font-size: var(--bp-font-size-md);
     transition: background var(--bp-transition-fast), border-color var(--bp-transition-fast), box-shadow var(--bp-transition-fast), opacity var(--bp-transition-fast);
   }
 
@@ -2275,6 +2274,8 @@
     padding-block: var(--bp-space-3);
     resize: vertical;
   }
+
+  .bp-field { --bp-input-height: var(--bp-field-height); }
 
   .bp-input::placeholder,
   .bp-textarea::placeholder {
@@ -5429,8 +5430,6 @@
     .bp-toast,
     .bp-pwa-install,
     .bp-pwa-install__icon,
-    .bp-nav-dock,
-    .bp-chrome-pill,
     .bp-setting-tile,
     .bp-choice-card,
     .bp-datepicker-popup,
@@ -5739,6 +5738,7 @@
 }
 
 .bp-nav-dock.is-open {
+  min-width: 12rem;
   z-index: calc(var(--bp-z-overlay) + 4);
   max-height: calc(100dvh - (2 * var(--bp-space-4)));
   background: var(--bp-sheet-bg);

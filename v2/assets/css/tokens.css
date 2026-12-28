@@ -161,7 +161,7 @@
     --bp-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
     --bp-font-size-xs: 0.75rem;
     --bp-font-size-sm: 0.875rem;
-    --bp-font-size-md: 1rem;
+    --bp-font-size-md: 1.0625rem; /* Body iOS 27: 17pt */
     --bp-font-size-lg: 1.125rem;
     --bp-font-size-xl: 1.25rem;
     --bp-font-size-2xl: clamp(1.625rem, 1.3rem + 1.4vw, 2.125rem);
@@ -276,6 +276,7 @@
     --bp-mobile-nav-item-bg-active: var(--bp-tab-pill-bg);
     --bp-mobile-nav-item-text-active: var(--bp-color-brand-text);
     --bp-input-height: var(--bp-control-height-md);
+    --bp-field-height: 3.25rem; /* câmp de formular iOS 27: 52pt; pe desktop cu mouse rămâne compact */
     --bp-input-radius: var(--bp-radius-full);
     --bp-textarea-radius: var(--bp-radius-lg);
     --bp-form-grid-gap: var(--bp-space-4);
@@ -877,6 +878,7 @@
     --bp-control-height-sm: 2.25rem;
     --bp-control-height-md: 2.5rem;
     --bp-icon-button-size: 2.25rem;
+    --bp-field-height: var(--bp-control-height-md);
     --bp-menu-item-height: 2.375rem;
     --bp-button-padding-inline: var(--bp-space-4);
     --bp-card-padding: var(--bp-space-5);
