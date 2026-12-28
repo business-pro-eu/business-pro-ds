@@ -126,6 +126,7 @@ function minifyCss(source) {
       const next = str[offset + match.length] || '';
       return next === '=' ? '>' : '>';
     })
+    .replace(/ !important/g, '!important')
     .replace(/;}/g, '}')
     // `0.5rem` → `.5rem` (string-urile și url(...) sunt deja protejate)
     .replace(/([\s:(,]-?)0(?=\.\d)/g, '$1')
@@ -137,6 +138,6 @@ function minifyCss(source) {
   return collapsed.replace(/\u0000(\d+)\u0000/g, (_, idx) => placeholders[Number(idx)]);
 }
 
-const minified = `/* Business PRO DS ${version} — generat de tools/generate-css-bundle.js */\n${minifyCss(bundle)}\n`;
+const minified = `/* Business PRO DS ${version} */\n${minifyCss(bundle)}\n`;
 fs.writeFileSync(path.join(cssRoot, 'business-pro.bundle.min.css'), minified);
 console.log(`Generated assets/css/business-pro.bundle.min.css for DS ${version}.`);
