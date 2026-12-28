@@ -1110,7 +1110,8 @@
     syncInputActionWrap(w);
   }
 
-  const enhanceInputActions = (r = D) => each(r, '.bp-input-action', enhanceInputActionWrap);
+  // declarație, nu const: e folosită mai sus, în 05 (nodeEnhancers), la încărcarea scriptului
+  function enhanceInputActions(r = D) { each(r, '.bp-input-action', enhanceInputActionWrap); }
 
   ['input', 'change'].forEach((ev) => on(D, ev, (e) => {
     const w = asEl(e.target)?.closest('.bp-input-action');
