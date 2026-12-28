@@ -499,7 +499,6 @@
   .bp-icon-button--warning { --bp-ib-fg: var(--bp-color-warning-600); --bp-ib-hover-fg: var(--bp-icon-button-icon); }
   .bp-icon-button--neutral { color: var(--bp-color-text-muted); background: var(--bp-fill-tertiary); }
 
-  .bp-modal__header .bp-icon-button { min-height: var(--bp-control-height-sm); flex: none; }
 
   @media (prefers-reduced-motion: no-preference) {
     .bp-icon-button:active:not(:disabled) { transform: scale(0.92); }
