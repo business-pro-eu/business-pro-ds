@@ -4580,7 +4580,7 @@
     background: var(--bp-alert-info-bg);
     border: 1px solid var(--bp-alert-info-border);
     border-radius: var(--bp-alert-radius);
-    font-size: var(--bp-font-size-sm);
+    font-size: 0.9375rem;
     line-height: var(--bp-line-height-normal);
   }
 
@@ -4859,7 +4859,7 @@
   .bp-table-cell__title {
     display: block;
     color: var(--bp-color-text-strong);
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
   }
 
@@ -4935,7 +4935,7 @@
   .bp-table--compact {
     --bp-table-cell-padding-y: var(--bp-space-4);
     --bp-table-cell-padding-x: var(--bp-space-2);
-    font-size: var(--bp-font-size-xs);
+    font-size: 0.8125rem;
   }
 
   .bp-table--compact td.bp-text-small,
@@ -5079,7 +5079,7 @@
     /* A long label wraps instead of taking the whole row: the value keeps at least 38% (with a shorter limit it broke one letter per line on phones). */
     grid-template-columns: fit-content(62%) minmax(0, 1fr);
     gap: var(--bp-space-2) var(--bp-space-3);
-    font-size: var(--bp-font-size-sm);
+    font-size: 0.9375rem;
   }
 
   .bp-record-card__details dt {
@@ -6158,10 +6158,6 @@
       flex: 0 0 auto;
     }
 
-    .bp-data-toolbar:has(.bp-pagination-controls) {
-      flex-wrap: nowrap;
-    }
-
     .bp-data-toolbar > [data-bp-mobile-filter-source] {
       display: none;
     }
@@ -6169,7 +6165,7 @@
     .bp-data-toolbar .bp-search-box--toolbar {
       margin-left: 0;
       min-width: 0;
-      flex: 1 1 5rem;
+      flex: 1 1 10rem;
     }
 
     .bp-data-toolbar .bp-mobile-filter-trigger {
@@ -8207,8 +8203,8 @@
   .bp-nav-dock:not(.is-open), .bp-chrome-pill { padding: 0; }
   .bp-nav-dock__bar { height: 2.75rem; padding-inline-end: var(--bp-space-3); }
   .bp-nav-dock__toggle, .bp-pagination--inline .bp-icon-button, .bp-rich-editor__button, .bp-chrome-pill__close, .bp-chrome-pill :is(.bp-button, .bp-icon-button, .bp-chrome-pill__btn) { min-width: 2.75rem; height: 2.75rem; min-height: 2.75rem; }
-  :is(.bp-action-group .bp-icon-button, .bp-toast__close, .bp-chip-remove, .bp-header-profile__logout, .bp-section-group__head .bp-button--ghost, .bp-badge--action, a.bp-segmented-control__item, a.bp-nav-dock__brand) { position: relative; &::after { content: ""; position: absolute; inset: -8px; } }
-  a.bp-segmented-control__item::after { inset: -10px 0; }
+  :is(.bp-action-group .bp-icon-button, .bp-toast__close, .bp-chip-remove, .bp-header-profile__logout, .bp-section-group__head .bp-button--ghost, .bp-badge--action, .bp-segmented-control__item, .bp-button--xs, .bp-icon-button--sm, a.bp-nav-dock__brand) { position: relative; &::after { content: ""; position: absolute; inset: -8px; } }
+  .bp-segmented-control__item::after { inset: -10px 0; }
 }
 }
 
@@ -8976,12 +8972,12 @@ select.bp-native-select[hidden],
 .bp-choice-toggle:has(input:checked) { border-color: var(--bp-color-brand-500); background: var(--bp-color-brand-50); }
 .bp-choice-toggle__label { min-width: 0; overflow: hidden; font-size: var(--bp-font-size-sm); font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 .bp-choice-toggle__switch { min-height: auto; flex: 0 0 auto; }
-.bp-setting-row__label { display: inline-flex; align-items: center; gap: var(--bp-space-2); color: var(--bp-color-text-strong); font-size: var(--bp-font-size-sm); font-weight: 750; }
+.bp-setting-row__label { display: inline-flex; align-items: center; gap: var(--bp-space-2); color: var(--bp-color-text-strong); font-size: var(--bp-font-size-md); font-weight: 600; }
 /* Titles of the cards inside a page (record cards of the profile checklists, alert cards of the dashboard): the same size as the labels of the settings tiles.
    Opt-in on the shell: <body class="bp-root bp-root--inner-titles">. The big figures of a card (bp-text-lg) keep their size. */
 .bp-root--inner-titles .bp-record-card strong:not(.bp-text-lg),
 .bp-root--inner-titles .bp-record-card .bp-table-cell__title,
-.bp-root--inner-titles .bp-list-card__title { color: var(--bp-color-text-strong); font-size: var(--bp-font-size-sm); font-weight: 750; line-height: 1.5; }
+.bp-root--inner-titles .bp-list-card__title { color: var(--bp-color-text-strong); font-size: var(--bp-font-size-md); font-weight: 600; line-height: 1.5; }
 .bp-input-unit { display: flex; height: 2.25rem; flex-shrink: 0; align-items: center; overflow: hidden; background: var(--bp-field-bg); border: 1px solid var(--bp-field-border); border-radius: var(--bp-input-radius, var(--bp-radius-lg)); }
 .bp-input-unit:focus-within { background: var(--bp-field-bg-focus); border-color: var(--bp-field-border-focus); }
 .bp-input-unit__input { width: 5.5rem; height: 100%; min-height: unset; padding: 0 var(--bp-space-2); color: var(--bp-color-text); background: transparent; border: 0; border-radius: 0; box-shadow: none; font-variant-numeric: tabular-nums; text-align: right; outline: 0; }
@@ -9152,7 +9148,7 @@ select.bp-native-select[hidden],
 /* ── Goluri DS descoperite la triajul claselor bp-* din platforme ────────── */
 
 /* Variante de dimensiune pentru controale. */
-.bp-button--xs { min-height: 1.75rem; padding-inline: var(--bp-space-2); font-size: var(--bp-font-size-xs); }
+.bp-button--xs { min-height: 1.75rem; padding-inline: var(--bp-space-2); font-size: 0.9375rem; }
 .bp-input--sm, .bp-select--sm { min-height: var(--bp-control-height-sm); font-size: var(--bp-font-size-sm); }
 .bp-badge--sm { min-height: 1.35rem; padding-inline: var(--bp-space-1); font-size: .65rem; }
 
@@ -9208,7 +9204,7 @@ select.bp-native-select[hidden],
 
 /* Sub-elemente pentru starea goală. */
 .bp-empty__title { margin: 0; color: var(--bp-color-text-strong); font-size: 1.375rem; font-weight: 700; }
-.bp-empty__text { margin: 0; color: var(--bp-color-text-muted); font-size: var(--bp-font-size-sm); }
+.bp-empty__text { margin: 0; color: var(--bp-color-text-muted); font-size: 0.9375rem; }
 
 /* Container de încărcare inline (text + eventual spinner). */
 .bp-loading { display: flex; padding: var(--bp-space-6); align-items: center; justify-content: center; gap: var(--bp-space-2); color: var(--bp-color-text-muted); font-size: var(--bp-font-size-sm); }

@@ -47,7 +47,7 @@
 
 /* Sub-elemente pentru starea goală. */
 .bp-empty__title { margin: 0; color: var(--bp-color-text-strong); font-size: 1.375rem; font-weight: 700; }
-.bp-empty__text { margin: 0; color: var(--bp-color-text-muted); font-size: var(--bp-font-size-sm); }
+.bp-empty__text { margin: 0; color: var(--bp-color-text-muted); font-size: 0.9375rem; }
 
 /* Container de încărcare inline (text + eventual spinner). */
 .bp-loading { display: flex; padding: var(--bp-space-6); align-items: center; justify-content: center; gap: var(--bp-space-2); color: var(--bp-color-text-muted); font-size: var(--bp-font-size-sm); }

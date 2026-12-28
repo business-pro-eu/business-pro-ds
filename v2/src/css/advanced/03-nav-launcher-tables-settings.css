@@ -188,12 +188,12 @@
 .bp-choice-toggle:has(input:checked) { border-color: var(--bp-color-brand-500); background: var(--bp-color-brand-50); }
 .bp-choice-toggle__label { min-width: 0; overflow: hidden; font-size: var(--bp-font-size-sm); font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 .bp-choice-toggle__switch { min-height: auto; flex: 0 0 auto; }
-.bp-setting-row__label { display: inline-flex; align-items: center; gap: var(--bp-space-2); color: var(--bp-color-text-strong); font-size: var(--bp-font-size-sm); font-weight: 750; }
+.bp-setting-row__label { display: inline-flex; align-items: center; gap: var(--bp-space-2); color: var(--bp-color-text-strong); font-size: var(--bp-font-size-md); font-weight: 600; }
 /* Titles of the cards inside a page (record cards of the profile checklists, alert cards of the dashboard): the same size as the labels of the settings tiles.
    Opt-in on the shell: <body class="bp-root bp-root--inner-titles">. The big figures of a card (bp-text-lg) keep their size. */
 .bp-root--inner-titles .bp-record-card strong:not(.bp-text-lg),
 .bp-root--inner-titles .bp-record-card .bp-table-cell__title,
-.bp-root--inner-titles .bp-list-card__title { color: var(--bp-color-text-strong); font-size: var(--bp-font-size-sm); font-weight: 750; line-height: 1.5; }
+.bp-root--inner-titles .bp-list-card__title { color: var(--bp-color-text-strong); font-size: var(--bp-font-size-md); font-weight: 600; line-height: 1.5; }
 .bp-input-unit { display: flex; height: 2.25rem; flex-shrink: 0; align-items: center; overflow: hidden; background: var(--bp-field-bg); border: 1px solid var(--bp-field-border); border-radius: var(--bp-input-radius, var(--bp-radius-lg)); }
 .bp-input-unit:focus-within { background: var(--bp-field-bg-focus); border-color: var(--bp-field-border-focus); }
 .bp-input-unit__input { width: 5.5rem; height: 100%; min-height: unset; padding: 0 var(--bp-space-2); color: var(--bp-color-text); background: transparent; border: 0; border-radius: 0; box-shadow: none; font-variant-numeric: tabular-nums; text-align: right; outline: 0; }
@@ -364,7 +364,7 @@
 /* ── Goluri DS descoperite la triajul claselor bp-* din platforme ────────── */
 
 /* Variante de dimensiune pentru controale. */
-.bp-button--xs { min-height: 1.75rem; padding-inline: var(--bp-space-2); font-size: var(--bp-font-size-xs); }
+.bp-button--xs { min-height: 1.75rem; padding-inline: var(--bp-space-2); font-size: 0.9375rem; }
 .bp-input--sm, .bp-select--sm { min-height: var(--bp-control-height-sm); font-size: var(--bp-font-size-sm); }
 .bp-badge--sm { min-height: 1.35rem; padding-inline: var(--bp-space-1); font-size: .65rem; }
 

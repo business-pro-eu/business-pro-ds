@@ -79,7 +79,7 @@
   .bp-table-cell__title {
     display: block;
     color: var(--bp-color-text-strong);
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
   }
 
@@ -155,7 +155,7 @@
   .bp-table--compact {
     --bp-table-cell-padding-y: var(--bp-space-4);
     --bp-table-cell-padding-x: var(--bp-space-2);
-    font-size: var(--bp-font-size-xs);
+    font-size: 0.8125rem;
   }
 
   .bp-table--compact td.bp-text-small,
@@ -299,7 +299,7 @@
     /* A long label wraps instead of taking the whole row: the value keeps at least 38% (with a shorter limit it broke one letter per line on phones). */
     grid-template-columns: fit-content(62%) minmax(0, 1fr);
     gap: var(--bp-space-2) var(--bp-space-3);
-    font-size: var(--bp-font-size-sm);
+    font-size: 0.9375rem;
   }
 
   .bp-record-card__details dt {

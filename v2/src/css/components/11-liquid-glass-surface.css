@@ -1233,6 +1233,6 @@
   .bp-nav-dock:not(.is-open), .bp-chrome-pill { padding: 0; }
   .bp-nav-dock__bar { height: 2.75rem; padding-inline-end: var(--bp-space-3); }
   .bp-nav-dock__toggle, .bp-pagination--inline .bp-icon-button, .bp-rich-editor__button, .bp-chrome-pill__close, .bp-chrome-pill :is(.bp-button, .bp-icon-button, .bp-chrome-pill__btn) { min-width: 2.75rem; height: 2.75rem; min-height: 2.75rem; }
-  :is(.bp-action-group .bp-icon-button, .bp-toast__close, .bp-chip-remove, .bp-header-profile__logout, .bp-section-group__head .bp-button--ghost, .bp-badge--action, a.bp-segmented-control__item, a.bp-nav-dock__brand) { position: relative; &::after { content: ""; position: absolute; inset: -8px; } }
-  a.bp-segmented-control__item::after { inset: -10px 0; }
+  :is(.bp-action-group .bp-icon-button, .bp-toast__close, .bp-chip-remove, .bp-header-profile__logout, .bp-section-group__head .bp-button--ghost, .bp-badge--action, .bp-segmented-control__item, .bp-button--xs, .bp-icon-button--sm, a.bp-nav-dock__brand) { position: relative; &::after { content: ""; position: absolute; inset: -8px; } }
+  .bp-segmented-control__item::after { inset: -10px 0; }
 }

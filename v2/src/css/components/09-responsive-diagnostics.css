@@ -142,10 +142,6 @@
       flex: 0 0 auto;
     }
 
-    .bp-data-toolbar:has(.bp-pagination-controls) {
-      flex-wrap: nowrap;
-    }
-
     .bp-data-toolbar > [data-bp-mobile-filter-source] {
       display: none;
     }
@@ -153,7 +149,7 @@
     .bp-data-toolbar .bp-search-box--toolbar {
       margin-left: 0;
       min-width: 0;
-      flex: 1 1 5rem;
+      flex: 1 1 10rem;
     }
 
     .bp-data-toolbar .bp-mobile-filter-trigger {

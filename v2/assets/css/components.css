@@ -3012,7 +3012,7 @@
     background: var(--bp-alert-info-bg);
     border: 1px solid var(--bp-alert-info-border);
     border-radius: var(--bp-alert-radius);
-    font-size: var(--bp-font-size-sm);
+    font-size: 0.9375rem;
     line-height: var(--bp-line-height-normal);
   }
 
@@ -3291,7 +3291,7 @@
   .bp-table-cell__title {
     display: block;
     color: var(--bp-color-text-strong);
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
   }
 
@@ -3367,7 +3367,7 @@
   .bp-table--compact {
     --bp-table-cell-padding-y: var(--bp-space-4);
     --bp-table-cell-padding-x: var(--bp-space-2);
-    font-size: var(--bp-font-size-xs);
+    font-size: 0.8125rem;
   }
 
   .bp-table--compact td.bp-text-small,
@@ -3511,7 +3511,7 @@
     /* A long label wraps instead of taking the whole row: the value keeps at least 38% (with a shorter limit it broke one letter per line on phones). */
     grid-template-columns: fit-content(62%) minmax(0, 1fr);
     gap: var(--bp-space-2) var(--bp-space-3);
-    font-size: var(--bp-font-size-sm);
+    font-size: 0.9375rem;
   }
 
   .bp-record-card__details dt {
@@ -4590,10 +4590,6 @@
       flex: 0 0 auto;
     }
 
-    .bp-data-toolbar:has(.bp-pagination-controls) {
-      flex-wrap: nowrap;
-    }
-
     .bp-data-toolbar > [data-bp-mobile-filter-source] {
       display: none;
     }
@@ -4601,7 +4597,7 @@
     .bp-data-toolbar .bp-search-box--toolbar {
       margin-left: 0;
       min-width: 0;
-      flex: 1 1 5rem;
+      flex: 1 1 10rem;
     }
 
     .bp-data-toolbar .bp-mobile-filter-trigger {
@@ -6639,6 +6635,6 @@
   .bp-nav-dock:not(.is-open), .bp-chrome-pill { padding: 0; }
   .bp-nav-dock__bar { height: 2.75rem; padding-inline-end: var(--bp-space-3); }
   .bp-nav-dock__toggle, .bp-pagination--inline .bp-icon-button, .bp-rich-editor__button, .bp-chrome-pill__close, .bp-chrome-pill :is(.bp-button, .bp-icon-button, .bp-chrome-pill__btn) { min-width: 2.75rem; height: 2.75rem; min-height: 2.75rem; }
-  :is(.bp-action-group .bp-icon-button, .bp-toast__close, .bp-chip-remove, .bp-header-profile__logout, .bp-section-group__head .bp-button--ghost, .bp-badge--action, a.bp-segmented-control__item, a.bp-nav-dock__brand) { position: relative; &::after { content: ""; position: absolute; inset: -8px; } }
-  a.bp-segmented-control__item::after { inset: -10px 0; }
+  :is(.bp-action-group .bp-icon-button, .bp-toast__close, .bp-chip-remove, .bp-header-profile__logout, .bp-section-group__head .bp-button--ghost, .bp-badge--action, .bp-segmented-control__item, .bp-button--xs, .bp-icon-button--sm, a.bp-nav-dock__brand) { position: relative; &::after { content: ""; position: absolute; inset: -8px; } }
+  .bp-segmented-control__item::after { inset: -10px 0; }
 }

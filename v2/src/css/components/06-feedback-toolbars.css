@@ -93,7 +93,7 @@
     background: var(--bp-alert-info-bg);
     border: 1px solid var(--bp-alert-info-border);
     border-radius: var(--bp-alert-radius);
-    font-size: var(--bp-font-size-sm);
+    font-size: 0.9375rem;
     line-height: var(--bp-line-height-normal);
   }
 
