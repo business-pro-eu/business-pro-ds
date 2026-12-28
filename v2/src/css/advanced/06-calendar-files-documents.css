@@ -221,6 +221,7 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   font-size: var(--bp-font-size-md);
   font-weight: 800;
 }
+.bp-list-card__title { font-weight: 600; }
 
 :where(.bp-metric-panel__empty, .bp-metric-panel__loading, .bp-city-card__empty, .bp-combobox__empty) {
   padding: var(--bp-space-3);

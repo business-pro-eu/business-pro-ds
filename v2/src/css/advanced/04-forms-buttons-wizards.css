@@ -46,7 +46,7 @@
 .bp-badge--plain:not(.bp-badge--success, .bp-badge--warning, .bp-badge--danger, .bp-badge--info, .bp-badge--brand) { color: var(--bp-color-text-muted); background: var(--bp-color-surface-subtle); }
 
 /* Sub-elemente pentru starea goală. */
-.bp-empty__title { margin: 0; color: var(--bp-color-text-strong); font-size: var(--bp-font-size-md); font-weight: 700; }
+.bp-empty__title { margin: 0; color: var(--bp-color-text-strong); font-size: 1.375rem; font-weight: 700; }
 .bp-empty__text { margin: 0; color: var(--bp-color-text-muted); font-size: var(--bp-font-size-sm); }
 
 /* Container de încărcare inline (text + eventual spinner). */

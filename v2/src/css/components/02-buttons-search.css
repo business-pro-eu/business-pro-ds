@@ -731,7 +731,7 @@
   }
 
   .bp-segmented-control__item {
-    min-height: calc(var(--bp-control-height-md) - (2 * var(--bp-segmented-padding)));
+    min-height: 1.625rem;
     padding-inline: var(--bp-space-3);
     color: var(--bp-segment-text);
     background: var(--bp-segment-bg);
@@ -791,12 +791,10 @@
   }
 
   .bp-segmented-control--soft .bp-segmented-control__item {
-    min-height: 2rem;
     padding: var(--bp-space-1) var(--bp-space-2);
     background: var(--bp-segment-bg);
     border: 1px solid transparent;
     border-radius: calc(var(--bp-segmented-radius) - var(--bp-segmented-padding));
-    font-size: 0.75rem;
     box-shadow: none;
   }
 

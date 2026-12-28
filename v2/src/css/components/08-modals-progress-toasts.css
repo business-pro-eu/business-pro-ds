@@ -405,7 +405,6 @@
 
   .bp-overflow__item {
     gap: var(--bp-space-2);
-    font-size: var(--bp-font-size-sm);
   }
 
   .bp-overflow__item--danger {
