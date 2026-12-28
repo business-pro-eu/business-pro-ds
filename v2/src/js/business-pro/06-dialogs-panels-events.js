@@ -19,17 +19,15 @@
   }
 
   function confirmDialog({ title = '', message = '', confirmLabel = 'Confirmă', cancelLabel = 'Anulează', danger = false } = {}) {
-    return new Promise((resolve) => {
-      const b = mk('div', 'bp-modal-backdrop'), d = mk('section', 'bp-modal bp-modal--compact', { role: 'alertdialog', 'aria-modal': 'true', 'aria-describedby': 'bpConfirmMessage', ...(title ? { 'aria-labelledby': 'bpConfirmTitle' } : {}) });
-      b.hidden = true;
-      if (title) d.append(mk('header', 'bp-modal__header', 0, mk('div', '', 0, mk('h2', 'bp-heading-2', { id: 'bpConfirmTitle' }, title)), mk('button', 'bp-icon-button', { type: 'button', 'data-bp-dialog-close': '', 'aria-label': 'Închide' }, bpIcon('bp-icon--x'))));
-      const ca = mk('button', 'bp-button', { type: 'button' }, cancelLabel), ok = mk('button', `bp-button${danger ? ' bp-button--danger' : ''}`, { type: 'button' }, confirmLabel);
-      d.append(mk('div', 'bp-modal__body', 0, mk('p', '', { id: 'bpConfirmMessage' }, message)), mk('footer', 'bp-modal__footer', 0, ca, ok));
-      b.append(d);
+    return new Promise((r) => {
+      let done;
+      const fin = (v) => { if (!done) { done = 1; r(v); } };
+      const ca = mk('button', 'bp-button bp-button--secondary', { type: 'button' }, cancelLabel), ok = mk('button', `bp-button${danger ? ' bp-button--danger' : ''}`, { type: 'button' }, confirmLabel);
+      const b = mk('div', 'bp-modal-backdrop', { hidden: '' }, mk('section', 'bp-modal bp-modal--alert', { role: 'alertdialog', 'aria-modal': 'true', 'aria-describedby': 'bpConfirmMessage', ...(title && { 'aria-labelledby': 'bpConfirmTitle' }) },
+        mk('div', 'bp-modal__alert-copy', 0, ...(title ? [mk('h2', 'bp-modal__alert-title', { id: 'bpConfirmTitle' }, title)] : []), mk('p', 'bp-modal__alert-msg', { id: 'bpConfirmMessage' }, message)),
+        mk('div', 'bp-modal__alert-actions', 0, ca, ok)));
       D.body.append(b);
-      let done = false;
-      const fin = (v) => { if (!done) { done = true; resolve(v); } };
-      b._bpBeforeClose = () => { fin(false); setTimeout(() => b.remove(), 0); };
+      b._bpBeforeClose = () => { fin(false); setTimeout(() => b.remove()); };
       on(ca, 'click', () => closeDialog(b));
       on(ok, 'click', () => { fin(true); closeDialog(b); });
       openDialog(b);
@@ -49,8 +47,7 @@
       dock.hidden = ftr.hidden = cnt.hidden = true;
       dock.append(cls, ...sources, ftr);
       const host = t.parentElement;
-      if (host?.closest?.('.bp-data-toolbar')) host.prepend(slot);
-      else t.before(slot);
+      host?.closest?.('.bp-data-toolbar') ? host.prepend(slot) : t.before(slot);
       t.append(cnt);
       if (!$(t, '.bp-filter-trigger__chevron')) t.append(bpIcon('bp-icon--chevron-down', 'bp-filter-trigger__chevron'));
       slot.append(t, dock);
@@ -73,7 +70,7 @@
       if (mobMQ) on(mobMQ, 'change', syncDock);
       syncDock();
       const mo = new MutationObserver(syncDock);
-      sources.forEach((s) => mo.observe(s, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'hidden', 'style'] }));
+      sources.forEach((s) => mo.observe(s, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: 'class aria-pressed hidden style'.split(' ') }));
       ra(t, 'data-bp-mobile-filter-open');
       t.dataset.bpMenuToggle = `#${id}`;
       attr(t, { 'aria-controls': id, 'aria-haspopup': 'true', 'aria-expanded': 'false' });
@@ -105,7 +102,7 @@
     const legacy = event.target.closest('[aria-controls],.nav-dropdown>[data-menu]');
     if (legacy && !legacy.closest('[data-bp-menu-toggle]')) {
       const id = ga(legacy, 'aria-controls') || '', m = id ? D.getElementById(id) : $(legacy.closest('.nav-dropdown'), '.nav-dropdown-menu');
-      if (m?.matches?.('.bp-filter-dropdown__menu,.bp-menu-toggle-state,.nav-dropdown-menu')) { closeAllDropdowns(m); requestAnimationFrame(positionOpenDropdowns); setTimeout(positionOpenDropdowns, 0); }
+      if (m?.matches?.('.bp-filter-dropdown__menu,.bp-menu-toggle-state,.nav-dropdown-menu')) { closeAllDropdowns(m); requestAnimationFrame(positionOpenDropdowns); }
     }
     const ft = event.target.closest('[data-bp-menu-toggle]');
     const m = ft?.dataset.bpMenuToggle ? $(D, ft.dataset.bpMenuToggle) : null;
@@ -130,7 +127,7 @@
   const proxyCell = (el) => D.getElementById(el.closest('[data-bp-cards-for]')?.dataset.bpCardsFor || '')?.tBodies?.[0]?.rows?.[+(el.closest('[data-bp-table-row]')?.dataset.bpTableRow ?? -1)]?.cells?.[+(el.closest('[data-bp-proxy-cell]')?.dataset.bpProxyCell ?? -1)];
 
   on(D, 'click', (event) => {
-    const t = event.target, cl = (s) => t.closest(s), tc = cl('.bp-menu-portal') ? null : cl('[data-bp-cards-for] [data-bp-proxy-cell]');
+    const t = event.target, cl = (s) => t.closest(s), tc = !cl('.bp-menu-portal') && cl('[data-bp-cards-for] [data-bp-proxy-cell]');
     if (tc) {
       const cell = proxyCell(tc), inter = cl('[data-bp-proxy-interactive]');
       if (cell) {
@@ -143,16 +140,12 @@
       return;
     }
     if (cl('[data-bp-theme-toggle]')) return setTheme(resolvedTheme() === 'dark' ? 'light' : 'dark');
-    const pw = cl('[data-bp-password-toggle]');
-    if (pw) {
-      const inp = $(D, pw.dataset.bpPasswordToggle);
-      if (inp) {
-        const show = inp.type === 'password', lbl = show ? 'Ascunde parola' : 'Afișează parola', i = $(pw, '.bp-icon');
-        inp.type = show ? 'text' : 'password';
-        attr(pw, { 'aria-pressed': String(show), 'aria-label': lbl, title: lbl });
-        i?.classList.toggle('bp-icon--eye', !show);
-        i?.classList.toggle('bp-icon--eye-off', show);
-      }
+    const pw = cl('[data-bp-password-toggle]'), inp = pw && $(D, pw.dataset.bpPasswordToggle);
+    if (inp) {
+      const show = inp.type === 'password', lbl = `${show ? 'Ascunde' : 'Afișează'} parola`, i = $(pw, '.bp-icon');
+      inp.type = show ? 'text' : 'password';
+      attr(pw, { 'aria-pressed': String(show), 'aria-label': lbl, title: lbl });
+      if (i) i.className = `bp-icon bp-icon--eye${show ? '-off' : ''}`;
       return;
     }
     const dOpen = cl('[data-bp-dialog-open]');
@@ -188,8 +181,7 @@
         const m = selectMenuFor(c);
         if (!m || m.hidden) return;
         const r = $(c, '.bp-select-control__trigger')?.getBoundingClientRect();
-        if (!r || r.bottom < 0 || r.top > vh) closeSelectControl(c);
-        else positionSelectMenu(c);
+        !r || r.bottom < 0 || r.top > vh ? closeSelectControl(c) : positionSelectMenu(c);
       });
       if ($(D, OPEN_MENU_SEL)) positionOpenDropdowns();
     });
@@ -205,7 +197,7 @@
     if (nm) {
       const q = str(bpFold(ns.value));
       let shown = 0;
-      $$(nm, '.bp-nav-grid__item').forEach((i) => { const ok = !q || bpFold(i.textContent).includes(q); i.hidden = !ok; if (ok) shown++; });
+      $$(nm, '.bp-nav-grid__item').forEach((i) => { if (!(i.hidden = !!q && !bpFold(i.textContent).includes(q))) shown++; });
       $$(nm, '.bp-nav-grid__section').forEach((s) => { s.hidden = !$(s, '.bp-nav-grid__item:not([hidden])'); });
       const emp = $(nm, '[data-bp-nav-empty]');
       if (emp) emp.hidden = shown > 0;
@@ -238,8 +230,7 @@
     if (e.key !== 'Tab' || !activeDialog) return;
     const f = $$(activeDialog, focusableSelector).filter((x) => !x.hidden);
     if (!f.length) return;
-    const a = f[0], z = f.at(-1);
-    if (e.shiftKey && D.activeElement === a) { e.preventDefault(); z.focus(); }
-    else if (!e.shiftKey && D.activeElement === z) { e.preventDefault(); a.focus(); }
+    const [a, z] = e.shiftKey ? [f[0], f.at(-1)] : [f.at(-1), f[0]];
+    if (D.activeElement === a) { e.preventDefault(); z.focus(); }
   });
 

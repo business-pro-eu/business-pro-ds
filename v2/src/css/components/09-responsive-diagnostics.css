@@ -40,10 +40,6 @@
       width: auto;
     }
 
-    .bp-card {
-      padding: var(--bp-space-4);
-    }
-
     .bp-metric-grid--4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
@@ -122,10 +118,6 @@
       display: none;
     }
 
-    .bp-header-tools {
-      margin-left: auto;
-    }
-
     .bp-product-badge {
       font-size: 0.625rem;
       transform: translateY(0.05rem);
@@ -140,13 +132,8 @@
     .bp-popover--header-end {
       right: var(--bp-page-gutter);
       left: auto;
-      width: min(20rem, calc(100vw - var(--bp-page-gutter) - var(--bp-page-gutter)));
-      max-width: calc(100vw - var(--bp-page-gutter) - var(--bp-page-gutter));
-    }
-
-    .bp-popover--header-end.bp-popover--compact {
-      width: min(14rem, calc(100vw - var(--bp-page-gutter) - var(--bp-page-gutter)));
-      max-width: calc(100vw - var(--bp-page-gutter) - var(--bp-page-gutter));
+      width: min(20rem, calc(100vw - 2 * var(--bp-page-gutter)));
+      max-width: calc(100vw - 2 * var(--bp-page-gutter));
     }
 
     .bp-data-toolbar__pagination {

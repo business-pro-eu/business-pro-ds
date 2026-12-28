@@ -127,6 +127,8 @@
 }
 /* Floating Liquid Glass App Header (iOS 27): inset pill bar without harsh orange box border. */
 .bp-app-header {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   max-width: var(--bp-content-outer, none);
   margin-inline: auto;
@@ -425,13 +427,10 @@ input.bp-multiselect__search { width: 100%; min-height: var(--bp-menu-item-heigh
     .bp-modal-backdrop--sheet .bp-modal { width: 100%; max-height: 100%; border-radius: var(--bp-radius-sheet); }
     .bp-modal-backdrop--sheet .bp-modal__body { padding-bottom: var(--bp-space-4); }
 }
-.bp-segmented-control--tabs { display: inline-flex; align-self: flex-start; background: var(--bp-segmented-bg); border-color: var(--bp-segmented-border); border-radius: var(--bp-segmented-radius); box-shadow: none; }
+.bp-segmented-control--tabs { display: inline-flex; align-self: flex-start; gap: var(--bp-space-1); box-shadow: none; }
 .bp-segmented-control--fit { width: fit-content; }
 .bp-segmented-control--center { display: flex; width: fit-content; max-width: 100%; margin-inline: auto; align-self: center; }
 .bp-segmented-control--tabs .bp-segmented-control__item { min-height: 2rem; padding: var(--bp-space-1) var(--bp-space-3); font-size: 0.75rem; border-radius: var(--bp-radius-full); }
-.bp-segmented-control--tabs .bp-segmented-control__item:hover { background: var(--bp-segment-bg-hover); }
-.bp-segmented-control--tabs .bp-segmented-control__item:is([aria-selected="true"], [aria-pressed="true"], .is-active),
-.bp-segmented-control--tabs .bp-segmented-control__item:is([aria-selected="true"], [aria-pressed="true"], .is-active):hover { color: var(--bp-button-primary-text); background: var(--bp-prominent-bg); border-color: transparent; box-shadow: var(--bp-shadow-segment-thumb); }
 .bp-form-grid--collapse-hidden:has(> [hidden]) { grid-template-columns: 1fr; }
 .bp-file-drop--single-border { overflow: hidden; }
 .bp-file-drop--single-border .bp-file-drop__target { border: 0; border-radius: 0; }

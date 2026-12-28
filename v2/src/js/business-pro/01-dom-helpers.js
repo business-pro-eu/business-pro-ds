@@ -16,9 +16,10 @@
   const ra = (e, k) => e?.removeAttribute?.(k);
   const str = (v) => String(v ?? '').trim();
   const selText = (s) => s?.options[s.selectedIndex]?.textContent || '';
-  const isEn = () => D.documentElement.lang?.toLowerCase().startsWith('en');
+  const isEn = () => /^en/i.test(D.documentElement.lang || '');
+  const hasPop = typeof HTMLElement === 'function' && Object.hasOwn(HTMLElement.prototype, 'popover');
 
-  let activeDialog = null, activeTrigger = null;
+  let activeDialog, activeTrigger;
 
   function attr(e, o) {
     if (e && o) Object.entries(o).forEach(([k, v]) => sa(e, k, v));
@@ -43,10 +44,8 @@
   }
 
   function vpMetrics() {
-    const vw = window.visualViewport?.width || innerWidth;
-    const vh = window.visualViewport?.height || innerHeight;
-    const rs = getComputedStyle(D.documentElement);
-    const cg = parseFloat(rs.getPropertyValue('--bp-page-gutter'));
+    const vw = visualViewport?.width || innerWidth, vh = visualViewport?.height || innerHeight;
+    const rs = getComputedStyle(D.documentElement), cg = parseFloat(rs.getPropertyValue('--bp-page-gutter'));
     return { vw, vh, fs: parseFloat(rs.fontSize) || 16, g: Number.isFinite(cg) && cg > 0 ? cg : 8 };
   }
 

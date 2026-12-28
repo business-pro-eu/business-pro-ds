@@ -42,7 +42,8 @@
 }
 
 /* Listă reutilizabilă pentru carduri de conexiuni secundare. */
-.bp-extra-connections-list { display: grid; gap: var(--bp-space-4); }.bp-badge--plain { color: var(--bp-color-text-muted); background: var(--bp-color-surface-subtle); }
+.bp-extra-connections-list { display: grid; gap: var(--bp-space-4); }
+.bp-badge--plain:not(.bp-badge--success, .bp-badge--warning, .bp-badge--danger, .bp-badge--info, .bp-badge--brand) { color: var(--bp-color-text-muted); background: var(--bp-color-surface-subtle); }
 
 /* Sub-elemente pentru starea goală. */
 .bp-empty__title { margin: 0; color: var(--bp-color-text-strong); font-size: var(--bp-font-size-md); font-weight: 700; }

@@ -4,8 +4,7 @@
     $$(D, '.bp-combobox').forEach((c) => {
       if (c === except) return;
       sa($(c, '.bp-combobox__menu'), 'hidden', '');
-      sa($(c, '.bp-combobox__toggle'), 'aria-expanded', 'false');
-      sa($(c, 'input'), 'aria-expanded', 'false');
+      $$(c, '.bp-combobox__toggle,input').forEach((x) => sa(x, 'aria-expanded', 'false'));
     });
   }
 
@@ -109,27 +108,24 @@
     const pinFM = fm && rh > 0 && !openUp && rh > below;
     const maxH = Math.max(96, Math.min(fm ? Infinity : openUp ? above : below, vh - g * 2));
 
+    const host = has('bp-nav-grid') && trig.closest('.bp-app-header__inner');
+    if (host) {
+      const hr = host.getBoundingClientRect(), top = rd(tr.bottom + 16);
+      cl.toggle('bp-nav-grid--single', $$(m, '.bp-nav-grid__section').filter((s) => !s.hidden).length <= 1);
+      if (vw >= 768) requestAnimationFrame(() => $(m, '[data-bp-nav-search]')?.focus({ preventScroll: true }));
+      const pw = !has('bp-nav-grid--switcher') ? Math.min(vw - 16, 23.5 * fs) : vw >= 768 ? Math.min(hr.width, Math.max(340, rd(22 * fs))) : hr.width;
+      return Object.assign(st, {
+        left: `${rd(Math.max(8, Math.min(hr.right - pw, vw - 8 - pw)))}px`, right: 'auto',
+        width: `${rd(pw)}px`, maxWidth: `${rd(pw)}px`, top: `${top}px`, bottom: 'auto',
+        maxHeight: `${Math.max(96, rd(vh - top - g))}px`, overflowY: 'auto',
+      });
+    }
     Object.assign(st, {
       left: `${left - pr.left}px`, right: 'auto',
       top: pinFM ? `${rd(Math.max(g, vh - g - rect.height) - pr.top)}px` : openUp ? 'auto' : `${yD + 6 - pr.top}px`,
       bottom: openUp ? `${pr.bottom - yU + 6}px` : 'auto',
       maxHeight: `${rd(maxH)}px`, maxWidth: `${rd(maxW)}px`, overflowY: isFM || isFP ? 'hidden' : 'auto',
     });
-
-    if (has('bp-nav-grid')) {
-      const host = trig.closest('.bp-app-header__inner');
-      if (host) {
-        const hr = host.getBoundingClientRect(), top = rd(tr.bottom + 16);
-        cl.toggle('bp-nav-grid--single', $$(m, '.bp-nav-grid__section').filter((s) => !s.hidden).length <= 1);
-        if (vw >= 768) requestAnimationFrame(() => $(m, '[data-bp-nav-search]')?.focus({ preventScroll: true }));
-        const pw = !has('bp-nav-grid--switcher') ? Math.min(vw - 16, 23.5 * fs) : vw >= 768 ? Math.min(hr.width, Math.max(340, rd(22 * fs))) : hr.width;
-        Object.assign(st, {
-          left: `${rd(Math.max(8, Math.min(hr.right - pw, vw - 8 - pw)))}px`, right: 'auto',
-          width: `${rd(pw)}px`, maxWidth: `${rd(pw)}px`, top: `${top}px`, bottom: 'auto',
-          maxHeight: `${Math.max(96, rd(vh - top - g))}px`,
-        });
-      }
-    }
   }
 
   function positionOpenDropdowns() {

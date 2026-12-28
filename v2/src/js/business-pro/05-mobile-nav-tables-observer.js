@@ -10,11 +10,9 @@
       nav.classList.add('bp-mobile-nav--enhanced');
     }
     const vis = $$(track, '.bp-mobile-nav__item').filter((i) => !i.hidden && ga(i, 'aria-hidden') !== 'true' && getComputedStyle(i).display !== 'none');
-    const n = vis.length, vc = Math.max(1, Math.min(5, n)), full = nav.classList.contains('bp-mobile-nav--5') || n > 5, rc = nav.classList.contains('bp-mobile-nav--5') ? 5 : vc;
+    const n = vis.length, vc = Math.max(1, Math.min(5, n)), five = nav.classList.contains('bp-mobile-nav--5'), full = five || n > 5, rc = five ? 5 : vc;
     const tw = full ? '100%' : `calc(${(rc * 4.25).toFixed(2)}rem + ${Math.max(0, rc - 1)} * var(--bp-mobile-nav-gap))`, ns = nav.style;
-    ns.setProperty('--bp-mobile-nav-visible', String(vc));
-    ns.setProperty('--bp-mobile-nav-track-width', tw);
-    ns.setProperty('--bp-mobile-nav-shell-width', full ? '100%' : `calc(${tw.slice(5, -1)} + (var(--bp-space-1) * 2))`);
+    [['visible', vc], ['track-width', tw], ['shell-width', full ? '100%' : `calc(${tw.slice(5, -1)} + (var(--bp-space-1) * 2))`]].forEach(([k, v]) => ns.setProperty(`--bp-mobile-nav-${k}`, String(v)));
     nav.classList.toggle('bp-mobile-nav--scrollable', n > 5);
     requestAnimationFrame(() => vis.find((i) => ga(i, 'aria-current') === 'page')?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' }));
   }
@@ -25,15 +23,13 @@
     each(root, '.bp-mobile-nav', enhanceMobileNav);
   }
 
-  const rtIntSel = 'a, button, input, select, textarea, [tabindex], [role="button"], .bp-interactive-text';
+  const rtIntSel = 'a,button,input,select,textarea,[tabindex],[role="button"],.bp-interactive-text';
   const responsiveTableObservers = new WeakMap();
-  const emptyVals = new Set(['', '-', '–', '—', 'n/a', 'na', 'null', 'undefined']);
-
-  function isEmptyVal(el) {
+  const isEmptyVal = (el) => {
     if (!el) return true;
     const t = str(el.textContent).replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ').trim().toLowerCase();
-    return emptyVals.has(t) || (!t && !$(el, 'button,input,select,textarea,img,video,canvas,svg,.bp-icon,[class*="fa-"]'));
-  }
+    return /^(?:[-–—]|n\/?a|null|undefined)?$/.test(t) && (t || !$(el, 'button,input,select,textarea,img,video,canvas,svg,.bp-icon,[class*="fa-"]'));
+  };
 
   function pruneEmptyRecordCardFields(r = D) {
     each(r, '.bp-record-card__details,.bp-data-card__meta', (list) => {
@@ -60,7 +56,7 @@
 
   function normField(label) {
     const n = str(bpFold(label)).replace(/\s+/g, ' ');
-    return ({ telefon: 'phone', tel: 'phone', 'e-mail': 'email', mail: 'email', site: 'website', web: 'website' })[n] || n.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    return ({ telefon: 'phone', tel: 'phone', 'e-mail': 'email', mail: 'email', site: 'website', web: 'website' })[n] || n.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
 
   function renderRt(table) {
@@ -78,9 +74,9 @@
     const ds = table.dataset;
     const titleIdx = Math.max(0, +(ds.bpCardsTitleColumn || 0));
     const subIdx = +(ds.bpCardsSubtitleColumn ?? -1);
-    const hdrField = normField(ds.bpCardsHeaderField || '');
-    const hdrIdx = hdrField ? headers.findIndex((h) => normField(h.textContent || '') === hdrField) : +(ds.bpCardsHeaderColumn ?? -1);
-    const chipIdxs = str(ds.bpCardsChipColumns).split(',').filter(Boolean).map(Number).filter((v) => Number.isInteger(v) && v >= 0);
+    const hdrField = normField(ds.bpCardsHeaderField);
+    const hdrIdx = hdrField ? headers.findIndex((h) => normField(h.textContent) === hdrField) : +(ds.bpCardsHeaderColumn ?? -1);
+    const chipIdxs = (ds.bpCardsChipColumns || '').match(/\d+/g)?.map(Number) || [];
     let actIdx = +(ds.bpCardsActionColumn ?? -1);
     if (actIdx < 0) actIdx = headers.findIndex((h) => /acțiuni|actiuni/i.test(h.textContent || ''));
 
@@ -89,47 +85,41 @@
       const tg = mk('div', 'bp-record-card__title-group', 0, mk('span', 'bp-record-card__title', 0, ...(cells[titleIdx] ? [cloneCell(cells[titleIdx], titleIdx)] : [])));
       if (subIdx >= 0 && cells[subIdx]) tg.append(mk('span', 'bp-record-card__subtitle', 0, cloneCell(cells[subIdx], subIdx)));
       const hdr = mk('header', 'bp-record-card__header', 0, tg);
-      if (hdrIdx >= 0 && cells[hdrIdx] && !isEmptyVal(cells[hdrIdx])) hdr.append(mk('div', 'bp-record-card__header-meta', hdrField ? { 'data-bp-card-field': hdrField } : 0, cloneCell(cells[hdrIdx], hdrIdx)));
+      if (hdrIdx >= 0 && !isEmptyVal(cells[hdrIdx])) hdr.append(mk('div', 'bp-record-card__header-meta', hdrField ? { 'data-bp-card-field': hdrField } : 0, cloneCell(cells[hdrIdx], hdrIdx)));
       art.append(hdr);
 
       const det = mk('dl', 'bp-record-card__details');
       cells.forEach((cell, ci) => {
-        if (ci === titleIdx || ci === subIdx || ci === hdrIdx || ci === actIdx || chipIdxs.includes(ci)) return;
+        if ([titleIdx, subIdx, hdrIdx, actIdx, ...chipIdxs].includes(ci)) return;
         const lbl = str(headers[ci]?.textContent);
         if (!lbl) return;
-        const fk = normField(lbl), a = fk ? { 'data-bp-card-field': fk } : null, dd = mk('dd', '', a);
-        dd.append(cloneCell(cell, ci));
+        const fk = normField(lbl), a = fk ? { 'data-bp-card-field': fk } : 0, dd = mk('dd', '', a, cloneCell(cell, ci));
         if (!isEmptyVal(dd)) det.append(mk('dt', '', a, lbl), dd);
       });
       if (det.children.length) art.append(det);
 
       const cCells = chipIdxs.filter((i) => cells[i]);
       if (cCells.length) {
-        const sec = mk('section', 'bp-record-card__chips-section'), ct = str(ds.bpCardsChipsTitle);
-        if (ct) sec.append(mk('p', 'bp-record-card__chips-title', null, ct));
-        const chips = mk('div', 'bp-record-card__chips');
+        const ct = str(ds.bpCardsChipsTitle), chips = mk('div', 'bp-record-card__chips');
         cCells.forEach((i) => {
           const lbl = str(headers[i]?.textContent), fk = normField(lbl);
-          const chip = mk('span', 'bp-record-card__chip', fk ? { 'data-bp-card-field': fk } : null), val = mk('span', 'bp-record-card__chip-value');
+          const chip = mk('span', 'bp-record-card__chip', fk ? { 'data-bp-card-field': fk } : 0), val = mk('span', 'bp-record-card__chip-value');
           if (isEmptyVal(cells[i])) { chip.classList.add('is-empty'); val.textContent = '—'; }
           else val.append(cloneCell(cells[i], i));
           chip.append(val);
-          if (lbl) chip.append(mk('span', 'bp-record-card__chip-label', null, lbl));
+          if (lbl) chip.append(mk('span', 'bp-record-card__chip-label', 0, lbl));
           chips.append(chip);
         });
-        sec.append(chips);
-        art.append(sec);
+        art.append(mk('section', 'bp-record-card__chips-section', 0, ...(ct ? [mk('p', 'bp-record-card__chips-title', 0, ct)] : []), chips));
       }
-
-      if (actIdx >= 0 && (str(cells[actIdx]?.textContent) || $(cells[actIdx], rtIntSel))) {
-        art.append(mk('footer', 'bp-record-card__footer', 0, cloneCell(cells[actIdx], actIdx)));
-      }
+      if (actIdx >= 0 && (str(cells[actIdx]?.textContent) || $(cells[actIdx], rtIntSel))) art.append(mk('footer', 'bp-record-card__footer', 0, cloneCell(cells[actIdx], actIdx)));
       return art;
     }));
   }
 
-  const mobMQ = window.matchMedia?.('(max-width: 47.999rem)') || null;
+  const mobMQ = matchMedia?.('(max-width: 47.999rem)') || null;
   const rtFrames = new WeakMap();
+  let rtSeq = 0;
   const runRt = (t) => { delete t.dataset.bpCardsDirty; renderRt(t); };
 
   function schedRt(table) {
@@ -145,7 +135,7 @@
     if (!t?.matches?.('table[data-bp-responsive-cards]')) return;
     const shell = t.closest('.bp-table-shell') || t.parentElement;
     if (!shell) return;
-    if (!t.id) t.id = `bp-table-${Math.random().toString(36).slice(2)}`;
+    t.id ||= `bp-table-${++rtSeq}`;
     t.dataset.bpCardsEnhanced = 'true';
     shell.classList.add('bp-table-shell', 'bp-table-shell--responsive');
     if (mobMQ && !mobMQ.matches) t.dataset.bpCardsDirty = '1';
@@ -157,33 +147,28 @@
     }
   }
 
-  function enhanceResponsiveTables(root = D) {
-    each(root, 'table[data-bp-responsive-cards]', enhanceResponsiveTable);
-  }
-
+  const enhanceResponsiveTables = (r = D) => each(r, 'table[data-bp-responsive-cards]', enhanceResponsiveTable);
   const nodeEnhancers = [enhanceSelects, enhanceComboboxes, enhanceMobileNavs, enhanceResponsiveTables, enhanceFilterDropdowns, enhanceFilterPanels, enhanceInputActions, initOtpInputs, pruneEmptyRecordCardFields, syncThemeLogos];
   const pendNodes = new Set(), pendDet = new Set();
   let mutF = 0;
 
   function flushMut() {
     mutF = 0;
-    pendDet.forEach((d) => { if (d.isConnected) pruneEmptyRecordCardFields(d); });
-    pendDet.clear();
-    pendNodes.forEach((node) => { if (node.isConnected) nodeEnhancers.forEach((fn) => fn(node)); });
-    pendNodes.clear();
+    const run = (s, fn) => { s.forEach((x) => x.isConnected && fn(x)); s.clear(); };
+    run(pendDet, pruneEmptyRecordCardFields);
+    run(pendNodes, (n) => nodeEnhancers.forEach((fn) => fn(n)));
   }
 
   new MutationObserver((ms) => {
-    let work = false;
     for (const m of ms) {
-      const el = m.target.nodeType === 1 ? m.target : m.target.parentElement;
-      const dd = m.type === 'childList' ? el?.closest?.('.bp-filter-dropdown') : null;
-      if (dd) { pendNodes.add(dd); work = true; }
+      const el = asEl(m.target) || m.target.parentElement;
+      const dd = m.type === 'childList' && el?.closest?.('.bp-filter-dropdown');
+      if (dd) pendNodes.add(dd);
       const det = el?.closest?.('.bp-record-card__details,.bp-data-card__meta');
-      if (det) { pendDet.add(det); work = true; }
-      for (const n of m.addedNodes) if (n.nodeType === 1) { pendNodes.add(n); work = true; }
+      if (det) pendDet.add(det);
+      for (const n of m.addedNodes) if (asEl(n)) pendNodes.add(n);
     }
-    if (work && !mutF) mutF = requestAnimationFrame(flushMut);
+    if ((pendNodes.size || pendDet.size) && !mutF) mutF = requestAnimationFrame(flushMut);
   }).observe(D.body || D.documentElement, { childList: true, subtree: true, characterData: true });
 
   let ddF = 0;

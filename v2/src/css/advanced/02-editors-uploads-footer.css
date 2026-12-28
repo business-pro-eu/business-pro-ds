@@ -171,12 +171,9 @@
 .bp-page-footer { padding: var(--bp-space-5) var(--bp-page-gutter); border-top: 1px solid var(--bp-color-border); text-align: center; }
 .bp-page-footer > :first-child { margin-top: 0; }
 .bp-page-footer > :last-child { margin-bottom: 0; }
-.bp-app-footer { margin-top: auto; color: var(--bp-color-text-muted); background: transparent; }
-.bp-app-footer__inner { display: flex; width: 100%; min-height: 2.75rem; flex-direction: column; align-items: center; justify-content: center; gap: var(--bp-space-1); color: var(--bp-color-text-muted); border-top: 1px solid var(--bp-color-border); font-size: var(--bp-font-size-xs); line-height: 1.5; text-align: center; }
+.bp-app-footer { width: 100%; max-width: var(--bp-content-outer, none); margin: auto auto 0; padding: 0 var(--bp-page-gutter) calc(var(--bp-space-4) + env(safe-area-inset-bottom)); color: var(--bp-color-text-muted); background: transparent; }
+.bp-app-footer__inner { display: flex; width: 100%; max-width: var(--bp-content-max, none); min-height: 2.75rem; margin-inline: auto; padding: var(--bp-space-4); flex-direction: column; align-items: center; justify-content: center; gap: var(--bp-space-1); color: var(--bp-color-text-muted); background: var(--bp-card-bg, var(--bp-color-surface)); border: 1px solid var(--bp-dashboard-section-border, var(--bp-card-border)); border-radius: var(--bp-toolbar-radius); font-size: var(--bp-font-size-xs); line-height: 1.5; text-align: center; }
 .bp-app-footer__inner > p { margin: 0; }
-/* The footer is a card inset by the page gutter, like the other cards, on every screen size. */
-.bp-app-footer { width: 100%; max-width: var(--bp-content-outer, none); margin-inline: auto; padding-inline: var(--bp-page-gutter); padding-bottom: calc(var(--bp-space-4) + env(safe-area-inset-bottom)); }
-.bp-app-footer__inner { max-width: var(--bp-content-max, none); margin-inline: auto; padding: var(--bp-space-4); background: var(--bp-card-bg, var(--bp-color-surface)); border: 1px solid var(--bp-dashboard-section-border, var(--bp-card-border)); border-radius: var(--bp-toolbar-radius); }
 .bp-shell__main > .bp-app-footer { max-width: none; padding-inline: var(--bp-page-gutter); padding-bottom: calc(var(--bp-space-4) + env(safe-area-inset-bottom)); }
 .bp-root:has(.bp-bottom-chrome) .bp-shell__main > .bp-app-footer { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
 .bp-shell__main > .bp-app-footer > .bp-app-footer__inner { max-width: none; border-color: transparent; box-shadow: var(--bp-shadow-card); }
@@ -186,20 +183,19 @@
 }
 .bp-root:has(> .bp-app-footer) .bp-page-bottom { padding-bottom: var(--bp-space-4); }
 .bp-app-footer__copyright { color: var(--bp-color-text); font-weight: 500; }
-.bp-app-footer__legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--bp-space-2); }
-.bp-app-footer__legal { color: var(--bp-color-text); font-weight: 500; }
+.bp-app-footer__legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--bp-space-2); color: var(--bp-color-text); font-weight: 500; }
 .bp-app-footer__link { display: inline-flex; flex-direction: column; align-items: center; padding: 0; color: var(--bp-color-brand-500); background: none; border: 0; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
 .bp-app-footer__link::after { height: 0; overflow: hidden; content: attr(data-text); font-weight: 800; pointer-events: none; visibility: hidden; user-select: none; }
 .bp-app-footer__link:hover, .bp-app-footer__link:focus-visible, .bp-app-footer__link[aria-expanded="true"] { color: var(--bp-color-brand-500); font-weight: 800; }
-.bp-overflow__menu--note { display: block; width: min(30rem, calc(100vw - 2rem)); padding: var(--bp-space-4); color: var(--bp-color-text-muted); font-size: var(--bp-font-size-sm); line-height: 1.55; text-align: left; }
-.bp-overflow__menu--note > strong { display: block; margin-bottom: var(--bp-space-2); color: var(--bp-color-text); font-weight: 650; }
-.bp-overflow__menu--note > p { margin: 0; }
-.bp-overflow__menu--note > p + p { margin-top: var(--bp-space-2); }
-/* Long notes (legal/GDPR) scroll inside the menu; keep the scrollbar visible so the overflow is discoverable. */
-.bp-overflow__menu--note { overscroll-behavior: contain; scrollbar-color: color-mix(in srgb, var(--bp-color-text-muted) 50%, transparent) transparent; scrollbar-width: thin; }
-.bp-overflow__menu--note::-webkit-scrollbar { width: 0.625rem; background: transparent; }
-.bp-overflow__menu--note::-webkit-scrollbar-track { background: transparent; }
-.bp-overflow__menu--note::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--bp-color-text-muted) 50%, transparent); background-clip: content-box; border: 0.1875rem solid transparent; border-radius: var(--bp-radius-full); }
+.bp-overflow__menu--note {
+  display: block; width: min(30rem, calc(100vw - 2rem)); padding: var(--bp-space-4); color: var(--bp-color-text-muted); font-size: var(--bp-font-size-sm); line-height: 1.55; text-align: left; overscroll-behavior: contain; scrollbar-color: color-mix(in srgb, var(--bp-color-text-muted) 50%, transparent) transparent; scrollbar-width: thin;
+  & > strong { display: block; margin-bottom: var(--bp-space-2); color: var(--bp-color-text); font-weight: 650; }
+  & > p { margin: 0; }
+  & > p + p { margin-top: var(--bp-space-2); }
+  &::-webkit-scrollbar { width: 0.625rem; background: transparent; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--bp-color-text-muted) 50%, transparent); background-clip: content-box; border: 0.1875rem solid transparent; border-radius: var(--bp-radius-full); }
+}
 @media (min-width: 48rem) {
   .bp-app-footer__inner { flex-direction: row; justify-content: space-between; text-align: left; }
 }

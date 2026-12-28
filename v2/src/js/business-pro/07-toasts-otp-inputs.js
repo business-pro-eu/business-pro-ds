@@ -1,32 +1,35 @@
   /* Toast notifications */
 
-  let toastStack = null;
+  let toastStack;
+  const pop = (el, on) => { if (hasPop && el) try { on ? el.matches(':popover-open') || el.showPopover() : el.hidePopover(); } catch {} };
 
   function showToast(message, type = 'info', duration = 4000, onDismiss) {
     const icons = { success: 'circle-check', danger: 'circle-x', warning: 'triangle-alert', info: 'info' };
-    const norm = type === 'error' ? 'danger' : type, valid = icons[norm] ? norm : 'info', content = str(message);
+    const n = type === 'error' ? 'danger' : type, valid = icons[n] ? n : 'info', content = str(message);
     if (!content) return null;
+    const prev = D.activeElement, hn = typeof D.ariaNotify === 'function', err = valid === 'danger';
     const close = mk('button', 'bp-toast__close', { type: 'button', 'aria-label': 'Închide notificarea' }, bpIcon('bp-icon--x'));
-    const toast = mk('div', `bp-toast bp-toast--${valid}`, { role: valid === 'danger' ? 'alert' : 'status', 'aria-live': valid === 'danger' ? 'assertive' : 'polite', 'aria-atomic': 'true' }, mk('span', 'bp-toast__icon', 0, bpIcon(`bp-icon--${icons[valid]}`)), mk('span', 'bp-toast__message', 0, content), close);
+    const toast = mk('div', `bp-toast bp-toast--${valid}`, hn ? 0 : { role: err ? 'alert' : 'status', 'aria-live': err ? 'assertive' : 'polite', 'aria-atomic': 'true' }, mk('span', 'bp-toast__icon', 0, bpIcon(`bp-icon--${icons[valid]}`)), mk('span', 'bp-toast__message', 0, content), close);
 
-    let dismissed = false, timer = null;
+    let done, timer;
     const dismiss = () => {
-      if (dismissed) return;
-      dismissed = true;
+      if (done) return;
+      done = 1;
       clearTimeout(timer);
+      const nx = toast.contains(D.activeElement) && ($$(toastStack, '.bp-toast__close').find((b) => b !== close) || prev);
       toast.classList.replace('is-visible', 'is-leaving');
-      setTimeout(() => toast.remove(), 240);
+      setTimeout(() => { toast.remove(); if (!toastStack?.children.length) pop(toastStack); }, 240);
+      nx?.focus?.();
       onDismiss?.();
       dispatchEvent(new CustomEvent('bp:toastdismiss', { detail: { element: toast, type: valid } }));
     };
 
     on(close, 'click', dismiss);
-    if (!toastStack?.isConnected) {
-      toastStack = $(D, '.bp-toast-stack') || mk('div', 'bp-toast-stack', { 'aria-label': 'Notificări' });
-      if (!toastStack.isConnected) (D.body || D.documentElement).append(toastStack);
-    }
+    if (!toastStack?.isConnected) (D.body || D.documentElement).append(toastStack = $(D, '.bp-toast-stack') || mk('div', 'bp-toast-stack', { role: 'region', 'aria-label': 'Notificări', ...(hasPop && { popover: 'manual' }) }));
     while (toastStack.children.length > 2) toastStack.lastChild.remove();
     toastStack.prepend(toast);
+    pop(toastStack, 1);
+    if (hn) D.ariaNotify(content);
     requestAnimationFrame(() => toast.classList.add('is-visible'));
     if (+duration > 0) timer = setTimeout(dismiss, +duration);
     dispatchEvent(new CustomEvent('bp:toast', { detail: { element: toast, dismiss, type: valid } }));
@@ -35,9 +38,9 @@
 
   window.BPToast = showToast;
 
-  $$(D, '[data-bp-toast]').forEach((el) => {
-    const type = el.dataset.bpToast || 'info';
-    showToast(el.textContent, type, type === 'success' || type === 'info' ? 4000 : 9000);
+  each(D, '[data-bp-toast]', (el) => {
+    const t = el.dataset.bpToast || 'info';
+    showToast(el.textContent, t, /info|success/.test(t) ? 4000 : 9000);
     el.remove();
   });
 
@@ -65,20 +68,17 @@
   // OTP 6 cifre peste un singur <input> (data-bp-otp="plain|recovery").
   function initOtpInputs(root = D) {
     each(root, 'input[data-bp-otp]:not([data-bp-otp-ready])', (plain) => {
-      const form = plain.form, field = plain.closest('.bp-field');
+      const form = plain.form, field = plain.closest('.bp-field'), ds = plain.dataset;
       if (!form || !field) return;
-      plain.dataset.bpOtpReady = '1';
-      const allowRecovery = plain.dataset.bpOtp === 'recovery', label = $(field, 'label');
-      const otpLabel = plain.dataset.bpOtpLabel || str(label?.textContent) || 'Cod de 6 cifre';
-      const origAttrs = ['maxlength', 'inputmode', 'autocomplete', 'pattern', 'aria-label'].map((k) => [k, ga(plain, k)]);
-      const wrap = mk('div', 'bp-otp');
-      const slots = Array.from({ length: 6 }, () => { const s = mk('span', 'bp-otp__digit', { 'aria-hidden': 'true' }); wrap.append(s); return s; });
+      ds.bpOtpReady = '1';
+      const allowRecovery = ds.bpOtp === 'recovery', label = $(field, 'label');
+      const otpLabel = ds.bpOtpLabel || str(label?.textContent) || 'Cod de 6 cifre';
+      const origAttrs = 'maxlength inputmode autocomplete pattern aria-label'.split(' ').map((k) => [k, ga(plain, k)]);
+      const slots = [...Array(6)].map(() => mk('span', 'bp-otp__digit', { 'aria-hidden': 'true' })), wrap = mk('div', 'bp-otp', 0, ...slots);
 
       const renderSlots = () => {
         if (wrap.hidden) return;
-        const val = plain.value, focused = D.activeElement === plain;
-        const ss = Math.min(5, typeof plain.selectionStart === 'number' ? plain.selectionStart : val.length);
-        const se = typeof plain.selectionEnd === 'number' ? plain.selectionEnd : ss;
+        const val = plain.value, focused = D.activeElement === plain, ss = Math.min(5, plain.selectionStart ?? val.length), se = plain.selectionEnd ?? ss;
         slots.forEach((s, i) => { s.textContent = val[i] || ''; s.classList.toggle('is-active', focused && (se > ss ? i >= ss && i < se : i === ss)); });
       };
 
@@ -87,9 +87,9 @@
         if (label) label.hidden = onMode;
         if (onMode) {
           wrap.prepend(plain);
-          Object.assign(plain, { type: 'text', inputMode: 'numeric', autocomplete: 'one-time-code' });
+          plain.type = 'text';
           ra(plain, 'maxlength');
-          attr(plain, { pattern: '\\d{6}', autocorrect: 'off', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'done', 'aria-label': otpLabel });
+          attr(plain, { inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '\\d{6}', autocorrect: 'off', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'done', 'aria-label': otpLabel });
         } else {
           wrap.after(plain);
           origAttrs.forEach(([k, v]) => v === null ? ra(plain, k) : sa(plain, k, v));
@@ -101,11 +101,11 @@
       plain.before(wrap);
       setOtpMode(true);
 
-      let sent = false;
-      on(window, 'pageshow', () => { sent = false; });
+      let sent;
+      on(window, 'pageshow', () => { sent = 0; });
 
-      const digits = (v) => String(v || '').replace(/\D/g, '').slice(0, 6);
-      const setCaret = (n) => { try { plain.setSelectionRange(n, n); } catch (_) {} };
+      const digits = (v) => (v || '').replace(/\D/g, '').slice(0, 6);
+      const setCaret = (n) => { try { plain.setSelectionRange(n, n); } catch {} };
       const applyDigits = (raw) => {
         const d = digits(raw);
         if (plain.value !== d) { plain.value = d; setCaret(d.length); }
@@ -116,7 +116,7 @@
       on(plain, 'input', () => { if (!wrap.hidden) applyDigits(plain.value); });
       on(plain, 'paste', (e) => {
         if (wrap.hidden) return;
-        const d = digits((e.clipboardData || window.clipboardData)?.getData('text'));
+        const d = digits(e.clipboardData?.getData('text'));
         if (!d) return;
         e.preventDefault();
         applyDigits(d);
@@ -125,7 +125,7 @@
         if (!wrap.hidden && plain.selectionStart === plain.selectionEnd) setCaret(plain.value.length);
         renderSlots();
       });
-      ['blur', 'keyup', 'click', 'select'].forEach((ev) => on(plain, ev, renderSlots));
+      'blur keyup click select'.split(' ').forEach((ev) => on(plain, ev, renderSlots));
 
       on(form, 'submit', (e) => {
         if (sent) return e.preventDefault();
@@ -135,11 +135,11 @@
           renderSlots();
           if (d.length !== 6) { e.preventDefault(); return plain.focus(); }
         }
-        sent = true;
+        sent = 1;
       });
 
       if (allowRecovery) {
-        const labels = [plain.dataset.bpOtpRecoveryLabel || 'Folosește un cod de recuperare', plain.dataset.bpOtpCodeLabel || 'Folosește codul din aplicație'];
+        const labels = [ds.bpOtpRecoveryLabel || 'Folosește un cod de recuperare', ds.bpOtpCodeLabel || 'Folosește codul din aplicație'];
         const toggle = mk('button', 'bp-button bp-button--ghost bp-button--sm bp-otp__switch', { type: 'button' }, labels[0]);
         on(toggle, 'click', () => { const to = wrap.hidden; plain.value = ''; setOtpMode(to); toggle.textContent = labels[to ? 0 : 1]; plain.focus(); });
         field.append(toggle);
@@ -156,24 +156,23 @@
   function syncInputActionWrap(w) {
     const inp = $(w, '.bp-input');
     if (!inp) return;
-    const empty = inp.value === '';
+    const empty = !inp.value;
     $$(w, '.bp-input-action__button:not([data-bp-keep-enabled])').forEach((b) => {
-      if (empty && !b.disabled) { b.disabled = true; b.dataset.bpEmptyDisabled = '1'; }
-      else if (!empty && b.dataset.bpEmptyDisabled) { b.disabled = false; delete b.dataset.bpEmptyDisabled; }
+      if (empty && !b.disabled) { b.disabled = true; b.dataset.bpEd = '1'; }
+      else if (!empty && b.dataset.bpEd) { b.disabled = false; delete b.dataset.bpEd; }
     });
   }
 
   function enhanceInputActionWrap(w) {
-    if (!w?.classList?.contains('bp-input-action')) return;
     const inp = $(w, '.bp-input');
-    if (inp instanceof HTMLInputElement && !inp._bpValueHooked && nativeInputValueDesc?.set) {
-      inp._bpValueHooked = true;
+    if (inp instanceof HTMLInputElement && !inp._bpVh && nativeInputValueDesc?.set) {
+      inp._bpVh = 1;
       Object.defineProperty(inp, 'value', { configurable: true, get() { return nativeInputValueDesc.get.call(this); }, set(v) { nativeInputValueDesc.set.call(this, v); syncInputActionWrap(w); } });
     }
     syncInputActionWrap(w);
   }
 
-  function enhanceInputActions(r = D) { each(r, '.bp-input-action', enhanceInputActionWrap); }
+  const enhanceInputActions = (r = D) => each(r, '.bp-input-action', enhanceInputActionWrap);
 
   ['input', 'change'].forEach((ev) => on(D, ev, (e) => {
     const w = asEl(e.target)?.closest('.bp-input-action');
@@ -301,20 +300,18 @@
   // Afișează bula în afara containerelor care decupează conținutul, cum sunt tabelele cu scroll.
   (() => {
     const M = 8, sel = '.bp-tooltip:has(>.bp-tooltip__bubble),:is(.bp-tooltip,.bp-smart-tip,.bp-info-tip,.bp-tooltip--field)[data-tooltip]';
-    const native = typeof HTMLElement.prototype.showPopover === 'function';
-    let anchor = null, hovered = null, focused = null, bubble = null, dismissed = false, visible = true, leaveT = 0, frame = 0;
-    const find = (e) => asEl(e)?.closest(sel) || null;
-    const inBub = (e) => e instanceof Node && bubble?.contains(e);
-    const hide = () => { if (!bubble || bubble.hidden) return; if (native) bubble.hidePopover(); bubble.hidden = true; };
+    let anchor, hovered, focused, bubble, dismissed, visible = 1, leaveT = 0, frame = 0;
+    const find = (e) => asEl(e)?.closest(sel) || null, inBub = (e) => e instanceof Node && bubble?.contains(e), tipEl = () => $(anchor, ':scope>.bp-tooltip__bubble');
+    const hide = () => { if (!bubble || bubble.hidden) return; pop(bubble); bubble.hidden = true; };
     const pos = () => {
       if (!anchor?.isConnected || !visible || dismissed) return hide();
       const { clientWidth: W, clientHeight: H } = D.documentElement, t = anchor.getBoundingClientRect();
       if (!t.width || t.bottom <= 0 || t.top >= H || t.right <= 0 || t.left >= W) return hide();
       bubble.hidden = false;
-      if (native && !bubble.matches(':popover-open')) bubble.showPopover();
+      pop(bubble, 1);
       const { width: w, height: h } = bubble.getBoundingClientRect(), above = t.top - M - h, below = t.bottom + M;
       const fA = above >= M, fB = below + h <= H - M, belowOk = fB && (anchor.matches('.bp-tooltip--bottom,.bp-smart-tip--bottom,.bp-tooltip--field,.bp-info-tip') || !fA) || (!fA && !fB && H - t.bottom > t.top);
-      const x = anchor.matches('.bp-tooltip--end,.bp-smart-tip--end') ? t.right - w : $(anchor, ':scope>.bp-tooltip__bubble') ? (t.left + t.right - w) / 2 : t.left;
+      const x = anchor.matches('.bp-tooltip--end,.bp-smart-tip--end') ? t.right - w : tipEl() ? (t.left + t.right - w) / 2 : t.left;
       const cl = (v, s, a) => `${rd(Math.max(M, Math.min(v, a - s - M)))}px`, bs = bubble.style;
       bs.setProperty('--bp-tip-left', cl(x, w, W));
       bs.setProperty('--bp-tip-top', cl(belowOk ? below : above, h, H));
@@ -322,7 +319,7 @@
     const io = new IntersectionObserver((es) => { const e = es.find((x) => x.target === anchor); if (e) { visible = e.isIntersecting; pos(); } });
     const refresh = () => {
       if (!anchor || !bubble || dismissed) return;
-      const inl = $(anchor, ':scope>.bp-tooltip__bubble');
+      const inl = tipEl();
       if (inl) { const c = inl.cloneNode(true); $$(c, '[id]').forEach((x) => ra(x, 'id')); bubble.replaceChildren(...c.childNodes); }
       else bubble.textContent = ga(anchor, 'data-tooltip') || '';
       pos();
@@ -336,10 +333,10 @@
       hide();
       anchor = next; dismissed = false; visible = true;
       if (!anchor) return;
-      const inl = $(anchor, ':scope>.bp-tooltip__bubble'), txt = ga(anchor, 'data-tooltip');
+      const inl = tipEl(), txt = ga(anchor, 'data-tooltip');
       if (!inl && !txt?.trim()) return;
-      if (!bubble) bubble = mk('div', 'bp-tooltip--floating', { 'data-bp-tooltip-portal': '', 'aria-hidden': 'true', hidden: '', ...(native ? { popover: 'manual' } : {}) });
-      const host = (native && anchor.closest('dialog[open]')) || D.body;
+      if (!bubble) bubble = mk('div', 'bp-tooltip--floating', { 'data-bp-tooltip-portal': '', 'aria-hidden': 'true', hidden: '', ...(hasPop && { popover: 'manual' }) });
+      const host = (hasPop && anchor.closest('dialog[open]')) || D.body;
       if (bubble.parentElement !== host) host.append(bubble);
       sa(anchor, 'data-bp-tooltip-managed', '');
       mo.observe(anchor, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['data-tooltip', 'hidden'] });
@@ -350,7 +347,7 @@
     on(D, 'pointerout', (e) => { if (e.pointerType === 'touch' || !hovered || hovered.contains(e.relatedTarget) || inBub(e.relatedTarget)) return; clearTimeout(leaveT); leaveT = setTimeout(() => { hovered = null; sync(); }, 150); });
     on(D, 'focusin', (e) => { focused = e.target.matches?.(':focus-visible') ? find(e.target) : null; if (focused) hovered = null; sync(); });
     on(D, 'focusout', (e) => { if (!focused?.contains(e.relatedTarget)) { focused = null; sync(); } });
-    on(D, 'keydown', (e) => { if (e.key === 'Escape' && bubble && !bubble.hidden) { dismissed = true; hide(); } });
+    on(D, 'keydown', (e) => { if (e.key === 'Escape' && bubble && !bubble.hidden) { dismissed = 1; hide(); } });
     const sched = () => { if (anchor?.hasAttribute('data-bp-tooltip-managed') && !frame) frame = requestAnimationFrame(() => { frame = 0; pos(); }); };
     on(D, 'scroll', sched, { capture: true, passive: true });
     on(window, 'resize', sched, { passive: true });
@@ -359,17 +356,16 @@
   function installPwaRefresh() {
     if (!$(D, 'link[rel="manifest"]') || (!matchMedia('(display-mode: standalone),(display-mode: minimal-ui)').matches && navigator.standalone !== true)) return;
     const ro = !isEn(), label = ro ? 'Reîmprospătează pagina' : 'Refresh page', edited = new WeakSet();
-    ['input', 'change'].forEach((t) => on(D, t, (e) => { if (e.target.form && (e.isTrusted || navigator.userActivation?.isActive)) edited.add(e.target.form); }, true));
-    ['reset', 'submit'].forEach((t) => on(window, t, (e) => { if (!e.defaultPrevented) edited.delete(e.target); }));
-    const btn = mk('button', 'bp-icon-button bp-overflow__trigger', { type: 'button', 'aria-label': label, title: label }, bpIcon('bp-icon--refresh-cw'));
-    on(btn, 'click', async () => {
+    'input change'.split(' ').forEach((t) => on(D, t, (e) => { if (e.target.form && (e.isTrusted || navigator.userActivation?.isActive)) edited.add(e.target.form); }, true));
+    'reset submit'.split(' ').forEach((t) => on(window, t, (e) => { if (!e.defaultPrevented) edited.delete(e.target); }));
+    const btnEl = mk('button', 'bp-icon-button bp-overflow__trigger', { type: 'button', 'aria-label': label, title: label }, bpIcon('bp-icon--refresh-cw'));
+    on(btnEl, 'click', async () => {
       if ([...D.forms].some((f) => edited.has(f) && f.getClientRects().length) && !(await confirmDialog({ message: ro ? 'Modificările nesalvate se vor pierde.' : 'Unsaved changes will be lost.', confirmLabel: label, cancelLabel: ro ? 'Anulează' : 'Cancel', danger: true }))) return;
       dispatchEvent(new Event('bp:page-refresh'));
       location.reload();
     });
-    D.body.append(mk('div', 'bp-pwa-refresh', 0, btn));
+    D.body.append(mk('div', 'bp-pwa-refresh', 0, btnEl));
   }
-  if (D.body) installPwaRefresh();
-  else on(D, 'DOMContentLoaded', installPwaRefresh, { once: true });
+  D.body ? installPwaRefresh() : on(D, 'DOMContentLoaded', installPwaRefresh, { once: true });
 
   dispatchEvent(new CustomEvent('bp:ready', { detail: { version: D.documentElement.dataset.bpVersion || '' } }));

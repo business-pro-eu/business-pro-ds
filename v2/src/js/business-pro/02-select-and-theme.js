@@ -49,13 +49,12 @@
   }
 
   function syncThemeToggles() {
-    const dark = resolvedTheme() === 'dark', label = dark ? 'Activează tema luminoasă' : 'Activează tema întunecată';
+    const dark = resolvedTheme() === 'dark', label = `Activează tema ${dark ? 'luminoasă' : 'întunecată'}`;
     syncThemeLogos();
     $$(D, '[data-bp-theme-toggle]').forEach((b) => {
       attr(b, { 'aria-label': label, title: label, 'aria-pressed': String(dark) });
       const i = $(b, '.bp-icon');
-      i?.classList.toggle('bp-icon--sun', dark);
-      i?.classList.toggle('bp-icon--moon', !dark);
+      if (i) i.className = `bp-icon bp-icon--${dark ? 'sun' : 'moon'}`;
     });
   }
 
@@ -63,7 +62,7 @@
     if (window.BPTheme?.set) window.BPTheme.set(theme);
     else {
       Object.assign(D.documentElement.dataset, { bpTheme: theme, bpThemeSource: 'manual' });
-      try { localStorage.setItem('bp-theme', theme); localStorage.setItem('bp-theme-preference', theme); } catch (_) {}
+      try { localStorage.setItem('bp-theme', theme); localStorage.setItem('bp-theme-preference', theme); } catch {}
     }
     syncThemeToggles();
   }

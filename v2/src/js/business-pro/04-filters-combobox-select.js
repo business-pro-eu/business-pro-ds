@@ -4,14 +4,13 @@
   }
 
   function filterMenuItems(m) {
-    if (!m) return [];
-    return [...new Set($$(m, ':is(.bp-dropdown-list,.bp-filter-dropdown__list)>:is(button,a),:scope>:is(.bp-overflow__item,button,a)').filter((i) => !i.closest(FILTER_SEARCH_SEL)))];
+    return m ? [...new Set($$(m, ':is(.bp-dropdown-list,.bp-filter-dropdown__list)>:is(button,a),:scope>:is(.bp-overflow__item,button,a)').filter((i) => !i.closest(FILTER_SEARCH_SEL)))] : [];
   }
 
   function hiItem(list, idx) {
     list.forEach((e) => e.classList.remove('is-highlighted'));
     if (!list.length) return;
-    const el = list[((idx % list.length) + list.length) % list.length];
+    const el = list.at(idx % list.length);
     el.classList.add('is-highlighted');
     el.scrollIntoView({ block: 'nearest' });
   }
@@ -63,7 +62,7 @@
     const ours = d.hasAttribute('data-bp-single-option');
     if (d.hidden && !ours) return;
     const real = items.filter((i) => !isAllFilterItem(i)).length;
-    const hide = items.length > 0 && real < items.length && real <= 1 && !t?.classList.contains('is-active') && ga(t, 'aria-expanded') !== 'true';
+    const hide = real < items.length && real <= 1 && !t?.classList.contains('is-active') && ga(t, 'aria-expanded') !== 'true';
     if (hide !== ours) { d.hidden = hide; d.toggleAttribute('data-bp-single-option', hide); }
   }
 
@@ -174,9 +173,8 @@
       close();
     };
     on(tog, 'pointerdown', (e) => { e.preventDefault(); if (m.hidden) { inp.focus(); open(); } else close(); });
-    on(inp, 'focus', open);
-    on(inp, 'click', () => { if (m.hidden) open(); });
-    on(inp, 'input', open);
+    ['focus', 'input'].forEach((ev) => on(inp, ev, open));
+    on(inp, 'click', () => m.hidden && open());
     on(inp, 'blur', close);
     bindCombo(inp, m, () => $$(m, '.bp-combobox__option'), open, pick, close);
     on(m, 'click', (e) => { const o = e.target.closest('.bp-combobox__option'); if (o) pick(o); });
@@ -210,7 +208,7 @@
 
   function enhanceSelect(sel) {
     if (!sel?.classList?.contains('bp-select') || sel.parentElement?.classList.contains('bp-select-control')) return;
-    const wrap = mk('span', `bp-select-control${sel.classList.contains('bp-data-toolbar__control') ? ' bp-data-toolbar__control' : ''}${sel.classList.contains('bp-select--content') ? ' bp-select-control--content' : ''}`);
+    const ct = sel.classList.contains('bp-select--content'), wrap = mk('span', `bp-select-control${sel.classList.contains('bp-data-toolbar__control') ? ' bp-data-toolbar__control' : ''}${ct ? ' bp-select-control--content' : ''}`);
     const trig = mkComboInput('bp-input bp-select-control__trigger'), ico = bpIcon('bp-icon--chevron-down', 'bp-select-control__icon'), m = mk('div', 'bp-select-control__menu', { role: 'listbox', hidden: '' });
     const al = ga(sel, 'aria-label');
     if (al) sa(trig, 'aria-label', al);
@@ -218,24 +216,23 @@
     sel.classList.add('bp-sr-only');
     attr(sel, { tabindex: '-1', 'aria-hidden': 'true' });
     wrap.append(sel, trig, ico);
-    if (sel.classList.contains('bp-select--content')) wrap.append(mk('span', 'bp-select-control__sizer', { 'aria-hidden': 'true' }));
+    if (ct) wrap.append(mk('span', 'bp-select-control__sizer', { 'aria-hidden': 'true' }));
     wrap.append(m);
     wrap._bpSelectMenu = m;
     const commit = (val) => { if (String(sel.value) !== String(val)) { sel.value = val; emit(sel); } trig.value = selText(sel); closeSelectControl(wrap); };
     const open = (qt = null) => { renderSelectOptions(wrap, sel, qt); openSelectControl(wrap); };
-    let justFocused = false;
-    on(trig, 'focus', () => { justFocused = true; syncSelectControl(sel); trig.select(); open(null); });
-    on(trig, 'mouseup', (e) => { if (justFocused) { e.preventDefault(); justFocused = false; } });
-    on(trig, 'click', () => { if (m.hidden) { trig.select(); open(null); } });
-    on(ico, 'pointerdown', (e) => { e.preventDefault(); if (!trig.disabled) { if (m.hidden) trig.focus(); else closeSelectControl(wrap); } });
-    on(trig, 'input', () => { renderSelectOptions(wrap, sel, trig.value); if (m.hidden) openSelectControl(wrap); else positionSelectMenu(wrap); });
+    let justFocused;
+    on(trig, 'focus', () => { justFocused = 1; syncSelectControl(sel); trig.select(); open(); });
+    on(trig, 'mouseup', (e) => { if (justFocused) { e.preventDefault(); justFocused = 0; } });
+    on(trig, 'click', () => m.hidden && (trig.select(), open()));
+    on(ico, 'pointerdown', (e) => { e.preventDefault(); if (!trig.disabled) m.hidden ? trig.focus() : closeSelectControl(wrap); });
+    on(trig, 'input', () => { renderSelectOptions(wrap, sel, trig.value); m.hidden ? openSelectControl(wrap) : positionSelectMenu(wrap); });
     on(trig, 'blur', (e) => {
       if (m.contains(e.relatedTarget)) return;
-      const q = bpFold(str(trig.value)), exact = q ? [...sel.options].find((o) => !o.disabled && bpFold(str(o.textContent)) === q) : null;
-      if (exact && String(exact.value) !== String(sel.value)) commit(exact.value);
-      else closeSelectControl(wrap);
+      const q = bpFold(str(trig.value)), exact = q && [...sel.options].find((o) => !o.disabled && bpFold(str(o.textContent)) === q);
+      exact && String(exact.value) !== String(sel.value) ? commit(exact.value) : closeSelectControl(wrap);
     });
-    bindCombo(trig, m, () => $$(m, '.bp-select-control__option'), () => open(null), (o) => commit(o.dataset.value), () => closeSelectControl(wrap));
+    bindCombo(trig, m, () => $$(m, '.bp-select-control__option'), open, (o) => commit(o.dataset.value), () => closeSelectControl(wrap));
     on(m, 'click', (e) => { const o = e.target.closest('.bp-select-control__option'); if (o && !o.disabled) commit(o.dataset.value); });
     on(sel, 'change', () => syncSelectControl(sel));
     syncSelectControl(sel);

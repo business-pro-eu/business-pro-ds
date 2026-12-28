@@ -39,18 +39,18 @@
 .bp-interactive-map .maplibregl-ctrl-group { overflow: hidden; background: var(--bp-color-paper); border: 1px solid var(--bp-color-neutral-300); border-radius: var(--bp-radius-sm); box-shadow: var(--bp-shadow-sm); }
 
 /* Date picker popup (DD.MM.YYYY): unificat pe suprafața standard DS (--bp-menu-*). */
-.bp-datepicker-popup { width: 18rem; max-width: calc(100vw - 1rem); padding: var(--bp-space-3); color: var(--bp-color-text); background: var(--bp-menu-bg); border: 1px solid var(--bp-menu-border); border-radius: var(--bp-menu-radius); box-shadow: var(--bp-shadow-md); z-index: calc(var(--bp-z-overlay) + 20); }
+.bp-datepicker-popup { width: 19rem; max-width: calc(100vw - 1rem); padding: var(--bp-space-3); color: var(--bp-color-text); background: var(--bp-menu-bg); border: 0; border-radius: var(--bp-menu-radius); box-shadow: var(--bp-sheet-shadow); -webkit-backdrop-filter: var(--bp-sheet-backdrop); backdrop-filter: var(--bp-sheet-backdrop); z-index: calc(var(--bp-z-overlay) + 20); }
 .bp-datepicker-popup .bp-calendar__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.125rem; }
-.bp-datepicker-popup .bp-calendar__cell { display: flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; border-radius: var(--bp-radius-sm); font-size: var(--bp-font-size-xs); cursor: pointer; }
+.bp-datepicker-popup .bp-calendar__cell { display: flex; width: 2.375rem; height: 2.375rem; margin-inline: auto; align-items: center; justify-content: center; border-radius: var(--bp-radius-full); font-size: var(--bp-font-size-xs); font-variant-numeric: tabular-nums; cursor: pointer; }
 .bp-datepicker-popup .bp-calendar__cell--header { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 600; cursor: default; }
 .bp-datepicker-popup .bp-calendar__cell--interactive:hover { background-color: var(--bp-fill-secondary); }
+.bp-datepicker-popup .bp-calendar__cell--today:not(.bp-calendar__cell--selected) { color: var(--bp-color-brand-text); font-weight: 700; }
 .bp-datepicker-popup .bp-calendar__cell--selected { color: var(--bp-color-on-brand); background-color: var(--bp-color-brand-500); font-weight: 700; }
-.bp-datepicker-popup .bp-calendar__cell--today { border: 1px solid var(--bp-color-brand-500); }
 
 /* A form that is itself the body of a modal: header and footer stay put, only the fields scroll. */
 .bp-modal__form { display: flex; min-height: 0; flex: 1 1 auto; flex-direction: column; overflow: hidden; }
-.bp-modal__form .bp-modal__body { min-height: 0; flex: 1 1 auto; padding: 1.25rem 1.5rem; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-.bp-modal__form .bp-modal__footer { flex-shrink: 0; margin-top: auto; padding: 0.875rem 1.5rem 1rem; background: var(--bp-modal-bg, var(--bp-color-surface)); border-top: 1px solid var(--bp-color-border, rgba(0, 0, 0, 0.08)); }
+.bp-modal__form .bp-modal__body { min-height: 0; flex: 1 1 auto; padding: 1.25rem 1.5rem; overflow-x: hidden; overflow-y: auto; }
+.bp-modal__form .bp-modal__footer { flex-shrink: 0; margin-top: auto; padding: 0.875rem 1.5rem 1rem; background: transparent; border-top: 0.5px solid var(--bp-color-border, rgba(0, 0, 0, 0.08)); }
 .bp-modal > form.bp-modal__body { max-height: calc(90vh - 8rem); overflow-x: hidden; overflow-y: auto; }
 
 /* Root modifiers (opt in on <body>): badges with a white halo, equal-height record cards, modals that never overflow. */

@@ -121,8 +121,9 @@
     --bp-tooltip-line-height: var(--bp-line-height-normal);
     --bp-tooltip-max-width: 18rem;
     --bp-tooltip-offset: var(--bp-space-2);
-    --bp-color-overlay: rgb(0 0 0 / 0.34);
-    --bp-overlay-backdrop: blur(3px);
+    --bp-color-overlay: rgb(0 0 0 / 0.20);
+    --bp-overlay-backdrop: none;
+    --bp-modal-surface: var(--bp-color-surface);
     --bp-color-skeleton: var(--bp-fill-secondary);
     --bp-color-shimmer: rgb(255 255 255 / 0.65);
     --bp-color-due-urgent: #FF9C00;
@@ -146,6 +147,8 @@
     --bp-lens-bg: radial-gradient(120% 100% at 50% 0%, rgb(255 255 255 / 0.84), rgb(240 240 244 / 0.52));
     --bp-lens-shadow: 0 6px 18px rgb(0 0 0 / 0.16), 0 0 0 0.5px rgb(0 0 0 / 0.10), inset 0 1.5px 0.5px rgb(255 255 255 / 0.95);
     --bp-lens-backdrop: blur(8px) saturate(160%);
+    --bp-edge-blur: blur(12px);
+    --bp-edge-mask: linear-gradient(180deg, black 0%, black 45%, transparent 100%);
     --bp-edge-veil-top: linear-gradient(180deg, rgb(242 242 247 / 0.92) 0%, rgb(242 242 247 / 0.65) 58%, rgb(242 242 247 / 0) 100%);
     --bp-edge-veil-bottom: linear-gradient(0deg, rgb(242 242 247 / 0.94) 0%, rgb(242 242 247 / 0.68) 58%, rgb(242 242 247 / 0) 100%);
     --bp-kpi-positive-bg: color-mix(in oklab, var(--bp-system-green) 14%, transparent);
@@ -246,7 +249,7 @@
     --bp-icon-button-icon-contrast: #000000;
     --bp-menu-bg: var(--bp-sheet-bg);
     --bp-menu-border: var(--bp-color-border);
-    --bp-menu-radius: var(--bp-radius-xl);
+    --bp-menu-radius: 2rem;
     --bp-menu-padding: var(--bp-space-2);
     --bp-menu-item-height: 2.75rem;
     --bp-menu-visible-rows: 10;
@@ -256,7 +259,7 @@
     --bp-list-stack-gap-roomy: 0.625rem;
     --bp-menu-visible-height: calc(var(--bp-menu-visible-rows) * var(--bp-menu-item-height) + (var(--bp-menu-visible-rows) - 1) * var(--bp-menu-item-gap));
     --bp-menu-item-padding-inline: var(--bp-space-3);
-    --bp-menu-item-radius: var(--bp-radius-md);
+    --bp-menu-item-radius: 1.125rem;
     --bp-menu-item-bg-hover: var(--bp-fill-tertiary);
     --bp-menu-item-bg-selected: var(--bp-color-selection-bg);
     --bp-menu-item-text-selected: var(--bp-color-selection-text);
@@ -270,8 +273,8 @@
     --bp-mobile-nav-gap: 0.125rem;
     /* Spațiu optic sub bară; safe-area iOS se adaugă separat. */
     --bp-mobile-nav-bottom-offset: var(--bp-space-3);
-    --bp-mobile-nav-item-bg-active: var(--bp-color-brand-500);
-    --bp-mobile-nav-item-text-active: var(--bp-color-on-brand);
+    --bp-mobile-nav-item-bg-active: var(--bp-tab-pill-bg);
+    --bp-mobile-nav-item-text-active: var(--bp-color-brand-text);
     --bp-input-height: var(--bp-control-height-md);
     --bp-input-radius: var(--bp-radius-full);
     --bp-textarea-radius: var(--bp-radius-lg);
@@ -309,7 +312,7 @@
     --bp-segmented-bg: var(--bp-fill-tertiary);
     --bp-segmented-border: transparent;
     --bp-segmented-radius: var(--bp-radius-full);
-    --bp-segmented-padding: 0.125rem;
+    --bp-segmented-padding: 0.1875rem;
     --bp-segment-bg: transparent;
     --bp-segment-bg-hover: var(--bp-fill-quaternary);
     --bp-segment-bg-selected: var(--bp-color-surface);
@@ -581,7 +584,8 @@
     --bp-color-placeholder: var(--bp-label-tertiary);
     --bp-color-control-hover-border: var(--bp-gray-2);
     --bp-color-tooltip-bg: #050505;
-    --bp-color-overlay: rgb(0 0 0 / 0.58);
+    --bp-color-overlay: rgb(0 0 0 / 0.48);
+    --bp-modal-surface: #1c1c1e;
     --bp-color-skeleton: var(--bp-fill-tertiary);
     --bp-color-shimmer: rgb(255 255 255 / 0.12);
     --bp-color-due-urgent: #FF9C00;
@@ -603,17 +607,17 @@
     --bp-lens-shadow: 0 6px 20px rgb(0 0 0 / 0.55), 0 0 0 0.5px rgb(255 255 255 / 0.28), inset 0 1.5px 0.5px rgb(255 255 255 / 0.44);
     --bp-edge-veil-top: linear-gradient(180deg, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.68) 58%, rgb(0 0 0 / 0) 100%);
     --bp-edge-veil-bottom: linear-gradient(0deg, rgb(0 0 0 / 0.94) 0%, rgb(0 0 0 / 0.70) 58%, rgb(0 0 0 / 0) 100%);
-    --bp-grabber-color: rgb(255 255 255 / 0.32);
-    --bp-tab-pill-bg: rgb(255 255 255 / 0.14);
-    --bp-segment-bg-selected: #636366;
+    --bp-grabber-color: rgb(255 255 255 / 0.26);
+    --bp-tab-pill-bg: var(--bp-fill-secondary);
+    --bp-segment-bg-selected: rgb(255 255 255 / 0.27);
     --bp-shadow-segment-thumb: 0 2px 8px rgb(0 0 0 / 0.40), inset 0 1px 0 rgb(255 255 255 / 0.16);
     --bp-menu-bg: var(--bp-sheet-bg);
     --bp-menu-border: var(--bp-color-border);
     --bp-mobile-nav-bg: var(--bp-chrome-bg);
     --bp-mobile-nav-border: transparent;
     --bp-mobile-nav-shadow: var(--bp-chrome-shadow);
-    --bp-mobile-nav-item-bg-active: var(--bp-color-brand-500);
-    --bp-mobile-nav-item-text-active: var(--bp-color-on-brand);
+    --bp-mobile-nav-item-bg-active: var(--bp-tab-pill-bg);
+    --bp-mobile-nav-item-text-active: var(--bp-color-brand-text);
     --bp-shadow-card: 0 0 0 0.5px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.05);
     --bp-shadow-xs: 0 1px 4px rgb(0 0 0 / 0.45);
     --bp-shadow-sm: 0 4px 14px rgb(0 0 0 / 0.45), 0 0 0 0.5px rgb(255 255 255 / 0.10);
@@ -659,6 +663,14 @@
     --bp-chip-religion-bg: #2f2b25;
     --bp-chip-religion-border: #7d7362;
     --bp-chip-religion-text: #ddd5c7;
+  }
+
+  [data-bp-theme="dark"] .bp-modal {
+    --bp-bg-grouped-primary: #1c1c1e;
+    --bp-color-surface: #2c2c2e;
+    --bp-color-surface-subtle: #3a3a3c;
+    --bp-card-bg: #2c2c2e;
+    --bp-list-row-bg: #2c2c2e;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -756,7 +768,8 @@
       --bp-color-placeholder: var(--bp-label-tertiary);
       --bp-color-control-hover-border: var(--bp-gray-2);
       --bp-color-tooltip-bg: #050505;
-      --bp-color-overlay: rgb(0 0 0 / 0.58);
+      --bp-color-overlay: rgb(0 0 0 / 0.48);
+    --bp-modal-surface: #1c1c1e;
       --bp-color-skeleton: var(--bp-fill-tertiary);
       --bp-color-shimmer: rgb(255 255 255 / 0.12);
       --bp-color-due-urgent: #FF9C00;
@@ -834,6 +847,14 @@
       --bp-chip-religion-bg: #2f2b25;
       --bp-chip-religion-border: #7d7362;
       --bp-chip-religion-text: #ddd5c7;
+    }
+
+    :root:not([data-bp-theme]) .bp-modal {
+      --bp-bg-grouped-primary: #1c1c1e;
+      --bp-color-surface: #2c2c2e;
+      --bp-color-surface-subtle: #3a3a3c;
+      --bp-card-bg: #2c2c2e;
+      --bp-list-row-bg: #2c2c2e;
     }
   }
 

@@ -4,6 +4,7 @@
   :where(
     .bp-card,
     .bp-data-toolbar--glass,
+    .bp-data-cards,
     .bp-empty,
     .bp-table-shell,
     .bp-record-card,
@@ -22,7 +23,16 @@
     .bp-filter-dropdown__menu,
     .bp-select-control__menu,
     .bp-combobox__menu,
-    .bp-popover
+    .bp-popover,
+    .bp-toast,
+    .bp-pwa-install,
+    .bp-pwa-install__icon,
+    .bp-nav-dock,
+    .bp-chrome-pill,
+    .bp-setting-tile,
+    .bp-choice-card,
+    .bp-datepicker-popup,
+    .bp-facet
   ) {
     corner-shape: squircle;
   }
@@ -263,6 +273,20 @@
   top: 0;
   padding: calc(var(--bp-space-3) + env(safe-area-inset-top)) var(--bp-page-gutter) 0;
   background: var(--bp-edge-veil-top);
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.bp-chrome-bar::before,
+.bp-app-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(4.8125rem + env(safe-area-inset-top));
+  z-index: -1;
+  -webkit-backdrop-filter: var(--bp-edge-blur);
+  backdrop-filter: var(--bp-edge-blur);
+  mask-image: var(--bp-edge-mask);
   pointer-events: none;
 }
 
@@ -1078,12 +1102,12 @@
 
 .bp-sheet-grabber {
   display: block;
-  width: 2.25rem;
-  height: 0.3125rem;
+  width: 3.75rem;
+  height: 0.25rem;
   margin: var(--bp-space-2) auto 0;
   flex: 0 0 auto;
   background: var(--bp-grabber-color);
-  border-radius: var(--bp-radius-full);
+  border-radius: 0.125rem;
 }
 
 .bp-chip-strip {

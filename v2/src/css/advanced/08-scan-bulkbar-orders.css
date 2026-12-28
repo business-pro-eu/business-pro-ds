@@ -12,7 +12,7 @@ body:has(> .bp-pwa-refresh) .bp-floating-notify { bottom: calc(var(--bp-floating
 body:has(dialog[open], .bp-modal-backdrop:not([hidden])) > .bp-pwa-refresh { display: none; }
 html:has(.bp-pwa-refresh) { scroll-padding-bottom: calc(3rem + max(var(--bp-space-4), env(safe-area-inset-bottom, 0px))); }
 html:has(.bp-pwa-refresh):has(.bp-floating-notify) { scroll-padding-bottom: calc(6rem + var(--bp-space-2) + max(var(--bp-space-4), env(safe-area-inset-bottom, 0px))); }
-:is(.bp-floating-notify, .bp-pwa-refresh) .bp-overflow__trigger { position: relative; width: var(--bp-floating-button-size); min-width: var(--bp-floating-button-size); height: var(--bp-floating-button-size); min-height: var(--bp-floating-button-size); border-radius: 50%; color: var(--bp-color-text-strong); background: var(--bp-color-surface); border: 1px solid var(--bp-color-border); }
+:is(.bp-floating-notify, .bp-pwa-refresh) .bp-overflow__trigger { position: relative; width: var(--bp-floating-button-size); min-width: var(--bp-floating-button-size); height: var(--bp-floating-button-size); min-height: var(--bp-floating-button-size); border-radius: 50%; color: var(--bp-color-text-strong); background: var(--bp-chrome-bg); border: 0; box-shadow: var(--bp-chrome-shadow); -webkit-backdrop-filter: var(--bp-chrome-backdrop); backdrop-filter: var(--bp-chrome-backdrop); }
 :is(.bp-floating-notify, .bp-pwa-refresh) .bp-overflow__trigger .bp-icon { width: 1.125rem; min-width: 1.125rem; height: 1.125rem; font-size: 1.125rem; }
 .bp-floating-notify .bp-overflow__trigger .bp-icon { transform-origin: 50% 12%; }
 .bp-floating-notify .bp-overflow__trigger.is-active { color: var(--bp-color-on-brand); background: var(--bp-color-brand-500); border-color: var(--bp-color-brand-500); }
@@ -142,14 +142,14 @@ html:has(.bp-pwa-refresh):has(.bp-floating-notify) { scroll-padding-bottom: calc
 }
 
 /* Bara de acțiuni în masă: plutește jos, centrată, doar când sunt rânduri bifate (atributul hidden o ascunde); acțiunile sunt butoane directe, în formă de pastilă. */
-.bp-bulkbar { position: fixed; bottom: var(--bp-space-4); right: 0; left: 0; z-index: 30; display: flex; width: max-content; max-width: calc(100vw - var(--bp-space-4)); margin-inline: auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--bp-toolbar-gap); padding: var(--bp-toolbar-padding); border-radius: var(--bp-toolbar-radius); background: var(--bp-color-tooltip-bg); color: var(--bp-color-tooltip-text); box-shadow: var(--bp-shadow-md); }
+.bp-bulkbar { position: fixed; bottom: max(var(--bp-space-4), env(safe-area-inset-bottom, 0px)); right: 0; left: 0; z-index: calc(var(--bp-z-header) + 2); display: flex; width: max-content; max-width: calc(100vw - var(--bp-space-4)); margin-inline: auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--bp-toolbar-gap); padding: var(--bp-space-2) var(--bp-space-4); border-radius: var(--bp-radius-full); background: var(--bp-sheet-bg); color: var(--bp-color-text-strong); box-shadow: var(--bp-sheet-shadow); -webkit-backdrop-filter: var(--bp-sheet-backdrop); backdrop-filter: var(--bp-sheet-backdrop); }
 .bp-bulkbar[hidden] { display: none; }
 .bp-bulkbar__meta { display: grid; gap: 0.125rem; font-size: var(--bp-font-size-sm); line-height: 1.3; }
-.bp-bulkbar__link { display: inline-flex; align-items: center; gap: var(--bp-space-1); padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--bp-font-size-xs); opacity: 0.8; cursor: pointer; text-align: left; }
-.bp-bulkbar__link:is(:hover, :focus-visible) { opacity: 1; text-decoration: underline; }
-.bp-bulkbar__divider { align-self: stretch; width: 1px; background: rgb(255 255 255 / 0.2); }
-.bp-bulkbar__button { display: inline-flex; align-items: center; gap: var(--bp-space-2); padding: var(--bp-space-2) var(--bp-space-3); border: 0; border-radius: var(--bp-radius-full); background: rgb(255 255 255 / 0.12); color: inherit; font: inherit; font-size: var(--bp-font-size-sm); font-weight: 600; cursor: pointer; }
-.bp-bulkbar__button:is(:hover, :focus-visible) { background: rgb(255 255 255 / 0.22); }
+.bp-bulkbar__link { display: inline-flex; align-items: center; gap: var(--bp-space-1); padding: 0; border: 0; background: none; color: var(--bp-color-text-muted); font: inherit; font-size: var(--bp-font-size-xs); cursor: pointer; text-align: left; }
+.bp-bulkbar__link:is(:hover, :focus-visible) { color: var(--bp-color-text-strong); text-decoration: underline; }
+.bp-bulkbar__divider { align-self: stretch; width: 0.5px; background: var(--bp-color-border); }
+.bp-bulkbar__button { display: inline-flex; align-items: center; gap: var(--bp-space-2); padding: var(--bp-space-2) var(--bp-space-3); border: 0; border-radius: var(--bp-radius-full); background: var(--bp-fill-tertiary); color: inherit; font: inherit; font-size: var(--bp-font-size-sm); font-weight: 600; cursor: pointer; }
+.bp-bulkbar__button:is(:hover, :focus-visible) { background: var(--bp-fill-secondary); }
 
 /* Alegerea orei (24 de ore) în calendarul cu oră: două câmpuri (ora, minutul) cu listă derulantă proprie; lista se deschide în jos sau, dacă nu încape, în sus. */
 .bp-timepicker { display: flex; align-items: center; justify-content: center; gap: var(--bp-space-2); margin-top: var(--bp-space-2); padding-top: var(--bp-space-3); border-top: 1px solid var(--bp-color-border); }
@@ -266,13 +266,13 @@ textarea.bp-input, .bp-textarea { border-radius: var(--bp-textarea-radius); }
 .bp-order-line > .bp-thumb { --bp-thumb-pad: var(--bp-space-2); inline-size: 5rem; block-size: 5rem; }
 .bp-order-line__info { display: flex; min-width: 0; flex-direction: column; gap: var(--bp-space-1); }
 .bp-order-line__total { display: flex; flex-direction: column; align-items: flex-end; gap: var(--bp-space-1); text-align: end; }
-.bp-overflow__menu--actions { border-radius: calc(var(--bp-control-height-sm) / 2); corner-shape: round; }
+.bp-overflow__menu--actions { border-radius: var(--bp-menu-radius); }
 .bp-filter-panel.is-open .bp-filter-dropdown > .bp-filter-dropdown__menu.is-open { display: flex; flex-direction: column; margin-top: var(--bp-space-1); padding: var(--bp-space-2) 0 0; gap: var(--bp-space-1); background: transparent; border: 0; border-top: 1px solid var(--bp-menu-border); border-radius: 0; corner-shape: initial; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 @media (min-width: 48rem) {
   [data-bp-filter-dock][data-bp-inline] > .bp-filter-panel.bp-overflow__menu { padding: 0; background: transparent; border: 0; border-radius: 0; corner-shape: initial; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (max-width: 47.999rem) {
-  .bp-data-cards:has(> .bp-record-card) { gap: 0; background: var(--bp-color-surface); border-radius: 1.5rem; box-shadow: var(--bp-shadow-card); overflow: hidden; }
+  .bp-data-cards:has(> .bp-record-card) { gap: 0; background: var(--bp-color-surface); border-radius: var(--bp-card-radius); box-shadow: var(--bp-shadow-card); overflow: hidden; }
   .bp-data-cards > .bp-record-card { position: relative; padding: 0.875rem 1rem; gap: var(--bp-space-2); background: transparent; border: 0; border-radius: 0; box-shadow: none; }
   .bp-data-cards > .bp-record-card + .bp-record-card::before { position: absolute; inset: 0 0 auto 0; height: 0.5px; content: ""; background: var(--bp-color-border); }
   .bp-data-cards > .bp-record-card > .bp-record-card__footer { padding-top: var(--bp-space-2); border: 0; }
