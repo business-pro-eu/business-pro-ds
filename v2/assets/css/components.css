@@ -1066,7 +1066,7 @@
   .bp-search-box--toolbar {
     width: min(18.75rem, 100%);
     max-width: 18.75rem;
-    min-height: var(--bp-control-height-sm);
+    min-height: var(--bp-icon-button-size);
     flex: 0 1 18.75rem;
     color: var(--bp-color-text);
     background: var(--bp-fill-tertiary);

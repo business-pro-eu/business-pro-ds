@@ -127,6 +127,9 @@ function minifyCss(source) {
       return next === '=' ? '>' : '>';
     })
     .replace(/ !important/g, '!important')
+    .replace(/@media \(/g, '@media(')
+    // `ease` e valoarea implicită pentru tranziții și animații
+    .replace(/ ease(?=[,;}])/g, '')
     // `/` nu cere spații nici în calc(), nici în grid sau culori
     .replace(/ \/ /g, '/')
     .replace(/;}/g, '}')
