@@ -999,3 +999,13 @@ Primitive complete pentru structura mobile-first cu Sidebar Liquid Glass pe desk
 - `bp-swipe`, `bp-swipe__content`, `bp-swipe__actions`, `bp-swipe__action`, `bp-swipe__action--primary`, `bp-swipe__action--danger`: rând cu acțiuni prin glisare spre stânga (derulare cu agățare; cu mouse, acțiunile stau la vedere). Foaia `bp-modal` lipită de jos se închide trasă în jos de antet, fără markup în plus.
 - `bp-carousel__track`, `bp-page-dots`: galerie cu puncte de pagină (`data-bp-carousel` pe container cu clasa `bp-carousel`). `input[type="range"]` are aspectul iOS 27 fără clasă, iar `bp-modal--alert` devine pe telefon foaie de acțiuni.
 - `bp-carousel`: containerul galeriei.
+- `bp-page-dots--pill`: variantă cu fundal capsulă Liquid Glass pentru `bp-page-dots` peste imagini (Apple iOS 27 Page Control Background).
+- `bp-inspector`: panou lateral glisant (`384px` desktop, foaie de jos `38px` pe mobil) pentru previzualizare rapidă fără a părăsi lista (Apple iOS 27 Sheets → Inspector).
+- `bp-stepper-pill`: control compact `92×32px` (`− | +`) din Apple iOS 27 Steppers pentru ajustări numerice în formulare.
+- `bp-spinner`, `bp-spinner--sm`, `bp-spinner--lg`: indicatori circulari de încărcare (`14px` / `20px` / `35px`, Apple iOS 27 Progress Indicators).
+- `bp-ring`: inel circular de progres (`--bp-pct`, `--bp-ring-color`, `--bp-ring-size`) pentru cote, bugete și target-uri.
+- `bp-timeline`, `bp-timeline__item`, `bp-timeline__dot`: fir cronologic vertical pentru conversații, versiuni și activitate.
+- `bp-token-field`, `bp-token-field__chip`: câmp capsulă cu token-uri multi-selecție (Apple iOS 27 `UISearchTextField`).
+- `bp-live-pill`, `bp-live-pill__dot`: pilulă compactă de stare pentru job-uri asincrone de fundal.
+- `bp-color-swatches`, `bp-color-swatches__item`: grilă de pastile de culoare predefinite (Apple iOS 27 Color Pickers).
+- `bp-avatar`, `bp-avatar-group`: avatar circular (inițiale sau imagine) și grup suprapus de avatare.

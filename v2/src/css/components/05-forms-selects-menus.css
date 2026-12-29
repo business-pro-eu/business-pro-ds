@@ -790,3 +790,18 @@
     box-shadow: none;
   }
 
+  /* Pill Stepper iOS 27 (92×32px), Token Input, Color Swatches & Menu Checkmark. */
+  .bp-stepper-pill { display: inline-flex; width: 5.75rem; height: 2rem; align-items: center; border-radius: var(--bp-radius-full); background: var(--bp-fill-tertiary); overflow: hidden; }
+  .bp-stepper-pill > button { flex: 1; height: 100%; border: 0; background: transparent; color: var(--bp-color-text-strong); font-size: 1.125rem; line-height: 1; cursor: pointer; }
+  .bp-stepper-pill > button:hover:not(:disabled) { background: var(--bp-fill-secondary); }
+  .bp-stepper-pill > button:disabled { color: var(--bp-label-tertiary); cursor: not-allowed; }
+  .bp-stepper-pill > button + button { border-inline-start: 1px solid var(--bp-color-border); }
+  .bp-token-field { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bp-space-1); min-height: var(--bp-input-height); padding: var(--bp-space-1) var(--bp-space-3); border-radius: var(--bp-radius-xl); background: var(--bp-field-bg); border: 1px solid var(--bp-field-border); }
+  .bp-token-field:focus-within { background: var(--bp-field-bg-focus); border-color: var(--bp-field-border-focus); }
+  .bp-token-field__chip { display: inline-flex; align-items: center; gap: var(--bp-space-1); padding: 0.2rem var(--bp-space-2); border-radius: var(--bp-radius-full); background: var(--bp-color-selection-bg); color: var(--bp-color-selection-text); font: 600 var(--bp-font-size-xs)/1.2 var(--bp-font-sans); }
+  .bp-token-field > input { flex: 1 1 6rem; min-width: 0; border: 0; background: transparent; color: var(--bp-color-text); font: inherit; outline: 0; }
+  .bp-color-swatches { display: flex; flex-wrap: wrap; gap: var(--bp-space-2); }
+  .bp-color-swatches__item { width: 2rem; height: 2rem; padding: 0; border: 2px solid transparent; border-radius: var(--bp-radius-full); background: var(--bp-swatch, var(--bp-color-brand-500)); cursor: pointer; }
+  .bp-color-swatches__item[aria-pressed="true"] { border-color: var(--bp-card-bg); outline: 2px solid var(--bp-color-text-strong); }
+  .bp-overflow__item[aria-checked="true"]::after { content: "✓"; margin-inline-start: auto; font-weight: 700; color: var(--bp-color-brand-text); }
+

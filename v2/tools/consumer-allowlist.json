@@ -108,7 +108,12 @@
     }
   ],
   "styleLinks": [],
-  "unknownClasses": [],
+  "unknownClasses": [
+    {
+      "pattern": "^cf-turnstile$",
+      "reason": "Clasă de montare obligatorie cerută de scriptul oficial Cloudflare Turnstile."
+    }
+  ],
   "thirdParty": [
     {
       "pattern": "^php/store/(src/Shop/Storefront/|modules/commerce-storefront/)",
