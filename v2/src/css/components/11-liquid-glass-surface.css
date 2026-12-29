@@ -1051,7 +1051,7 @@
 .bp-kpi__delta--positive { color: var(--bp-status-success-text); background: var(--bp-kpi-positive-bg); }
 .bp-kpi__icon-pill--danger,
 .bp-kpi__delta--negative { color: var(--bp-status-danger-text); background: var(--bp-kpi-negative-bg); }
-.bp-kpi__icon-pill--brand { color: var(--bp-color-brand-text); background: var(--bp-kpi-brand-bg); }
+.bp-kpi__icon-pill--brand { color: var(--bp-color-brand-500); background: var(--bp-kpi-brand-bg); }
 .bp-kpi__icon-pill--info { color: var(--bp-status-info-text); background: var(--bp-kpi-info-bg); }
 
 .bp-kpi__delta {

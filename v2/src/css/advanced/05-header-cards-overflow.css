@@ -237,7 +237,7 @@ main[tabindex="-1"]:is(:focus, :focus-visible) { outline: 0; }
 .bp-sub-row { display: flex; align-items: center; gap: var(--bp-space-3); padding: var(--bp-space-3) 0; border-top: 1px solid var(--bp-color-border); }
 .bp-sub-row:first-child { padding-top: 0; border-top: 0; }
 .bp-sub-row:last-child { padding-bottom: 0; }
-.bp-sub-row__icon { display: grid; flex: none; width: 2.25rem; height: 2.25rem; place-items: center; border-radius: var(--bp-radius-full); background: var(--bp-color-brand-50); color: var(--bp-color-brand-700); }
+.bp-sub-row__icon { display: grid; flex: none; width: 2.25rem; height: 2.25rem; place-items: center; border-radius: var(--bp-radius-full); background: var(--bp-color-brand-50); color: var(--bp-color-brand-500); }
 .bp-sub-row__main { display: grid; flex: 1; min-width: 0; gap: 0.125rem; }
 .bp-sub-row__title { font-weight: 650; }
 .bp-sub-row__meta { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-sm); }

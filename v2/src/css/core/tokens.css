@@ -98,7 +98,7 @@
     --bp-color-focus: var(--bp-color-brand-500);
     --bp-color-interactive-hover: var(--bp-color-brand-500);
     --bp-color-interactive-hover-contrast: var(--bp-color-brand-400);
-    --bp-color-on-brand: #ffffff; /* decizie de brand: text și iconițe albe pe fundal brand în tema light */
+    --bp-color-on-brand: #171717; /* contrast AAA (8.54:1) pe #FF9C00 în ambele teme */
     --bp-color-on-danger: #ffffff;
     --bp-color-on-dark: #ffffff;
     --bp-color-selection-bg: color-mix(in oklab, var(--bp-color-brand-500) 14%, var(--bp-color-surface));
@@ -110,7 +110,7 @@
     --bp-color-badge-text: var(--bp-label-secondary);
     --bp-color-control-track: var(--bp-label-tertiary);
     --bp-color-control-knob: #ffffff;
-    --bp-color-placeholder: var(--bp-label-tertiary);
+    --bp-color-placeholder: rgb(60 60 67 / 0.52);
     --bp-color-control-hover-border: var(--bp-gray-2);
     --bp-color-tooltip-bg: rgb(28 28 30 / 0.92);
     --bp-live-pill-bg: #000000;
@@ -333,7 +333,7 @@
     --bp-list-row-border: var(--bp-color-border);
     --bp-list-row-radius: var(--bp-card-radius);
     --bp-list-icon-bg: var(--bp-fill-tertiary);
-    --bp-list-icon-color: var(--bp-color-brand-700);
+    --bp-list-icon-color: var(--bp-color-brand-500);
     --bp-empty-bg: var(--bp-color-surface);
     --bp-empty-border: var(--bp-color-border);
     --bp-table-cell-padding-y: var(--bp-space-4);
@@ -536,6 +536,7 @@
     --bp-color-brand-100: #3c2b10;
     --bp-color-brand-200: #5f4010;
     --bp-color-brand-300: #925d08;
+    --bp-color-brand-600: #FF9C00;
     --bp-color-brand-700: #FF9C00;
     --bp-color-brand-800: #FF9C00;
     --bp-color-brand-900: #FF9C00;
@@ -583,7 +584,7 @@
     --bp-color-badge-text: var(--bp-label-secondary);
     --bp-color-control-track: var(--bp-fill-primary);
     --bp-color-control-knob: #ffffff;
-    --bp-color-placeholder: var(--bp-label-tertiary);
+    --bp-color-placeholder: rgb(235 235 245 / 0.48);
     --bp-color-control-hover-border: var(--bp-gray-2);
     --bp-color-tooltip-bg: #050505;
     --bp-color-overlay: rgb(0 0 0 / 0.48);
@@ -673,6 +674,9 @@
     --bp-color-surface-subtle: #3a3a3c;
     --bp-card-bg: #2c2c2e;
     --bp-list-row-bg: #2c2c2e;
+    --bp-field-bg: #2c2c2e;
+    --bp-field-bg-hover: #3a3a3c;
+    --bp-field-border: rgb(255 255 255 / 0.14);
   }
 
   @media (prefers-color-scheme: dark) {
@@ -722,6 +726,7 @@
       --bp-color-brand-100: #3c2b10;
       --bp-color-brand-200: #5f4010;
       --bp-color-brand-300: #925d08;
+      --bp-color-brand-600: #FF9C00;
       --bp-color-brand-700: #FF9C00;
       --bp-color-brand-800: #FF9C00;
       --bp-color-brand-900: #FF9C00;
@@ -767,7 +772,7 @@
       --bp-color-badge-text: var(--bp-label-secondary);
       --bp-color-control-track: var(--bp-fill-primary);
       --bp-color-control-knob: #ffffff;
-      --bp-color-placeholder: var(--bp-label-tertiary);
+      --bp-color-placeholder: rgb(235 235 245 / 0.48);
       --bp-color-control-hover-border: var(--bp-gray-2);
       --bp-color-tooltip-bg: #050505;
       --bp-color-overlay: rgb(0 0 0 / 0.48);
@@ -793,17 +798,17 @@
       --bp-lens-shadow: 0 6px 20px rgb(0 0 0 / 0.55), 0 0 0 0.5px rgb(255 255 255 / 0.28), inset 0 1.5px 0.5px rgb(255 255 255 / 0.44);
       --bp-edge-veil-top: linear-gradient(180deg, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.68) 58%, rgb(0 0 0 / 0) 100%);
       --bp-edge-veil-bottom: linear-gradient(0deg, rgb(0 0 0 / 0.94) 0%, rgb(0 0 0 / 0.70) 58%, rgb(0 0 0 / 0) 100%);
-      --bp-grabber-color: rgb(255 255 255 / 0.32);
-      --bp-tab-pill-bg: rgb(255 255 255 / 0.14);
-      --bp-segment-bg-selected: #636366;
+      --bp-grabber-color: rgb(255 255 255 / 0.26);
+      --bp-tab-pill-bg: var(--bp-fill-secondary);
+      --bp-segment-bg-selected: rgb(255 255 255 / 0.27);
       --bp-shadow-segment-thumb: 0 2px 8px rgb(0 0 0 / 0.40), inset 0 1px 0 rgb(255 255 255 / 0.16);
       --bp-menu-bg: var(--bp-sheet-bg);
       --bp-menu-border: var(--bp-color-border);
       --bp-mobile-nav-bg: var(--bp-chrome-bg);
       --bp-mobile-nav-border: transparent;
       --bp-mobile-nav-shadow: var(--bp-chrome-shadow);
-      --bp-mobile-nav-item-bg-active: var(--bp-color-brand-500);
-      --bp-mobile-nav-item-text-active: var(--bp-color-on-brand);
+      --bp-mobile-nav-item-bg-active: var(--bp-tab-pill-bg);
+      --bp-mobile-nav-item-text-active: var(--bp-color-brand-text);
       --bp-shadow-card: 0 0 0 0.5px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.05);
       --bp-shadow-xs: 0 1px 4px rgb(0 0 0 / 0.45);
       --bp-shadow-sm: 0 4px 14px rgb(0 0 0 / 0.45), 0 0 0 0.5px rgb(255 255 255 / 0.10);
@@ -857,6 +862,9 @@
       --bp-color-surface-subtle: #3a3a3c;
       --bp-card-bg: #2c2c2e;
       --bp-list-row-bg: #2c2c2e;
+      --bp-field-bg: #2c2c2e;
+      --bp-field-bg-hover: #3a3a3c;
+      --bp-field-border: rgb(255 255 255 / 0.14);
     }
   }
 

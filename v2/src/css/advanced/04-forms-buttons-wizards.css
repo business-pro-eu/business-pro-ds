@@ -172,7 +172,7 @@
 .bp-choice-grid--tiles { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
 .bp-choice-card--tile { display: flex; flex-direction: column; align-items: flex-start; gap: var(--bp-space-1); padding: var(--bp-space-3) var(--bp-space-4); color: var(--bp-color-text); font: inherit; text-align: left; cursor: pointer; }
 .bp-choice-card--tile > .bp-icon { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-lg); }
-.bp-choice-card--tile.is-selected > .bp-icon { color: var(--bp-color-brand-600); }
+.bp-choice-card--tile.is-selected > .bp-icon { color: var(--bp-color-brand-500); }
 .bp-choice-card--tile.is-selected { background: var(--bp-color-selection-bg); border-color: var(--bp-color-brand-500); }
 .bp-choice-card--tile[aria-disabled="true"] { cursor: default; opacity: 0.6; }
 .bp-choice-card__meta { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 500; }
