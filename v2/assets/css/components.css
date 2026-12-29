@@ -4193,7 +4193,7 @@
   }
 
   .bp-modal__footer {
-    padding: 0 var(--bp-space-4) var(--bp-space-4);
+    padding: var(--bp-space-3) var(--bp-space-4) var(--bp-space-4);
     justify-content: flex-end;
     border: 0;
   }
