@@ -803,10 +803,12 @@
   .bp-token-field { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bp-space-1); min-height: var(--bp-input-height); padding: var(--bp-space-1) var(--bp-space-3); border-radius: var(--bp-radius-xl); background: var(--bp-fill-tertiary); border: 1px solid transparent; }
   .bp-token-field:focus-within { background: var(--bp-field-bg-focus); border-color: var(--bp-field-border-focus); }
   .bp-token-field__chip { display: inline-flex; align-items: center; gap: var(--bp-space-1); padding: 0.2rem var(--bp-space-2); border-radius: var(--bp-radius-full); background: var(--bp-color-selection-bg); color: var(--bp-color-selection-text); font: 600 var(--bp-font-size-xs)/1.2 var(--bp-font-sans); }
-  .bp-token-field > input { flex: 1 1 6rem; min-width: 0; border: 0; background: transparent; color: var(--bp-color-text); font: inherit; outline: 0; }
+  .bp-token-field__chip > button { display: inline-grid; place-items: center; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; line-height: 1; cursor: pointer; }
+  .bp-token-field > input { flex: 1 1 6rem; min-width: 0; border: 0; background: transparent; color: var(--bp-color-text); font-size: var(--bp-font-size-sm); font-family: inherit; outline: 0; }
   .bp-color-swatches { display: flex; flex-wrap: wrap; gap: var(--bp-space-2); }
   .bp-color-swatches__item { width: 2rem; height: 2rem; padding: 0; border: 2px solid transparent; border-radius: var(--bp-radius-full); background: var(--bp-swatch, var(--bp-color-brand-500)); cursor: pointer; }
   .bp-color-swatches__item[aria-pressed="true"] { border-color: var(--bp-card-bg); outline: 2px solid var(--bp-color-text-strong); }
   .bp-overflow__item[aria-checked] { display: flex; width: 100%; align-items: center; justify-content: space-between; }
+  .bp-overflow__item[aria-checked="true"] { background: var(--bp-fill-tertiary); font-weight: 600; }
   .bp-overflow__item[aria-checked="true"]::after { content: "✓"; margin-inline-start: auto; font-weight: 700; color: var(--bp-color-brand-text); }
 

@@ -206,19 +206,19 @@
   .bp-heading-1 {
     margin: 0;
     color: var(--bp-color-text-strong);
-    font-size: var(--bp-font-size-2xl);
+    font-size: 1.75rem;
     font-weight: 700;
-    line-height: var(--bp-line-height-tight);
-    letter-spacing: -0.025em;
+    line-height: 1.214;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
   .bp-heading-2 {
     margin: 0;
     color: var(--bp-color-text-strong);
-    font-size: var(--bp-font-size-xl);
+    font-size: 1.375rem;
     font-weight: 700;
-    line-height: var(--bp-line-height-tight);
+    line-height: 1.273;
     letter-spacing: -0.015em;
     text-wrap: balance;
   }

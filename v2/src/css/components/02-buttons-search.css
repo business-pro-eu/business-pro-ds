@@ -624,9 +624,15 @@
     box-shadow: none;
   }
 
+  .bp-search-box > .bp-icon {
+    flex: 0 0 auto;
+    color: var(--bp-color-text-muted);
+  }
+
   .bp-search-box input {
     width: 100%;
     min-width: 0;
+    padding: 0;
     color: var(--bp-color-text);
     background: transparent;
     border: 0;

@@ -1,6 +1,6 @@
 /* DS v2 — Liquid Glass Chrome & iOS 27 Shell */
 
-@supports (corner-shape: squircle) {
+@supports (corner-shape: superellipse(1.35)) {
   :where(
     .bp-card,
     .bp-data-toolbar--glass,
@@ -24,7 +24,6 @@
     .bp-select-control__menu,
     .bp-combobox__menu,
     .bp-popover,
-    .bp-toast,
     .bp-pwa-install,
     .bp-pwa-install__icon,
     .bp-setting-tile,
@@ -32,7 +31,7 @@
     .bp-datepicker-popup,
     .bp-facet
   ) {
-    corner-shape: squircle;
+    corner-shape: superellipse(1.35);
   }
 }
 
@@ -303,7 +302,7 @@
   position: relative;
   flex: 0 0 auto;
   height: 2.875rem;
-  min-height: 2.875rem;
+  min-height: 2.75rem;
   pointer-events: auto;
 }
 
@@ -315,7 +314,7 @@
   display: flex;
   width: max-content;
   max-width: calc(100dvw - (2 * var(--bp-page-gutter)));
-  min-height: 2.875rem;
+  min-height: 2.75rem;
   padding: 0.25rem;
   flex-direction: column;
   gap: 0;
@@ -571,7 +570,7 @@
   display: flex;
   width: 100%;
   height: 2.875rem;
-  min-height: 2.875rem;
+  min-height: 2.75rem;
   max-width: none;
   margin-inline: auto;
   align-items: flex-start;
@@ -594,7 +593,7 @@
   display: inline-flex;
   flex-direction: column;
   align-items: stretch;
-  min-height: 2.875rem;
+  min-height: 2.75rem;
   padding: 0.25rem;
   color: var(--bp-color-text-strong);
   border: 1px solid transparent;
@@ -819,7 +818,7 @@
 
 .bp-chrome-bar .bp-header-profile {
   height: 2.875rem;
-  min-height: 2.875rem;
+  min-height: 2.75rem;
   padding: 0.25rem 0.25rem 0.25rem var(--bp-space-3);
   background: var(--bp-chrome-bg);
   border-color: transparent;

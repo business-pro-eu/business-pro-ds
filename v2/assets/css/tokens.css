@@ -113,6 +113,7 @@
     --bp-color-placeholder: var(--bp-label-tertiary);
     --bp-color-control-hover-border: var(--bp-gray-2);
     --bp-color-tooltip-bg: rgb(28 28 30 / 0.92);
+    --bp-live-pill-bg: #000000;
     --bp-color-tooltip-text: var(--bp-color-on-dark);
     --bp-color-tooltip-divider: rgb(255 255 255 / 0.35);
     --bp-tooltip-padding: var(--bp-space-2);
@@ -142,8 +143,8 @@
     --bp-sheet-bg: linear-gradient(180deg var(--bp-in-oklab), rgb(255 255 255) 0%, rgb(248 248 251) 100%);
     --bp-sheet-shadow: 0 18px 46px -4px rgb(0 0 0 / 0.22), 0 2px 8px rgb(0 0 0 / 0.06), 0 0 0 0.5px rgb(0 0 0 / 0.08), inset 0 1.5px 0.5px rgb(255 255 255 / 0.96);
     --bp-sheet-backdrop: blur(40px) saturate(190%);
-    --bp-prominent-bg: linear-gradient(180deg var(--bp-in-oklab), color-mix(in oklab, var(--bp-color-brand-500) 88%, #ffffff) 0%, var(--bp-color-brand-500) 100%);
-    --bp-prominent-shadow: 0 8px 20px -4px color-mix(in oklab, var(--bp-color-brand-500) 38%, transparent), 0 1px 2px color-mix(in oklab, var(--bp-color-brand-700) 20%, transparent), inset 0 1.5px 0.5px rgb(255 255 255 / 0.48), inset 0 -1px 1px rgb(130 65 0 / 0.16);
+    --bp-prominent-bg: var(--bp-color-brand-500);
+    --bp-prominent-shadow: none;
     --bp-lens-bg: radial-gradient(120% 100% at 50% 0%, rgb(255 255 255 / 0.84), rgb(240 240 244 / 0.52));
     --bp-lens-shadow: 0 6px 18px rgb(0 0 0 / 0.16), 0 0 0 0.5px rgb(0 0 0 / 0.10), inset 0 1.5px 0.5px rgb(255 255 255 / 0.95);
     --bp-lens-backdrop: blur(8px) saturate(160%);
@@ -602,8 +603,8 @@
     --bp-chrome-shadow: 0 12px 32px -4px rgb(0 0 0 / 0.62), 0 0 0 0.5px rgb(255 255 255 / 0.15), inset 0 1.25px 0.5px rgb(255 255 255 / 0.28), inset 0 -1px 0.5px rgb(255 255 255 / 0.08);
     --bp-sheet-bg: linear-gradient(180deg var(--bp-in-oklab), rgb(44 44 48) 0%, rgb(28 28 31) 100%);
     --bp-sheet-shadow: 0 18px 48px -4px rgb(0 0 0 / 0.72), 0 0 0 0.5px rgb(255 255 255 / 0.16), inset 0 1.5px 0.5px rgb(255 255 255 / 0.24);
-    --bp-prominent-bg: linear-gradient(180deg var(--bp-in-oklab), color-mix(in oklab, var(--bp-color-brand-500) 88%, #ffffff) 0%, var(--bp-color-brand-500) 100%);
-    --bp-prominent-shadow: 0 8px 24px -4px color-mix(in oklab, var(--bp-color-brand-500) 36%, transparent), inset 0 1.5px 0.5px rgb(255 255 255 / 0.44), inset 0 -1px 1px rgb(0 0 0 / 0.28);
+    --bp-prominent-bg: var(--bp-color-brand-500);
+    --bp-prominent-shadow: none;
     --bp-lens-bg: radial-gradient(120% 100% at 50% 0%, rgb(255 255 255 / 0.36), rgb(160 160 170 / 0.20));
     --bp-lens-shadow: 0 6px 20px rgb(0 0 0 / 0.55), 0 0 0 0.5px rgb(255 255 255 / 0.28), inset 0 1.5px 0.5px rgb(255 255 255 / 0.44);
     --bp-edge-veil-top: linear-gradient(180deg, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.68) 58%, rgb(0 0 0 / 0) 100%);
@@ -786,8 +787,8 @@
       --bp-chrome-shadow: 0 12px 32px -4px rgb(0 0 0 / 0.62), 0 0 0 0.5px rgb(255 255 255 / 0.15), inset 0 1.25px 0.5px rgb(255 255 255 / 0.28), inset 0 -1px 0.5px rgb(255 255 255 / 0.08);
       --bp-sheet-bg: linear-gradient(180deg var(--bp-in-oklab), rgb(44 44 48) 0%, rgb(28 28 31) 100%);
       --bp-sheet-shadow: 0 18px 48px -4px rgb(0 0 0 / 0.72), 0 0 0 0.5px rgb(255 255 255 / 0.16), inset 0 1.5px 0.5px rgb(255 255 255 / 0.24);
-      --bp-prominent-bg: linear-gradient(180deg var(--bp-in-oklab), color-mix(in oklab, var(--bp-color-brand-500) 88%, #ffffff) 0%, var(--bp-color-brand-500) 100%);
-      --bp-prominent-shadow: 0 8px 24px -4px color-mix(in oklab, var(--bp-color-brand-500) 36%, transparent), inset 0 1.5px 0.5px rgb(255 255 255 / 0.44), inset 0 -1px 1px rgb(0 0 0 / 0.28);
+      --bp-prominent-bg: var(--bp-color-brand-500);
+      --bp-prominent-shadow: none;
       --bp-lens-bg: radial-gradient(120% 100% at 50% 0%, rgb(255 255 255 / 0.36), rgb(160 160 170 / 0.20));
       --bp-lens-shadow: 0 6px 20px rgb(0 0 0 / 0.55), 0 0 0 0.5px rgb(255 255 255 / 0.28), inset 0 1.5px 0.5px rgb(255 255 255 / 0.44);
       --bp-edge-veil-top: linear-gradient(180deg, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.68) 58%, rgb(0 0 0 / 0) 100%);
