@@ -480,7 +480,7 @@
     if (ct) wrap.append(mk('span', 'bp-select-control__sizer', { 'aria-hidden': 'true' }));
     wrap.append(m);
     wrap._bpSelectMenu = m;
-    const commit = (val) => { if (String(sel.value) !== String(val)) { sel.value = val; emit(sel); } trig.value = selText(sel); closeSelectControl(wrap); };
+    const commit = (val) => { const changed = String(sel.value) !== String(val); sel.value = val; trig.value = selText(sel); if (changed) emit(sel); closeSelectControl(wrap); };
     const open = (qt = null) => { renderSelectOptions(wrap, sel, qt); openSelectControl(wrap); };
     let justFocused;
     on(trig, 'focus', () => { justFocused = 1; syncSelectControl(sel); trig.select(); open(); });
