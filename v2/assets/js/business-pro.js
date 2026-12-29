@@ -880,11 +880,19 @@
       setNavDock(d, open);
       return;
     }
-    if (cl('[data-bp-nav-dock].is-open :is(.bp-sidebar__item,.bp-sidebar__search,.bp-nav-dock__brand)')) closeNavDocks();
+    const ndItem = cl('[data-bp-nav-dock].is-open :is(.bp-sidebar__item,.bp-sidebar__search,.bp-nav-dock__brand)');
+    if (ndItem) {
+      if (ndItem.matches('button[type="submit"],input[type="submit"]') || ndItem.closest('form')) setTimeout(() => closeNavDocks(), 0);
+      else closeNavDocks();
+    }
     const dClose = cl('[data-bp-dialog-close]');
     if (dClose) return closeDialog(dClose.closest('.bp-modal-backdrop'));
     const fi = cl('[data-bp-floating-menu] .bp-overflow__item,[data-bp-floating-menu] .bp-nav-grid__item');
-    if (fi && !fi.closest('.bp-filter-panel')) return closeFloatingMenus();
+    if (fi && !fi.closest('.bp-filter-panel')) {
+      if (fi.matches('button[type="submit"],input[type="submit"]') || fi.closest('form')) setTimeout(() => closeFloatingMenus(), 0);
+      else closeFloatingMenus();
+      return;
+    }
     if (!cl('.bp-combobox')) closeComboboxes();
     if (!eventTargetInsideSelect(event)) closeSelectControls();
     if (!cl('[data-bp-floating-root],.bp-menu-portal')) closeFloatingMenus();
