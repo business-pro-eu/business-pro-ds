@@ -367,6 +367,10 @@
     text-align: left;
   }
 
+  /* Acțiuni rapide cu pictograme în capul meniului. */
+  .bp-overflow__quick { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding-bottom: var(--bp-space-2); border-bottom: 1px solid var(--bp-color-border); }
+  .bp-overflow__quick > .bp-overflow__item { flex-direction: column; justify-content: center; gap: var(--bp-space-1); padding-block: var(--bp-space-2); font-size: var(--bp-font-size-xs); text-align: center; }
+
   .bp-select-control__option {
     justify-content: space-between;
     gap: var(--bp-space-3);

@@ -466,6 +466,13 @@
     filter: none;
   }
 
+  /* Kit „Bordered”: capsulă gri; „Tinted”: fond slab în culoarea de brand. */
+  .bp-button--outline { color: var(--bp-color-text-strong); background: var(--bp-button-bg); box-shadow: none; }
+  .bp-button--outline:hover:not(:disabled) { color: var(--bp-color-text-strong); background: var(--bp-button-bg-hover); filter: none; }
+  /* Renunțarea din dialoguri e gri, ca în kit, ca să rămână o singură acțiune evidentă. */
+  .bp-button:is([data-bp-dialog-close], [data-bp-modal-close]):not(.bp-button--primary, .bp-button--danger, .bp-button--ghost) { color: var(--bp-color-text-strong); background: var(--bp-button-bg); box-shadow: none; }
+  .bp-button--tinted { color: var(--bp-color-brand-text); background: color-mix(in srgb, var(--bp-color-brand-500) 14%, transparent); box-shadow: none; }
+
   .bp-button--danger {
     color: var(--bp-button-destructive-text);
     background: var(--bp-button-destructive-bg);
@@ -1342,8 +1349,8 @@
 /* Rând cu acțiuni prin glisare: derulare orizontală cu agățare, fără JS. Cu mouse, acțiunile stau la vedere. */
 .bp-swipe { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .bp-swipe__content { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
-.bp-swipe__actions { display: flex; flex: 0 0 auto; scroll-snap-align: end; }
-.bp-swipe__action { display: flex; min-width: 4.75rem; padding: var(--bp-space-2); flex-direction: column; align-items: center; justify-content: center; gap: var(--bp-space-1); color: var(--bp-color-on-dark); background: var(--bp-color-neutral-600); border: 0; font: 500 var(--bp-font-size-xs)/1.2 var(--bp-font-sans); cursor: pointer; }
+.bp-swipe__actions { display: flex; flex: 0 0 auto; align-items: center; gap: var(--bp-space-2); padding: var(--bp-space-2); scroll-snap-align: end; }
+.bp-swipe__action { display: flex; min-width: 4.75rem; min-height: 2.75rem; padding: var(--bp-space-2) var(--bp-space-3); border-radius: var(--bp-radius-full); flex-direction: column; align-items: center; justify-content: center; gap: var(--bp-space-1); color: var(--bp-color-on-dark); background: var(--bp-color-neutral-600); border: 0; font: 500 var(--bp-font-size-xs)/1.2 var(--bp-font-sans); cursor: pointer; }
 .bp-swipe__action--primary { color: var(--bp-button-primary-text); background: var(--bp-button-primary-bg); }
 .bp-swipe__action--danger { color: var(--bp-color-on-danger); background: var(--bp-color-danger-600); }
 .bp-swipe__action:focus-visible { outline: 2px solid var(--bp-color-focus); outline-offset: -3px; }
@@ -2519,6 +2526,10 @@
     line-height: 1.2;
     text-align: left;
   }
+
+  /* Acțiuni rapide cu pictograme în capul meniului. */
+  .bp-overflow__quick { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding-bottom: var(--bp-space-2); border-bottom: 1px solid var(--bp-color-border); }
+  .bp-overflow__quick > .bp-overflow__item { flex-direction: column; justify-content: center; gap: var(--bp-space-1); padding-block: var(--bp-space-2); font-size: var(--bp-font-size-xs); text-align: center; }
 
   .bp-select-control__option {
     justify-content: space-between;
@@ -4490,7 +4501,7 @@
 /* Pe telefon confirmarea e o foaie de acțiuni: jos, lângă deget, cu butoanele unul sub altul (confirmarea sus). */
 @media (max-width: 40rem) {
   .bp-modal-backdrop:has(> .bp-modal--alert) { align-items: flex-end; padding: var(--bp-space-2); padding-bottom: max(var(--bp-space-2), env(safe-area-inset-bottom)); }
-  .bp-modal.bp-modal--alert { --bp-modal-width: 100%; width: 100%; text-align: center; }
+  .bp-modal.bp-modal--alert { --bp-modal-width: 100%; width: 100%; }
   .bp-modal__alert-actions { grid-template-columns: minmax(0, 1fr); }
   .bp-modal__alert-actions > :last-child { order: -1; }
 }
@@ -6299,6 +6310,14 @@
 .bp-chrome-bar__tools .bp-nav-dock.is-open .bp-nav-dock__panel { width: max-content; }
 .bp-chrome-bar__tools .bp-nav-dock__bar.bp-nav-dock__toggle:is(*, :hover, :active) { display: flex; width: 100%; min-width: 0; padding: 0 0 0 var(--bp-space-4); justify-content: space-between; background: transparent; font-size: var(--bp-font-size-sm); font-weight: 700; transform: none; }
 .bp-chrome-bar .bp-header-profile__avatar { width: 2.25rem; min-width: 2.25rem; height: 2.25rem; min-height: 2.25rem; }
+
+/* Căutare separată lângă bara de jos, ca în kit: buton rotund de sticlă. */
+.bp-mobile-nav--with-search { padding-inline: var(--bp-mobile-nav-padding); }
+@media (max-width: 47.999rem) {
+  .bp-mobile-nav.bp-mobile-nav--with-search { right: calc(max(var(--bp-page-gutter), env(safe-area-inset-right)) + 4.25rem); }
+}
+.bp-mobile-nav-search { position: fixed; z-index: var(--bp-z-header); right: max(var(--bp-page-gutter), env(safe-area-inset-right)); bottom: calc(var(--bp-mobile-nav-bottom-offset) + env(safe-area-inset-bottom)); display: none; width: 3.75rem; height: 3.75rem; align-items: center; justify-content: center; color: var(--bp-color-text); background: var(--bp-mobile-nav-bg); border: 1px solid var(--bp-mobile-nav-border); border-radius: 50%; box-shadow: var(--bp-mobile-nav-shadow); -webkit-backdrop-filter: var(--bp-chrome-backdrop); backdrop-filter: var(--bp-chrome-backdrop); }
+@media (max-width: 47.999rem) { .bp-mobile-nav-search { display: inline-flex; } }
 
 .bp-mobile-nav {
   min-height: 3.875rem;

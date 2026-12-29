@@ -834,6 +834,14 @@
 .bp-chrome-bar__tools .bp-nav-dock__bar.bp-nav-dock__toggle:is(*, :hover, :active) { display: flex; width: 100%; min-width: 0; padding: 0 0 0 var(--bp-space-4); justify-content: space-between; background: transparent; font-size: var(--bp-font-size-sm); font-weight: 700; transform: none; }
 .bp-chrome-bar .bp-header-profile__avatar { width: 2.25rem; min-width: 2.25rem; height: 2.25rem; min-height: 2.25rem; }
 
+/* Căutare separată lângă bara de jos, ca în kit: buton rotund de sticlă. */
+.bp-mobile-nav--with-search { padding-inline: var(--bp-mobile-nav-padding); }
+@media (max-width: 47.999rem) {
+  .bp-mobile-nav.bp-mobile-nav--with-search { right: calc(max(var(--bp-page-gutter), env(safe-area-inset-right)) + 4.25rem); }
+}
+.bp-mobile-nav-search { position: fixed; z-index: var(--bp-z-header); right: max(var(--bp-page-gutter), env(safe-area-inset-right)); bottom: calc(var(--bp-mobile-nav-bottom-offset) + env(safe-area-inset-bottom)); display: none; width: 3.75rem; height: 3.75rem; align-items: center; justify-content: center; color: var(--bp-color-text); background: var(--bp-mobile-nav-bg); border: 1px solid var(--bp-mobile-nav-border); border-radius: 50%; box-shadow: var(--bp-mobile-nav-shadow); -webkit-backdrop-filter: var(--bp-chrome-backdrop); backdrop-filter: var(--bp-chrome-backdrop); }
+@media (max-width: 47.999rem) { .bp-mobile-nav-search { display: inline-flex; } }
+
 .bp-mobile-nav {
   min-height: 3.875rem;
   -webkit-backdrop-filter: var(--bp-chrome-backdrop);

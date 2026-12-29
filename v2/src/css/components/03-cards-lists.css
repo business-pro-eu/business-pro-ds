@@ -111,8 +111,8 @@
 /* Rând cu acțiuni prin glisare: derulare orizontală cu agățare, fără JS. Cu mouse, acțiunile stau la vedere. */
 .bp-swipe { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .bp-swipe__content { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
-.bp-swipe__actions { display: flex; flex: 0 0 auto; scroll-snap-align: end; }
-.bp-swipe__action { display: flex; min-width: 4.75rem; padding: var(--bp-space-2); flex-direction: column; align-items: center; justify-content: center; gap: var(--bp-space-1); color: var(--bp-color-on-dark); background: var(--bp-color-neutral-600); border: 0; font: 500 var(--bp-font-size-xs)/1.2 var(--bp-font-sans); cursor: pointer; }
+.bp-swipe__actions { display: flex; flex: 0 0 auto; align-items: center; gap: var(--bp-space-2); padding: var(--bp-space-2); scroll-snap-align: end; }
+.bp-swipe__action { display: flex; min-width: 4.75rem; min-height: 2.75rem; padding: var(--bp-space-2) var(--bp-space-3); border-radius: var(--bp-radius-full); flex-direction: column; align-items: center; justify-content: center; gap: var(--bp-space-1); color: var(--bp-color-on-dark); background: var(--bp-color-neutral-600); border: 0; font: 500 var(--bp-font-size-xs)/1.2 var(--bp-font-sans); cursor: pointer; }
 .bp-swipe__action--primary { color: var(--bp-button-primary-text); background: var(--bp-button-primary-bg); }
 .bp-swipe__action--danger { color: var(--bp-color-on-danger); background: var(--bp-color-danger-600); }
 .bp-swipe__action:focus-visible { outline: 2px solid var(--bp-color-focus); outline-offset: -3px; }

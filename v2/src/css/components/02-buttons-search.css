@@ -54,6 +54,13 @@
     filter: none;
   }
 
+  /* Kit „Bordered”: capsulă gri; „Tinted”: fond slab în culoarea de brand. */
+  .bp-button--outline { color: var(--bp-color-text-strong); background: var(--bp-button-bg); box-shadow: none; }
+  .bp-button--outline:hover:not(:disabled) { color: var(--bp-color-text-strong); background: var(--bp-button-bg-hover); filter: none; }
+  /* Renunțarea din dialoguri e gri, ca în kit, ca să rămână o singură acțiune evidentă. */
+  .bp-button:is([data-bp-dialog-close], [data-bp-modal-close]):not(.bp-button--primary, .bp-button--danger, .bp-button--ghost) { color: var(--bp-color-text-strong); background: var(--bp-button-bg); box-shadow: none; }
+  .bp-button--tinted { color: var(--bp-color-brand-text); background: color-mix(in srgb, var(--bp-color-brand-500) 14%, transparent); box-shadow: none; }
+
   .bp-button--danger {
     color: var(--bp-button-destructive-text);
     background: var(--bp-button-destructive-bg);

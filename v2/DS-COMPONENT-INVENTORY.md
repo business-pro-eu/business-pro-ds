@@ -1009,3 +1009,10 @@ Primitive complete pentru structura mobile-first cu Sidebar Liquid Glass pe desk
 - `bp-live-pill`, `bp-live-pill__dot`: pilulă compactă de stare pentru job-uri asincrone de fundal.
 - `bp-color-swatches`, `bp-color-swatches__item`: grilă de pastile de culoare predefinite (Apple iOS 27 Color Pickers).
 - `bp-avatar`, `bp-avatar-group`: avatar circular (inițiale sau imagine) și grup suprapus de avatare.
+
+## Adăugate pentru alinierea la kitul iOS 27 (2026-12-29)
+
+- `bp-button--outline`, `bp-button--tinted` — butoane gri și nuanțate.
+- `bp-overflow__quick` — rând de acțiuni rapide în capul unui meniu.
+- `bp-mobile-nav--with-search`, `bp-mobile-nav-search` — căutare separată lângă bara de jos.
+- `bp-button--primary` — acțiunea principală (aspectul implicit; rămâne evidentă și pe un buton de închidere de dialog).
