@@ -325,7 +325,7 @@
     background: var(--bp-color-surface-subtle);
     border-color: transparent;
     font-size: var(--bp-font-size-xs);
-    font-weight: 800;
+    font-weight: 700;
   }
 
   .bp-choice-card--compact:has(input:checked) {
@@ -375,7 +375,7 @@
   .bp-choice-card__label {
     min-width: 0;
     color: var(--bp-color-text-strong);
-    font-weight: 750;
+    font-weight: 600;
   }
 
   @media (max-width: 40rem) {

@@ -8,7 +8,7 @@
 .bp-overflow__menu.bp-nav-grid { display: grid; width: min(23.5rem, calc(100vw - (2 * var(--bp-space-2)))); max-height: calc(100dvh - var(--bp-header-height) - var(--bp-space-6)); padding: var(--bp-space-2); gap: var(--bp-space-4); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
 .bp-overflow__menu.bp-nav-grid[hidden], .bp-nav-grid :is(.bp-nav-grid__section, .bp-nav-grid__item)[hidden] { display: none; }
 .bp-nav-grid__section { display: grid; gap: var(--bp-space-2); }
-.bp-nav-grid__title { margin: 0; color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 750; letter-spacing: 0.04em; text-transform: uppercase; }
+.bp-nav-grid__title { margin: 0; color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 600; }
 .bp-nav-grid__items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bp-space-2); } /* two equal columns at every width; the 23.5rem panel fits a phone (8px from the edges), so a button is as wide on desktop as on mobile */
 .bp-nav-grid--single .bp-nav-grid__title { display: none; } /* a single section needs no title */
 .bp-nav-grid__item { width: 100%; margin: 0; border: 0; box-shadow: none; font-family: inherit; text-align: left; cursor: pointer; display: flex; min-height: 2.75rem; padding: var(--bp-space-2) var(--bp-space-3); align-items: center; gap: var(--bp-space-2); color: var(--bp-color-text-strong); background: var(--bp-fill-quaternary); border-radius: var(--bp-radius-lg); font-size: var(--bp-font-size-sm); font-weight: 600; text-decoration: none; white-space: nowrap; overflow: hidden; transition: background var(--bp-transition-fast), color var(--bp-transition-fast); }
@@ -92,8 +92,8 @@
   border-radius: var(--bp-toolbar-radius);
   overflow: hidden;
 }
-.bp-compact-stat__label { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
-.bp-compact-stat__value { color: var(--bp-color-text-strong); font-size: 1.1rem; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.bp-compact-stat__label { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 600; }
+.bp-compact-stat__value { color: var(--bp-color-text-strong); font-size: 1.1rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
 .bp-compact-stat__value .bp-icon { margin-right: var(--bp-space-1); }
 .bp-compact-stat__value .bp-link { font-weight: inherit; }
 /* Variantă pe fundal de card (KPI-uri în header de modal). */
@@ -113,7 +113,7 @@
 .bp-ops-card__detail-row { display: flex; padding: var(--bp-space-2) var(--bp-space-3); align-items: center; justify-content: space-between; gap: var(--bp-space-2); border-bottom: 1px solid var(--bp-color-border); }
 .bp-ops-card__detail-row:last-child { border-bottom: 0; }
 .bp-ops-card__detail-label { color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); }
-.bp-ops-card__detail-value { color: var(--bp-color-text-strong); font-size: var(--bp-font-size-xs); font-weight: 750; font-variant-numeric: tabular-nums; text-align: right; }
+.bp-ops-card__detail-value { color: var(--bp-color-text-strong); font-size: var(--bp-font-size-xs); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 .bp-settings-layout { display: grid; gap: var(--bp-space-4); align-items: start; }
 .bp-setting-tile-grid { display: grid; gap: var(--bp-space-4); align-items: stretch; }
 .bp-setting-tile-grid--3 { gap: var(--bp-space-4); }
@@ -366,7 +366,7 @@
 /* Variante de dimensiune pentru controale. */
 .bp-button--xs { min-height: 1.75rem; padding-inline: var(--bp-space-2); font-size: 0.9375rem; }
 .bp-input--sm, .bp-select--sm { min-height: var(--bp-control-height-sm); font-size: var(--bp-font-size-sm); }
-.bp-badge--sm { min-height: 1.35rem; padding-inline: var(--bp-space-1); font-size: .65rem; }
+.bp-badge--sm { min-height: 1.35rem; padding-inline: var(--bp-space-1); font-size: .6875rem; }
 
 /* Buton secundar: umplut neutru, între primary și ghost. */
 .bp-button--secondary { color: var(--bp-color-text-strong); background: var(--bp-button-bg); border: 1px solid var(--bp-button-border); }

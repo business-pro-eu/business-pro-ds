@@ -434,7 +434,7 @@
   .bp-combobox__option[aria-selected="true"] {
     color: var(--bp-menu-item-text-selected);
     background: var(--bp-menu-item-bg-selected);
-    font-weight: 750;
+    font-weight: 600;
   }
 
   .bp-filter-trigger__chevron {
@@ -679,7 +679,7 @@
     display: none;
   }
 
-  .bp-checkbox {
+  .bp-checkbox:where(:not(input)) {
     display: flex;
     min-height: 2.75rem;
     align-items: center;
@@ -689,7 +689,7 @@
     cursor: pointer;
   }
 
-  :is(.bp-checkbox, .bp-table, .bp-choice-card) input[type="checkbox"] {
+  :is(:is(.bp-checkbox, .bp-table, .bp-choice-card) input, input.bp-checkbox)[type="checkbox"] {
     appearance: none;
     display: inline-grid;
     place-content: center;
@@ -718,7 +718,7 @@
     &:focus-visible { outline: 2px solid var(--bp-color-focus); outline-offset: 2px; }
     &:disabled { cursor: not-allowed; opacity: .45; }
   }
-  @media (forced-colors: active) { :is(.bp-checkbox, .bp-table, .bp-choice-card) input[type="checkbox"]::before { border-color: CanvasText; } }
+  @media (forced-colors: active) { :is(:is(.bp-checkbox, .bp-table, .bp-choice-card) input, input.bp-checkbox)[type="checkbox"]::before { border-color: CanvasText; } }
 
   .bp-switch {
     display: inline-flex;

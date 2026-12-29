@@ -160,7 +160,7 @@
 .bp-sidebar__brand-sub {
   color: var(--bp-color-brand-text);
   font-size: 0.6875rem;
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }

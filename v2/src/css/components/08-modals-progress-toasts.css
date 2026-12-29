@@ -375,7 +375,7 @@
   .bp-header-profile__last-name {
     max-width: 9rem;
     overflow: hidden;
-    font-weight: 750;
+    font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -419,7 +419,7 @@
     align-items: center;
     color: var(--bp-color-text-muted);
     font-size: var(--bp-font-size-xs);
-    font-weight: 750;
+    font-weight: 600;
     letter-spacing: 0.02em;
   }
 

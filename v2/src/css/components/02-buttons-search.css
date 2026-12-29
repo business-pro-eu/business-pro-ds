@@ -705,30 +705,17 @@
   }
 
   .bp-segmented-control {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
     padding: var(--bp-segmented-padding);
-    grid-template-columns: repeat(var(--bp-segment-count, 3), minmax(0, 1fr));
     gap: var(--bp-space-1);
     background: var(--bp-segmented-bg);
     border: 1px solid var(--bp-segmented-border);
-    border-radius: var(--bp-segmented-radius);
+    border-radius: min(var(--bp-segmented-radius), 1.25rem);
   }
 
-  .bp-segmented-control--4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .bp-segmented-control--5 {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-
-  .bp-segmented-control--3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .bp-segmented-control--2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .bp-segmented-control--2, .bp-segmented-control--3, .bp-segmented-control--4, .bp-segmented-control--5 { min-width: 0; }
 
   .bp-segmented-control__item {
     min-height: 1.625rem;

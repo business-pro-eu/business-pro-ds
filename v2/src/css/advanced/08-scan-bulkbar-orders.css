@@ -277,3 +277,17 @@ textarea.bp-input, .bp-textarea { border-radius: var(--bp-textarea-radius); }
   .bp-data-cards > .bp-record-card + .bp-record-card::before { position: absolute; inset: 0 0 auto 0; height: 0.5px; content: ""; background: var(--bp-color-border); }
   .bp-data-cards > .bp-record-card > .bp-record-card__footer { padding-top: var(--bp-space-2); border: 0; }
 }
+
+/* Textul îngroșat din conținut e Semibold, ca „Emphasized” din kit (nu „bolder”, care ajunge la 900 într-un titlu). */
+:where(strong, b) { font-weight: 600; }
+
+/* Segmentele cu etichete lungi nu se mai calcă unele pe altele: stau egale cât încap, apoi trec pe rândul următor. */
+:where(.bp-segmented-control:not(.bp-segmented-control--tabs, .bp-segmented-control--soft)) > .bp-segmented-control__item { flex: 1 1 0; min-width: max-content; }
+
+/* Ținte tactile pentru controalele mici rămase: acțiunile de sub numele din tabel, „N produse”, săgeata din combobox, cifra cu explicații. */
+@media (pointer: coarse) {
+  :is(.bp-row-actions__item, .bp-order-lines) { position: relative; &::after { content: ""; position: absolute; inset: -12px -4px; } }
+  .bp-combobox__toggle::after { content: ""; position: absolute; inset: -8px; }
+  .bp-search-box input { align-self: stretch; min-height: 2.5rem; }
+  .bp-app-footer__link { padding-block: 0.75rem; margin-block: -0.75rem; }
+}

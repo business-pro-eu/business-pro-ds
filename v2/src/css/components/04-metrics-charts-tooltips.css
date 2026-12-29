@@ -648,7 +648,7 @@
 
   .bp-money {
     color: var(--bp-color-text-strong);
-    font-weight: 750;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -662,7 +662,7 @@
   }
 
   .bp-due {
-    font-weight: 750;
+    font-weight: 600;
     white-space: nowrap;
   }
 

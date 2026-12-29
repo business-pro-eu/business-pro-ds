@@ -119,7 +119,7 @@
 
 /* Parents of a child on a card: its own block under the details (label column sized by the label, addresses on one line). */
 .bp-record-card__parents { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--bp-space-2) var(--bp-space-3); align-items: start; font-size: var(--bp-font-size-sm); }
-.bp-record-card__parents-label { color: var(--bp-table-card-label); font-weight: 750; }
+.bp-record-card__parents-label { color: var(--bp-table-card-label); font-weight: 600; }
 .bp-record-card__parents-list { min-width: 0; text-align: right; } /* addresses and the "no parent" note are right-aligned like the values above */
 .bp-record-card:has(> .bp-record-card__parents) { grid-template-rows: auto auto 1fr auto auto; } /* the parents block sits right above the balance, so it lines up across the cards of a row */
 .bp-record-card:has(> .bp-record-card__parents) > .bp-record-card__parents { grid-row: 4; align-self: start; min-height: 2.875rem; } /* room for two addresses: the label stays on the same line across the cards */

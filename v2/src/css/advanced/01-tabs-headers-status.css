@@ -47,7 +47,7 @@
     max-width: 100%;
     justify-content: flex-end;
   }
-  .bp-page-header--inline > :not(:first-child) > :not(:only-child) { flex: 1 1 0; min-width: min-content; }
+  .bp-page-header--inline > :not(:first-child) > :not(:only-child) { flex: 1 1 0; min-width: max-content; max-width: 100%; }
   .bp-page-header--inline > :not(:first-child) > :not(:only-child) > .bp-button { justify-content: center; }
   .bp-page-header--inline > :not(:first-child) > :not(:only-child):not(.bp-button) .bp-button { width: 100%; justify-content: center; }
 }
@@ -77,7 +77,7 @@
 }
 .bp-metric-panel__section { padding: var(--bp-space-3) var(--bp-space-4); border-bottom: 1px solid var(--bp-summary-panel-border); }
 .bp-metric-panel__section:last-child { border-bottom: 0; }
-.bp-metric-panel__title { display: flex; margin-bottom: var(--bp-space-2); align-items: center; gap: var(--bp-space-2); color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 800; text-transform: uppercase; }
+.bp-metric-panel__title { display: flex; margin-bottom: var(--bp-space-2); align-items: center; gap: var(--bp-space-2); color: var(--bp-color-text-muted); font-size: var(--bp-font-size-xs); font-weight: 700; }
 .bp-metric-row { display: flex; min-height: 1.75rem; padding-block: var(--bp-space-1); align-items: center; gap: var(--bp-space-2); }
 .bp-metric-row__label { min-width: 0; flex: 1; overflow: hidden; color: var(--bp-color-text); font-size: 0.8125rem; text-overflow: ellipsis; white-space: nowrap; }
 .bp-metric-row__label small { color: var(--bp-color-text-muted); }
@@ -90,7 +90,7 @@ progress.bp-metric-row__meter::-moz-progress-bar { background: var(--bp-meter-fi
 .bp-metric-row__meter--warning { --bp-meter-fill: var(--bp-color-warning-600); }
 .bp-metric-row__meter--danger { --bp-meter-fill: var(--bp-color-danger-600); }
 .bp-metric-row__fill { display: block; height: 100%; background: var(--bp-metric-row-meter-fill); border-radius: inherit; transition: width var(--bp-transition-normal); }
-.bp-metric-row__value { min-width: 3.75rem; color: var(--bp-color-text-strong); font-size: var(--bp-font-size-xs); font-weight: 750; text-align: right; white-space: nowrap; }
+.bp-metric-row__value { min-width: 3.75rem; color: var(--bp-color-text-strong); font-size: var(--bp-font-size-xs); font-weight: 600; text-align: right; white-space: nowrap; }
 .bp-metric-row__value--success { color: var(--bp-color-success-700); }
 .bp-metric-row__value--warning { color: var(--bp-color-warning-700); }
 .bp-metric-row__value--danger { color: var(--bp-color-danger-700); }
@@ -285,7 +285,7 @@ textarea.bp-textarea--short,
   padding: .45rem .75rem;
   color: var(--bp-color-text-strong);
   font-size: var(--bp-font-size-xs);
-  font-weight: 850;
+  font-weight: 700;
   line-height: 1;
   pointer-events: none;
   background: var(--bp-chrome-bg);
@@ -321,7 +321,7 @@ textarea.bp-textarea--short,
 @keyframes bp-mobile-group-menu-reveal { from { opacity: 0; transform: translateY(var(--bp-space-2)) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .bp-mobile-group-menu--anchored.is-open { animation: none; } }
 
-.bp-usage-pill { display: flex; min-height: var(--bp-input-height); padding-inline: var(--bp-space-3); flex: 1; align-items: center; justify-content: center; gap: var(--bp-space-2); color: var(--bp-color-on-brand); background: var(--bp-color-brand-600); border-radius: var(--bp-input-radius); font-size: var(--bp-font-size-xs); font-weight: 750; white-space: nowrap; }
+.bp-usage-pill { display: flex; min-height: var(--bp-input-height); padding-inline: var(--bp-space-3); flex: 1; align-items: center; justify-content: center; gap: var(--bp-space-2); color: var(--bp-color-on-brand); background: var(--bp-color-brand-600); border-radius: var(--bp-input-radius); font-size: var(--bp-font-size-xs); font-weight: 600; white-space: nowrap; }
 .bp-usage-pill > * { color: inherit; }
 .bp-usage-pill--success { background: var(--bp-color-success-600); }
 .bp-usage-pill--warning { color: var(--bp-color-neutral-950); background: var(--bp-color-warning-600); }

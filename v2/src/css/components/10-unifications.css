@@ -28,7 +28,7 @@
   margin: 0;
   color: var(--bp-color-text-strong);
   font-size: var(--bp-font-size-md);
-  font-weight: 900;
+  font-weight: 700;
 }
 .bp-city-card__subtitle {
   margin: 0.1rem 0 0;
@@ -63,7 +63,7 @@
   justify-content: center;
   color: var(--bp-color-brand-700);
   font-size: var(--bp-font-size-xs);
-  font-weight: 900;
+  font-weight: 700;
   background: var(--bp-color-brand-50);
   border-radius: 999px;
 }
@@ -71,7 +71,7 @@
   min-width: 0;
   overflow: hidden;
   color: var(--bp-color-text-strong);
-  font-weight: 850;
+  font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -86,12 +86,12 @@
 .bp-city-card__metric strong {
   color: var(--bp-color-text-strong);
   font-size: var(--bp-font-size-sm);
-  font-weight: 900;
+  font-weight: 700;
 }
 .bp-city-card__metric small {
   color: var(--bp-color-text-muted);
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 .bp-city-card__empty {
   text-align: center;
