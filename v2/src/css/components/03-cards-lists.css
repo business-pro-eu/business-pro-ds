@@ -108,3 +108,29 @@
     gap: var(--bp-space-4);
   }
 
+/* Rând cu acțiuni prin glisare: derulare orizontală cu agățare, fără JS. Cu mouse, acțiunile stau la vedere. */
+.bp-swipe { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.bp-swipe__content { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.bp-swipe__actions { display: flex; flex: 0 0 auto; scroll-snap-align: end; }
+.bp-swipe__action { display: flex; min-width: 4.75rem; padding: var(--bp-space-2); flex-direction: column; align-items: center; justify-content: center; gap: var(--bp-space-1); color: var(--bp-color-on-dark); background: var(--bp-color-neutral-600); border: 0; font: 500 var(--bp-font-size-xs)/1.2 var(--bp-font-sans); cursor: pointer; }
+.bp-swipe__action--primary { color: var(--bp-button-primary-text); background: var(--bp-button-primary-bg); }
+.bp-swipe__action--danger { color: var(--bp-color-on-danger); background: var(--bp-color-danger-600); }
+.bp-swipe__action:focus-visible { outline: 2px solid var(--bp-color-focus); outline-offset: -3px; }
+@media (hover: hover) and (pointer: fine) { .bp-swipe__content { flex: 1 1 auto; } }
+.bp-inset-list > .bp-swipe + .bp-swipe { border-top: 1px solid var(--bp-color-border); }
+
+/* Glisor: aspectul din kitul iOS 27, pe orice input range. --bp-range (procentul umplut) îl pune DS-ul. */
+.bp-root input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 2.75rem; margin: 0; background: transparent; }
+.bp-root input[type="range"]::-webkit-slider-runnable-track { height: 0.375rem; border-radius: var(--bp-radius-full); background: linear-gradient(to right, var(--bp-slider-fill-bg, var(--bp-color-brand-500)) var(--bp-range, 0%), var(--bp-fill-tertiary) var(--bp-range, 0%)); }
+.bp-root input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 2.25rem; height: 1.5rem; margin-top: -0.5625rem; border: 0; border-radius: var(--bp-radius-full); background: var(--bp-color-paper); box-shadow: var(--bp-shadow-md); }
+.bp-root input[type="range"]::-moz-range-track { height: 0.375rem; border-radius: var(--bp-radius-full); background: var(--bp-fill-tertiary); }
+.bp-root input[type="range"]::-moz-range-progress { height: 0.375rem; border-radius: var(--bp-radius-full); background: var(--bp-slider-fill-bg, var(--bp-color-brand-500)); }
+.bp-root input[type="range"]::-moz-range-thumb { width: 2.25rem; height: 1.5rem; border: 0; border-radius: var(--bp-radius-full); background: var(--bp-color-paper); box-shadow: var(--bp-shadow-md); }
+
+/* Galerie cu puncte de pagină (magazine). */
+.bp-carousel__track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.bp-carousel__track > * { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.bp-page-dots { display: flex; justify-content: center; }
+.bp-page-dots > button { display: grid; width: 1.75rem; height: 2.75rem; padding: 0; place-items: center; background: transparent; border: 0; cursor: pointer; }
+.bp-page-dots > button::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: var(--bp-radius-full); background: var(--bp-color-border-strong); transition: width var(--bp-transition-normal); }
+.bp-page-dots > button[aria-current="true"]::before { width: 1.25rem; background: var(--bp-color-text-strong); }

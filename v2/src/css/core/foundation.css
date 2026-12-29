@@ -132,22 +132,6 @@
     overflow-x: hidden;
   }
 
-  .bp-view {
-    animation: bp-view-in var(--bp-transition-normal);
-  }
-
-  @keyframes bp-view-in {
-    from {
-      opacity: 0;
-      transform: translateY(0.25rem);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
   .bp-container {
     width: 100%;
     max-width: var(--bp-content-outer, none);

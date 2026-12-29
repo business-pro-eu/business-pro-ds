@@ -660,7 +660,7 @@
   }
 
   const enhanceResponsiveTables = (r = D) => each(r, 'table[data-bp-responsive-cards]', enhanceResponsiveTable);
-  const nodeEnhancers = [enhanceSelects, enhanceComboboxes, enhanceMobileNavs, enhanceResponsiveTables, enhanceFilterDropdowns, enhanceFilterPanels, enhanceInputActions, initOtpInputs, pruneEmptyRecordCardFields, syncThemeLogos];
+  const nodeEnhancers = [enhanceSelects, enhanceComboboxes, enhanceMobileNavs, enhanceResponsiveTables, enhanceFilterDropdowns, enhanceFilterPanels, enhanceRanges, enhanceCarousels, enhanceInputActions, initOtpInputs, pruneEmptyRecordCardFields, syncThemeLogos];
   const pendNodes = new Set(), pendDet = new Set();
   let mutF = 0;
 
@@ -735,6 +735,24 @@
       on(ok, 'click', () => { fin(true); closeDialog(b); });
       openDialog(b);
       requestAnimationFrame(() => ok.focus());
+    });
+  }
+
+  const paintRange = (r) => r.style.setProperty('--bp-range', `${((r.value - (+r.min || 0)) / ((+r.max || 100) - (+r.min || 0))) * 100}%`);
+  function enhanceRanges(root = D) { each(root, 'input[type="range"]', paintRange); }
+  on(D, 'input', (e) => { if (e.target.type === 'range') paintRange(e.target); });
+
+  // Galerie cu puncte de pagină: derularea e nativă (scroll-snap), JS-ul doar adaugă punctele.
+  function enhanceCarousels(root = D) {
+    each(root, '[data-bp-carousel]', (c) => {
+      const t = $(c, '.bp-carousel__track');
+      if (!t || $(c, '.bp-page-dots') || t.children.length < 2) return;
+      const dots = [...t.children].map((s, i) => mk('button', 0, { type: 'button', 'aria-label': `${isEn() ? 'Image' : 'Imaginea'} ${i + 1}` }));
+      const mark = () => { const n = Math.round(t.scrollLeft / (t.clientWidth || 1)); dots.forEach((d, i) => d.setAttribute('aria-current', String(i === n))); };
+      dots.forEach((d, i) => on(d, 'click', () => t.scrollTo({ left: i * t.clientWidth, behavior: 'smooth' })));
+      on(t, 'scroll', mark, { passive: true });
+      c.append(mk('div', 'bp-page-dots', 0, ...dots));
+      mark();
     });
   }
 
@@ -873,6 +891,36 @@
     if (!cl('[data-bp-nav-dock]')) closeNavDocks();
     if (!cl('.bp-filter-dropdown,.nav-dropdown,.bp-menu-portal')) closeLegacyDropdowns();
   });
+
+  // Foaia (fereastra lipită de jos, pe telefon) se închide trasă în jos de antet; închiderea trece prin butonul ei,
+  // ca logica paginii să ruleze. Rândul glisat (.bp-swipe) se închide când atingi altceva.
+  const sheetClose = '[data-bp-dialog-close],.bp-modal__header :is([data-close],[aria-label="Închide"],[aria-label="Close"],button:has(.bp-icon--x))';
+  on(D, 'touchstart', (e) => {
+    const et = asEl(e.target);
+    $$(D, '.bp-swipe').forEach((r) => { if (r.scrollLeft && !r.contains(et)) r.scrollTo({ left: 0, behavior: 'smooth' }); });
+    const m = et?.closest('.bp-modal:not(.bp-modal--alert,.bp-modal--search)'), x = m && $(m, sheetClose);
+    if (!x || e.touches.length > 1 || et.closest('input,select,textarea,canvas')) return;
+    const box = m.getBoundingClientRect(), from = e.touches[0].clientY;
+    if (innerHeight - box.bottom > 24 || (!et.closest('.bp-modal__header') && from - box.top > 44)) return;
+    let dy = 0, t = e.timeStamp, v = 0;
+    const move = (ev) => {
+      const d = Math.max(0, ev.touches[0].clientY - from);
+      v = (d - dy) / Math.max(1, ev.timeStamp - t); t = ev.timeStamp; dy = d;
+      if (dy < 6) return;
+      ev.preventDefault();
+      m.style.transition = 'none'; m.style.translate = `0 ${dy}px`;
+    };
+    const end = (ev) => {
+      m.removeEventListener('touchmove', move); m.removeEventListener('touchend', end); m.removeEventListener('touchcancel', end);
+      const shut = ev.type === 'touchend' && (dy > Math.min(140, box.height / 3) || (v > 0.5 && dy > 30));
+      m.style.transition = 'translate 220ms cubic-bezier(.32,.72,0,1)';
+      m.style.translate = shut ? '0 100%' : '';
+      setTimeout(() => { if (shut) x.click(); m.style.transition = m.style.translate = ''; }, 230);
+    };
+    m.addEventListener('touchmove', move, { passive: false });
+    m.addEventListener('touchend', end); m.addEventListener('touchcancel', end);
+  }, { passive: true });
+  on(D, 'click', (e) => { const r = asEl(e.target)?.closest('.bp-swipe__action')?.closest('.bp-swipe'); if (r) r.scrollTo({ left: 0, behavior: 'smooth' }); });
 
   let vpF = 0;
   function syncVp() {

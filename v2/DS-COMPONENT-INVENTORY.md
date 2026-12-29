@@ -996,3 +996,6 @@ Primitive complete pentru structura mobile-first cu Sidebar Liquid Glass pe desk
 - `bp-filter-trigger__chevron`, `bp-filter-dropdown__combo`, `bp-filter-dropdown__input`: chevron și câmp inline de căutare pentru dropdown-urile de filtrare (`.bp-filter-dropdown`).
 - `bp-icon-button--primary`: variantă cu tint discret de brand (18%) pentru acțiunea principală într-un rând de tabel/card.
 - `bp-modal--alert`, `bp-modal__alert-copy`, `bp-modal__alert-title`, `bp-modal__alert-msg`, `bp-modal__alert-actions`: dialog compact de confirmare aliniat la Apple iOS 27 (`300px`, `border-radius: 34px`, 2 butoane pill `48px` egale).
+- `bp-swipe`, `bp-swipe__content`, `bp-swipe__actions`, `bp-swipe__action`, `bp-swipe__action--primary`, `bp-swipe__action--danger`: rând cu acțiuni prin glisare spre stânga (derulare cu agățare; cu mouse, acțiunile stau la vedere). Foaia `bp-modal` lipită de jos se închide trasă în jos de antet, fără markup în plus.
+- `bp-carousel__track`, `bp-page-dots`: galerie cu puncte de pagină (`data-bp-carousel` pe container cu clasa `bp-carousel`). `input[type="range"]` are aspectul iOS 27 fără clasă, iar `bp-modal--alert` devine pe telefon foaie de acțiuni.
+- `bp-carousel`: containerul galeriei.

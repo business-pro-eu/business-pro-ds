@@ -148,7 +148,7 @@
   }
 
   const enhanceResponsiveTables = (r = D) => each(r, 'table[data-bp-responsive-cards]', enhanceResponsiveTable);
-  const nodeEnhancers = [enhanceSelects, enhanceComboboxes, enhanceMobileNavs, enhanceResponsiveTables, enhanceFilterDropdowns, enhanceFilterPanels, enhanceInputActions, initOtpInputs, pruneEmptyRecordCardFields, syncThemeLogos];
+  const nodeEnhancers = [enhanceSelects, enhanceComboboxes, enhanceMobileNavs, enhanceResponsiveTables, enhanceFilterDropdowns, enhanceFilterPanels, enhanceRanges, enhanceCarousels, enhanceInputActions, initOtpInputs, pruneEmptyRecordCardFields, syncThemeLogos];
   const pendNodes = new Set(), pendDet = new Set();
   let mutF = 0;
 

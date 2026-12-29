@@ -487,3 +487,11 @@
     }
   }
 
+/* Pe telefon confirmarea e o foaie de acțiuni: jos, lângă deget, cu butoanele unul sub altul (confirmarea sus). */
+@media (max-width: 40rem) {
+  .bp-modal-backdrop:has(> .bp-modal--alert) { align-items: flex-end; padding: var(--bp-space-2); padding-bottom: max(var(--bp-space-2), env(safe-area-inset-bottom)); }
+  .bp-modal.bp-modal--alert { --bp-modal-width: 100%; width: 100%; text-align: center; }
+  .bp-modal__alert-actions { grid-template-columns: minmax(0, 1fr); }
+  .bp-modal__alert-actions > :last-child { order: -1; }
+}
+

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ff9c00">
   <title>Business PRO Design System v2</title>
-  <script src="assets/js/theme.js?v=20261228-12"></script>
-  <link rel="stylesheet" href="assets/css/business-pro.css?v=20261228-12">
-  <link rel="stylesheet" href="assets/css/gallery.css?v=20261228-12">
+  <script src="assets/js/theme.js?v=20261228-13"></script>
+  <link rel="stylesheet" href="assets/css/business-pro.css?v=20261228-13">
+  <link rel="stylesheet" href="assets/css/gallery.css?v=20261228-13">
 </head>
 <body class="bp-root">
 
@@ -393,6 +393,34 @@
         </div>
       </section>
 
+      <section class="ds-section" id="gesturi">
+        <div class="ds-section__header">
+          <h2 class="bp-heading-1">Gesturi pe telefon</h2>
+          <p class="bp-text-muted">Rândul cu <code>bp-swipe</code> se glisează spre stânga (cu mouse, acțiunile stau la vedere). Ferestrele lipite de jos se închid trase în jos de antet. Pe telefon, confirmările apar jos, ca foaie de acțiuni.</p>
+        </div>
+        <div class="bp-inset-list">
+          <div class="bp-swipe">
+            <div class="bp-swipe__content bp-list-card bp-list-card--flat"><div class="bp-list-card__body"><strong class="bp-list-card__title">Comanda 1042</strong><span class="bp-text-muted bp-text-small">Glisează spre stânga</span></div></div>
+            <div class="bp-swipe__actions">
+              <button class="bp-swipe__action bp-swipe__action--primary" type="button"><i class="bp-icon bp-icon--pen" aria-hidden="true"></i>Editează</button>
+              <button class="bp-swipe__action bp-swipe__action--danger" type="button"><i class="bp-icon bp-icon--trash-2" aria-hidden="true"></i>Șterge</button>
+            </div>
+          </div>
+          <div class="bp-swipe">
+            <div class="bp-swipe__content bp-list-card bp-list-card--flat"><div class="bp-list-card__body"><strong class="bp-list-card__title">Comanda 1043</strong><span class="bp-text-muted bp-text-small">O singură acțiune</span></div></div>
+            <div class="bp-swipe__actions"><button class="bp-swipe__action" type="button"><i class="bp-icon bp-icon--archive" aria-hidden="true"></i>Arhivează</button></div>
+          </div>
+        </div>
+        <label class="bp-field"><span class="bp-label">Glisor</span><input type="range" min="0" max="100" value="40"></label>
+        <div class="bp-carousel" data-bp-carousel>
+          <div class="bp-carousel__track">
+            <article class="bp-card">Imaginea 1</article>
+            <article class="bp-card">Imaginea 2</article>
+            <article class="bp-card">Imaginea 3</article>
+          </div>
+        </div>
+      </section>
+
       <section class="ds-section">
         <div class="ds-section__header">
           <h2 class="bp-heading-1">Shell de aplicație</h2>
@@ -543,7 +571,7 @@
     </section>
   </div>
 
-  <script src="assets/js/business-pro.js?v=20261228-12"></script>
-  <script src="assets/js/gallery.js?v=20261228-12"></script>
+  <script src="assets/js/business-pro.js?v=20261228-13"></script>
+  <script src="assets/js/gallery.js?v=20261228-13"></script>
 </body>
 </html>
