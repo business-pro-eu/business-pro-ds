@@ -479,6 +479,9 @@ select.bp-native-select[hidden],
 .bp-cell-nowrap { white-space: nowrap; }
 .bp-cell-center,
 .bp-table .bp-cell-center { text-align: center; }
+.bp-cell-center .bp-contact-list__item,
+.bp-cell-center .bp-link-list__item { justify-content: center; }
+.bp-cell-center .bp-link-list__anchor { margin-inline: auto; }
 .bp-cell-end,
 .bp-table .bp-cell-end { text-align: right; }
 .bp-data-row-selected > * { background: var(--bp-color-brand-50); }

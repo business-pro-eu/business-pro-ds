@@ -1,17 +1,17 @@
 :root {
     color-scheme: light;
 
-    --bp-color-brand-50: #fff4eb;
-    --bp-color-brand-100: #ffe4cc;
-    --bp-color-brand-200: #ffc594;
-    --bp-color-brand-300: #ffa357;
-    --bp-color-brand-400: #ff8f26;
-    --bp-color-brand-500: #ff7900;
-    --bp-color-brand-600: #b85600;
-    --bp-color-brand-700: #a64d00;
-    --bp-color-brand-800: #873e00;
-    --bp-color-brand-900: #662f00;
-    --bp-color-brand-text: #b85600;
+    --bp-color-brand-50: #fff9ed;
+    --bp-color-brand-100: #fff0cf;
+    --bp-color-brand-200: #ffdc96;
+    --bp-color-brand-300: #ffc45c;
+    --bp-color-brand-400: #ffac2b;
+    --bp-color-brand-500: #FF9C00;
+    --bp-color-brand-600: #a85800;
+    --bp-color-brand-700: #9a4f00;
+    --bp-color-brand-800: #7c3f00;
+    --bp-color-brand-900: #5c2e00;
+    --bp-color-brand-text: #ad5b00;
 
     /* Apple iOS/iPadOS 27 semantic palette extracted from the local UI Kit */
     --bp-label-primary: #000000;
@@ -43,7 +43,7 @@
     --bp-gray-5: #e5e5ea;
     --bp-gray-6: #f2f2f7;
     --bp-system-red: #ff383c;
-    --bp-system-orange: #ff7900;
+    --bp-system-orange: #FF9C00;
     --bp-system-yellow: #ffcc00;
     --bp-system-green: #34c759;
     --bp-system-mint: #00c8b3;
@@ -98,7 +98,7 @@
     --bp-color-focus: var(--bp-color-brand-500);
     --bp-color-interactive-hover: var(--bp-color-brand-500);
     --bp-color-interactive-hover-contrast: var(--bp-color-brand-400);
-    --bp-color-on-brand: #171717; /* contrast AA+ (6.82:1) pe #ff7900 în ambele teme */
+    --bp-color-on-brand: #171717; /* contrast AAA (8.54:1) pe #FF9C00 în ambele teme */
     --bp-color-on-danger: #ffffff;
     --bp-color-on-dark: #ffffff;
     --bp-color-selection-bg: color-mix(in oklab, var(--bp-color-brand-500) 14%, var(--bp-color-surface));
@@ -127,7 +127,7 @@
     --bp-modal-surface: var(--bp-color-surface);
     --bp-color-skeleton: var(--bp-fill-secondary);
     --bp-color-shimmer: rgb(255 255 255 / 0.65);
-    --bp-color-due-urgent: #ff7900;
+    --bp-color-due-urgent: #FF9C00;
     --bp-color-due-soon: #ca8a04;
     --bp-in-oklab: ;
     --bp-color-glass-surface: var(--bp-color-surface);
@@ -521,7 +521,7 @@
     --bp-gray-5: #2c2c2e;
     --bp-gray-6: #1c1c1e;
     --bp-system-red: #ff4245;
-    --bp-system-orange: #ff7900;
+    --bp-system-orange: #FF9C00;
     --bp-system-yellow: #ffd600;
     --bp-system-green: #30d158;
     --bp-system-mint: #00dac3;
@@ -536,11 +536,11 @@
     --bp-color-brand-100: #3c2b10;
     --bp-color-brand-200: #5f4010;
     --bp-color-brand-300: #925d08;
-    --bp-color-brand-600: #ff7900;
-    --bp-color-brand-700: #ff7900;
-    --bp-color-brand-800: #ff7900;
-    --bp-color-brand-900: #ff7900;
-    --bp-color-brand-text: #ff7900;
+    --bp-color-brand-600: #FF9C00;
+    --bp-color-brand-700: #FF9C00;
+    --bp-color-brand-800: #FF9C00;
+    --bp-color-brand-900: #FF9C00;
+    --bp-color-brand-text: #FF9C00;
 
     --bp-color-success-50: #122019;
     --bp-color-success-100: #183326;
@@ -591,7 +591,7 @@
     --bp-modal-surface: #1c1c1e;
     --bp-color-skeleton: var(--bp-fill-tertiary);
     --bp-color-shimmer: rgb(255 255 255 / 0.12);
-    --bp-color-due-urgent: #ff7900;
+    --bp-color-due-urgent: #FF9C00;
     --bp-color-due-soon: #facc15;
     --bp-color-glass-surface: var(--bp-color-surface);
     --bp-color-glass-surface-subtle: var(--bp-color-surface-subtle);
@@ -711,7 +711,7 @@
       --bp-gray-5: #2c2c2e;
       --bp-gray-6: #1c1c1e;
       --bp-system-red: #ff4245;
-      --bp-system-orange: #ff7900;
+      --bp-system-orange: #FF9C00;
       --bp-system-yellow: #ffd600;
       --bp-system-green: #30d158;
       --bp-system-mint: #00dac3;
@@ -726,11 +726,11 @@
       --bp-color-brand-100: #3c2b10;
       --bp-color-brand-200: #5f4010;
       --bp-color-brand-300: #925d08;
-      --bp-color-brand-600: #ff7900;
-      --bp-color-brand-700: #ff7900;
-      --bp-color-brand-800: #ff7900;
-      --bp-color-brand-900: #ff7900;
-      --bp-color-brand-text: #ff7900;
+      --bp-color-brand-600: #FF9C00;
+      --bp-color-brand-700: #FF9C00;
+      --bp-color-brand-800: #FF9C00;
+      --bp-color-brand-900: #FF9C00;
+      --bp-color-brand-text: #FF9C00;
       --bp-color-success-50: #122019;
       --bp-color-success-100: #183326;
       --bp-color-success-600: var(--bp-system-green);
@@ -779,7 +779,7 @@
     --bp-modal-surface: #1c1c1e;
       --bp-color-skeleton: var(--bp-fill-tertiary);
       --bp-color-shimmer: rgb(255 255 255 / 0.12);
-      --bp-color-due-urgent: #ff7900;
+      --bp-color-due-urgent: #FF9C00;
       --bp-color-due-soon: #facc15;
       --bp-color-glass-surface: var(--bp-color-surface);
       --bp-color-glass-surface-subtle: var(--bp-color-surface-subtle);
