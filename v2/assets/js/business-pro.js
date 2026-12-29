@@ -900,6 +900,25 @@
     if (!cl('.bp-filter-dropdown,.nav-dropdown,.bp-menu-portal')) closeLegacyDropdowns();
   });
 
+  on(D, 'submit', (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || (form.method || '').toLowerCase() !== 'post') return;
+    const action = form.getAttribute('action') || '';
+    if (!/(?:^|\/)api\/logout\.php(?:\?|$)/.test(action)) return;
+    event.preventDefault();
+    const btn = $(form, 'button[type="submit"],input[type="submit"]');
+    if (btn) btn.disabled = true;
+    // Submit via fetch(redirect:'manual') so CSP form-action 'self' never blocks a cross-origin SSO IdP 302 redirect.
+    fetch(action, {
+      method: 'POST',
+      body: new URLSearchParams(new FormData(form)),
+      credentials: 'same-origin',
+      redirect: 'manual',
+    }).catch(() => {}).finally(() => {
+      location.assign('/?logged_out=1&t=' + Date.now());
+    });
+  });
+
   // Foaia (fereastra lipită de jos, pe telefon) se închide trasă în jos de antet; închiderea trece prin butonul ei,
   // ca logica paginii să ruleze. Rândul glisat (.bp-swipe) se închide când atingi altceva.
   const sheetClose = '[data-bp-dialog-close],.bp-modal__header :is([data-close],[aria-label="Închide"],[aria-label="Close"],button:has(.bp-icon--x))';
