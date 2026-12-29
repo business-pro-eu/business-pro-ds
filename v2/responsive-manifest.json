@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "20261228-10",
+  "version": "20261228-11",
   "dependencies": {
-    "ds:base": "49e0dbf35b7a0fb444b77b62ad8a31bb54af29bcfafa5d5eaf48948450d8124b",
-    "ds:all": "2305fcacc004128628a6c996c52aa8fa9801474739a8fee3eb0199804b893351",
+    "ds:base": "290513cbe627561a267a05571c33aeeef4b1b8dabd82d8b9316b3ee1242e46f1",
+    "ds:all": "865a581bb47087fd33e2d8efbe0fa5fcff283e7b1f1fa66946dbeb9d286997c6",
     "ds:select": "eea9b142441fc07015ec5a30cc65c9c6f2d1aadac0007059c1904917351be910",
     "ds:input": "9320abbcd4beea3d1afe564c63f4e0b5ccc43c487a2c8b4f3e452ffb3f6d84f8",
     "ds:modal": "f2668d00afc741c8e361d6f28b974f41157db3d212748846e46de8ecdebf171c",

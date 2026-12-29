@@ -128,6 +128,10 @@ function minifyCss(source) {
     })
     .replace(/ !important/g, '!important')
     .replace(/@media \(/g, '@media(')
+    .replace(/ ~ /g, '~')
+    .replace(/::(before|after)\b/g, ':$1')
+    .replace(/([\s:,(])transparent(?=[\s,;)}])/g, '$1#0000')
+    .replace(/\) and \(/g, ')and (')
     // `ease` e valoarea implicită pentru tranziții și animații
     .replace(/ ease(?=[,;}])/g, '')
     // `/` nu cere spații nici în calc(), nici în grid sau culori
