@@ -215,4 +215,4 @@
 .bp-chrome-pill__panel .bp-popover__body { padding: var(--bp-space-2) var(--bp-space-3); margin-top: var(--bp-space-1); border-top: 1px solid var(--bp-color-border); }
 .bp-chrome-pill__panel .bp-summary-panel__row { min-height: 1.875rem; padding-block: var(--bp-space-1); align-items: center; gap: var(--bp-space-3); border-bottom: 0; font-size: var(--bp-font-size-xs); }
 .bp-chrome-pill__panel .bp-summary-panel__row strong { font-size: inherit; font-weight: 650; white-space: nowrap; text-align: end; flex-shrink: 0; }
-.bp-chrome-pill__panel .bp-popover__body > .bp-help { font-size: var(--bp-font-size-xs); line-height: 1.45; }
+.bp-chrome-pill__panel .bp-popover__body > .bp-help { font-size: var(--bp-font-size-xs); line-height: 1.45; text-align: center; }
