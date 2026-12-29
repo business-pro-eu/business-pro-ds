@@ -9449,6 +9449,10 @@ select.bp-native-select[hidden],
 .bp-popover--hover .bp-popover__body { padding: 0; }
 .bp-popover--hover .bp-summary-panel__row { min-height: var(--bp-menu-item-height); padding: 0 var(--bp-menu-item-padding-inline); align-items: center; gap: var(--bp-space-6); border-bottom: 0; }
 .bp-popover--hover .bp-summary-panel__row strong { font-size: inherit; font-weight: 650; white-space: nowrap; }
+.bp-chrome-pill__panel .bp-popover__body { padding: var(--bp-space-2) var(--bp-space-3); margin-top: var(--bp-space-1); border-top: 1px solid var(--bp-color-border); }
+.bp-chrome-pill__panel .bp-summary-panel__row { min-height: 1.875rem; padding-block: var(--bp-space-1); align-items: center; gap: var(--bp-space-3); border-bottom: 0; font-size: var(--bp-font-size-xs); }
+.bp-chrome-pill__panel .bp-summary-panel__row strong { font-size: inherit; font-weight: 650; white-space: nowrap; text-align: end; flex-shrink: 0; }
+.bp-chrome-pill__panel .bp-popover__body > .bp-help { font-size: var(--bp-font-size-xs); line-height: 1.45; }
 /* Only one header popup at a time: an open menu in the header hides hover popovers. */
 .bp-app-header:has(.bp-overflow__menu:not([hidden])) .bp-header-popover-anchor > .bp-popover--hover { display: none; }
 /* Anchored to its trigger on desktop; on phones pinned under the header at the screen's right edge so it never runs off-screen. */
