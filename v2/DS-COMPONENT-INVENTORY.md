@@ -1008,7 +1008,7 @@ Primitive complete pentru structura mobile-first cu Sidebar Liquid Glass pe desk
 - `bp-token-field`, `bp-token-field__chip`: câmp capsulă cu token-uri multi-selecție (Apple iOS 27 `UISearchTextField`).
 - `bp-live-pill`, `bp-live-pill__dot`: pilulă compactă de stare pentru job-uri asincrone de fundal.
 - `bp-color-swatches`, `bp-color-swatches__item`: grilă de pastile de culoare predefinite (Apple iOS 27 Color Pickers).
-- `bp-avatar`, `bp-avatar-group`: avatar circular (inițiale sau imagine) și grup suprapus de avatare.
+- `bp-avatar`, `bp-avatar--soft`, `bp-avatar-group`: avatar circular (inițiale sau imagine), variantă soft tint și grup suprapus de avatare.
 
 ## Adăugate pentru alinierea la kitul iOS 27 (2026-12-29)
 
