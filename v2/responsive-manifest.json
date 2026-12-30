@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "20261229-25",
+  "version": "20261229-26",
   "dependencies": {
-    "ds:base": "3484bc9f836f6c7e3df6312523a65cc32e6f767fbe4947820c8f93d99b98b5d7",
-    "ds:all": "8442898524a870a09c368d18b4f8f2e350eb22f1ce6b5edbd43c4890b1ae3361",
+    "ds:base": "32111a850ce3d5e439e770417a6d3933f90dbb943b595cdfa14c278c3f7d65be",
+    "ds:all": "ff80de606f243f58c168acfeea84e92521c42dd81f85d5ef10d380972113d6e6",
     "ds:select": "86f12318900cdd969efb4fa1bc7f35ea324026dadd809797f190ceeecb020183",
     "ds:input": "e843579a49f4552aa045691bc2c136cb80ede0b6eca71ff86018f9bbf7040344",
-    "ds:modal": "7d7cddb259b45a13fde2e2499f614f72a92477cbb36f0b2c2eae4bb200f6f644",
+    "ds:modal": "3820108e033e7ce1073c85b1433f06a6552d05b572f1fea7da5be0e79fbbd394",
     "ds:table": "65c9a2192695c25407db5734d69822458b431b03c97fd52c65c8ce178432e25e",
     "ds:navigation": "cb59f47b1b64bcaec7d97048d84513e8b3cc064bd9c6e50c61082dbf92ba9622",
     "ds:breakpoints": "a88c01ea7ddecc34af27e755c09e59b0162d882e4f199112beb5b76da2162cbc"

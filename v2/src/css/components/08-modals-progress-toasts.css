@@ -102,7 +102,7 @@
   .bp-modal__body--scroll { max-height: 65vh; padding-inline-end: var(--bp-space-6); overflow-y: auto; scrollbar-gutter: stable; }
   .bp-modal__body--canvas { padding: var(--bp-space-4); overflow: auto; background: var(--bp-color-surface-subtle); }
 
-  .bp-modal--fullscreen-mobile {
+  .bp-modal.bp-modal--fullscreen-mobile {
     height: calc(100dvh - max(var(--bp-space-6), env(safe-area-inset-top)));
     max-height: none;
   }

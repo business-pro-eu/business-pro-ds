@@ -92,7 +92,7 @@
       width: min(var(--bp-modal-wide-width), 100%);
     }
 
-    .bp-modal--fullscreen-mobile {
+    .bp-modal.bp-modal--fullscreen-mobile {
       height: auto;
       max-height: min(52rem, calc(100dvh - var(--bp-space-12)));
     }
