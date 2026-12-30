@@ -195,9 +195,19 @@
   gap: var(--bp-space-2);
 }
 .bp-setting-row__control > .bp-input,
-.bp-setting-row__control > .bp-input-action {
+.bp-setting-row__control > .bp-input-action,
+.bp-setting-row > .bp-input-unit.bp-setting-row__control {
   width: 13.5rem;
   max-width: 100%;
+}
+.bp-setting-row > .bp-input-unit.bp-setting-row__control {
+  height: var(--bp-input-height);
+  border-radius: var(--bp-input-radius, var(--bp-radius-full));
+}
+.bp-setting-row > .bp-input-unit.bp-setting-row__control > .bp-input-unit__input {
+  width: 0;
+  min-width: 0;
+  flex: 1 1 0;
 }
 .bp-setting-row__time-pair {
   display: inline-flex;
