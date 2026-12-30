@@ -1009,6 +1009,7 @@ Primitive complete pentru structura mobile-first cu Sidebar Liquid Glass pe desk
 - `bp-live-pill`, `bp-live-pill__dot`: pilulă compactă de stare pentru job-uri asincrone de fundal.
 - `bp-color-swatches`, `bp-color-swatches__item`: grilă de pastile de culoare predefinite (Apple iOS 27 Color Pickers).
 - `bp-avatar`, `bp-avatar--soft`, `bp-avatar-group`: avatar circular (inițiale sau imagine), variantă soft tint și grup suprapus de avatare.
+- `bp-storage-bar`, `bp-storage-bar__head`, `bp-storage-bar__total`, `bp-storage-bar__unit`, `bp-storage-bar__track`, `bp-storage-bar__slice`, `bp-storage-bar__tone--info`, `bp-storage-bar__tone--brand`, `bp-storage-bar__tone--success`, `bp-storage-bar__tone--purple`, `bp-storage-bar__tone--danger`, `bp-storage-bar__tone--muted`, `bp-storage-bar__legend`, `bp-storage-bar__item`, `bp-storage-bar__label`, `bp-storage-bar__dot`, `bp-storage-bar__value`, `bp-storage-bar__count`, `bp-storage-bar__pct`: bară segmentată orizontală tip Apple Storage cu total și legendă proporțională.
 
 ## Adăugate pentru alinierea la kitul iOS 27 (2026-12-29)
 
