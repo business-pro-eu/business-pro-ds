@@ -128,6 +128,7 @@
 .bp-swipe__action:focus-visible { outline: 2px solid var(--bp-color-focus); outline-offset: -3px; }
 @media (hover: hover) and (pointer: fine) { .bp-swipe__content { flex: 1 1 auto; } }
 .bp-inset-list > li:not(:last-child) { border-bottom: 1px solid var(--bp-separator); }
+.bp-inset-list:has(.bp-select-control.is-open, [aria-expanded="true"]) { overflow: visible; }
 .bp-inset-list > li.bp-list-card--flat::after { display: none; }
 .bp-inset-list > li > button.bp-list-card--flat { width: 100%; border: 0; text-align: left; font: inherit; cursor: pointer; }
 .bp-inset-list > .bp-swipe + .bp-swipe { border-top: 1px solid var(--bp-separator); }
