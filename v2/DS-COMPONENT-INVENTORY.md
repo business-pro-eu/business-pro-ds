@@ -325,6 +325,12 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-setting-row--stack-mobile`
 - `bp-setting-row__control`
 - `bp-setting-row__time-pair`
+- `bp-section-group__search`
+- `bp-entity-icon`
+- `bp-entity-icon--success`
+- `bp-entity-icon--danger`
+- `bp-entity-metrics`
+- `bp-entity-metrics__label`
 - `bp-storage-bar--compact`
 - `bp-select-control`
 - `bp-select-control--content`
