@@ -747,15 +747,19 @@ select.bp-native-select[hidden],
 }
 .bp-setting-row__control > .bp-input,
 .bp-setting-row__control > .bp-input-action,
-.bp-setting-row > .bp-input-unit.bp-setting-row__control {
+.bp-setting-row__control > .bp-input-unit {
   width: 13.5rem;
   max-width: 100%;
 }
 .bp-setting-row > .bp-input-unit.bp-setting-row__control {
+  width: 7.5rem;
+  max-width: 100%;
+}
+.bp-setting-row .bp-input-unit {
   height: var(--bp-input-height);
   border-radius: var(--bp-input-radius, var(--bp-radius-full));
 }
-.bp-setting-row > .bp-input-unit.bp-setting-row__control > .bp-input-unit__input {
+.bp-setting-row .bp-input-unit > .bp-input-unit__input {
   width: 0;
   min-width: 0;
   flex: 1 1 0;
