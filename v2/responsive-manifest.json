@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "version": "20261229-27",
+  "version": "20261229-28",
   "dependencies": {
-    "ds:base": "19262d0a16bf0d030a76f0221866574031462cc64c985ff3a47b86cf78b933f1",
-    "ds:all": "ab007f7ae52a06176b6946b887a7749c7a9339926657a8748bfbdc580601010d",
+    "ds:base": "8114dbf5dec1e0f19970e1cc27be7c62bd65c07aaa98c8e24106f6e952277f23",
+    "ds:all": "f7df55bbfe2b86bb8ab7f9959b2a2b3bec3c728d38dade1705884b6644c36a50",
     "ds:select": "86f12318900cdd969efb4fa1bc7f35ea324026dadd809797f190ceeecb020183",
     "ds:input": "e843579a49f4552aa045691bc2c136cb80ede0b6eca71ff86018f9bbf7040344",
     "ds:modal": "3820108e033e7ce1073c85b1433f06a6552d05b572f1fea7da5be0e79fbbd394",
     "ds:table": "65c9a2192695c25407db5734d69822458b431b03c97fd52c65c8ce178432e25e",
     "ds:navigation": "cb59f47b1b64bcaec7d97048d84513e8b3cc064bd9c6e50c61082dbf92ba9622",
-    "ds:breakpoints": "a88c01ea7ddecc34af27e755c09e59b0162d882e4f199112beb5b76da2162cbc"
+    "ds:breakpoints": "bff5becc4a6c90f97c67b98061a98365f3fbc645a24f7c9e0cf9ace4ee02db9c"
   },
   "root_font_px": 16,
   "breakpoints": [
@@ -21,6 +21,7 @@
     576,
     640,
     641,
+    720,
     768,
     896,
     1024,

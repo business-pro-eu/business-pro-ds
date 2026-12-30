@@ -304,6 +304,9 @@ Clase unice totale: **544** (după eliminarea claselor nefolosite, DS 20261030-1
 - `bp-form-grid`
 - `bp-form-grid--2`
 - `bp-form-grid--3`
+- `bp-extra-connection-head`
+- `bp-form-grid--3-host`
+- `bp-form-grid--3-wide`
 - `bp-form-grid--4`
 - `bp-form-grid--5`
 - `bp-form-grid__full`
