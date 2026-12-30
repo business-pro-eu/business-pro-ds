@@ -190,6 +190,7 @@
 .bp-setting-tile--editor .bp-template-toolbar { display: flex; flex-wrap: wrap; gap: var(--bp-space-1); }
 .bp-setting-tile--editor .bp-template-textarea { width: 100%; min-height: 6.5rem; resize: vertical; }
 .bp-extra-connection-card {
+  padding: 0;
   background: var(--bp-color-surface);
   border: 1px solid var(--bp-color-border);
   border-radius: var(--bp-radius-xl);
@@ -197,6 +198,9 @@
 }
 .bp-extra-connection-card:has(.bp-select-control.is-open, [aria-expanded="true"]) {
   overflow: visible;
+}
+.bp-extra-connection-body > div:has(> span:empty) {
+  display: none;
 }
 .bp-extra-connection-head {
   display: flex;
