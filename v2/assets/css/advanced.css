@@ -818,8 +818,8 @@ select.bp-native-select[hidden],
 .bp-setting-row__control > .bp-input,
 .bp-setting-row__control > .bp-input-action,
 .bp-setting-row__control > .bp-input-unit,
-.bp-setting-row__control > .bp-select,
-.bp-setting-row__control > .bp-select-control {
+.bp-setting-row__control .bp-select,
+.bp-setting-row__control .bp-select-control {
   width: 13.5rem;
   max-width: 100%;
 }
@@ -859,8 +859,8 @@ select.bp-native-select[hidden],
   }
   .bp-setting-row--stack-mobile > .bp-setting-row__control > .bp-input,
   .bp-setting-row--stack-mobile > .bp-setting-row__control > .bp-input-action,
-  .bp-setting-row--stack-mobile > .bp-setting-row__control > .bp-select,
-  .bp-setting-row--stack-mobile > .bp-setting-row__control > .bp-select-control,
+  .bp-setting-row--stack-mobile > .bp-setting-row__control .bp-select,
+  .bp-setting-row--stack-mobile > .bp-setting-row__control .bp-select-control,
   .bp-setting-row--stack-mobile > .bp-setting-row__time-pair > .bp-input {
     width: 100%;
     flex: 1 1 0;
