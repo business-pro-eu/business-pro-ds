@@ -785,12 +785,18 @@ select.bp-native-select[hidden],
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.4fr) minmax(0, 0.85fr);
 }
 .bp-form-grid--3-host {
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.7fr) minmax(0, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.bp-form-grid--3-host > :first-child {
+  grid-column: span 2;
 }
 @media (max-width: 45rem) {
   .bp-form-grid--3-wide,
   .bp-form-grid--3-host {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .bp-form-grid--3-host > :first-child {
+    grid-column: span 1;
   }
 }
 .bp-setting-row {
