@@ -1418,6 +1418,7 @@
     display: grid;
     gap: var(--bp-space-4);
   }
+  .bp-dashboard__grid > * { min-width: 0; }
 
   .bp-dashboard-section__header {
     align-items: center;
@@ -4726,10 +4727,6 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .bp-dashboard__grid--2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .bp-form-grid--2,
     .bp-form-grid--4,
     .bp-form-grid--5 {
@@ -4781,6 +4778,10 @@
   }
 
   @media (min-width: 64rem) {
+
+    .bp-dashboard__grid--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
     .bp-form-grid--4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));

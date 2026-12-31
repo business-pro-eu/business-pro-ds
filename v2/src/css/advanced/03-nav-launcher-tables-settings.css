@@ -325,6 +325,11 @@
 .bp-entity-icon--danger { background: var(--bp-status-danger-bg); color: var(--bp-status-danger-text); }
 .bp-entity-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 1.6 1 0; align-items: center; gap: var(--bp-space-4); font-size: var(--bp-font-size-sm); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bp-entity-metrics__label { display: block; font-size: var(--bp-font-size-xs); letter-spacing: .04em; text-transform: uppercase; color: var(--bp-color-text-muted); }
+@media (max-width: 82rem) {
+  .bp-setting-row:has(.bp-entity-metrics) { flex-wrap: wrap; }
+  .bp-setting-row > .bp-entity-metrics { order: 3; flex: 1 0 100%; padding-left: 3rem; }
+  .bp-table-scroll > .bp-table--fixed { min-width: 68rem; }
+}
 .bp-switch-field { min-height: var(--bp-control-height-lg); flex-direction: row; align-items: center; justify-content: space-between; gap: var(--bp-space-3); }
 .bp-switch-field .bp-help { display: block; margin-top: var(--bp-space-1); }
 .bp-recipient-toggle-grid { display: grid; gap: var(--bp-space-2); }
@@ -334,8 +339,7 @@
 .bp-choice-toggle__label { min-width: 0; overflow: hidden; font-size: var(--bp-font-size-sm); font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 .bp-choice-toggle__switch { min-height: auto; flex: 0 0 auto; }
 .bp-setting-row__label { display: inline-flex; align-items: center; gap: var(--bp-space-2); color: var(--bp-color-text-strong); font-size: var(--bp-font-size-md); font-weight: 600; }
-/* Titles of the cards inside a page (record cards of the profile checklists, alert cards of the dashboard): the same size as the labels of the settings tiles.
-   Opt-in on the shell: <body class="bp-root bp-root--inner-titles">. The big figures of a card (bp-text-lg) keep their size. */
+/* Inner card titles (.bp-root--inner-titles opt-in). */
 .bp-root--inner-titles .bp-record-card strong:not(.bp-text-lg),
 .bp-root--inner-titles .bp-record-card .bp-table-cell__title,
 .bp-root--inner-titles .bp-list-card__title { color: var(--bp-color-text-strong); font-size: var(--bp-font-size-md); font-weight: 600; line-height: 1.5; }

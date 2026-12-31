@@ -12,6 +12,7 @@
     display: grid;
     gap: var(--bp-space-4);
   }
+  .bp-dashboard__grid > * { min-width: 0; }
 
   .bp-dashboard-section__header {
     align-items: center;
