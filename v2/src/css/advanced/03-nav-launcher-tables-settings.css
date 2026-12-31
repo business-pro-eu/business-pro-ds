@@ -70,7 +70,7 @@
 .bp-table-message { display: block; color: var(--bp-color-text-strong); font-size: var(--bp-font-size-sm); }
 .bp-meta-row { display: flex; margin-top: var(--bp-space-1); flex-wrap: wrap; align-items: center; gap: var(--bp-space-1); }
 .bp-context-block { max-height: 10rem; margin-top: var(--bp-space-1); padding: var(--bp-space-2) var(--bp-space-3); overflow: auto; color: var(--bp-color-text-muted); background: var(--bp-color-surface-subtle); border: 1px solid var(--bp-color-border); border-radius: var(--bp-radius-sm); font: var(--bp-font-size-xs)/1.4 var(--bp-font-mono); white-space: pre-wrap; word-break: break-all; scrollbar-width: thin; }
-.bp-table-empty-cell { padding: var(--bp-space-4) var(--bp-space-3); color: var(--bp-color-text-muted); text-align: center; font-size: var(--bp-font-size-sm); }
+.bp-table-empty-cell { padding: var(--bp-space-6); color: var(--bp-color-text-muted); text-align: center; font-size: var(--bp-font-size-sm); }
 .bp-compact-stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bp-space-4); }
 .bp-compact-stat-grid.bp-compact-stat-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .bp-compact-stat {
@@ -343,8 +343,8 @@
 .bp-root--inner-titles .bp-record-card strong:not(.bp-text-lg),
 .bp-root--inner-titles .bp-record-card .bp-table-cell__title,
 .bp-root--inner-titles .bp-list-card__title { color: var(--bp-color-text-strong); font-size: var(--bp-font-size-md); font-weight: 600; line-height: 1.5; }
-.bp-input-unit { display: flex; height: var(--bp-input-height); flex-shrink: 0; align-items: center; overflow: hidden; background: var(--bp-fill-quaternary); border: 0.5px solid transparent; border-radius: var(--bp-input-radius); transition: background var(--bp-transition-fast), border-color var(--bp-transition-fast); }
-.bp-input-unit:focus-within { background: var(--bp-fill-tertiary); border-color: color-mix(in oklab, var(--bp-color-brand-500) 65%, transparent); }
+.bp-input-unit { display: flex; height: var(--bp-input-height); flex-shrink: 0; align-items: center; overflow: hidden; background: var(--bp-fill-quaternary); border: 0; border-radius: var(--bp-input-radius); transition: background var(--bp-transition-fast), outline-color var(--bp-transition-fast); }
+.bp-input-unit:focus-within { background: var(--bp-fill-tertiary); outline: 1px solid color-mix(in oklab, var(--bp-color-brand-500) 65%, transparent); outline-offset: -1px; }
 .bp-input-unit__input { width: 5.5rem; height: 100%; min-height: unset; padding: 0 var(--bp-space-2); color: var(--bp-color-text); background: transparent; border: 0; border-radius: 0; box-shadow: none; font-variant-numeric: tabular-nums; text-align: right; outline: 0; }
 .bp-input-unit__input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
 .bp-input-unit__input[type="number"]::-webkit-outer-spin-button,
@@ -512,7 +512,7 @@
 /* ── Goluri DS descoperite la triajul claselor bp-* din platforme ────────── */
 
 /* Variante de dimensiune pentru controale. */
-.bp-button--xs { min-height: 1.75rem; padding-inline: var(--bp-space-2); font-size: 0.9375rem; }
+.bp-button--xs { min-height: 1.75rem; padding-inline: var(--bp-space-2); font-size: var(--bp-font-size-xs); }
 .bp-input--sm, .bp-select--sm { min-height: var(--bp-control-height-sm); font-size: var(--bp-font-size-sm); }
 .bp-badge--sm { min-height: 1.35rem; padding-inline: var(--bp-space-1); font-size: .6875rem; }
 
