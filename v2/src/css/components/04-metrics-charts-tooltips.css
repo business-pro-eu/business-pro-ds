@@ -81,23 +81,29 @@
     padding: var(--bp-space-3) var(--bp-space-4);
     background: transparent;
     border: 0;
-    border-radius: 0;
+    border-radius: var(--bp-radius-md);
     box-shadow: none;
+    transition: background var(--bp-transition-fast);
   }
 
   .bp-list-card--flat:not(:last-child)::after {
     position: absolute;
-    inset-inline: 0;
+    inset-inline: var(--bp-space-3);
     inset-block-end: 0;
     height: 1px;
     content: "";
     background: var(--bp-separator);
     pointer-events: none;
+    transition: opacity var(--bp-transition-fast);
   }
 
   .bp-list-card--flat:hover {
     background: var(--bp-fill-quaternary);
     border-color: transparent;
+  }
+
+  .bp-list-card--flat:hover::after {
+    opacity: 0;
   }
 
   .bp-directory-grid {
