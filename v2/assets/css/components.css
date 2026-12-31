@@ -5514,7 +5514,7 @@
    is adjacent, so + only spaced that one, leaving every other tab's panel flush against the
    control. */
 .bp-segmented-control ~ .bp-tab-panel,
-.bp-segmented-control ~ .bp-stack { margin-top: var(--bp-space-8, 2rem); }
+.bp-segmented-control:not([hidden]) ~ .bp-stack { margin-top: var(--bp-space-8, 2rem); }
 
 /* Inside a stack the gap already spaces the tabs from their panels; the offset above would double it. */
 .bp-stack--no-tab-offset > .bp-segmented-control ~ :is(.bp-tab-panel, .bp-stack) { margin-top: 0; }
