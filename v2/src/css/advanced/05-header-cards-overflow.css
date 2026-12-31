@@ -425,7 +425,7 @@ input.bp-multiselect__search { width: 100%; min-height: var(--bp-menu-item-heigh
     .bp-modal-backdrop--sheet .bp-modal { width: 100%; max-height: 100%; border-radius: var(--bp-radius-sheet); }
     .bp-modal-backdrop--sheet .bp-modal__body { padding-bottom: var(--bp-space-4); }
 }
-.bp-segmented-control--tabs { display: inline-flex; flex-wrap: wrap; max-width: 100%; border-radius: 1.25rem; align-self: flex-start; gap: var(--bp-space-1); box-shadow: none; }
+.bp-segmented-control--tabs { display: inline-flex; flex-wrap: wrap; width: fit-content; max-width: 100%; border-radius: 1.25rem; align-self: flex-start; justify-self: start; gap: var(--bp-space-1); box-shadow: none; }
 .bp-segmented-control--tabs.bp-segmented-control--scrollable { flex-wrap: nowrap; }
 .bp-segmented-control--fit { width: fit-content; }
 .bp-segmented-control--center { display: flex; width: fit-content; max-width: 100%; margin-inline: auto; align-self: center; }

@@ -1130,9 +1130,12 @@
   }
 
   .bp-segmented-control {
-    display: flex;
+    display: inline-flex;
     flex-wrap: wrap;
+    width: fit-content;
     max-width: 100%;
+    align-self: flex-start;
+    justify-self: start;
     padding: var(--bp-segmented-padding);
     gap: var(--bp-space-1);
     background: var(--bp-segmented-bg);
