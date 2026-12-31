@@ -1599,12 +1599,6 @@ main[tabindex="-1"]:is(:focus, :focus-visible) { outline: 0; }
   .bp-app-header .bp-action-group > :is(.bp-button, .bp-filter-dropdown > .bp-button) > :not(.bp-icon, .bp-flag) {
     display: none;
   }
-  .bp-chrome-pill #bpLoginLangTrigger {
-    width: var(--bp-icon-button-size);
-    min-width: var(--bp-icon-button-size);
-    height: var(--bp-icon-button-size);
-    min-height: var(--bp-icon-button-size);
-  }
 }
 .bp-login-card .bp-button--ghost { justify-self: center; }
 /* Cardul de autentificare: elementele au între ele dublul spațiului obișnuit; eticheta și textul din câmpuri sunt centrate. */
