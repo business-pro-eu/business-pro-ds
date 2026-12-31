@@ -502,13 +502,15 @@ select.bp-native-select[hidden],
 .bp-dropdown-list::-webkit-scrollbar-corner { background: transparent; border-radius: inherit; }
 .bp-dropdown-list::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--bp-color-text-muted) 36%, transparent); background-clip: content-box; border: 0.1875rem solid transparent; border-radius: var(--bp-radius-full); }
 [role="tabpanel"] { padding-top: var(--bp-space-4); }
-.bp-calendar { padding: var(--bp-space-2); }
+.bp-calendar { padding: 0; }
 .bp-calendar__nav { display: flex; margin-bottom: var(--bp-space-3); align-items: center; justify-content: space-between; gap: var(--bp-space-3); }
-.bp-calendar__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.125rem; }
-.bp-calendar__cell--header { text-align: center; }
-.bp-calendar__cell { position: relative; display: grid; aspect-ratio: 1; place-items: center; color: var(--bp-calendar-cell-text); border: 2px solid transparent; border-radius: var(--bp-calendar-cell-radius); font-size: var(--bp-font-size-sm); }
-.bp-calendar__cell--empty { background: transparent; }
-.bp-calendar__cell--today { border-color: var(--bp-calendar-today-border); font-weight: 700; }
+.bp-calendar__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.25rem; }
+.bp-calendar__cell--header { padding: var(--bp-space-1) 0 var(--bp-space-2); text-align: center; }
+.bp-calendar__cell { position: relative; display: flex; flex-direction: column; min-height: 4.5rem; padding: var(--bp-space-2) var(--bp-space-1); align-items: center; justify-content: flex-start; gap: 0.35rem; color: var(--bp-calendar-cell-text); border: 1px solid transparent; border-radius: var(--bp-calendar-cell-radius); font-size: var(--bp-font-size-sm); font-variant-numeric: tabular-nums; transition: background var(--bp-transition-fast), border-color var(--bp-transition-fast); }
+.bp-calendar__cell > span:first-child { line-height: 1.75rem; font-weight: 500; }
+.bp-calendar__cell--empty { background: transparent; pointer-events: none; }
+.bp-calendar__cell--today > span:first-child { display: inline-grid; width: 1.75rem; height: 1.75rem; place-items: center; color: var(--bp-color-on-brand); background: var(--bp-color-brand-500); border-radius: var(--bp-radius-full); font-weight: 600; }
+.bp-calendar + .bp-cluster { padding-top: var(--bp-space-3); border-top: 1px solid var(--bp-color-border); }
 
 .bp-action-group--wrap { flex-wrap: wrap; }
 .bp-action-group--end { justify-content: flex-end; }
@@ -1055,7 +1057,8 @@ select.bp-native-select[hidden],
 .bp-banner.is-visible { display: flex; }
 .bp-divider-top { padding-top: var(--bp-space-4); border-top: 1px solid var(--bp-color-border); }
 .bp-calendar__cell--interactive { cursor: pointer; }
-.bp-calendar__cell--selected { color: var(--bp-icon-button-icon); background: var(--bp-color-brand-500); border-radius: var(--bp-radius-full); }
+.bp-calendar__cell--interactive:hover { background: var(--bp-fill-quaternary); }
+.bp-calendar__cell--selected { color: var(--bp-color-text-strong); background: var(--bp-fill-tertiary); border-color: var(--bp-color-brand-500); border-radius: var(--bp-calendar-cell-radius); }
 /* Blocare scroll pe body cât timp un modal custom este deschis. */
 .bp-scroll-lock { overflow: hidden !important; }
 .bp-table--striped tbody tr:nth-child(even) td { background: var(--bp-table-row-subtle-bg); }

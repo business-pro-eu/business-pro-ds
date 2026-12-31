@@ -504,7 +504,8 @@
 .bp-banner.is-visible { display: flex; }
 .bp-divider-top { padding-top: var(--bp-space-4); border-top: 1px solid var(--bp-color-border); }
 .bp-calendar__cell--interactive { cursor: pointer; }
-.bp-calendar__cell--selected { color: var(--bp-icon-button-icon); background: var(--bp-color-brand-500); border-radius: var(--bp-radius-full); }
+.bp-calendar__cell--interactive:hover { background: var(--bp-fill-quaternary); }
+.bp-calendar__cell--selected { color: var(--bp-color-text-strong); background: var(--bp-fill-tertiary); border-color: var(--bp-color-brand-500); border-radius: var(--bp-calendar-cell-radius); }
 /* Blocare scroll pe body cât timp un modal custom este deschis. */
 .bp-scroll-lock { overflow: hidden !important; }
 .bp-table--striped tbody tr:nth-child(even) td { background: var(--bp-table-row-subtle-bg); }
