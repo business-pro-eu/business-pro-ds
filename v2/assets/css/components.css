@@ -5850,7 +5850,6 @@
 .bp-sidebar__item[aria-current="page"] {
   color: var(--bp-color-brand-text);
   background: var(--bp-tab-pill-bg);
-  font-weight: 700;
 }
 
 .bp-sidebar__item[aria-current="page"] .bp-icon {
