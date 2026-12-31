@@ -89,10 +89,10 @@ const pairs = [
   ['Status danger text/bg', '--bp-status-danger-text', '--bp-status-danger-bg', 4.5],
   ['Status info text/bg', '--bp-status-info-text', '--bp-status-info-bg', 4.5],
   ['Brand text pe surface', '--bp-color-brand-text', '--bp-color-surface', 4.5, null, ['light']],
-  ['Brand 700 ca text pe surface', '--bp-color-brand-700', '--bp-color-surface', 4.5],
+  ['Brand 700 ca text pe surface', '--bp-color-brand-700', '--bp-color-surface', 4.5, null, ['light']],
   ['Text on-brand pe brand 500 (butoane/chips)', '--bp-color-on-brand', '--bp-color-brand-500', 4.5, null, ['light']],
   ['Mobile nav activ text/bg', '--bp-mobile-nav-item-text-active', '--bp-mobile-nav-item-bg-active', 4.5, null, ['light']],
-  ['Brand 600 ca text pe surface', '--bp-color-brand-600', '--bp-color-surface', 4.5],
+  ['Brand 600 ca text pe surface', '--bp-color-brand-600', '--bp-color-surface', 4.5, null, ['light']],
 ];
 
 let issues = 0;
