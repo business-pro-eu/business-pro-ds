@@ -150,7 +150,7 @@
     --bp-kpi-brand-bg: color-mix(in oklab, var(--bp-color-brand-500) 15%, transparent);
     --bp-kpi-info-bg: color-mix(in oklab, var(--bp-system-blue) 14%, transparent);
     --bp-grabber-color: #cfcfcf;
-    --bp-tab-pill-bg: var(--bp-fill-secondary);
+    --bp-tab-pill-bg: var(--bp-fill-quaternary);
     --bp-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Inter, ui-sans-serif, sans-serif;
     --bp-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
     --bp-font-size-xs: 0.75rem;
