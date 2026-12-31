@@ -330,7 +330,7 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
 }
 /* An unread dot sits on the corner of the button instead of beside the icon. */
 .bp-icon-button:has(> .bp-status-dot) { position: relative; }
-.bp-icon-button > .bp-status-dot { position: absolute; top: 0.125rem; right: 0.125rem; outline: 2px solid var(--bp-color-bg); }
+.bp-icon-button > .bp-status-dot { position: absolute; top: 0.4375rem; right: 0.4375rem; width: 0.5rem; height: 0.5rem; outline: 2px solid var(--bp-color-bg); }
 /* Notification-style menu: roomy padding, and a card list that shows a fixed number of cards (height set by the page through --bp-list-visible-height) and scrolls beyond. */
 .bp-overflow__menu--roomy { padding: var(--bp-menu-padding-roomy); }
 .bp-list-stack--limited { gap: var(--bp-list-stack-gap-roomy); max-height: var(--bp-list-visible-height, 28rem); padding-inline-end: var(--bp-list-end-gap, 0); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--bp-color-text-muted) 36%, transparent) transparent; }
