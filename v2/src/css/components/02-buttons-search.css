@@ -786,34 +786,11 @@
   }
 
   .bp-segmented-control--soft {
-    display: inline-flex;
-    align-self: flex-start;
-    gap: var(--bp-space-1);
-    background: var(--bp-segmented-bg);
-    border: 1px solid var(--bp-segmented-border);
     border-radius: var(--bp-segmented-radius);
   }
 
   .bp-segmented-control--soft .bp-segmented-control__item {
     padding: var(--bp-space-1) var(--bp-space-2);
-    background: var(--bp-segment-bg);
-    border: 1px solid transparent;
-    border-radius: calc(var(--bp-segmented-radius) - var(--bp-segmented-padding));
-    box-shadow: none;
-  }
-
-  .bp-segmented-control--soft .bp-segmented-control__item:hover {
-    color: var(--bp-color-text-strong);
-    background: var(--bp-segment-bg-hover);
-  }
-
-  .bp-segmented-control--soft .bp-segmented-control__item[aria-pressed="true"],
-  .bp-segmented-control--soft .bp-segmented-control__item[aria-selected="true"],
-  .bp-segmented-control--soft .bp-segmented-control__item.is-active {
-    color: var(--bp-segment-text-selected);
-    background: var(--bp-segment-bg-selected);
-    border-color: var(--bp-segment-border-selected);
-    box-shadow: var(--bp-shadow-segment-thumb);
   }
 
   .bp-segmented-control--scrollable {

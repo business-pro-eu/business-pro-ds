@@ -1198,34 +1198,11 @@
   }
 
   .bp-segmented-control--soft {
-    display: inline-flex;
-    align-self: flex-start;
-    gap: var(--bp-space-1);
-    background: var(--bp-segmented-bg);
-    border: 1px solid var(--bp-segmented-border);
     border-radius: var(--bp-segmented-radius);
   }
 
   .bp-segmented-control--soft .bp-segmented-control__item {
     padding: var(--bp-space-1) var(--bp-space-2);
-    background: var(--bp-segment-bg);
-    border: 1px solid transparent;
-    border-radius: calc(var(--bp-segmented-radius) - var(--bp-segmented-padding));
-    box-shadow: none;
-  }
-
-  .bp-segmented-control--soft .bp-segmented-control__item:hover {
-    color: var(--bp-color-text-strong);
-    background: var(--bp-segment-bg-hover);
-  }
-
-  .bp-segmented-control--soft .bp-segmented-control__item[aria-pressed="true"],
-  .bp-segmented-control--soft .bp-segmented-control__item[aria-selected="true"],
-  .bp-segmented-control--soft .bp-segmented-control__item.is-active {
-    color: var(--bp-segment-text-selected);
-    background: var(--bp-segment-bg-selected);
-    border-color: var(--bp-segment-border-selected);
-    box-shadow: var(--bp-shadow-segment-thumb);
   }
 
   .bp-segmented-control--scrollable {
@@ -1380,6 +1357,14 @@
 .bp-inset-list .bp-list-card--flat::after { display: none; }
 .bp-inset-list > li > button.bp-list-card--flat { width: 100%; border: 0; text-align: left; font: inherit; cursor: pointer; }
 .bp-inset-list > .bp-swipe + .bp-swipe { border-top: 1px solid var(--bp-separator); }
+@media (min-width: 64rem) {
+  .bp-inset-list--2col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bp-inset-list--2col > li:nth-child(odd):not(:only-child) { border-inline-end: 1px solid var(--bp-separator); }
+  .bp-inset-list--2col > li:last-child,
+  .bp-inset-list--2col > li:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+}
+button.bp-kpi { width: 100%; font: inherit; color: inherit; }
+.bp-kpi.is-active { outline: 2px solid var(--bp-color-brand-500); outline-offset: -2px; }
 
 /* Glisor: aspectul din kitul iOS 27, pe orice input range. --bp-range (procentul umplut) îl pune DS-ul. */
 .bp-root input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 2.75rem; margin: 0; background: transparent; }

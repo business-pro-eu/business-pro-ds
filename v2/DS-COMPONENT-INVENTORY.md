@@ -1004,7 +1004,7 @@ Primitive complete pentru structura mobile-first cu Sidebar Liquid Glass pe desk
 - `bp-nav-dock-slot`, `bp-nav-dock`, `bp-nav-dock__bar`, `bp-nav-dock__toggle`, `bp-nav-dock__icon-menu`, `bp-nav-dock__icon-close`, `bp-nav-dock__brand`, `bp-nav-dock__sub`, `bp-nav-dock__panel`, `bp-nav-dock__body`: bloc unificat Liquid Glass (hamburger în stânga logo-ului) care se extinde fluid în jos într-un sidebar flotant pe desktop și mobil.
 - `bp-bottom-chrome`, `bp-tabbar`, `bp-tabbar__item`, `bp-tabbar__label`: bară mobilă flotantă Liquid Glass (`62px`) împerecheată cu `bp-search-orb` (`62×62px`).
 - `bp-large-header`, `bp-large-title`, `bp-large-subtitle`, `bp-section-group`, `bp-section-group__head`, `bp-section-group__title`: titlu mare tipografic și antete proeminente deasupra cardurilor opace.
-- `bp-inset-list`, `bp-inset-list__mobile`: listă grupată continuă (`r=26px`) cu separatoare hairline inset de `1px`.
+- `bp-inset-list`, `bp-inset-list--2col`, `bp-inset-list__mobile`: listă grupată continuă (`r=26px`) cu separatoare hairline de `1px` (`--2col`: 1 coloană continuă pe mobil, 2 coloane unificate pe desktop).
 - `bp-kpi__head`, `bp-kpi__icon-pill`, `bp-kpi__icon-pill--success`, `bp-kpi__icon-pill--danger`, `bp-kpi__icon-pill--brand`, `bp-kpi__icon-pill--info`, `bp-kpi__delta`, `bp-kpi__delta--positive`, `bp-kpi__delta--negative`, `bp-kpi__spark-row`, `bp-kpi__spark`, `bp-kpi__meta`: sub-elemente pentru Bento Hero KPI și carduri secundare.
 - `bp-chip-strip`, `bp-chip`: bară orizontală de chip-uri filtrabile cu scroll-fade pur CSS.
 - `bp-filter-trigger__chevron`, `bp-filter-dropdown__combo`, `bp-filter-dropdown__input`: chevron și câmp inline de căutare pentru dropdown-urile de filtrare (`.bp-filter-dropdown`).
