@@ -356,7 +356,6 @@
 .bp-selector-field__dot { display: inline-block; width: .45rem; height: .45rem; background: var(--bp-color-border-strong); border-radius: var(--bp-radius-full); }
 .bp-selector-field__dot--ok { background: var(--bp-status-success-text); }
 .bp-selector-field__row { display: flex; align-items: center; gap: var(--bp-space-2); }
-.bp-selector-field__row .bp-switch { --bp-switch-height: var(--bp-control-height-sm); --bp-switch-width: 3.5625rem; --bp-switch-knob-size: calc(var(--bp-control-height-sm) - 0.25rem); min-height: var(--bp-control-height-sm); }
 .bp-selector-field__row > input.bp-input { height: var(--bp-control-height-sm); min-height: var(--bp-control-height-sm); }
 
 @media (min-width: 40rem) {
