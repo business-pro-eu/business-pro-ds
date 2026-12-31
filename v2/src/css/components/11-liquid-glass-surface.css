@@ -211,12 +211,17 @@
 }
 
 .bp-sidebar__item[aria-current="page"] {
-  color: var(--bp-color-brand-text);
-  background: var(--bp-tab-pill-bg);
+  color: var(--bp-color-on-brand);
+  background: var(--bp-color-brand-500);
+}
+
+.bp-sidebar__item[aria-current="page"]:hover {
+  color: var(--bp-color-on-brand);
+  background: var(--bp-color-brand-600);
 }
 
 .bp-sidebar__item[aria-current="page"] .bp-icon {
-  color: var(--bp-color-brand-text);
+  color: var(--bp-color-on-brand);
 }
 
 .bp-sidebar__item.bp-overflow__item--danger:is(*, :hover) {
