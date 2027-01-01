@@ -1718,9 +1718,8 @@ input.bp-multiselect__search { width: 100%; min-height: var(--bp-menu-item-heigh
     .bp-modal-backdrop--sheet .bp-modal { width: 100%; max-height: 100%; border-radius: var(--bp-radius-sheet); }
     .bp-modal-backdrop--sheet .bp-modal__body { padding-bottom: var(--bp-space-4); }
 }
-.bp-segmented-control--tabs { box-shadow: none; }
 .bp-segmented-control--fit { width: fit-content; }
-.bp-segmented-control--center { display: flex; width: fit-content; max-width: 100%; margin-inline: auto; align-self: center; }
+.bp-segmented-control--center { display: flex; margin-inline: auto; align-self: center; }
 .bp-segmented-control--tabs .bp-segmented-control__item { padding: var(--bp-space-1) var(--bp-space-3); border-radius: var(--bp-radius-full); }
 .bp-form-grid--collapse-hidden:has(> [hidden]) { grid-template-columns: 1fr; }
 .bp-file-drop--single-border { overflow: hidden; }
