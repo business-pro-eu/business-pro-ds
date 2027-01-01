@@ -736,15 +736,13 @@
 }
 
 .bp-chrome-pill__panel .bp-list-card__icon {
-  width: auto;
-  height: 2rem;
-  padding-inline: var(--bp-space-2);
-  font-size: var(--bp-font-size-xs);
+  font-size: 0.625rem;
   font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .bp-chrome-pill__panel .bp-list-card__title {
-  font-size: var(--bp-font-size-sm);
+  font-size: var(--bp-font-size-xs);
 }
 
 .bp-chrome-pill.bp-chrome-bar__brand {
