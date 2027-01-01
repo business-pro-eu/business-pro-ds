@@ -722,7 +722,8 @@
 
 .bp-chrome-pill__panel:not([hidden]) {
   display: grid;
-  min-width: min(20rem, calc(100vw - 2rem));
+  width: 0;
+  min-width: 100%;
   max-height: min(22rem, calc(100dvh - 8rem));
   padding: var(--bp-space-2) var(--bp-space-1) var(--bp-space-1);
   border-top: 1px solid var(--bp-separator);
