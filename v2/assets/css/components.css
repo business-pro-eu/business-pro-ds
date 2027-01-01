@@ -6110,8 +6110,7 @@ button.bp-kpi { width: 100%; font: inherit; color: inherit; }
   }
 }
 
-.bp-nav-dock__panel,
-.bp-chrome-pill__panel {
+.bp-nav-dock__panel {
   width: 0;
   min-width: 100%;
 }
@@ -6354,11 +6353,11 @@ button.bp-kpi { width: 100%; font: inherit; color: inherit; }
 
 .bp-chrome-pill__panel:not([hidden]) {
   display: grid;
-  width: 0;
-  min-width: 100%;
+  contain: inline-size;
+  width: 100%;
+  min-width: 0;
   max-height: min(22rem, calc(100dvh - 8rem));
   padding: var(--bp-space-2) var(--bp-space-1) var(--bp-space-1);
-  border-top: 1px solid var(--bp-separator);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
