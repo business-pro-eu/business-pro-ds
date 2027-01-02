@@ -72,7 +72,7 @@
       const actSel = '.bp-filter-trigger.is-active,.bp-filter-trigger[aria-pressed="true"]';
       const syncDock = () => {
         const vis = sources.reduce((n, s) => n + (s.hidden ? 0 : [...s.children].filter((c) => !c.hidden && c.style.display !== 'none').length), 0);
-        const act = $$(dock, actSel).length, inl = vis > 0 && vis <= 2, di = inl && !mobMQ?.matches;
+        const act = $$(dock, actSel).length, inl = vis === 1, di = inl && !mobMQ?.matches;
         slot.toggleAttribute('data-bp-empty', !vis);
         slot.toggleAttribute('data-bp-inline', inl);
         dock.toggleAttribute('data-bp-floating-menu', !di);

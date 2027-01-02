@@ -805,7 +805,7 @@
     font-weight: 600;
   }
 
-  /* Auto-inline on Desktop when only 1–2 usable filters exist (1-click direct pills) */
+  /* Auto-inline on Desktop when only 1 usable filter exists (1-click direct pill); 2+ collapse into Filters ⌄ */
   @media (min-width: 48rem) {
     [data-bp-filter-dock][data-bp-inline] > .bp-mobile-filter-trigger,
     [data-bp-filter-dock][data-bp-inline] [data-bp-filter-footer] {
