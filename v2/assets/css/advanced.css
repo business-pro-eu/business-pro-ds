@@ -2001,6 +2001,7 @@ button.bp-day-cal__cell.bp-day-kind--edge:hover, button.bp-day-cal__cell.bp-day-
   background: var(--bp-button-bg);
   border-color: var(--bp-button-border);
 }
+.bp-pagination--inline .bp-icon-button,
 .bp-pagination--inline .bp-icon-button:not(:disabled):is(:hover, :focus-visible, :active) {
   background: transparent;
   border-color: transparent;
