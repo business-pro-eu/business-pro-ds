@@ -1,10 +1,10 @@
 @layer vendor, tokens, foundation, components, documents, advanced;
-@import url("../vendor/lucide/lucide.min.css?v=20261229-65") layer(vendor);
-@import url("./tokens.css?v=20261229-65") layer(tokens);
-@import url("./foundation.css?v=20261229-65") layer(foundation);
-@import url("./components.css?v=20261229-65") layer(components);
-@import url("./documents.css?v=20261229-65") layer(documents);
-@import url("./advanced.css?v=20261229-65") layer(advanced);
+@import url("../vendor/lucide/lucide.min.css?v=20261229-66") layer(vendor);
+@import url("./tokens.css?v=20261229-66") layer(tokens);
+@import url("./foundation.css?v=20261229-66") layer(foundation);
+@import url("./components.css?v=20261229-66") layer(components);
+@import url("./documents.css?v=20261229-66") layer(documents);
+@import url("./advanced.css?v=20261229-66") layer(advanced);
 
 @property --bp-fade-start {
   syntax: "<length>";
